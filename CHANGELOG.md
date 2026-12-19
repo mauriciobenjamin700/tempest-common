@@ -6,6 +6,25 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- Grupo F da onda 0.3.0 (issue #1104 do SDK), copiado do
+  `tempest-fastapi-sdk` 1.3.1 com os mesmos nomes públicos:
+  `tempest_common.media` com `sniff_mime`, `SNIFFABLE_MIMETYPES`,
+  `HEIC_BRANDS`, `HEIF_STRUCTURAL_BRANDS` (o trecho sem framework de
+  `utils/upload.py`), `guess_media_type`, `ImageMediaTypeEnum`,
+  `XLSX_MEDIA_TYPE`, `DOCX_MEDIA_TYPE`, `PPTX_MEDIA_TYPE` (de
+  `utils/media_types.py`); `tempest_common.fields` com os tipos de
+  `utils/fields.py` (`CentsField`, `PercentField`, `SlugField`,
+  `RawTextField`, `LocaleField`, `AllowedImageMediaTypes`,
+  `image_media_type_field`...); e em `tempest_common.schemas`,
+  `BaseResponseSchema`, `PrimaryKeySchemaMixin`, `ActiveFlagSchemaMixin`,
+  `TimestampSchemaMixin` (de `schemas/response.py`), `ErrorResponseSchema`
+  (de `schemas/errors.py`) e `build_pagination_link_header` (de
+  `schemas/link_headers.py`). `typing-extensions` vira dependência
+  declarada (o `TypeVar(default=...)` de `schemas/response.py`). Páginas
+  bilíngues Campos e Tipos de mídia, e a seção de envelopes em Schemas.
+
 ## [0.2.0] — 2026-12-19
 
 ### Adicionado

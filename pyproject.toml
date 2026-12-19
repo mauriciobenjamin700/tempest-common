@@ -26,6 +26,10 @@ classifiers = [
 dependencies = [
     "httpx>=0.28.1",
     "pydantic>=2.13.5",
+    # tempest_common.schemas.response imports TypeVar(default=...) from it
+    # (PEP 696 is 3.13+). pydantic already requires it; declared because we
+    # import it directly.
+    "typing-extensions>=4.16.0",
 ]
 
 [project.optional-dependencies]

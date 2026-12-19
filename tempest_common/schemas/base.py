@@ -45,7 +45,7 @@ class BaseSchema(BaseModel):
         right for names and e-mails and corrupts content: a streaming delta
         ``" mundo"`` arrives as ``"mundo"``. Annotate a content field with
         ``Annotated[str, StringConstraints(strip_whitespace=False)]``
-        (``tempest_fastapi_sdk.utils.RawTextField``) to keep it exactly as
+        (``tempest_common.fields.RawTextField``) to keep it exactly as
         sent; it overrides the setting for that field only.
 
     Attributes:

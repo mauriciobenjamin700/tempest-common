@@ -1,0 +1,33 @@
+"""Media types and magic-byte sniffing, independent of the host and framework.
+
+:func:`sniff_mime` tells what a file actually is from its first bytes (JPEG,
+PNG, GIF, BMP, WebP, HEIC, PDF); :func:`guess_media_type` answers from the
+file name without depending on ``/etc/mime.types``; :class:`ImageMediaTypeEnum`
+is a Pydantic-ready enum of the image types whose bytes can be verified.
+"""
+
+from tempest_common.media.media_types import DOCX_MEDIA_TYPE as DOCX_MEDIA_TYPE
+from tempest_common.media.media_types import PPTX_MEDIA_TYPE as PPTX_MEDIA_TYPE
+from tempest_common.media.media_types import XLSX_MEDIA_TYPE as XLSX_MEDIA_TYPE
+from tempest_common.media.media_types import (
+    ImageMediaTypeEnum as ImageMediaTypeEnum,
+)
+from tempest_common.media.media_types import guess_media_type as guess_media_type
+from tempest_common.media.sniff import HEIC_BRANDS as HEIC_BRANDS
+from tempest_common.media.sniff import (
+    HEIF_STRUCTURAL_BRANDS as HEIF_STRUCTURAL_BRANDS,
+)
+from tempest_common.media.sniff import SNIFFABLE_MIMETYPES as SNIFFABLE_MIMETYPES
+from tempest_common.media.sniff import sniff_mime as sniff_mime
+
+__all__: list[str] = [
+    "DOCX_MEDIA_TYPE",
+    "HEIC_BRANDS",
+    "HEIF_STRUCTURAL_BRANDS",
+    "PPTX_MEDIA_TYPE",
+    "SNIFFABLE_MIMETYPES",
+    "XLSX_MEDIA_TYPE",
+    "ImageMediaTypeEnum",
+    "guess_media_type",
+    "sniff_mime",
+]

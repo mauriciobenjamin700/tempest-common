@@ -22,7 +22,7 @@ SDK keeps exporting these names from its usual paths.
 
 | Subpackage | Public names |
 | --- | --- |
-| `tempest_common.schemas` | `BaseSchema` |
+| `tempest_common.schemas` | `BaseSchema`, `BaseResponseSchema`, `PrimaryKeySchemaMixin`, `ActiveFlagSchemaMixin`, `TimestampSchemaMixin`, `ErrorResponseSchema`, `build_pagination_link_header` |
 | `tempest_common.enums` | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum`, `normalize_locale_tag` |
 | `tempest_common.context` | `request_id_ctx`, `get_request_id`, `set_request_id`, `clear_request_id` |
 | `tempest_common.http` | `HTTPClient`, `CircuitOpenError`, `RetryPolicy`, `async_retry`, `RetryLogger`, `pin_public_address`, `is_public_address`, `NonPublicAddressError`, `system_resolver`, `tls_name_matches`, ... |
@@ -39,6 +39,8 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.errors` | `ValidationValueError` |
 | `tempest_common.lazy` | `load_lazy_attribute` (PEP 562 lazy re-exports) |
 | `tempest_common.mypy` | mypy plugin: `plugins = ["pydantic.mypy", "tempest_common.mypy"]` |
+| `tempest_common.media` | `sniff_mime`, `SNIFFABLE_MIMETYPES`, `HEIC_BRANDS`, `HEIF_STRUCTURAL_BRANDS`, `guess_media_type`, `ImageMediaTypeEnum`, `XLSX_MEDIA_TYPE`, `DOCX_MEDIA_TYPE`, `PPTX_MEDIA_TYPE` |
+| `tempest_common.fields` | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `PriceField`, `LocaleField`, `image_media_type_field`, `AllowedImageMediaTypes`, ... |
 
 The package root only exports `__version__`.
 
