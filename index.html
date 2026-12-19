@@ -433,6 +433,24 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -477,6 +495,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="br/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brasil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -541,6 +587,34 @@
   
   
     <li class="md-nav__item">
+      <a href="money/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dinheiro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="enums/" class="md-nav__link">
         
   
@@ -549,6 +623,34 @@
     
   
     Enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erros
   
 
     
@@ -625,6 +727,146 @@
   
   
     <li class="md-nav__item">
+      <a href="introspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introspecção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mypy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin do mypy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="redaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redação de credenciais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lazy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reexportação lazy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="schemas/" class="md-nav__link">
         
   
@@ -633,6 +875,34 @@
     
   
     Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segurança
   
 
     
@@ -858,8 +1128,44 @@ Instale o <code>tempest-common</code> direto quando o projeto <strong>não</stro
 <td><code>modify_dict</code>, <code>utcnow</code>, <code>to_utc</code></td>
 </tr>
 <tr>
+<td><a href="logging/"><code>tempest_common.logging</code></a></td>
+<td>log JSON com request id, um arquivo por nível com rotação, <code>LogUtils</code></td>
+</tr>
+<tr>
+<td><a href="redaction/"><code>tempest_common.redaction</code></a></td>
+<td><code>RedactionPolicy</code>, <code>RedactionFilter</code> e o <code>before_send</code> do Sentry</td>
+</tr>
+<tr>
 <td><a href="images/"><code>tempest_common.images</code></a></td>
 <td><code>decode_image</code>, que recusa imagem truncada (extra <code>[image]</code>)</td>
+</tr>
+<tr>
+<td><a href="security/"><code>tempest_common.security</code></a></td>
+<td><code>constant_time_equal</code>, tokens opacos e <code>TOTPHelper</code> (TOTP no extra <code>[totp]</code>)</td>
+</tr>
+<tr>
+<td><a href="money/"><code>tempest_common.money</code></a></td>
+<td><code>parse_currency_br</code>, <code>format_currency_br</code>, <code>openpix_fee_cents</code>, <code>split_net</code></td>
+</tr>
+<tr>
+<td><a href="introspection/"><code>tempest_common.introspection</code></a></td>
+<td><code>accepts_keyword</code></td>
+</tr>
+<tr>
+<td><a href="br/"><code>tempest_common.br</code></a></td>
+<td>CPF, CNPJ, CEP, telefone e PIX validados, e os estados e municípios do Brasil, offline</td>
+</tr>
+<tr>
+<td><a href="errors/"><code>tempest_common.errors</code></a></td>
+<td><code>ValidationValueError</code>, o <code>ValueError</code> com código estável para traduzir a mensagem</td>
+</tr>
+<tr>
+<td><a href="lazy/"><code>tempest_common.lazy</code></a></td>
+<td><code>load_lazy_attribute</code>, o <code>__getattr__</code> da PEP 562 para reexportar sem importar antes da hora</td>
+</tr>
+<tr>
+<td><a href="mypy/"><code>tempest_common.mypy</code></a></td>
+<td>plugin do mypy: campo enum de model com <code>use_enum_values</code> lido como o valor</td>
 </tr>
 </tbody>
 </table>

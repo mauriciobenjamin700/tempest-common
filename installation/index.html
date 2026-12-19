@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Como instalar o tempest-common com uv ou pip, o que vem na base e o que o extra [image] acrescenta.">
+        <meta name="description" content="Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image] e [totp] acrescentam.">
       
       
       
@@ -16,7 +16,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../lifecycle/">
+        <link rel="next" href="../br/">
       
       
         
@@ -392,6 +392,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#o-extra-totp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O extra [totp]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conferindo" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -429,6 +440,24 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
       
         
       
@@ -498,6 +527,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../br/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brasil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../lifecycle/" class="md-nav__link">
         
   
@@ -554,6 +611,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../money/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dinheiro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../enums/" class="md-nav__link">
         
   
@@ -562,6 +647,34 @@
     
   
     Enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erros
   
 
     
@@ -638,6 +751,146 @@
   
   
     <li class="md-nav__item">
+      <a href="../introspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introspecção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mypy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin do mypy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redação de credenciais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lazy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reexportação lazy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../schemas/" class="md-nav__link">
         
   
@@ -646,6 +899,34 @@
     
   
     Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segurança
   
 
     
@@ -787,6 +1068,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#o-extra-totp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O extra [totp]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conferindo" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -868,18 +1160,26 @@ o lock de todo projeto que instala o pacote):</p>
 </code></pre></div>
 <p>Sem o extra, <code>import tempest_common.images</code> funciona; o Pillow só é
 importado na primeira chamada de <code>decode_image</code>.</p>
+<h2 id="o-extra-totp">O extra <code>[totp]</code><a class="headerlink" href="#o-extra-totp" title="Permanent link">&para;</a></h2>
+<p><code>tempest_common.security.TOTPHelper</code> usa o <code>pyotp</code>, e o QR code de
+provisionamento usa o <code>segno</code>. Os dois ficam fora da base:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[totp]"</span>
+</code></pre></div>
+<p>Sem o extra, <code>import tempest_common.security</code> funciona; cada um só é
+importado na primeira chamada que precisa dele.</p>
 <h2 id="conferindo">Conferindo<a class="headerlink" href="#conferindo" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempest_common</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuzzyIndex</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tempest_common</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">index</span><span class="p">:</span> <span class="n">FuzzyIndex</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">FuzzyIndex</span><span class="p">([(</span><span class="s2">"São Paulo"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"sao paolo"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># 1</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempest_common</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuzzyIndex</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tempest_common</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">index</span><span class="p">:</span> <span class="n">FuzzyIndex</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">FuzzyIndex</span><span class="p">([(</span><span class="s2">"São Paulo"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"sao paolo"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># 1</span>
 </code></pre></div>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>uv add tempest-common</code> instala a base (<code>pydantic</code> + <code>httpx</code>).</li>
 <li><code>[image]</code> acrescenta o Pillow para <code>decode_image</code>.</li>
+<li><code>[totp]</code> acrescenta o <code>pyotp</code> e o <code>segno</code> para o TOTP.</li>
 </ul>
 
 
@@ -938,13 +1238,13 @@ importado na primeira chamada de <code>decode_image</code>.</p>
         
         
           
-          <a href="../lifecycle/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Ciclo de vida de modelo">
+          <a href="../br/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Brasil">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Próximo
               </span>
               <div class="md-ellipsis">
-                Ciclo de vida de modelo
+                Brasil
               </div>
             </div>
             <div class="md-footer__button md-icon">
