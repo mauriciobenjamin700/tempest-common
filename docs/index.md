@@ -35,6 +35,9 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.logging`](logging.md) | log JSON com request id, um arquivo por nível com rotação, `LogUtils` |
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter` e o `before_send` do Sentry |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada (extra `[image]`) |
+| [`tempest_common.security`](security.md) | `constant_time_equal`, tokens opacos e `TOTPHelper` (TOTP no extra `[totp]`) |
+| [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net` |
+| [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
 | [`tempest_common.br`](br.md) | CPF, CNPJ, CEP, telefone e PIX validados, e os estados e municípios do Brasil, offline |
 | [`tempest_common.errors`](errors.md) | `ValidationValueError`, o `ValueError` com código estável para traduzir a mensagem |
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, o `__getattr__` da PEP 562 para reexportar sem importar antes da hora |

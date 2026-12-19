@@ -74,12 +74,15 @@ plugins:
               - Errors: errors.md
               - HTTP: http.md
               - Images: images.md
+              - Introspection: introspection.md
               - Lazy re-exports: lazy.md
               - Logging: logging.md
               - Model lifecycle: lifecycle.md
+              - Money: money.md
               - Mypy plugin: mypy.md
               - Redaction: redaction.md
               - Schemas: schemas.md
+              - Security: security.md
               - Text: text.md
               - Utilities: utils.md
             - Reference: reference.md
@@ -124,15 +127,18 @@ nav:
     - Brasil: br.md
     - Ciclo de vida de modelo: lifecycle.md
     - Contexto: context.md
+    - Dinheiro: money.md
     - Enums: enums.md
     - Erros: errors.md
     - HTTP: http.md
     - Imagens: images.md
+    - Introspecção: introspection.md
     - Logging: logging.md
     - Plugin do mypy: mypy.md
     - Redação de credenciais: redaction.md
     - Reexportação lazy: lazy.md
     - Schemas: schemas.md
+    - Segurança: security.md
     - Texto: text.md
     - Utilitários: utils.md
   - Referência: reference.md

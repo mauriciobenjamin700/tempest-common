@@ -1,5 +1,5 @@
 ---
-description: "How to install tempest-common with uv or pip, what the base brings and what the [image] extra adds."
+description: "How to install tempest-common with uv or pip, what the base brings and what the [image] and [totp] extras add."
 ---
 
 # Installation
@@ -37,6 +37,18 @@ uv add "tempest-common[image]"
 Without the extra, `import tempest_common.images` works; Pillow is only
 imported on the first `decode_image` call.
 
+## The `[totp]` extra
+
+`tempest_common.security.TOTPHelper` uses `pyotp`, and the provisioning QR
+code uses `segno`. Both stay out of the base:
+
+```bash
+uv add "tempest-common[totp]"
+```
+
+Without the extra, `import tempest_common.security` works; each one is only
+imported on the first call that needs it.
+
 ## Checking
 
 ```python
@@ -52,3 +64,4 @@ print(index.search("sao paolo")[0].value)  # 1
 
 - `uv add tempest-common` installs the base (`pydantic` + `httpx`).
 - `[image]` adds Pillow for `decode_image`.
+- `[totp]` adds `pyotp` and `segno` for TOTP.

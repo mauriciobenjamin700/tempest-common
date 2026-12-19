@@ -92,7 +92,18 @@ def probe(
 def test_the_walk_finds_every_subpackage() -> None:
     """The scan is not vacuous: every subpackage is in it."""
     modules = set(package_modules())
-    for sub in ("schemas", "enums", "context", "http", "lifecycle", "text", "utils"):
+    for sub in (
+        "schemas",
+        "enums",
+        "context",
+        "http",
+        "lifecycle",
+        "text",
+        "utils",
+        "security",
+        "introspection",
+        "money",
+    ):
         assert f"tempest_common.{sub}" in modules
 
 
