@@ -32,6 +32,9 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
+| [`tempest_common.security`](security.md) | `constant_time_equal`, opaque tokens and `TOTPHelper` (TOTP in the `[totp]` extra) |
+| [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net` |
+| [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.

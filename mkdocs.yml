@@ -72,8 +72,11 @@ plugins:
               - Enums: enums.md
               - HTTP: http.md
               - Images: images.md
+              - Introspection: introspection.md
               - Model lifecycle: lifecycle.md
+              - Money: money.md
               - Schemas: schemas.md
+              - Security: security.md
               - Text: text.md
               - Utilities: utils.md
             - Reference: reference.md
@@ -112,10 +115,13 @@ nav:
   - Módulos:
     - Ciclo de vida de modelo: lifecycle.md
     - Contexto: context.md
+    - Dinheiro: money.md
     - Enums: enums.md
     - HTTP: http.md
     - Imagens: images.md
+    - Introspecção: introspection.md
     - Schemas: schemas.md
+    - Segurança: security.md
     - Texto: text.md
     - Utilitários: utils.md
   - Referência: reference.md

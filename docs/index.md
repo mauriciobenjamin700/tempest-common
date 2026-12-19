@@ -33,6 +33,9 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.text`](text.md) | normalização, distância de edição e busca tolerante a erro de digitação |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada (extra `[image]`) |
+| [`tempest_common.security`](security.md) | `constant_time_equal`, tokens opacos e `TOTPHelper` (TOTP no extra `[totp]`) |
+| [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net` |
+| [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
 
 A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.
 
