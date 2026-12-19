@@ -1,0 +1,45 @@
+"""Structured JSON logging with request-id correlation.
+
+* :func:`configure_logging` installs a JSON stdout handler and, optionally,
+  one rotating file per level plus ``500.log``.
+* :func:`configure_root_once` / :func:`reinitialize_logging` configure the
+  root logger once per process and undo what ``fileConfig`` disables.
+* :class:`JSONFormatter` renders a record as one JSON line.
+* :class:`LogUtils` is a facade with structured ``info``/``error``/... methods.
+
+The configure-once latch is the module global ``_root_configured`` of
+:mod:`tempest_common.logging.config`; it is process state, so a package that
+re-exports these functions must not keep a latch of its own.
+"""
+
+from tempest_common.logging.config import (
+    DEFAULT_LOG_BACKUP_COUNT as DEFAULT_LOG_BACKUP_COUNT,
+)
+from tempest_common.logging.config import DEFAULT_LOG_MAX_BYTES as DEFAULT_LOG_MAX_BYTES
+from tempest_common.logging.config import HTTP_500_LOG_FILE as HTTP_500_LOG_FILE
+from tempest_common.logging.config import HTTP_500_MARKER as HTTP_500_MARKER
+from tempest_common.logging.config import LEVEL_LOG_FILES as LEVEL_LOG_FILES
+from tempest_common.logging.config import (
+    LOG_ROTATE_WHEN_CHOICES as LOG_ROTATE_WHEN_CHOICES,
+)
+from tempest_common.logging.config import JSONFormatter as JSONFormatter
+from tempest_common.logging.config import configure_logging as configure_logging
+from tempest_common.logging.config import configure_root_once as configure_root_once
+from tempest_common.logging.config import reinitialize_logging as reinitialize_logging
+from tempest_common.logging.config import validate_rotate_when as validate_rotate_when
+from tempest_common.logging.log import LogUtils as LogUtils
+
+__all__: list[str] = [
+    "DEFAULT_LOG_BACKUP_COUNT",
+    "DEFAULT_LOG_MAX_BYTES",
+    "HTTP_500_LOG_FILE",
+    "HTTP_500_MARKER",
+    "LEVEL_LOG_FILES",
+    "LOG_ROTATE_WHEN_CHOICES",
+    "JSONFormatter",
+    "LogUtils",
+    "configure_logging",
+    "configure_root_once",
+    "reinitialize_logging",
+    "validate_rotate_when",
+]
