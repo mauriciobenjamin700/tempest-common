@@ -84,3 +84,11 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 ## `tempest_common.mypy`
 
 ::: tempest_common.mypy
+
+## `tempest_common.authz`
+
+::: tempest_common.authz
+
+## `tempest_common.flags`
+
+::: tempest_common.flags

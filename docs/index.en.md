@@ -44,6 +44,8 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.media`](media.md) | `sniff_mime`, `guess_media_type` and `ImageMediaTypeEnum`: a file's type from its bytes and its name |
 | [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `LocaleField`, `image_media_type_field`... |
 | [`tempest_common.i18n`](i18n.md) | `MessageCatalog`, `default_message_catalog` (PT-BR + EN-US) and `parse_accept_language` |
+| [`tempest_common.authz`](authz.md) | `PermissionRegistry`, `has_perm`, `check_permission` and the `@requires` guard decorator, at any layer |
+| [`tempest_common.flags`](flags.md) | `FeatureFlags` over layered memory, environment-variable and Redis backends |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.
