@@ -39,11 +39,12 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net` |
 | [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
 | [`tempest_common.br`](br.md) | CPF, CNPJ, CEP, telefone e PIX validados, e os estados e municípios do Brasil, offline |
-| [`tempest_common.errors`](errors.md) | `ValidationValueError`, o `ValueError` com código estável para traduzir a mensagem |
+| [`tempest_common.errors`](errors.md) | `TempestError` e as categorias 4xx sem framework, `make_error` com registro por processo, e o `ValidationValueError` |
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, o `__getattr__` da PEP 562 para reexportar sem importar antes da hora |
 | [`tempest_common.mypy`](mypy.md) | plugin do mypy: campo enum de model com `use_enum_values` lido como o valor |
 | [`tempest_common.media`](media.md) | `sniff_mime`, `guess_media_type` e `ImageMediaTypeEnum`: o tipo do arquivo pelos bytes e pelo nome |
 | [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `LocaleField`, `image_media_type_field`... |
+| [`tempest_common.i18n`](i18n.md) | `MessageCatalog`, `default_message_catalog` (PT-BR + EN-US) e `parse_accept_language` |
 
 A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.
 

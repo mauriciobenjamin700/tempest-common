@@ -34,6 +34,10 @@ Generated from the docstrings, one subpackage per section.
 
 ::: tempest_common.images
 
+## `tempest_common.i18n`
+
+::: tempest_common.i18n
+
 ## `tempest_common.introspection`
 
 ::: tempest_common.introspection

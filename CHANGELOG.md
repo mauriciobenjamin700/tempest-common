@@ -24,6 +24,28 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `schemas/link_headers.py`). `typing-extensions` vira dependência
   declarada (o `TypeVar(default=...)` de `schemas/response.py`). Páginas
   bilíngues Campos e Tipos de mídia, e a seção de envelopes em Schemas.
+- Grupo E da onda 0.3.0 (issue #1104 do SDK): família de erros sem
+  framework em `tempest_common.errors`. `TempestError` (com `message`,
+  `code`, `status_code` e `details`) e as categorias `InvalidInputError`
+  (422), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError`
+  (404), `ConflictError` (409), `PayloadTooLargeError` (413) e
+  `TooManyRequestsError` (429), com os `code` das exceções do SDK.
+  `ErrorKindEnum`, `ErrorFactory`, `register_error_factory`, `make_error` e
+  `DEFAULT_ERRORS` promovidos do `tempest-agents` com a mesma assinatura
+  (o enum ganha `UNAUTHORIZED`, `CONFLICT` e `TOO_MANY_REQUESTS`; `make_error`
+  aceita `message=None`). Novo `register_error_class`: a camada web registra
+  uma subclasse da classe sem framework (`class X(ValidationException,
+  PasswordTooLongError)`) e `make_error(PasswordTooLongError, ...)` passa a
+  devolvê-la, com o `code` da classe daqui. Os dois registros são um só por
+  processo.
+- `tempest_common.i18n` (grupo E), copiado de `exceptions/i18n.py` do SDK
+  1.3.1 com os mesmos nomes: `MessageCatalog`, `parse_accept_language`,
+  `DEFAULT_LOCALE`, `VALIDATION_KEY_PREFIX` e `default_message_catalog`, que
+  traz só os códigos das categorias de `tempest_common.errors`, a tabela
+  PT-BR de todo tipo de erro do pydantic e os códigos dos validadores BR. A
+  tabela do pydantic cobre a união do piso (2.13.5) e do lock (2.14.4):
+  ganhou os nove tipos novos da 2.14 e mantém o `string_sub_type`, que a
+  2.14 removeu. Páginas bilíngues Mensagens (i18n) e Erros reescrita.
 
 ## [0.2.0] — 2026-12-19
 

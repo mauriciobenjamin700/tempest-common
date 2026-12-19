@@ -90,6 +90,8 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		from $(PACKAGE).media import sniff_mime, guess_media_type, ImageMediaTypeEnum; \
 		from $(PACKAGE).fields import CentsField, RawTextField, image_media_type_field; \
 		from $(PACKAGE).schemas import BaseResponseSchema, ErrorResponseSchema, build_pagination_link_header; \
+		from $(PACKAGE).errors import ErrorKindEnum, NotFoundError, TempestError, make_error, register_error_class; \
+		from $(PACKAGE).i18n import MessageCatalog, default_message_catalog, parse_accept_language; \
 		import importlib.util, sys; \
 		assert 'mypy' not in sys.modules, 'mypy leaked into the base import'; \
 		assert importlib.util.find_spec('pyotp') is None, 'pyotp leaked into the base install'; \
@@ -102,6 +104,8 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		assert normalize_cpf('529.982.247-25') == '52998224725', 'cpf broken'; \
 		assert sniff_mime(b'\\x89PNG\\r\\n\\x1a\\n' + bytes(24)) == 'image/png', 'sniff broken'; \
 		assert guess_media_type('a.xlsx').endswith('spreadsheetml.sheet'), 'media table missing'; \
+		assert type(make_error(ErrorKindEnum.NOT_FOUND)) is NotFoundError, 'error registry broken'; \
+		assert default_message_catalog().resolve('NOT_FOUND', 'pt') == 'Recurso não encontrado', 'catalog broken'; \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \
