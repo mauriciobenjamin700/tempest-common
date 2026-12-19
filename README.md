@@ -44,6 +44,10 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.media` | `sniff_mime`, `SNIFFABLE_MIMETYPES`, `HEIC_BRANDS`, `HEIF_STRUCTURAL_BRANDS`, `guess_media_type`, `ImageMediaTypeEnum`, `XLSX_MEDIA_TYPE`, `DOCX_MEDIA_TYPE`, `PPTX_MEDIA_TYPE` |
 | `tempest_common.fields` | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `PriceField`, `LocaleField`, `image_media_type_field`, `AllowedImageMediaTypes`, ... |
 | `tempest_common.i18n` | `MessageCatalog`, `default_message_catalog`, `parse_accept_language`, `DEFAULT_LOCALE`, `VALIDATION_KEY_PREFIX` |
+| `tempest_common.authz` | `PermissionRegistry`, `permission`, `has_perm`, `check_permission`, `default_registry`, `PermissionMixin`, `requires`, `register_user_type`, `register_denial_type`, `declared_guards`, `TempestPermissionError`, `GuardContractWarning`, ... |
+| `tempest_common.flags` | `FeatureFlags`, `FeatureFlagBackend`, `MemoryFeatureFlagBackend`, `EnvFeatureFlagBackend`, `RedisFeatureFlagBackend`, `CompositeFeatureFlagBackend`, `coerce_flag` |
+| `tempest_common.schemas` (paginação e busca) | `BasePaginationFilterSchema`, `BasePaginationSchema`, `CompactPaginationFilterSchema`, `CompactPaginationSchema`, `CursorPaginationFilterSchema`, `CursorPaginationSchema`, `SyncFilterSchema`, `SyncPaginationSchema`, `BaseSearchSchema`, `encode_cursor`, `decode_cursor`, `DEFAULT_MAX_PAGE_SIZE`, `DEFAULT_MAX_CURSOR_LIMIT`, `DEFAULT_MAX_SEARCH_TERM`, `OrderByNotAllowedError` |
+| `tempest_common.eventsourcing` | `DomainEvent`, `EventRegistry`, `EventMetadata`, `RecordedEvent`, `AppendResult`, `Snapshot`, `StreamStateEnum`, `UnknownEventTypeError`, `EventStore`, `Aggregate`, `AggregateRepository`, `WrongExpectedVersionError`, `wrong_expected_version_error` |
 
 The package root only exports `__version__`.
 

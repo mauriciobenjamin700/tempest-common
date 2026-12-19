@@ -28,6 +28,49 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `ExpiredSignedURLError` (403 `SIGNED_URL_EXPIRED`); o throttle levanta
   `TooManyRequestsError` com `retry_after_seconds` em `details`. Páginas
   bilíngues Senhas, JWT, URLs assinadas e Limite de tentativas.
+- Grupo I da onda 0.4.0 (issue #1104 do SDK), copiado do
+  `tempest-fastapi-sdk` 1.3.3 com os mesmos nomes públicos:
+  `tempest_common.authz` com `PermissionRegistry`, `permission`,
+  `has_perm`, `check_permission`, `default_registry`, `PermissionMixin`
+  (de `authz/permissions.py`) e `requires`, `Guard`, `USER_PARAM_NAMES`,
+  `declared_guards`, `guard_metadata`, `guarded_user_param`,
+  `TempestPermissionError`, `GuardContractWarning` (de
+  `authz/requires.py`); e `tempest_common.flags` com `FeatureFlags` e os
+  backends de memória, ambiente, Redis e composto (de `flags/backends.py`
+  e `flags/service.py`). A recusa de `check_permission` sai de
+  `make_error(ForbiddenError, ...)`. Novos no `@requires`:
+  `register_user_type` (no lugar do `BaseModel` do SQLAlchemy que o SDK
+  importava) e `register_denial_type` (no lugar do `AppException`), e um
+  guard que devolve `bool` avisa mesmo sem tipo de usuário registrado.
+  Sem extra novo: o backend Redis recebe o cliente. Páginas bilíngues
+  Autorização e Feature flags.
+- Grupo H da onda 0.4.0 (issue #1104 do SDK), copiado do
+  `tempest-fastapi-sdk` 1.3.3 com os mesmos nomes públicos: em
+  `tempest_common.schemas`, `BasePaginationFilterSchema`,
+  `BasePaginationSchema`, `CompactPaginationFilterSchema`,
+  `CompactPaginationSchema`, `CursorPaginationFilterSchema`,
+  `CursorPaginationSchema`, `SyncFilterSchema`, `SyncPaginationSchema`,
+  `encode_cursor`, `decode_cursor`, `DEFAULT_MAX_PAGE_SIZE` e
+  `DEFAULT_MAX_CURSOR_LIMIT` (de `schemas/pagination.py`), e
+  `BaseSearchSchema` e `DEFAULT_MAX_SEARCH_TERM` (de `schemas/search.py`).
+  Novo `OrderByNotAllowedError(InvalidInputError)`
+  (`code="ORDER_BY_NOT_ALLOWED"`, `field="order_by"`), a versão sem
+  framework do `OrderByNotAllowedException`. O `order_by` fora de
+  `orderable_columns` e a coluna fora de `searchable_columns` saem de
+  `make_error` (`OrderByNotAllowedError` e `InvalidInputError`), então a
+  classe registrada pela camada web é a que sobe. Página bilíngue Paginação
+  e busca.
+- Grupo J da onda 0.4.0 (issue #1104 do SDK): `tempest_common.eventsourcing`,
+  copiado de `eventsourcing/events.py`, `store.py` e `aggregate.py` do
+  `tempest-fastapi-sdk` 1.3.3 com os mesmos nomes públicos (`DomainEvent`,
+  `EventRegistry`, `EventMetadata`, `RecordedEvent`, `AppendResult`,
+  `Snapshot`, `StreamStateEnum`, `UnknownEventTypeError`, `EventStore`,
+  `Aggregate`, `AggregateRepository`). Novo `WrongExpectedVersionError`
+  (`ConflictError`, `code` `EVENTSOURCING_WRONG_EXPECTED_VERSION`, o do
+  `WrongExpectedVersionException` do SDK) e `wrong_expected_version_error`,
+  que o constrói por `make_error` com a mesma mensagem e os mesmos
+  `details` do SDK. Os backends SQL e KurrentDB, as tabelas e o
+  `ProjectionRunner` ficam no SDK. Página bilíngue Event sourcing.
 
 ## [0.3.0] — 2026-12-19
 

@@ -69,10 +69,13 @@ plugins:
             - Installation: installation.md
             - Modules:
               - Attempt throttle: throttle.md
+              - Authorization: authz.md
               - Brazil: br.md
               - Context: context.md
               - Enums: enums.md
               - Errors: errors.md
+              - Event sourcing: eventsourcing.md
+              - Feature flags: flags.md
               - Fields: fields.md
               - HTTP: http.md
               - Images: images.md
@@ -85,6 +88,7 @@ plugins:
               - Model lifecycle: lifecycle.md
               - Money: money.md
               - Mypy plugin: mypy.md
+              - Pagination and search: pagination.md
               - Passwords: passwords.md
               - Redaction: redaction.md
               - Schemas: schemas.md
@@ -131,6 +135,7 @@ nav:
   - Início: index.md
   - Instalação: installation.md
   - Módulos:
+    - Autorização: authz.md
     - Brasil: br.md
     - Campos: fields.md
     - Ciclo de vida de modelo: lifecycle.md
@@ -138,6 +143,8 @@ nav:
     - Dinheiro: money.md
     - Enums: enums.md
     - Erros: errors.md
+    - Event sourcing: eventsourcing.md
+    - Feature flags: flags.md
     - HTTP: http.md
     - Imagens: images.md
     - Introspecção: introspection.md
@@ -145,6 +152,7 @@ nav:
     - Limite de tentativas: throttle.md
     - Logging: logging.md
     - Mensagens (i18n): i18n.md
+    - Paginação e busca: pagination.md
     - Plugin do mypy: mypy.md
     - Redação de credenciais: redaction.md
     - Reexportação lazy: lazy.md

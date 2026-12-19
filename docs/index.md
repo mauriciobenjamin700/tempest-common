@@ -45,6 +45,10 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.media`](media.md) | `sniff_mime`, `guess_media_type` e `ImageMediaTypeEnum`: o tipo do arquivo pelos bytes e pelo nome |
 | [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `LocaleField`, `image_media_type_field`... |
 | [`tempest_common.i18n`](i18n.md) | `MessageCatalog`, `default_message_catalog` (PT-BR + EN-US) e `parse_accept_language` |
+| [`tempest_common.authz`](authz.md) | `PermissionRegistry`, `has_perm`, `check_permission` e o decorador `@requires` com guards, em qualquer camada |
+| [`tempest_common.flags`](flags.md) | `FeatureFlags` sobre backends de memória, variável de ambiente e Redis, em camadas |
+| [`tempest_common.schemas`](pagination.md) (paginação e busca) | `BasePaginationFilterSchema`, `CursorPaginationFilterSchema`, `SyncFilterSchema`, `BaseSearchSchema`, os envelopes, `encode_cursor`/`decode_cursor` e `OrderByNotAllowedError` |
+| [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, o protocolo `EventStore`, `Aggregate`/`AggregateRepository` e `WrongExpectedVersionError` |
 
 A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.
 
