@@ -6,6 +6,25 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- Grupo H da onda 0.4.0 (issue #1104 do SDK), copiado do
+  `tempest-fastapi-sdk` 1.3.3 com os mesmos nomes públicos: em
+  `tempest_common.schemas`, `BasePaginationFilterSchema`,
+  `BasePaginationSchema`, `CompactPaginationFilterSchema`,
+  `CompactPaginationSchema`, `CursorPaginationFilterSchema`,
+  `CursorPaginationSchema`, `SyncFilterSchema`, `SyncPaginationSchema`,
+  `encode_cursor`, `decode_cursor`, `DEFAULT_MAX_PAGE_SIZE` e
+  `DEFAULT_MAX_CURSOR_LIMIT` (de `schemas/pagination.py`), e
+  `BaseSearchSchema` e `DEFAULT_MAX_SEARCH_TERM` (de `schemas/search.py`).
+  Novo `OrderByNotAllowedError(InvalidInputError)`
+  (`code="ORDER_BY_NOT_ALLOWED"`, `field="order_by"`), a versão sem
+  framework do `OrderByNotAllowedException`. O `order_by` fora de
+  `orderable_columns` e a coluna fora de `searchable_columns` saem de
+  `make_error` (`OrderByNotAllowedError` e `InvalidInputError`), então a
+  classe registrada pela camada web é a que sobe. Página bilíngue Paginação
+  e busca.
+
 ## [0.3.0] — 2026-12-19
 
 ### Adicionado
