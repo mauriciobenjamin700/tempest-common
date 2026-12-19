@@ -68,17 +68,26 @@ plugins:
             - Home: index.md
             - Installation: installation.md
             - Modules:
+              - Brazil: br.md
               - Context: context.md
               - Enums: enums.md
+              - Errors: errors.md
               - HTTP: http.md
               - Images: images.md
+              - Lazy re-exports: lazy.md
               - Logging: logging.md
               - Model lifecycle: lifecycle.md
+              - Mypy plugin: mypy.md
               - Redaction: redaction.md
               - Schemas: schemas.md
               - Text: text.md
               - Utilities: utils.md
             - Reference: reference.md
+  # Each locale renders the reference, so every object has two primary URLs
+  # (`reference/` and `en/reference/`); a cross-reference such as a base class
+  # shown on another module's page resolves to the one in its own locale.
+  - autorefs:
+      resolve_closest: true
   - mkdocstrings:
       handlers:
         python:
@@ -112,13 +121,17 @@ nav:
   - Início: index.md
   - Instalação: installation.md
   - Módulos:
+    - Brasil: br.md
     - Ciclo de vida de modelo: lifecycle.md
     - Contexto: context.md
     - Enums: enums.md
+    - Erros: errors.md
     - HTTP: http.md
     - Imagens: images.md
     - Logging: logging.md
+    - Plugin do mypy: mypy.md
     - Redação de credenciais: redaction.md
+    - Reexportação lazy: lazy.md
     - Schemas: schemas.md
     - Texto: text.md
     - Utilitários: utils.md
