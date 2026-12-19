@@ -45,3 +45,11 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 ## `tempest_common.utils`
 
 ::: tempest_common.utils
+
+## `tempest_common.lazy`
+
+::: tempest_common.lazy
+
+## `tempest_common.mypy`
+
+::: tempest_common.mypy

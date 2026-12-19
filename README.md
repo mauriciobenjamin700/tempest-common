@@ -31,6 +31,8 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.images` | `decode_image`, `ImageStream`, `TruncatedImageError` (`[image]` extra) |
 | `tempest_common.br` | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `is_valid_cpf`, `normalize_cpf`, `parse_phone_br`, `UFEnum`, `RegionEnum`, `list_states`, `get_state`, `normalize_city`, ... |
 | `tempest_common.errors` | `ValidationValueError` |
+| `tempest_common.lazy` | `load_lazy_attribute` (PEP 562 lazy re-exports) |
+| `tempest_common.mypy` | mypy plugin: `plugins = ["pydantic.mypy", "tempest_common.mypy"]` |
 
 The package root only exports `__version__`.
 

@@ -74,7 +74,9 @@ plugins:
               - Errors: errors.md
               - HTTP: http.md
               - Images: images.md
+              - Lazy re-exports: lazy.md
               - Model lifecycle: lifecycle.md
+              - Mypy plugin: mypy.md
               - Schemas: schemas.md
               - Text: text.md
               - Utilities: utils.md
@@ -124,6 +126,8 @@ nav:
     - Erros: errors.md
     - HTTP: http.md
     - Imagens: images.md
+    - Plugin do mypy: mypy.md
+    - Reexportação lazy: lazy.md
     - Schemas: schemas.md
     - Texto: text.md
     - Utilitários: utils.md
