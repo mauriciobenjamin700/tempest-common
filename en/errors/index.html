@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="ValidationValueError: the ValueError with a stable code that the BR validators raise, so messages are translated by code, not by phrase.">
+        <meta name="description" content="TempestError and the framework-free 4xx categories, make_error with per-category and per-class registration, and the ValidationValueError with a stable code.">
       
       
       
@@ -16,7 +16,7 @@
         <link rel="prev" href="../enums/">
       
       
-        <link rel="next" href="../http/">
+        <link rel="next" href="../fields/">
       
       
         
@@ -388,6 +388,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -584,6 +590,62 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The categories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-example-raise-and-catch-without-a-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete example: raise and catch without a framework
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-example-the-web-layer-registers-its-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete example: the web layer registers its class
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-category-registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-category registration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validationvalueerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ValidationValueError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ValidationValueError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#complete-example-translate-by-code" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -593,8 +655,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -602,6 +664,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -620,6 +687,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -752,6 +847,62 @@
     
   
     Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messages (i18n)
   
 
     
@@ -1050,6 +1201,62 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The categories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-example-raise-and-catch-without-a-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete example: raise and catch without a framework
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-example-the-web-layer-registers-its-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete example: the web layer registers its class
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-category-registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-category registration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validationvalueerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ValidationValueError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ValidationValueError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#complete-example-translate-by-code" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1059,8 +1266,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1068,6 +1275,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1103,6 +1315,225 @@
 
 
 <h1 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h1>
+<p>Code that must not import a framework (this package, <code>tempest-agents</code>, a
+module of yours that runs under FastAPI and under Django) still has to refuse
+input, say something does not exist or that the caller may not do it.
+Raising <code>fastapi.HTTPException</code> ties that code to FastAPI. Raising
+<code>ValueError</code> loses the status and the <code>code</code>.</p>
+<p><code>tempest_common.errors</code> covers both ends:</p>
+<ul>
+<li>a <strong>framework-free</strong> error family, with <code>message</code>, <code>code</code> and <code>details</code>;</li>
+<li>a process-wide <strong>translation point</strong>: the web layer registers its class
+  once and from then on gets its own exception, with the same <code>4xx</code>.</li>
+</ul>
+<h2 id="the-categories">The categories<a class="headerlink" href="#the-categories" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th><code>ErrorKindEnum</code></th>
+<th><code>status_code</code></th>
+<th>default <code>code</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InvalidInputError</code></td>
+<td><code>INVALID_INPUT</code></td>
+<td>422</td>
+<td><code>VALIDATION_ERROR</code></td>
+</tr>
+<tr>
+<td><code>UnauthorizedError</code></td>
+<td><code>UNAUTHORIZED</code></td>
+<td>401</td>
+<td><code>UNAUTHORIZED</code></td>
+</tr>
+<tr>
+<td><code>ForbiddenError</code></td>
+<td><code>FORBIDDEN</code></td>
+<td>403</td>
+<td><code>FORBIDDEN</code></td>
+</tr>
+<tr>
+<td><code>NotFoundError</code></td>
+<td><code>NOT_FOUND</code></td>
+<td>404</td>
+<td><code>NOT_FOUND</code></td>
+</tr>
+<tr>
+<td><code>ConflictError</code></td>
+<td><code>CONFLICT</code></td>
+<td>409</td>
+<td><code>CONFLICT</code></td>
+</tr>
+<tr>
+<td><code>PayloadTooLargeError</code></td>
+<td><code>PAYLOAD_TOO_LARGE</code></td>
+<td>413</td>
+<td><code>FILE_TOO_LARGE</code></td>
+</tr>
+<tr>
+<td><code>TooManyRequestsError</code></td>
+<td><code>TOO_MANY_REQUESTS</code></td>
+<td>429</td>
+<td><code>TOO_MANY_REQUESTS</code></td>
+</tr>
+</tbody>
+</table>
+<p>All of them inherit from <code>TempestError</code>, which inherits from <code>Exception</code> and
+nothing else. The <code>code</code> values are those of the <code>tempest-fastapi-sdk</code>
+exceptions (<code>ValidationException</code>, <code>NotFoundException</code>...), and the
+<a href="../i18n/">messages</a> catalog translates each one.</p>
+<h2 id="complete-example-raise-and-catch-without-a-framework">Complete example: raise and catch without a framework<a class="headerlink" href="#complete-example-raise-and-catch-without-a-framework" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">InvalidInputError</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">TempestError</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">make_error</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">PasswordTooLongError</span><span class="p">(</span><span class="n">InvalidInputError</span><span class="p">):</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"PASSWORD_TOO_LONG"</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Password is too long"</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">def</span><span class="w"> </span><span class="nf">check_password</span><span class="p">(</span><span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">password</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span> <span class="o">&gt;</span> <span class="mi">72</span><span class="p">:</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="k">raise</span> <span class="n">make_error</span><span class="p">(</span><span class="n">PasswordTooLongError</span><span class="p">,</span> <span class="n">details</span><span class="o">=</span><span class="p">{</span><span class="s2">"max_bytes"</span><span class="p">:</span> <span class="mi">72</span><span class="p">})</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">answer</span><span class="p">(</span><span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]:</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="n">check_password</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="k">except</span> <span class="n">TempestError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        <span class="k">return</span> <span class="n">exc</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="n">exc</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="s2">"details"</span><span class="p">:</span> <span class="n">exc</span><span class="o">.</span><span class="n">details</span><span class="p">}</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="k">return</span> <span class="mi">200</span><span class="p">,</span> <span class="p">{}</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">answer</span><span class="p">(</span><span class="s2">"x"</span> <span class="o">*</span> <span class="mi">100</span><span class="p">))</span>  <span class="c1"># (422, {'code': 'PASSWORD_TOO_LONG', 'details': {'max_bytes': 72}})</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">answer</span><span class="p">(</span><span class="s2">"short"</span><span class="p">))</span>  <span class="c1"># (200, {})</span>
+</code></pre></div>
+<p>What happened:</p>
+<ol>
+<li><code>PasswordTooLongError</code> is a specific class: it inherits the category
+   (<code>422</code>) from <code>InvalidInputError</code> and declares its own <code>code</code>.</li>
+<li><code>make_error(PasswordTooLongError, ...)</code> built the exception. With nothing
+   registered it is <code>PasswordTooLongError</code> itself, with the class's default
+   <code>message</code> and <code>code</code>.</li>
+<li><code>answer</code> is the shape of a Django view: it catches <code>TempestError</code> and
+   answers with <code>status_code</code>, <code>code</code> and <code>details</code>.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Why <code>raise make_error(...)</code> and not <code>raise PasswordTooLongError(...)</code></p>
+<p>Raising directly works, but only ever raises the class from here.
+<code>make_error</code> consults the registry and lets the web layer swap in its
+own class. The caller always raises (<code>raise make_error(...) from exc</code>),
+so chaining and the type checker's control flow stay in place.</p>
+</div>
+<h2 id="complete-example-the-web-layer-registers-its-class">Complete example: the web layer registers its class<a class="headerlink" href="#complete-example-the-web-layer-registers-its-class" title="Permanent link">&para;</a></h2>
+<p>The web layer declares a class that inherits from <strong>both</strong>: the framework's
+exception first, the class from here second. It registers once, at import.
+<code>FakeHTTPException</code> below stands in for FastAPI's <code>HTTPException</code>, so the
+example runs without it.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">ErrorKindEnum</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">InvalidInputError</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">NotFoundError</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">make_error</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">register_error_class</span><span class="p">,</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">FakeHTTPException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">status_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">detail</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">status_code</span> <span class="o">=</span> <span class="n">status_code</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">detail</span> <span class="o">=</span> <span class="n">detail</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="k">class</span><span class="w"> </span><span class="nc">AppException</span><span class="p">(</span><span class="n">FakeHTTPException</span><span class="p">):</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="n">status_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Internal server error"</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"INTERNAL_SERVER_ERROR"</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>        <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>        <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>        <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>        <span class="n">code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>        <span class="n">details</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="n">code</span> <span class="k">if</span> <span class="n">code</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">code</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">details</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">details</span> <span class="ow">or</span> <span class="p">{}</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span> <span class="k">if</span> <span class="n">message</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">message</span>
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="k">class</span><span class="w"> </span><span class="nc">PasswordTooLongError</span><span class="p">(</span><span class="n">InvalidInputError</span><span class="p">):</span>
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"PASSWORD_TOO_LONG"</span>
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="k">class</span><span class="w"> </span><span class="nc">PasswordTooLongException</span><span class="p">(</span><span class="n">AppException</span><span class="p">,</span> <span class="n">PasswordTooLongError</span><span class="p">):</span>
+<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>    <span class="n">status_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">422</span>
+<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"PASSWORD_TOO_LONG"</span>
+<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>
+<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a>
+<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="k">class</span><span class="w"> </span><span class="nc">NotFoundException</span><span class="p">(</span><span class="n">AppException</span><span class="p">,</span> <span class="n">NotFoundError</span><span class="p">):</span>
+<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a>    <span class="n">status_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">404</span>
+<a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a>    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"NOT_FOUND"</span>
+<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a>
+<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a>
+<a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="n">register_error_class</span><span class="p">(</span><span class="n">PasswordTooLongError</span><span class="p">,</span> <span class="n">PasswordTooLongException</span><span class="p">)</span>
+<a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a><span class="n">register_error_class</span><span class="p">(</span><span class="n">NotFoundError</span><span class="p">,</span> <span class="n">NotFoundException</span><span class="p">)</span>
+<a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a>
+<a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a>    <span class="k">raise</span> <span class="n">make_error</span><span class="p">(</span><span class="n">PasswordTooLongError</span><span class="p">,</span> <span class="n">details</span><span class="o">=</span><span class="p">{</span><span class="s2">"max_bytes"</span><span class="p">:</span> <span class="mi">72</span><span class="p">})</span>
+<a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a><span class="k">except</span> <span class="n">PasswordTooLongError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="n">FakeHTTPException</span><span class="p">))</span>  <span class="c1"># PasswordTooLongException True</span>
+<a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">exc</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="n">exc</span><span class="o">.</span><span class="n">details</span><span class="p">)</span>  <span class="c1"># 422 PASSWORD_TOO_LONG {'max_bytes': 72}</span>
+<a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a>
+<a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="n">error</span> <span class="o">=</span> <span class="n">make_error</span><span class="p">(</span><span class="n">ErrorKindEnum</span><span class="o">.</span><span class="n">NOT_FOUND</span><span class="p">,</span> <span class="s2">"voice not found"</span><span class="p">)</span>
+<a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>  <span class="c1"># NotFoundException</span>
+</code></pre></div>
+<p>What happened:</p>
+<ol>
+<li><code>PasswordTooLongException</code> is both the framework's exception and a
+   <code>PasswordTooLongError</code>. The MRO linearizes without conflict: the
+   framework family first, this one second, <code>Exception</code> last.</li>
+<li><code>register_error_class</code> requires the replacement to be a <strong>subclass</strong> of
+   the registered class. That is what keeps the framework-free
+   <code>except PasswordTooLongError</code> catching it.</li>
+<li><code>make_error</code> passed the <code>code</code> of the class from here. Even a
+   replacement that forgets to declare <code>code</code> (and would inherit
+   <code>VALIDATION_ERROR</code> from the framework side) answers <code>PASSWORD_TOO_LONG</code>.</li>
+<li>Registering the class of a <strong>category</strong> (<code>NotFoundError</code>) also serves
+   <code>make_error(ErrorKindEnum.NOT_FOUND, ...)</code>.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">A specific class does not fall back to its category</p>
+<p>With only <code>InvalidInputError</code> registered,
+<code>make_error(PasswordTooLongError)</code> returns the <code>PasswordTooLongError</code>
+from here, not the category's replacement: that replacement is no
+<code>PasswordTooLongError</code>, and the framework-free <code>except</code> would stop
+catching it. Register each specific class.</p>
+</div>
+<h2 id="per-category-registration">Per-category registration<a class="headerlink" href="#per-category-registration" title="Permanent link">&para;</a></h2>
+<p><code>register_error_factory(kind, factory)</code> is the mechanism <code>tempest-agents</code>
+published first, with the same signature. The factory is any callable
+<code>(message, /, *, code, details) -&gt; BaseException</code>, and receives <code>code=None</code>
+when the raise site passed none. <code>make_error(kind, ...)</code> looks up: the
+kind's factory, then the class registered for the category
+(<code>DEFAULT_ERRORS[kind]</code>), then the category itself.</p>
+<div class="admonition info">
+<p class="admonition-title">Process state</p>
+<p>Both registries are module variables, one per process, and
+<code>tempest-fastapi-sdk</code> and <code>tempest-agents</code> use these same objects.
+Register at import or startup, never per request. Both registration
+functions return what they replaced, so a test can restore it.</p>
+</div>
+<h2 id="validationvalueerror"><code>ValidationValueError</code><a class="headerlink" href="#validationvalueerror" title="Permanent link">&para;</a></h2>
 <p>Pydantic files everything a field validator raises under a single type,
 <code>value_error</code>, with the original exception in <code>ctx["error"]</code>. For whoever
 translates messages by type, <code>invalid CPF/CNPJ</code>, <code>invalid CEP</code> and the
@@ -1112,47 +1543,47 @@ silently the day the phrase changes.</p>
 <p><code>ValidationValueError</code> fixes that: it is a <code>ValueError</code> with a stable <code>code</code>
 (<code>INVALID_CPF</code>, <code>INVALID_UF</code>, <code>UNKNOWN_CITY</code>...) and <code>params</code> to interpolate
 into the message. Every validator of <a href="../br/"><code>tempest_common.br</code></a> raises it.</p>
-<h2 id="complete-example-translate-by-code">Complete example: translate by code<a class="headerlink" href="#complete-example-translate-by-code" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">AfterValidator</span><span class="p">,</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ValidationError</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">CPFField</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationValueError</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">CATALOG</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"INVALID_CPF"</span><span class="p">:</span> <span class="s2">"CPF inválido"</span><span class="p">,</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">"TOO_YOUNG"</span><span class="p">:</span> <span class="s2">"Idade mínima: </span><span class="si">{minimum}</span><span class="s2"> anos"</span><span class="p">,</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">}</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">def</span><span class="w"> </span><span class="nf">at_least_18</span><span class="p">(</span><span class="n">age</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">:</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="k">raise</span> <span class="n">ValidationValueError</span><span class="p">(</span><span class="s2">"TOO_YOUNG"</span><span class="p">,</span> <span class="s2">"too young"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"minimum"</span><span class="p">:</span> <span class="mi">18</span><span class="p">})</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">return</span> <span class="n">age</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="k">class</span><span class="w"> </span><span class="nc">SignupSchema</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">cpf</span><span class="p">:</span> <span class="n">CPFField</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">age</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">AfterValidator</span><span class="p">(</span><span class="n">at_least_18</span><span class="p">)]</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="k">def</span><span class="w"> </span><span class="nf">messages</span><span class="p">(</span><span class="n">exc</span><span class="p">:</span> <span class="n">ValidationError</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">exc</span><span class="o">.</span><span class="n">errors</span><span class="p">():</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>        <span class="n">inner</span> <span class="o">=</span> <span class="n">error</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ctx"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inner</span><span class="p">,</span> <span class="n">ValidationValueError</span><span class="p">)</span> <span class="ow">and</span> <span class="n">inner</span><span class="o">.</span><span class="n">code</span> <span class="ow">in</span> <span class="n">CATALOG</span><span class="p">:</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>            <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">CATALOG</span><span class="p">[</span><span class="n">inner</span><span class="o">.</span><span class="n">code</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">inner</span><span class="o">.</span><span class="n">params</span><span class="p">))</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>        <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>            <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">error</span><span class="p">[</span><span class="s2">"msg"</span><span class="p">])</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="k">return</span> <span class="n">found</span>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    <span class="n">SignupSchema</span><span class="o">.</span><span class="n">model_validate</span><span class="p">({</span><span class="s2">"cpf"</span><span class="p">:</span> <span class="s2">"123"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">16</span><span class="p">})</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">messages</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span>  <span class="c1"># ['CPF inválido', 'Idade mínima: 18 anos']</span>
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">1</span><span class="p">][</span><span class="s2">"msg"</span><span class="p">])</span>  <span class="c1"># Value error, too young</span>
+<h3 id="complete-example-translate-by-code">Complete example: translate by code<a class="headerlink" href="#complete-example-translate-by-code" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">AfterValidator</span><span class="p">,</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ValidationError</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">CPFField</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationValueError</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">CATALOG</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="s2">"INVALID_CPF"</span><span class="p">:</span> <span class="s2">"CPF inválido"</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="s2">"TOO_YOUNG"</span><span class="p">:</span> <span class="s2">"Idade mínima: </span><span class="si">{minimum}</span><span class="s2"> anos"</span><span class="p">,</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">}</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">def</span><span class="w"> </span><span class="nf">at_least_18</span><span class="p">(</span><span class="n">age</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">:</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="k">raise</span> <span class="n">ValidationValueError</span><span class="p">(</span><span class="s2">"TOO_YOUNG"</span><span class="p">,</span> <span class="s2">"too young"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"minimum"</span><span class="p">:</span> <span class="mi">18</span><span class="p">})</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="k">return</span> <span class="n">age</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="k">class</span><span class="w"> </span><span class="nc">SignupSchema</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="n">cpf</span><span class="p">:</span> <span class="n">CPFField</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">age</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">AfterValidator</span><span class="p">(</span><span class="n">at_least_18</span><span class="p">)]</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="k">def</span><span class="w"> </span><span class="nf">messages</span><span class="p">(</span><span class="n">exc</span><span class="p">:</span> <span class="n">ValidationError</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">exc</span><span class="o">.</span><span class="n">errors</span><span class="p">():</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="n">inner</span> <span class="o">=</span> <span class="n">error</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ctx"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inner</span><span class="p">,</span> <span class="n">ValidationValueError</span><span class="p">)</span> <span class="ow">and</span> <span class="n">inner</span><span class="o">.</span><span class="n">code</span> <span class="ow">in</span> <span class="n">CATALOG</span><span class="p">:</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>            <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">CATALOG</span><span class="p">[</span><span class="n">inner</span><span class="o">.</span><span class="n">code</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">inner</span><span class="o">.</span><span class="n">params</span><span class="p">))</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>            <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">error</span><span class="p">[</span><span class="s2">"msg"</span><span class="p">])</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="k">return</span> <span class="n">found</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>    <span class="n">SignupSchema</span><span class="o">.</span><span class="n">model_validate</span><span class="p">({</span><span class="s2">"cpf"</span><span class="p">:</span> <span class="s2">"123"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">16</span><span class="p">})</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">messages</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span>  <span class="c1"># ['CPF inválido', 'Idade mínima: 18 anos']</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">1</span><span class="p">][</span><span class="s2">"msg"</span><span class="p">])</span>  <span class="c1"># Value error, too young</span>
 </code></pre></div>
 <p>What happened:</p>
 <ol>
@@ -1171,7 +1602,7 @@ project's <code>gettext</code> and call it where the Pydantic <code>ValidationEr
 handled. <code>tempest-fastapi-sdk</code> already does this in its own handler,
 resolving <code>VALIDATION.&lt;code&gt;</code> in its message catalog.</p>
 </div>
-<h2 id="attributes">Attributes<a class="headerlink" href="#attributes" title="Permanent link">&para;</a></h2>
+<h3 id="attributes">Attributes<a class="headerlink" href="#attributes" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -1195,6 +1626,11 @@ resolving <code>VALIDATION.&lt;code&gt;</code> in its message catalog.</p>
 </table>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Raise with <code>raise make_error(Class, ...)</code> or <code>make_error(ErrorKindEnum.X, ...)</code>.</li>
+<li>Without a framework, catch <code>TempestError</code> (or the specific class) and
+  answer with <code>status_code</code>, <code>code</code> and <code>details</code>.</li>
+<li>In a web layer, declare <code>class X(YourException, ClassFromHere)</code> and
+  register it with <code>register_error_class</code> once per process.</li>
 <li>Raise <code>ValidationValueError(code, phrase, params=...)</code> in your validator.</li>
 <li>Read <code>code</code> and <code>params</code> from <code>ctx["error"]</code> to translate.</li>
 <li>It is still a <code>ValueError</code>: every existing <code>except ValueError</code> catches it.</li>
@@ -1256,13 +1692,13 @@ resolving <code>VALIDATION.&lt;code&gt;</code> in its message catalog.</p>
         
         
           
-          <a href="../http/" class="md-footer__link md-footer__link--next" aria-label="Next: HTTP">
+          <a href="../fields/" class="md-footer__link md-footer__link--next" aria-label="Next: Fields">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                HTTP
+                Fields
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -453,6 +453,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -617,6 +623,34 @@
   
   
     <li class="md-nav__item">
+      <a href="fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="http/" class="md-nav__link">
         
   
@@ -737,6 +771,62 @@
     
   
     Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messages (i18n)
   
 
     
@@ -1102,7 +1192,7 @@ Install <code>tempest-common</code> directly when the project is <strong>not</st
 <tbody>
 <tr>
 <td><a href="schemas/"><code>tempest_common.schemas</code></a></td>
-<td><code>BaseSchema</code>, the Pydantic base of every DTO</td>
+<td><code>BaseSchema</code>, the Pydantic base of every DTO, and the <code>BaseResponseSchema</code>, <code>ErrorResponseSchema</code> and <code>build_pagination_link_header</code> envelopes</td>
 </tr>
 <tr>
 <td><a href="enums/"><code>tempest_common.enums</code></a></td>
@@ -1158,7 +1248,7 @@ Install <code>tempest-common</code> directly when the project is <strong>not</st
 </tr>
 <tr>
 <td><a href="errors/"><code>tempest_common.errors</code></a></td>
-<td><code>ValidationValueError</code>, the <code>ValueError</code> with a stable code for translating the message</td>
+<td><code>TempestError</code> and the framework-free 4xx categories, <code>make_error</code> with a process-wide registry, and <code>ValidationValueError</code></td>
 </tr>
 <tr>
 <td><a href="lazy/"><code>tempest_common.lazy</code></a></td>
@@ -1167,6 +1257,18 @@ Install <code>tempest-common</code> directly when the project is <strong>not</st
 <tr>
 <td><a href="mypy/"><code>tempest_common.mypy</code></a></td>
 <td>mypy plugin: an enum field of a <code>use_enum_values</code> model reads as its value</td>
+</tr>
+<tr>
+<td><a href="media/"><code>tempest_common.media</code></a></td>
+<td><code>sniff_mime</code>, <code>guess_media_type</code> and <code>ImageMediaTypeEnum</code>: a file's type from its bytes and its name</td>
+</tr>
+<tr>
+<td><a href="fields/"><code>tempest_common.fields</code></a></td>
+<td><code>CentsField</code>, <code>PercentField</code>, <code>SlugField</code>, <code>RawTextField</code>, <code>LocaleField</code>, <code>image_media_type_field</code>...</td>
+</tr>
+<tr>
+<td><a href="i18n/"><code>tempest_common.i18n</code></a></td>
+<td><code>MessageCatalog</code>, <code>default_message_catalog</code> (PT-BR + EN-US) and <code>parse_accept_language</code></td>
 </tr>
 </tbody>
 </table>

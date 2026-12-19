@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="How to use tempest-common's BaseSchema: shared configuration, to_dict, to_json and the enum caveat.">
+        <meta name="description" content="How to use tempest-common's BaseSchema (shared configuration, to_dict, to_json, enums) and the response, error and pagination envelopes.">
       
       
       
@@ -388,6 +388,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -552,6 +558,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../http/" class="md-nav__link">
         
   
@@ -672,6 +706,62 @@
     
   
     Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messages (i18n)
   
 
     
@@ -886,6 +976,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#response-envelopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response envelopes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1072,6 +1173,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#response-envelopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response envelopes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1178,10 +1290,88 @@ Compare with <code>==</code>/<code>in</code> and use a <code>str</code>-based en
 <code>StrEnum</code>) — with a plain <code>Enum</code>, equality with the member is <code>False</code>.
 See <a href="../enums/">Enums</a>.</p>
 </div>
+<h2 id="response-envelopes">Response envelopes<a class="headerlink" href="#response-envelopes" title="Permanent link">&para;</a></h2>
+<p>Besides <code>BaseSchema</code>, the subpackage ships the envelopes every Tempest API
+returns:</p>
+<ul>
+<li><code>BaseResponseSchema</code> (<code>id</code>, <code>is_active</code>, <code>created_at</code>, <code>updated_at</code>), with a
+  <code>UUID</code> <code>id</code> by default and <code>BaseResponseSchema[int]</code> for an integer key. The
+  separate pieces are <code>PrimaryKeySchemaMixin</code>, <code>ActiveFlagSchemaMixin</code> and
+  <code>TimestampSchemaMixin</code>; timestamps always come out in UTC.</li>
+<li><code>ErrorResponseSchema</code> (<code>detail</code>, <code>code</code>, <code>details</code>, <code>field</code>), the error
+  body. A client branches on <code>code</code>, never on <code>detail</code>, which changes with
+  the locale.</li>
+<li><code>build_pagination_link_header</code>, the <code>Link</code> header (RFC 8288) of a paginated
+  listing.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">UUID</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.schemas</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">BaseResponseSchema</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">ErrorResponseSchema</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">build_pagination_link_header</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">class</span><span class="w"> </span><span class="nc">ProductResponseSchema</span><span class="p">(</span><span class="n">BaseResponseSchema</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">product</span><span class="p">:</span> <span class="n">ProductResponseSchema</span> <span class="o">=</span> <span class="n">ProductResponseSchema</span><span class="p">(</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="nb">id</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="n">created_at</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=-</span><span class="mi">3</span><span class="p">))),</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="n">updated_at</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"Café"</span><span class="p">,</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="p">)</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">product</span><span class="o">.</span><span class="n">created_at</span><span class="o">.</span><span class="n">isoformat</span><span class="p">())</span>  <span class="c1"># 2026-01-01T12:00:00+00:00</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">product</span><span class="o">.</span><span class="n">updated_at</span><span class="o">.</span><span class="n">tzinfo</span><span class="p">)</span>  <span class="c1"># UTC</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">TagResponseSchema</span><span class="p">(</span><span class="n">BaseResponseSchema</span><span class="p">):</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="n">tag</span><span class="p">:</span> <span class="n">TagResponseSchema</span> <span class="o">=</span> <span class="n">TagResponseSchema</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    <span class="p">{</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>        <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"123e4567-e89b-12d3-a456-426614174000"</span><span class="p">,</span>
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>        <span class="s2">"is_active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>        <span class="s2">"created_at"</span><span class="p">:</span> <span class="s2">"2026-01-01T12:00:00Z"</span><span class="p">,</span>
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>        <span class="s2">"updated_at"</span><span class="p">:</span> <span class="s2">"2026-01-01T12:00:00Z"</span><span class="p">,</span>
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>        <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"promo"</span><span class="p">,</span>
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>    <span class="p">}</span>
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="p">)</span>
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">tag</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">UUID</span><span class="p">))</span>  <span class="c1"># True</span>
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>
+<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="n">error</span><span class="p">:</span> <span class="n">ErrorResponseSchema</span> <span class="o">=</span> <span class="n">ErrorResponseSchema</span><span class="p">(</span>
+<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>    <span class="n">detail</span><span class="o">=</span><span class="s2">"Produto não encontrado"</span><span class="p">,</span>
+<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>    <span class="n">code</span><span class="o">=</span><span class="s2">"PRODUCT_NOT_FOUND"</span><span class="p">,</span>
+<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a>    <span class="n">details</span><span class="o">=</span><span class="p">{</span><span class="s2">"product_id"</span><span class="p">:</span> <span class="mi">7</span><span class="p">},</span>
+<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="p">)</span>
+<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">to_json</span><span class="p">())</span>  <span class="c1"># {"detail":"Produto não encontrado","code":"PRODUCT_NOT_FOUND","details":{"product_id":7},"field":null}</span>
+<a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a>
+<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">build_pagination_link_header</span><span class="p">(</span>
+<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a>    <span class="s2">"/api/products?q=caf%C3%A9"</span><span class="p">,</span>
+<a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a>    <span class="n">page</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a>    <span class="n">page_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+<a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a>    <span class="n">pages</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="p">)</span>
+<a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">", "</span><span class="p">)[</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># &lt;/api/products?q=caf%C3%A9&amp;page=3&amp;page_size=20&gt;; rel="next"</span>
+</code></pre></div>
+<ol>
+<li><code>created_at</code> at 9:00 in <code>-03:00</code> became 12:00 UTC; the naive <code>updated_at</code>
+   was read as UTC.</li>
+<li>Unsubscripted, <code>id</code> is a <code>UUID</code>.</li>
+<li>The <code>Link</code> keeps the existing query (<code>q=caf%C3%A9</code> is not encoded twice)
+   and drops <code>prev</code>/<code>next</code> when they do not exist.</li>
+</ol>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Inherit from <code>BaseSchema</code> instead of repeating <code>model_config</code>.</li>
 <li><code>to_dict(exclude=..., include=...)</code> and <code>to_json()</code> serialize.</li>
+<li><code>BaseResponseSchema</code>, <code>ErrorResponseSchema</code> and <code>build_pagination_link_header</code>
+  are the response envelopes, framework-free.</li>
 </ul>
 
 
