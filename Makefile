@@ -79,7 +79,9 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		from $(PACKAGE).text import FuzzyIndex; \
 		from $(PACKAGE).utils import utcnow, modify_dict; \
 		from $(PACKAGE).images import decode_image; \
+		from $(PACKAGE).lazy import load_lazy_attribute; \
 		import importlib.util, sys; \
+		assert 'mypy' not in sys.modules, 'mypy leaked into the base import'; \
 		assert importlib.util.find_spec('PIL') is None, 'Pillow leaked into the base install'; \
 		assert not {'fastapi', 'starlette', 'sqlalchemy', 'alembic'} & set(sys.modules), 'framework imported'; \
 		assert FuzzyIndex([('Sao Paulo', 1)]).search('sao paolo')[0].value == 1, 'fuzzy broken'; \
