@@ -40,7 +40,18 @@ image = ["pillow>=13.0.0"]
 # helpers import segno, on their first call; the floors match the ones
 # tempest-fastapi-sdk's [mfa] extra declares.
 totp = ["pyotp>=2.10.0", "segno>=1.6.6"]
-all = ["pillow>=13.0.0", "pyotp>=2.10.0", "segno>=1.6.6"]
+# PasswordUtils (tempest_common.security) imports bcrypt, and JWTUtils imports
+# PyJWT, on instantiation; the floors match the ones tempest-fastapi-sdk's
+# [auth] extra declares.
+password = ["bcrypt>=5.0.0"]
+jwt = ["pyjwt>=2.13.0"]
+all = [
+    "pillow>=13.0.0",
+    "pyotp>=2.10.0",
+    "segno>=1.6.6",
+    "bcrypt>=5.0.0",
+    "pyjwt>=2.13.0",
+]
 
 [project.urls]
 Homepage = "https://github.com/mauriciobenjamin700/tempest-common"
@@ -63,9 +74,12 @@ exclude = ["**/CLAUDE.md"]
 
 [dependency-groups]
 dev = [
+    "bcrypt>=5.0.0",
+    "fakeredis>=2.41.0",
     "mypy>=2.3.1",
     "opentelemetry-sdk>=1.44.0",
     "pillow>=13.0.0",
+    "pyjwt>=2.13.0",
     "pyotp>=2.10.0",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",

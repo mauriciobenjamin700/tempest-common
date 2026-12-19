@@ -8,6 +8,26 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
+- Grupo G da onda 0.4.0 (issue #1104 do SDK), copiado do
+  `tempest-fastapi-sdk` 1.3.3 com os mesmos nomes públicos, em
+  `tempest_common.security`: `PasswordUtils`, `PasswordPolicy`,
+  `PasswordPolicyViolation`, `PasswordSettingsLike`,
+  `PasswordViolationCodeEnum`, `check_password_policy`, `generate_password`
+  e `DEFAULT_GENERATED_PASSWORD_LENGTH` (de `utils/password.py`, bcrypt no
+  novo extra `[password]`); `JWTUtils` (de `utils/jwt.py`, PyJWT no novo
+  extra `[jwt]`); `sign_path`, `verify_path`, `SIGNED_URL_EXPIRES_PARAM` e
+  `SIGNED_URL_SIGNATURE_PARAM` (de `utils/signed_url.py`, mesmo rótulo de
+  derivação, então a URL assinada por um pacote confere no outro);
+  `AttemptThrottle`, `InMemoryThrottleBackend`, `ThrottleBackend`,
+  `ThrottleStatus` e `login_throttle_key` (de `utils/throttle.py`). As
+  recusas são classes sem framework em `tempest_common.security.errors`,
+  levantadas sempre por `make_error`: `PasswordTooLongError` (422
+  `VALIDATION_ERROR`, também `ValueError`), `InvalidTokenError` (401
+  `INVALID_TOKEN`), `ExpiredTokenError` (401 `TOKEN_EXPIRED`),
+  `InvalidSignedURLError` (403 `SIGNED_URL_INVALID`) e
+  `ExpiredSignedURLError` (403 `SIGNED_URL_EXPIRED`); o throttle levanta
+  `TooManyRequestsError` com `retry_after_seconds` em `details`. Páginas
+  bilíngues Senhas, JWT, URLs assinadas e Limite de tentativas.
 - Grupo I da onda 0.4.0 (issue #1104 do SDK), copiado do
   `tempest-fastapi-sdk` 1.3.3 com os mesmos nomes públicos:
   `tempest_common.authz` com `PermissionRegistry`, `permission`,

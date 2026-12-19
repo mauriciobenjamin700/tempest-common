@@ -15,6 +15,10 @@ Three pieces for secrets that travel to the user and back:
   (RFC 6238), and `provisioning_qr_terminal`/`provisioning_qr_data_uri` draw
   the QR code the app scans.
 
+The same subpackage carries [passwords](passwords.md), [JWT](jwt.md),
+[signed URLs](signed-urls.md) and the [attempt throttle](throttle.md), each
+with its own page.
+
 ## Installation
 
 The comparison and the tokens are standard library only. TOTP needs the

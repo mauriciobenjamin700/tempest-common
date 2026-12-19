@@ -15,6 +15,10 @@ Três peças para lidar com segredo que vai e volta do usuário:
   (RFC 6238), e `provisioning_qr_terminal`/`provisioning_qr_data_uri`
   desenham o QR code que o app lê.
 
+O mesmo subpacote traz [senhas](passwords.md), [JWT](jwt.md),
+[URLs assinadas](signed-urls.md) e o [limite de tentativas](throttle.md),
+cada um com a sua página.
+
 ## Instalação
 
 A comparação e os tokens são só biblioteca padrão. O TOTP precisa do extra

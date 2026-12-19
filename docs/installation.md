@@ -1,5 +1,5 @@
 ---
-description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image] e [totp] acrescentam."
+description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password] e [jwt] acrescentam."
 ---
 
 # Instalação
@@ -49,6 +49,19 @@ uv add "tempest-common[totp]"
 Sem o extra, `import tempest_common.security` funciona; cada um só é
 importado na primeira chamada que precisa dele.
 
+## Os extras `[password]` e `[jwt]`
+
+`tempest_common.security.PasswordUtils` usa o `bcrypt` (extra `[password]`)
+e `tempest_common.security.JWTUtils` usa o PyJWT (extra `[jwt]`), com os
+mesmos pisos do extra `[auth]` do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[password,jwt]"
+```
+
+Sem eles, `import tempest_common.security` funciona; instanciar a classe
+levanta `ImportError` com o nome do extra.
+
 ## Conferindo
 
 ```python
@@ -65,3 +78,4 @@ print(index.search("sao paolo")[0].value)  # 1
 - `uv add tempest-common` instala a base (`pydantic` + `httpx`).
 - `[image]` acrescenta o Pillow para `decode_image`.
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
+- `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.

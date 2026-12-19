@@ -66,7 +66,7 @@ build: ## Build sdist + wheel into dist/
 	rm -rf dist
 	uv build
 
-smoke: build ## Install the built wheel in a clean venv (no extra, then [image]), import every subpackage and read the bundled BR dataset
+smoke: build ## Install the built wheel in a clean venv (no extra, then [image], then [password,jwt]), import every subpackage and read the bundled BR dataset
 	@rm -rf /tmp/$(PACKAGE)-smoke
 	uv venv --quiet --python $(PYTHON_VERSION) /tmp/$(PACKAGE)-smoke
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)"
@@ -93,6 +93,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		from $(PACKAGE).schemas import BasePaginationFilterSchema, CursorPaginationFilterSchema, BaseSearchSchema, OrderByNotAllowedError, decode_cursor, encode_cursor; \
 		from $(PACKAGE).errors import ErrorKindEnum, NotFoundError, TempestError, make_error, register_error_class; \
 		from $(PACKAGE).i18n import MessageCatalog, default_message_catalog, parse_accept_language; \
+		from $(PACKAGE).security import PasswordUtils, JWTUtils, PasswordTooLongError, InvalidSignedURLError, sign_path, verify_path, AttemptThrottle, InMemoryThrottleBackend, check_password_policy, generate_password; \
 		from $(PACKAGE).authz import PermissionRegistry, requires, register_user_type, register_denial_type; \
 		from $(PACKAGE).flags import FeatureFlags, MemoryFeatureFlagBackend, EnvFeatureFlagBackend; \
 		import asyncio; \
@@ -111,6 +112,17 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		assert guess_media_type('a.xlsx').endswith('spreadsheetml.sheet'), 'media table missing'; \
 		assert type(make_error(ErrorKindEnum.NOT_FOUND)) is NotFoundError, 'error registry broken'; \
 		assert default_message_catalog().resolve('NOT_FOUND', 'pt') == 'Recurso não encontrado', 'catalog broken'; \
+		assert importlib.util.find_spec('bcrypt') is None, 'bcrypt leaked into the base install'; \
+		assert importlib.util.find_spec('jwt') is None, 'PyJWT leaked into the base install'; \
+		exec('try:\n PasswordUtils()\nexcept ImportError as e:\n assert \"tempest-common[password]\" in str(e), e\nelse:\n raise AssertionError(\"PasswordUtils without bcrypt\")'); \
+		exec('try:\n JWTUtils(\"s\")\nexcept ImportError as e:\n assert \"tempest-common[jwt]\" in str(e), e\nelse:\n raise AssertionError(\"JWTUtils without PyJWT\")'); \
+		assert check_password_policy(generate_password()) is None, 'password policy broken'; \
+		url = sign_path('/f/a', secret='s', purpose='p', expires_in=__import__('datetime').timedelta(minutes=1)); \
+		q = dict(kv.split('=') for kv in url.split('?')[1].split('&')); \
+		assert verify_path('/f/a', expires=int(q['expires']), signature=q['signature'], secret='s', purpose='p') is None, 'signed url broken'; \
+		import asyncio; \
+		assert asyncio.run(AttemptThrottle(InMemoryThrottleBackend(), max_attempts=1, window_seconds=60).hit('k')).blocked, 'throttle broken'; \
+		assert not {'fastapi', 'starlette', 'sqlalchemy', 'alembic'} & set(sys.modules), 'framework imported'; \
 		assert asyncio.run(FeatureFlags(EnvFeatureFlagBackend(environ={'FEATURE_X': 'on'})).is_enabled('x')), 'flags broken'; \
 		assert asyncio.run(PermissionRegistry().has_perm(type('U', (), {'permissions': {'a.b'}})(), 'a.b')) is True, 'authz broken'; \
 		assert requires(lambda user: None)(lambda user: user)(7) == 7, 'requires broken'; \
@@ -127,6 +139,16 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		buf = io.BytesIO(); Image.new('RGB', (4, 4)).save(buf, format='PNG'); \
 		assert decode_image(buf.getvalue()).size == (4, 4), 'decode broken'; \
 		print('Smoke OK ([image])')"
+	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[password,jwt]"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "from $(PACKAGE).security import PasswordUtils, PasswordTooLongError, JWTUtils; \
+		import datetime; \
+		p = PasswordUtils(rounds=4); \
+		assert p.verify('hunter2', p.hash('hunter2')), 'bcrypt broken'; \
+		exec('try:\n p.hash(\"a\" * 73)\nexcept PasswordTooLongError as e:\n assert e.details == {\"max_bytes\": 72, \"length_bytes\": 73}, e.details\nelse:\n raise AssertionError(\"73 bytes hashed\")'); \
+		j = JWTUtils('x' * 32); \
+		assert j.decode(j.encode({'sub': 'u'}))['sub'] == 'u', 'jwt broken'; \
+		assert JWTUtils('x' * 32, default_ttl=datetime.timedelta(seconds=-1)).decode_or_none(j.encode({'sub': 'u'}, ttl=datetime.timedelta(seconds=-1))) is None, 'expiry broken'; \
+		print('Smoke OK ([password,jwt])')"
 	@rm -rf /tmp/$(PACKAGE)-smoke
 
 version: ## Print the version recorded in pyproject.toml and __init__.py

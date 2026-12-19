@@ -13,6 +13,8 @@ transitively, and the test suite proves it.
 uv add tempest-common            # base: pydantic + httpx
 uv add "tempest-common[image]"   # + Pillow, for tempest_common.images
 uv add "tempest-common[totp]"    # + pyotp and segno, for TOTPHelper
+uv add "tempest-common[password]"  # + bcrypt, for PasswordUtils
+uv add "tempest-common[jwt]"       # + PyJWT, for JWTUtils
 ```
 
 Python 3.12+. If you use `tempest-fastapi-sdk` you already have it, and the
@@ -32,7 +34,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.logging` | `configure_logging`, `configure_root_once`, `reinitialize_logging`, `JSONFormatter`, `LogUtils`, ... |
 | `tempest_common.redaction` | `RedactionPolicy`, `RedactionFilter`, `redact_capability_url`, `make_sentry_before_send`, ... |
 | `tempest_common.images` | `decode_image`, `ImageStream`, `TruncatedImageError` (`[image]` extra) |
-| `tempest_common.security` | `constant_time_equal`, `generate_opaque_token`, `hash_opaque_token`, `verify_opaque_token`, `TOTPHelper`, `provisioning_qr_terminal`, `provisioning_qr_data_uri` (TOTP in the `[totp]` extra) |
+| `tempest_common.security` | `constant_time_equal`, `generate_opaque_token`, `hash_opaque_token`, `verify_opaque_token`, `TOTPHelper`, `provisioning_qr_terminal`, `provisioning_qr_data_uri` (TOTP in the `[totp]` extra); `PasswordUtils` (`[password]` extra), `PasswordPolicy`, `check_password_policy`, `generate_password`, `JWTUtils` (`[jwt]` extra), `sign_path`, `verify_path`, `AttemptThrottle`, `InMemoryThrottleBackend`, `login_throttle_key`, and their errors `PasswordTooLongError`, `InvalidTokenError`, `ExpiredTokenError`, `InvalidSignedURLError`, `ExpiredSignedURLError` |
 | `tempest_common.money` | `parse_currency_br`, `format_currency_br`, `format_percent_br`, `format_quantity_br`, `quantize_money`, `openpix_fee_cents`, `split_net`, `NetSplit`, ... |
 | `tempest_common.introspection` | `accepts_keyword` |
 | `tempest_common.br` | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `is_valid_cpf`, `normalize_cpf`, `parse_phone_br`, `UFEnum`, `RegionEnum`, `list_states`, `get_state`, `normalize_city`, ... |
