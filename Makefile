@@ -66,7 +66,7 @@ build: ## Build sdist + wheel into dist/
 	rm -rf dist
 	uv build
 
-smoke: build ## Install the built wheel in a clean venv (no extra, then [image]) and import every subpackage
+smoke: build ## Install the built wheel in a clean venv (no extra, then [image]), import every subpackage and read the bundled BR dataset
 	@rm -rf /tmp/$(PACKAGE)-smoke
 	uv venv --quiet --python $(PYTHON_VERSION) /tmp/$(PACKAGE)-smoke
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)"
@@ -79,12 +79,17 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		from $(PACKAGE).text import FuzzyIndex; \
 		from $(PACKAGE).utils import utcnow, modify_dict; \
 		from $(PACKAGE).images import decode_image; \
+		from $(PACKAGE).errors import ValidationValueError; \
+		from $(PACKAGE).br import list_states, normalize_cpf, normalize_city; \
 		from $(PACKAGE).lazy import load_lazy_attribute; \
 		import importlib.util, sys; \
 		assert 'mypy' not in sys.modules, 'mypy leaked into the base import'; \
 		assert importlib.util.find_spec('PIL') is None, 'Pillow leaked into the base install'; \
 		assert not {'fastapi', 'starlette', 'sqlalchemy', 'alembic'} & set(sys.modules), 'framework imported'; \
 		assert FuzzyIndex([('Sao Paulo', 1)]).search('sao paolo')[0].value == 1, 'fuzzy broken'; \
+		assert len(list_states()) == 27, 'br_locations.json missing from the wheel'; \
+		assert normalize_city('SP', 'sao paulo') == 'São Paulo', 'city lookup broken'; \
+		assert normalize_cpf('529.982.247-25') == '52998224725', 'cpf broken'; \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \

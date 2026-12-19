@@ -33,6 +33,8 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.text`](text.md) | normalização, distância de edição e busca tolerante a erro de digitação |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada (extra `[image]`) |
+| [`tempest_common.br`](br.md) | CPF, CNPJ, CEP, telefone e PIX validados, e os estados e municípios do Brasil, offline |
+| [`tempest_common.errors`](errors.md) | `ValidationValueError`, o `ValueError` com código estável para traduzir a mensagem |
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, o `__getattr__` da PEP 562 para reexportar sem importar antes da hora |
 | [`tempest_common.mypy`](mypy.md) | plugin do mypy: campo enum de model com `use_enum_values` lido como o valor |
 

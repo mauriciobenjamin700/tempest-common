@@ -8,6 +8,13 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
+- `tempest_common.br`: validadores, normalizadores e tipos Pydantic de CPF,
+  CNPJ, CEP, telefone e chave PIX (`br/regex.py`, de `utils/regex.py` do SDK)
+  e os 27 estados, regiões e municípios (`br/locations.py`, de
+  `utils/locations.py`), com o `br_locations.json` dentro da wheel.
+  `tempest_common.errors`: `ValidationValueError` (de
+  `exceptions/value_errors.py`), que os validadores BR levantam. Mesmos
+  nomes do SDK, para o SDK 1.3.2 reexportar os mesmos objetos.
 - `tempest_common.mypy`: o plugin do mypy que lê o campo enum de um model com
   `use_enum_values` como o valor (`EnumValuesPlugin`, `plugin`,
   `METADATA_KEY`, de `tempest_fastapi_sdk/mypy.py`), e
