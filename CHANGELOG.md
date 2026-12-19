@@ -8,6 +8,22 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
+- Grupo I da onda 0.4.0 (issue #1104 do SDK), copiado do
+  `tempest-fastapi-sdk` 1.3.3 com os mesmos nomes públicos:
+  `tempest_common.authz` com `PermissionRegistry`, `permission`,
+  `has_perm`, `check_permission`, `default_registry`, `PermissionMixin`
+  (de `authz/permissions.py`) e `requires`, `Guard`, `USER_PARAM_NAMES`,
+  `declared_guards`, `guard_metadata`, `guarded_user_param`,
+  `TempestPermissionError`, `GuardContractWarning` (de
+  `authz/requires.py`); e `tempest_common.flags` com `FeatureFlags` e os
+  backends de memória, ambiente, Redis e composto (de `flags/backends.py`
+  e `flags/service.py`). A recusa de `check_permission` sai de
+  `make_error(ForbiddenError, ...)`. Novos no `@requires`:
+  `register_user_type` (no lugar do `BaseModel` do SQLAlchemy que o SDK
+  importava) e `register_denial_type` (no lugar do `AppException`), e um
+  guard que devolve `bool` avisa mesmo sem tipo de usuário registrado.
+  Sem extra novo: o backend Redis recebe o cliente. Páginas bilíngues
+  Autorização e Feature flags.
 - Grupo H da onda 0.4.0 (issue #1104 do SDK), copiado do
   `tempest-fastapi-sdk` 1.3.3 com os mesmos nomes públicos: em
   `tempest_common.schemas`, `BasePaginationFilterSchema`,
