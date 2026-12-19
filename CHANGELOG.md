@@ -6,6 +6,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-19
+
 ### Adicionado
 
 - Grupo G da onda 0.4.0 (issue #1104 do SDK), copiado do
