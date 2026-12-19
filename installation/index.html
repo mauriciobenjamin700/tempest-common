@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image] e [totp] acrescentam.">
+        <meta name="description" content="Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password] e [jwt] acrescentam.">
       
       
       
@@ -16,7 +16,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../br/">
+        <link rel="next" href="../authz/">
       
       
         
@@ -403,6 +403,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#os-extras-password-e-jwt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os extras [password] e [jwt]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conferindo" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -440,6 +451,22 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
       
         
       
@@ -525,6 +552,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autorização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -729,6 +784,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../eventsourcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event sourcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../http/" class="md-nav__link">
         
   
@@ -813,6 +924,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../jwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../throttle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Limite de tentativas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../logging/" class="md-nav__link">
         
   
@@ -849,6 +1016,34 @@
     
   
     Mensagens (i18n)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paginação e busca
   
 
     
@@ -1009,6 +1204,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../passwords/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Senhas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../text/" class="md-nav__link">
         
   
@@ -1045,6 +1268,34 @@
     
   
     Tipos de mídia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../signed-urls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    URLs assinadas
   
 
     
@@ -1169,6 +1420,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#os-extras-password-e-jwt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os extras [password] e [jwt]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conferindo" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1257,19 +1519,28 @@ provisionamento usa o <code>segno</code>. Os dois ficam fora da base:</p>
 </code></pre></div>
 <p>Sem o extra, <code>import tempest_common.security</code> funciona; cada um só é
 importado na primeira chamada que precisa dele.</p>
+<h2 id="os-extras-password-e-jwt">Os extras <code>[password]</code> e <code>[jwt]</code><a class="headerlink" href="#os-extras-password-e-jwt" title="Permanent link">&para;</a></h2>
+<p><code>tempest_common.security.PasswordUtils</code> usa o <code>bcrypt</code> (extra <code>[password]</code>)
+e <code>tempest_common.security.JWTUtils</code> usa o PyJWT (extra <code>[jwt]</code>), com os
+mesmos pisos do extra <code>[auth]</code> do <code>tempest-fastapi-sdk</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[password,jwt]"</span>
+</code></pre></div>
+<p>Sem eles, <code>import tempest_common.security</code> funciona; instanciar a classe
+levanta <code>ImportError</code> com o nome do extra.</p>
 <h2 id="conferindo">Conferindo<a class="headerlink" href="#conferindo" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempest_common</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuzzyIndex</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tempest_common</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">index</span><span class="p">:</span> <span class="n">FuzzyIndex</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">FuzzyIndex</span><span class="p">([(</span><span class="s2">"São Paulo"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"sao paolo"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># 1</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempest_common</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuzzyIndex</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tempest_common</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">index</span><span class="p">:</span> <span class="n">FuzzyIndex</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">FuzzyIndex</span><span class="p">([(</span><span class="s2">"São Paulo"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"sao paolo"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># 1</span>
 </code></pre></div>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>uv add tempest-common</code> instala a base (<code>pydantic</code> + <code>httpx</code>).</li>
 <li><code>[image]</code> acrescenta o Pillow para <code>decode_image</code>.</li>
 <li><code>[totp]</code> acrescenta o <code>pyotp</code> e o <code>segno</code> para o TOTP.</li>
+<li><code>[password]</code> acrescenta o <code>bcrypt</code>, e <code>[jwt]</code> o PyJWT.</li>
 </ul>
 
 
@@ -1328,13 +1599,13 @@ importado na primeira chamada que precisa dele.</p>
         
         
           
-          <a href="../br/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Brasil">
+          <a href="../authz/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Autorização">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Próximo
               </span>
               <div class="md-ellipsis">
-                Brasil
+                Autorização
               </div>
             </div>
             <div class="md-footer__button md-icon">

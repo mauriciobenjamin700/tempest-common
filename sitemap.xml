@@ -8,6 +8,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/"/>
     </url>
     <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/authz/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/authz/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/authz/"/>
+    </url>
+    <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/br/</loc>
         <lastmod>2026-12-19</lastmod>
         <changefreq>daily</changefreq>
@@ -36,11 +43,25 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/errors/"/>
     </url>
     <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/eventsourcing/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/eventsourcing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/eventsourcing/"/>
+    </url>
+    <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/fields/</loc>
         <lastmod>2026-12-19</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/fields/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/fields/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/flags/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/flags/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/flags/"/>
     </url>
     <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/http/</loc>
@@ -76,6 +97,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/introspection/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/introspection/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/jwt/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/jwt/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/jwt/"/>
     </url>
     <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/lazy/</loc>
@@ -120,6 +148,20 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/mypy/"/>
     </url>
     <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/pagination/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/pagination/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/pagination/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/passwords/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/passwords/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/passwords/"/>
+    </url>
+    <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/redaction/</loc>
         <lastmod>2026-12-19</lastmod>
         <changefreq>daily</changefreq>
@@ -148,11 +190,25 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/security/"/>
     </url>
     <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/signed-urls/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/signed-urls/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/signed-urls/"/>
+    </url>
+    <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/text/</loc>
         <lastmod>2026-12-19</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/text/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/text/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/throttle/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/throttle/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/throttle/"/>
     </url>
     <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/utils/</loc>
@@ -167,6 +223,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/en/authz/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/authz/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/authz/"/>
     </url>
     <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/en/br/</loc>
@@ -197,11 +260,25 @@
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/errors/"/>
     </url>
     <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/en/eventsourcing/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/eventsourcing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/eventsourcing/"/>
+    </url>
+    <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/en/fields/</loc>
         <lastmod>2026-12-19</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/fields/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/fields/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/en/flags/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/flags/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/flags/"/>
     </url>
     <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/en/http/</loc>
@@ -237,6 +314,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/introspection/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/introspection/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/en/jwt/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/jwt/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/jwt/"/>
     </url>
     <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/en/lazy/</loc>
@@ -281,6 +365,20 @@
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/mypy/"/>
     </url>
     <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/en/pagination/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/pagination/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/pagination/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/en/passwords/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/passwords/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/passwords/"/>
+    </url>
+    <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/en/redaction/</loc>
         <lastmod>2026-12-19</lastmod>
         <changefreq>daily</changefreq>
@@ -309,11 +407,25 @@
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/security/"/>
     </url>
     <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/en/signed-urls/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/signed-urls/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/signed-urls/"/>
+    </url>
+    <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/en/text/</loc>
         <lastmod>2026-12-19</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/text/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/text/"/>
+    </url>
+    <url>
+        <loc>https://mauriciobenjamin700.github.io/tempest-common/en/throttle/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mauriciobenjamin700.github.io/tempest-common/en/throttle/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://mauriciobenjamin700.github.io/tempest-common/throttle/"/>
     </url>
     <url>
         <loc>https://mauriciobenjamin700.github.io/tempest-common/en/utils/</loc>

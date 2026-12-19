@@ -459,6 +459,22 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -503,6 +519,62 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="throttle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attempt throttle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="authz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authorization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -623,6 +695,62 @@
   
   
     <li class="md-nav__item">
+      <a href="eventsourcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event sourcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="fields/" class="md-nav__link">
         
   
@@ -715,6 +843,34 @@
     
   
     Introspection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="jwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWT
   
 
     
@@ -931,6 +1087,62 @@
   
   
     <li class="md-nav__item">
+      <a href="pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination and search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="passwords/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passwords
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="redaction/" class="md-nav__link">
         
   
@@ -995,6 +1207,34 @@
     
   
     Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="signed-urls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed URLs
   
 
     
@@ -1232,7 +1472,7 @@ Install <code>tempest-common</code> directly when the project is <strong>not</st
 </tr>
 <tr>
 <td><a href="security/"><code>tempest_common.security</code></a></td>
-<td><code>constant_time_equal</code>, opaque tokens and <code>TOTPHelper</code> (TOTP in the <code>[totp]</code> extra)</td>
+<td><code>constant_time_equal</code>, opaque tokens and <code>TOTPHelper</code> (TOTP in the <code>[totp]</code> extra); <a href="passwords/">passwords</a> (<code>PasswordUtils</code> in the <code>[password]</code> extra), <a href="jwt/">JWT</a> (<code>JWTUtils</code> in the <code>[jwt]</code> extra), <a href="signed-urls/">signed URLs</a> and the <a href="throttle/">attempt throttle</a></td>
 </tr>
 <tr>
 <td><a href="money/"><code>tempest_common.money</code></a></td>
@@ -1269,6 +1509,22 @@ Install <code>tempest-common</code> directly when the project is <strong>not</st
 <tr>
 <td><a href="i18n/"><code>tempest_common.i18n</code></a></td>
 <td><code>MessageCatalog</code>, <code>default_message_catalog</code> (PT-BR + EN-US) and <code>parse_accept_language</code></td>
+</tr>
+<tr>
+<td><a href="authz/"><code>tempest_common.authz</code></a></td>
+<td><code>PermissionRegistry</code>, <code>has_perm</code>, <code>check_permission</code> and the <code>@requires</code> guard decorator, at any layer</td>
+</tr>
+<tr>
+<td><a href="flags/"><code>tempest_common.flags</code></a></td>
+<td><code>FeatureFlags</code> over layered memory, environment-variable and Redis backends</td>
+</tr>
+<tr>
+<td><a href="pagination/"><code>tempest_common.schemas</code></a> (pagination and search)</td>
+<td><code>BasePaginationFilterSchema</code>, <code>CursorPaginationFilterSchema</code>, <code>SyncFilterSchema</code>, <code>BaseSearchSchema</code>, the envelopes, <code>encode_cursor</code>/<code>decode_cursor</code> and <code>OrderByNotAllowedError</code></td>
+</tr>
+<tr>
+<td><a href="eventsourcing/"><code>tempest_common.eventsourcing</code></a></td>
+<td><code>DomainEvent</code>, <code>EventRegistry</code>, the <code>EventStore</code> protocol, <code>Aggregate</code>/<code>AggregateRepository</code> and <code>WrongExpectedVersionError</code></td>
 </tr>
 </tbody>
 </table>
