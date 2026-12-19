@@ -31,10 +31,16 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle`: load a model once and release it safely |
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
+| [`tempest_common.logging`](logging.md) | JSON logs with the request id, one rotating file per level, `LogUtils` |
+| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter` and the Sentry `before_send` |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
 | [`tempest_common.security`](security.md) | `constant_time_equal`, opaque tokens and `TOTPHelper` (TOTP in the `[totp]` extra) |
 | [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net` |
 | [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
+| [`tempest_common.br`](br.md) | validated CPF, CNPJ, CEP, phone and PIX, plus Brazil's states and municipalities, offline |
+| [`tempest_common.errors`](errors.md) | `ValidationValueError`, the `ValueError` with a stable code for translating the message |
+| [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, the PEP 562 `__getattr__` for re-exporting without importing too early |
+| [`tempest_common.mypy`](mypy.md) | mypy plugin: an enum field of a `use_enum_values` model reads as its value |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.

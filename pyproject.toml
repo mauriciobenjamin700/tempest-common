@@ -60,6 +60,7 @@ exclude = ["**/CLAUDE.md"]
 [dependency-groups]
 dev = [
     "mypy>=2.3.1",
+    "opentelemetry-sdk>=1.44.0",
     "pillow>=13.0.0",
     "pyotp>=2.10.0",
     "pytest>=9.1.1",
@@ -69,6 +70,7 @@ dev = [
     "pyyaml>=6.0.3",
     "ruff>=0.16.5",
     "segno>=1.6.6",
+    "sentry-sdk>=2.0.0",
     "types-pyyaml>=6.0.12",
     "zxing-cpp>=3.1.1",
 ]
@@ -124,7 +126,7 @@ warn_unused_ignores = true
 warn_no_return = true
 warn_unreachable = true
 strict_equality = true
-plugins = ["pydantic.mypy"]
+plugins = ["pydantic.mypy", "tempest_common.mypy"]
 
 [tool.pydantic-mypy]
 init_typed = true

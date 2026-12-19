@@ -6,7 +6,7 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
-### Added
+### Adicionado
 
 - Grupo D da onda 0.2.0 (issue #1104 do SDK), copiado do
   `tempest-fastapi-sdk` 1.3.1 com os mesmos nomes públicos:
@@ -23,6 +23,31 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `tempest_common.introspection` com `accepts_keyword` (de
   `utils/_signature.py`, agora público). Páginas bilíngues Segurança,
   Dinheiro e Introspecção.
+- `tempest_common.redaction` e `tempest_common.logging` (grupo B da onda
+  0.2.0, issue #1104 do SDK), copiados do `tempest-fastapi-sdk` 1.3.1 com os
+  mesmos nomes: `RedactionPolicy`, `RedactionFilter`,
+  `redact_capability_url` e os padrões `DEFAULT_REDACT_*`/`*_PATTERN` (de
+  `core/redaction.py`); `make_sentry_before_send`, `SentryBeforeSend`,
+  `SENTRY_FILTERED`, `SENTRY_META_KEY` (de `core/sentry.py`);
+  `configure_logging`, `configure_root_once`, `reinitialize_logging`,
+  `JSONFormatter`, `validate_rotate_when` e as constantes de arquivo/rotação
+  (de `core/logging.py`); `LogUtils` (de `utils/log.py`). A trava
+  `_root_configured` de `configure_root_once` mora em
+  `tempest_common.logging.config`. Sem extra novo: o `sentry-sdk` e o
+  `opentelemetry-sdk` entram só no grupo `dev`, para os testes.
+- `tempest_common.br`: validadores, normalizadores e tipos Pydantic de CPF,
+  CNPJ, CEP, telefone e chave PIX (`br/regex.py`, de `utils/regex.py` do SDK)
+  e os 27 estados, regiões e municípios (`br/locations.py`, de
+  `utils/locations.py`), com o `br_locations.json` dentro da wheel.
+  `tempest_common.errors`: `ValidationValueError` (de
+  `exceptions/value_errors.py`), que os validadores BR levantam. Mesmos
+  nomes do SDK, para o SDK 1.3.2 reexportar os mesmos objetos.
+- `tempest_common.mypy`: o plugin do mypy que lê o campo enum de um model com
+  `use_enum_values` como o valor (`EnumValuesPlugin`, `plugin`,
+  `METADATA_KEY`, de `tempest_fastapi_sdk/mypy.py`), e
+  `tempest_common.lazy`: `load_lazy_attribute`, o `__getattr__` da PEP 562
+  para `__init__` lazy (de `tempest_fastapi_sdk/_lazy.py`). O próprio
+  `tempest-common` passa a rodar o mypy com o plugin.
 
 ## [0.1.0] — 2026-12-19
 

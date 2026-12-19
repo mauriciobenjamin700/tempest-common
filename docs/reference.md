@@ -6,6 +6,10 @@ description: "Referência de API gerada das docstrings de cada subpacote do temp
 
 Gerada das docstrings (em inglês), um subpacote por seção.
 
+## `tempest_common.br`
+
+::: tempest_common.br
+
 ## `tempest_common.context`
 
 ::: tempest_common.context
@@ -13,6 +17,10 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 ## `tempest_common.enums`
 
 ::: tempest_common.enums
+
+## `tempest_common.errors`
+
+::: tempest_common.errors
 
 ## `tempest_common.http`
 
@@ -33,6 +41,13 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 ## `tempest_common.money`
 
 ::: tempest_common.money
+## `tempest_common.logging`
+
+::: tempest_common.logging
+
+## `tempest_common.redaction`
+
+::: tempest_common.redaction
 
 ## `tempest_common.schemas`
 
@@ -49,3 +64,11 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 ## `tempest_common.utils`
 
 ::: tempest_common.utils
+
+## `tempest_common.lazy`
+
+::: tempest_common.lazy
+
+## `tempest_common.mypy`
+
+::: tempest_common.mypy
