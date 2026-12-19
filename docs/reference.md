@@ -34,6 +34,14 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 
 ::: tempest_common.lifecycle
 
+## `tempest_common.logging`
+
+::: tempest_common.logging
+
+## `tempest_common.redaction`
+
+::: tempest_common.redaction
+
 ## `tempest_common.schemas`
 
 ::: tempest_common.schemas

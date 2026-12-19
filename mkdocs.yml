@@ -75,8 +75,10 @@ plugins:
               - HTTP: http.md
               - Images: images.md
               - Lazy re-exports: lazy.md
+              - Logging: logging.md
               - Model lifecycle: lifecycle.md
               - Mypy plugin: mypy.md
+              - Redaction: redaction.md
               - Schemas: schemas.md
               - Text: text.md
               - Utilities: utils.md
@@ -126,7 +128,9 @@ nav:
     - Erros: errors.md
     - HTTP: http.md
     - Imagens: images.md
+    - Logging: logging.md
     - Plugin do mypy: mypy.md
+    - Redação de credenciais: redaction.md
     - Reexportação lazy: lazy.md
     - Schemas: schemas.md
     - Texto: text.md

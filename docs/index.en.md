@@ -31,6 +31,8 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle`: load a model once and release it safely |
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
+| [`tempest_common.logging`](logging.md) | JSON logs with the request id, one rotating file per level, `LogUtils` |
+| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter` and the Sentry `before_send` |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
 | [`tempest_common.br`](br.md) | validated CPF, CNPJ, CEP, phone and PIX, plus Brazil's states and municipalities, offline |
 | [`tempest_common.errors`](errors.md) | `ValidationValueError`, the `ValueError` with a stable code for translating the message |
