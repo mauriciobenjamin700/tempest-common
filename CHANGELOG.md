@@ -6,6 +6,20 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- Grupo J da onda 0.4.0 (issue #1104 do SDK): `tempest_common.eventsourcing`,
+  copiado de `eventsourcing/events.py`, `store.py` e `aggregate.py` do
+  `tempest-fastapi-sdk` 1.3.3 com os mesmos nomes públicos (`DomainEvent`,
+  `EventRegistry`, `EventMetadata`, `RecordedEvent`, `AppendResult`,
+  `Snapshot`, `StreamStateEnum`, `UnknownEventTypeError`, `EventStore`,
+  `Aggregate`, `AggregateRepository`). Novo `WrongExpectedVersionError`
+  (`ConflictError`, `code` `EVENTSOURCING_WRONG_EXPECTED_VERSION`, o do
+  `WrongExpectedVersionException` do SDK) e `wrong_expected_version_error`,
+  que o constrói por `make_error` com a mesma mensagem e os mesmos
+  `details` do SDK. Os backends SQL e KurrentDB, as tabelas e o
+  `ProjectionRunner` ficam no SDK. Página bilíngue Event sourcing.
+
 ## [0.3.0] — 2026-12-19
 
 ### Adicionado
