@@ -44,6 +44,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.media`](media.md) | `sniff_mime`, `guess_media_type` and `ImageMediaTypeEnum`: a file's type from its bytes and its name |
 | [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `LocaleField`, `image_media_type_field`... |
 | [`tempest_common.i18n`](i18n.md) | `MessageCatalog`, `default_message_catalog` (PT-BR + EN-US) and `parse_accept_language` |
+| [`tempest_common.schemas`](pagination.md) (pagination and search) | `BasePaginationFilterSchema`, `CursorPaginationFilterSchema`, `SyncFilterSchema`, `BaseSearchSchema`, the envelopes, `encode_cursor`/`decode_cursor` and `OrderByNotAllowedError` |
 | [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, the `EventStore` protocol, `Aggregate`/`AggregateRepository` and `WrongExpectedVersionError` |
 
 The package root only carries `__version__`: every public name comes from

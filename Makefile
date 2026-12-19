@@ -90,6 +90,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		from $(PACKAGE).media import sniff_mime, guess_media_type, ImageMediaTypeEnum; \
 		from $(PACKAGE).fields import CentsField, RawTextField, image_media_type_field; \
 		from $(PACKAGE).schemas import BaseResponseSchema, ErrorResponseSchema, build_pagination_link_header; \
+		from $(PACKAGE).schemas import BasePaginationFilterSchema, CursorPaginationFilterSchema, BaseSearchSchema, OrderByNotAllowedError, decode_cursor, encode_cursor; \
 		from $(PACKAGE).errors import ErrorKindEnum, NotFoundError, TempestError, make_error, register_error_class; \
 		from $(PACKAGE).i18n import MessageCatalog, default_message_catalog, parse_accept_language; \
 		from $(PACKAGE).eventsourcing import Aggregate, AggregateRepository, DomainEvent, EventRegistry, EventStore, WrongExpectedVersionError, wrong_expected_version_error; \
@@ -107,6 +108,10 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		assert guess_media_type('a.xlsx').endswith('spreadsheetml.sheet'), 'media table missing'; \
 		assert type(make_error(ErrorKindEnum.NOT_FOUND)) is NotFoundError, 'error registry broken'; \
 		assert default_message_catalog().resolve('NOT_FOUND', 'pt') == 'Recurso não encontrado', 'catalog broken'; \
+		assert decode_cursor(encode_cursor({'id': 1})) == {'id': 1}, 'cursor broken'; \
+		assert BasePaginationFilterSchema(page_size=100).page_size == 100 and CursorPaginationFilterSchema().limit == 20, 'pagination broken'; \
+		assert BaseSearchSchema(q='x').fields == [], 'search broken'; \
+		assert type(make_error(OrderByNotAllowedError)) is OrderByNotAllowedError, 'order_by error broken'; \
 		assert type(wrong_expected_version_error('s', expected_version=0, actual_version=1)) is WrongExpectedVersionError, 'eventsourcing error broken'; \
 		assert EventRegistry(DomainEvent).types == frozenset({'DomainEvent'}), 'event registry broken'; \
 		print('Smoke OK (base) · version =', m.__version__)"
