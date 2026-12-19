@@ -36,11 +36,12 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.money` | `parse_currency_br`, `format_currency_br`, `format_percent_br`, `format_quantity_br`, `quantize_money`, `openpix_fee_cents`, `split_net`, `NetSplit`, ... |
 | `tempest_common.introspection` | `accepts_keyword` |
 | `tempest_common.br` | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `is_valid_cpf`, `normalize_cpf`, `parse_phone_br`, `UFEnum`, `RegionEnum`, `list_states`, `get_state`, `normalize_city`, ... |
-| `tempest_common.errors` | `ValidationValueError` |
+| `tempest_common.errors` | `TempestError`, `InvalidInputError`, `UnauthorizedError`, `ForbiddenError`, `NotFoundError`, `ConflictError`, `PayloadTooLargeError`, `TooManyRequestsError`, `ErrorKindEnum`, `DEFAULT_ERRORS`, `ErrorFactory`, `make_error`, `register_error_factory`, `register_error_class`, `ValidationValueError` |
 | `tempest_common.lazy` | `load_lazy_attribute` (PEP 562 lazy re-exports) |
 | `tempest_common.mypy` | mypy plugin: `plugins = ["pydantic.mypy", "tempest_common.mypy"]` |
 | `tempest_common.media` | `sniff_mime`, `SNIFFABLE_MIMETYPES`, `HEIC_BRANDS`, `HEIF_STRUCTURAL_BRANDS`, `guess_media_type`, `ImageMediaTypeEnum`, `XLSX_MEDIA_TYPE`, `DOCX_MEDIA_TYPE`, `PPTX_MEDIA_TYPE` |
 | `tempest_common.fields` | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `PriceField`, `LocaleField`, `image_media_type_field`, `AllowedImageMediaTypes`, ... |
+| `tempest_common.i18n` | `MessageCatalog`, `default_message_catalog`, `parse_accept_language`, `DEFAULT_LOCALE`, `VALIDATION_KEY_PREFIX` |
 
 The package root only exports `__version__`.
 

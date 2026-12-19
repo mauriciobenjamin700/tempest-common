@@ -34,6 +34,10 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 
 ::: tempest_common.images
 
+## `tempest_common.i18n`
+
+::: tempest_common.i18n
+
 ## `tempest_common.introspection`
 
 ::: tempest_common.introspection
