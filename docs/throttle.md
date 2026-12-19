@@ -1,0 +1,85 @@
+---
+description: "Limite de tentativas: AttemptThrottle conta falhas por chave numa janela fixa sobre Redis ou InMemoryThrottleBackend, e recusa com TooManyRequestsError (429)."
+---
+
+# Limite de tentativas
+
+`AttemptThrottle` conta **falhas** de uma ação (login, OTP, código de
+verificação) por uma chave que você escolhe (`user_id`,
+`f"{evento}:{ip}"`), numa janela fixa, e bloqueia depois de
+`max_attempts`. Uso legítimo não é penalizado: só a falha conta.
+
+## Instalação
+
+Nenhum extra. O backend é injetado: qualquer objeto com os verbos async
+`incr`/`expire`/`ttl`/`get`/`delete` serve — `redis.asyncio.Redis`, por
+exemplo — ou o `InMemoryThrottleBackend` que vem junto.
+
+## Exemplo completo
+
+```python
+import asyncio
+
+from tempest_common.errors import TooManyRequestsError
+from tempest_common.security import (
+    AttemptThrottle,
+    InMemoryThrottleBackend,
+    ThrottleStatus,
+    login_throttle_key,
+)
+
+
+async def main() -> None:
+    throttle: AttemptThrottle = AttemptThrottle(
+        InMemoryThrottleBackend(), max_attempts=2, window_seconds=900
+    )
+    key: str = login_throttle_key("Ana@Example.com ")
+    print(key == login_throttle_key("ana@example.com"))  # True
+
+    first: ThrottleStatus = await throttle.reserve(key)
+    print(first.attempts, first.blocked)  # 1 False
+    second: ThrottleStatus = await throttle.reserve(key)
+    print(second.attempts, second.blocked)  # 2 True
+    try:
+        await throttle.reserve(key)
+    except TooManyRequestsError as exc:
+        print(exc.status_code, exc.details)  # 429 {'retry_after_seconds': 900}
+
+    await throttle.reset(key)
+    print((await throttle.status(key)).attempts)  # 0
+
+
+asyncio.run(main())
+```
+
+## Reserve antes de conferir
+
+`raise_if_blocked` → conferir → `hit` deixa uma rajada de requisições
+concorrentes ler "não bloqueado" antes de qualquer uma ser contada.
+`reserve` pega a vaga com o `INCR` atômico e recusa quando o orçamento
+acabou; se a tentativa não foi falha, `reset` limpa a chave ou `release`
+devolve só aquela vaga.
+
+## A recusa
+
+`reserve` e `raise_if_blocked` levantam `TooManyRequestsError` (`429`) por
+`make_error`, com `retry_after_seconds` em `details`. Não há resposta HTTP
+aqui para levar o header `Retry-After`: a camada web que registra a sua
+classe lê o valor de `details`. Passe `exception=` com uma subclasse que
+tenha `code` próprio (`LOGIN_THROTTLED`) para o cliente distinguir esta
+recusa de outro `429`.
+
+Com `fail_open=True` (padrão), um erro do backend vira "permitido" em vez
+de travar todo mundo numa queda do cache.
+
+!!! warning "O backend em memória vale por processo"
+    Cada worker tem o seu dicionário, então o limite real é
+    `max_attempts * workers`. Mais de um processo pede um backend
+    compartilhado (Redis).
+
+## Recapitulando
+
+- `AttemptThrottle(backend, max_attempts=, window_seconds=)`.
+- `reserve` antes de conferir; `reset` no sucesso.
+- `TooManyRequestsError` com `details["retry_after_seconds"]`.
+- `login_throttle_key` normaliza e faz hash do e-mail.

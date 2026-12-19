@@ -68,6 +68,7 @@ plugins:
             - Home: index.md
             - Installation: installation.md
             - Modules:
+              - Attempt throttle: throttle.md
               - Brazil: br.md
               - Context: context.md
               - Enums: enums.md
@@ -76,6 +77,7 @@ plugins:
               - HTTP: http.md
               - Images: images.md
               - Introspection: introspection.md
+              - JWT: jwt.md
               - Lazy re-exports: lazy.md
               - Logging: logging.md
               - Media types: media.md
@@ -83,9 +85,11 @@ plugins:
               - Model lifecycle: lifecycle.md
               - Money: money.md
               - Mypy plugin: mypy.md
+              - Passwords: passwords.md
               - Redaction: redaction.md
               - Schemas: schemas.md
               - Security: security.md
+              - Signed URLs: signed-urls.md
               - Text: text.md
               - Utilities: utils.md
             - Reference: reference.md
@@ -137,6 +141,8 @@ nav:
     - HTTP: http.md
     - Imagens: images.md
     - Introspecção: introspection.md
+    - JWT: jwt.md
+    - Limite de tentativas: throttle.md
     - Logging: logging.md
     - Mensagens (i18n): i18n.md
     - Plugin do mypy: mypy.md
@@ -144,7 +150,9 @@ nav:
     - Reexportação lazy: lazy.md
     - Schemas: schemas.md
     - Segurança: security.md
+    - Senhas: passwords.md
     - Texto: text.md
     - Tipos de mídia: media.md
+    - URLs assinadas: signed-urls.md
     - Utilitários: utils.md
   - Referência: reference.md
