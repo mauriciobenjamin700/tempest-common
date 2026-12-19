@@ -32,6 +32,8 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
+| [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, the PEP 562 `__getattr__` for re-exporting without importing too early |
+| [`tempest_common.mypy`](mypy.md) | mypy plugin: an enum field of a `use_enum_values` model reads as its value |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.

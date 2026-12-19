@@ -6,6 +6,15 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `tempest_common.mypy`: o plugin do mypy que lê o campo enum de um model com
+  `use_enum_values` como o valor (`EnumValuesPlugin`, `plugin`,
+  `METADATA_KEY`, de `tempest_fastapi_sdk/mypy.py`), e
+  `tempest_common.lazy`: `load_lazy_attribute`, o `__getattr__` da PEP 562
+  para `__init__` lazy (de `tempest_fastapi_sdk/_lazy.py`). O próprio
+  `tempest-common` passa a rodar o mypy com o plugin.
+
 ## [0.1.0] — 2026-12-19
 
 Primeira versão. Os módulos foram copiados do `tempest-fastapi-sdk` 1.3.0
