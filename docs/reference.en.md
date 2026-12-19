@@ -22,6 +22,10 @@ Generated from the docstrings, one subpackage per section.
 
 ::: tempest_common.errors
 
+## `tempest_common.eventsourcing`
+
+::: tempest_common.eventsourcing
+
 ## `tempest_common.fields`
 
 ::: tempest_common.fields

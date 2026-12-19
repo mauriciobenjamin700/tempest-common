@@ -90,11 +90,13 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		from $(PACKAGE).media import sniff_mime, guess_media_type, ImageMediaTypeEnum; \
 		from $(PACKAGE).fields import CentsField, RawTextField, image_media_type_field; \
 		from $(PACKAGE).schemas import BaseResponseSchema, ErrorResponseSchema, build_pagination_link_header; \
+		from $(PACKAGE).schemas import BasePaginationFilterSchema, CursorPaginationFilterSchema, BaseSearchSchema, OrderByNotAllowedError, decode_cursor, encode_cursor; \
 		from $(PACKAGE).errors import ErrorKindEnum, NotFoundError, TempestError, make_error, register_error_class; \
 		from $(PACKAGE).i18n import MessageCatalog, default_message_catalog, parse_accept_language; \
 		from $(PACKAGE).authz import PermissionRegistry, requires, register_user_type, register_denial_type; \
 		from $(PACKAGE).flags import FeatureFlags, MemoryFeatureFlagBackend, EnvFeatureFlagBackend; \
 		import asyncio; \
+		from $(PACKAGE).eventsourcing import Aggregate, AggregateRepository, DomainEvent, EventRegistry, EventStore, WrongExpectedVersionError, wrong_expected_version_error; \
 		import importlib.util, sys; \
 		assert 'mypy' not in sys.modules, 'mypy leaked into the base import'; \
 		assert importlib.util.find_spec('pyotp') is None, 'pyotp leaked into the base install'; \
@@ -112,6 +114,12 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		assert asyncio.run(FeatureFlags(EnvFeatureFlagBackend(environ={'FEATURE_X': 'on'})).is_enabled('x')), 'flags broken'; \
 		assert asyncio.run(PermissionRegistry().has_perm(type('U', (), {'permissions': {'a.b'}})(), 'a.b')) is True, 'authz broken'; \
 		assert requires(lambda user: None)(lambda user: user)(7) == 7, 'requires broken'; \
+		assert decode_cursor(encode_cursor({'id': 1})) == {'id': 1}, 'cursor broken'; \
+		assert BasePaginationFilterSchema(page_size=100).page_size == 100 and CursorPaginationFilterSchema().limit == 20, 'pagination broken'; \
+		assert BaseSearchSchema(q='x').fields == [], 'search broken'; \
+		assert type(make_error(OrderByNotAllowedError)) is OrderByNotAllowedError, 'order_by error broken'; \
+		assert type(wrong_expected_version_error('s', expected_version=0, actual_version=1)) is WrongExpectedVersionError, 'eventsourcing error broken'; \
+		assert EventRegistry(DomainEvent).types == frozenset({'DomainEvent'}), 'event registry broken'; \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \

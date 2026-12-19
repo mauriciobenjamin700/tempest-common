@@ -73,6 +73,7 @@ plugins:
               - Context: context.md
               - Enums: enums.md
               - Errors: errors.md
+              - Event sourcing: eventsourcing.md
               - Feature flags: flags.md
               - Fields: fields.md
               - HTTP: http.md
@@ -85,6 +86,7 @@ plugins:
               - Model lifecycle: lifecycle.md
               - Money: money.md
               - Mypy plugin: mypy.md
+              - Pagination and search: pagination.md
               - Redaction: redaction.md
               - Schemas: schemas.md
               - Security: security.md
@@ -137,12 +139,14 @@ nav:
     - Dinheiro: money.md
     - Enums: enums.md
     - Erros: errors.md
+    - Event sourcing: eventsourcing.md
     - Feature flags: flags.md
     - HTTP: http.md
     - Imagens: images.md
     - Introspecção: introspection.md
     - Logging: logging.md
     - Mensagens (i18n): i18n.md
+    - Paginação e busca: pagination.md
     - Plugin do mypy: mypy.md
     - Redação de credenciais: redaction.md
     - Reexportação lazy: lazy.md
