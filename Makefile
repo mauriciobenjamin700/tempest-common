@@ -92,6 +92,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		from $(PACKAGE).schemas import BaseResponseSchema, ErrorResponseSchema, build_pagination_link_header; \
 		from $(PACKAGE).errors import ErrorKindEnum, NotFoundError, TempestError, make_error, register_error_class; \
 		from $(PACKAGE).i18n import MessageCatalog, default_message_catalog, parse_accept_language; \
+		from $(PACKAGE).eventsourcing import Aggregate, AggregateRepository, DomainEvent, EventRegistry, EventStore, WrongExpectedVersionError, wrong_expected_version_error; \
 		import importlib.util, sys; \
 		assert 'mypy' not in sys.modules, 'mypy leaked into the base import'; \
 		assert importlib.util.find_spec('pyotp') is None, 'pyotp leaked into the base install'; \
@@ -106,6 +107,8 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		assert guess_media_type('a.xlsx').endswith('spreadsheetml.sheet'), 'media table missing'; \
 		assert type(make_error(ErrorKindEnum.NOT_FOUND)) is NotFoundError, 'error registry broken'; \
 		assert default_message_catalog().resolve('NOT_FOUND', 'pt') == 'Recurso não encontrado', 'catalog broken'; \
+		assert type(wrong_expected_version_error('s', expected_version=0, actual_version=1)) is WrongExpectedVersionError, 'eventsourcing error broken'; \
+		assert EventRegistry(DomainEvent).types == frozenset({'DomainEvent'}), 'event registry broken'; \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \

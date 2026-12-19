@@ -22,6 +22,10 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 
 ::: tempest_common.errors
 
+## `tempest_common.eventsourcing`
+
+::: tempest_common.eventsourcing
+
 ## `tempest_common.fields`
 
 ::: tempest_common.fields
