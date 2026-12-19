@@ -1,0 +1,143 @@
+---
+description: "CPF, CNPJ, CEP, telefone e chave PIX validados e normalizados, e os 27 estados com seus municípios, offline, para campos Pydantic."
+---
+
+# Brasil
+
+Quase toda API brasileira recebe os mesmos campos: CPF ou CNPJ, CEP,
+telefone, UF, cidade, chave PIX. Cada um tem máscara, dígito verificador ou
+lista fechada de valores, e escrever a regex à mão em cada serviço é o jeito
+mais rápido de aceitar `111.111.111-11` como CPF.
+
+`tempest_common.br` resolve isso com dois módulos:
+
+- `tempest_common.br.regex`: padrões, `is_valid_*`, `normalize_*` e os tipos
+  `Annotated` prontos para o Pydantic (`CPFField`, `CEPField`, `PixKeyField`...).
+- `tempest_common.br.locations`: os 27 estados, as regiões do IBGE e os
+  municípios de cada UF, lidos de um JSON que vai **dentro da wheel**. Nada
+  de rede.
+
+Tudo sai de `tempest_common.br`.
+
+## Exemplo completo: validar um cadastro
+
+```python
+from pydantic import BaseModel, ValidationError
+
+from tempest_common.br import (
+    CEPField,
+    CPFOrCNPJField,
+    MobilePhoneBRField,
+    PixKeyType,
+    UFEnum,
+    UFField,
+    detect_pix_key_type,
+    is_valid_cpf,
+    normalize_city,
+    parse_phone_br,
+)
+from tempest_common.errors import ValidationValueError
+
+
+class CustomerSchema(BaseModel):
+    document: CPFOrCNPJField
+    cep: CEPField
+    whatsapp: MobilePhoneBRField
+    uf: UFField
+
+
+payload: dict[str, str] = {
+    "document": "529.982.247-25",
+    "cep": "01310-100",
+    "whatsapp": "(11) 98888-7777",
+    "uf": "sp",
+}
+customer = CustomerSchema.model_validate(payload)
+print(customer.document, customer.cep, customer.whatsapp)  # 52998224725 01310100 11988887777
+print(customer.uf is UFEnum.SP)  # True
+
+print(is_valid_cpf("111.111.111-11"))  # False
+print(detect_pix_key_type("+5511988887777") is PixKeyType.PHONE)  # True
+print(normalize_city("SP", "sao paulo"))  # São Paulo
+
+phone = parse_phone_br("+55 (11) 98888-7777")
+assert phone is not None
+print(phone.e164, phone.is_mobile)  # +5511988887777 True
+
+try:
+    CustomerSchema.model_validate({**payload, "document": "123"})
+except ValidationError as exc:
+    error = exc.errors()[0]["ctx"]["error"]
+    assert isinstance(error, ValidationValueError)
+    print(error.code, str(error))  # INVALID_CPF_CNPJ invalid CPF/CNPJ
+```
+
+O que aconteceu:
+
+1. Cada campo aceitou a forma com máscara e guardou a forma canônica, só
+   dígitos. É ela que vai para o banco.
+2. `UFField` aceita `"sp"` e entrega `UFEnum.SP`.
+3. `MobilePhoneBRField` recusa fixo: é a pergunta que todo envio de WhatsApp
+   ou SMS precisa responder, e `is_valid_phone_br` sozinho não responde.
+4. O erro dentro do `ValidationError` é um
+   [`ValidationValueError`](errors.md) com `code` estável, então quem trata o
+   erro traduz pelo código, não pela frase em inglês.
+
+!!! tip "Entrada vem como payload"
+    O exemplo usa `model_validate` com um `dict` porque é assim que o dado
+    chega (JSON, formulário). Passar `uf="sp"` direto no construtor funciona
+    em runtime, mas o mypy com o plugin do Pydantic (`init_typed = true`)
+    recusa, porque o campo é tipado como `UFEnum`.
+
+## Estados, regiões e municípios
+
+```python
+from tempest_common.br import (
+    RegionEnum,
+    city_choices,
+    get_state,
+    is_valid_city,
+    states_by_region,
+    uf_choices,
+)
+
+state = get_state("pi")
+print(state.name, state.region.value, len(state.cities))  # Piauí Nordeste 224
+print([s.uf.value for s in states_by_region(RegionEnum.SOUTH)])  # ['PR', 'RS', 'SC']
+print(is_valid_city("PI", "teresina"))  # True
+print(uf_choices()[0].model_dump())  # {'value': 'AC', 'label': 'Acre'}
+print(city_choices("AC")[0].model_dump())  # {'value': 'Acrelândia', 'label': 'Acrelândia'}
+```
+
+| Função | O que faz |
+| --- | --- |
+| `list_states` / `get_state` | os 27 estados, ou um, com nome, região e cidades |
+| `states_by_region` | os estados de uma `RegionEnum` |
+| `cities_by_uf` | os nomes das cidades de uma UF, em ordem |
+| `is_valid_city` / `normalize_city` | confere a cidade sem ligar para acento e caixa, e devolve a grafia oficial |
+| `uf_choices` / `region_choices` / `city_choices` | listas `value`/`label` prontas para um `<select>` |
+
+O JSON é lido uma vez, na primeira chamada, e fica em cache
+(`functools.lru_cache`) pelo resto do processo.
+
+## As peças de `regex`
+
+| Peça | O que faz |
+| --- | --- |
+| `CPF_PATTERN`, `CNPJ_PATTERN`, `CEP_PATTERN`, `PHONE_BR_PATTERN` | regex de formato, com ou sem máscara |
+| `is_valid_cpf`, `is_valid_cnpj`, `is_valid_cpf_cnpj` | formato **e** dígito verificador |
+| `is_valid_phone_br`, `is_valid_mobile_phone_br`, `parse_phone_br` | telefone, celular e o número quebrado em DDD, número e E.164 |
+| `detect_pix_key_type`, `is_valid_pix_key`, `normalize_pix_key` | chave PIX (CPF, CNPJ, e-mail, telefone ou aleatória) |
+| `only_digits` e os `normalize_*` | tiram a máscara; os `normalize_*` levantam `ValidationValueError` quando o valor é inválido |
+| `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `CityNameField` | tipos `Annotated` para campo Pydantic |
+
+!!! info "No tempest-fastapi-sdk"
+    Os mesmos nomes saem de `tempest_fastapi_sdk.utils`. Lá, o handler de
+    validação do SDK traduz o `code` do erro para PT-BR ou EN-US conforme o
+    `Accept-Language`.
+
+## Recapitulando
+
+- Use os tipos `*Field` no schema e guarde o valor canônico.
+- `normalize_*` levanta `ValidationValueError`, que é um `ValueError`.
+- O dataset de municípios vai na wheel; nenhuma chamada de rede.

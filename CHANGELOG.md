@@ -6,6 +6,16 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `tempest_common.br`: validadores, normalizadores e tipos Pydantic de CPF,
+  CNPJ, CEP, telefone e chave PIX (`br/regex.py`, de `utils/regex.py` do SDK)
+  e os 27 estados, regiões e municípios (`br/locations.py`, de
+  `utils/locations.py`), com o `br_locations.json` dentro da wheel.
+  `tempest_common.errors`: `ValidationValueError` (de
+  `exceptions/value_errors.py`), que os validadores BR levantam. Mesmos
+  nomes do SDK, para o SDK 1.3.2 reexportar os mesmos objetos.
+
 ## [0.1.0] — 2026-12-19
 
 Primeira versão. Os módulos foram copiados do `tempest-fastapi-sdk` 1.3.0

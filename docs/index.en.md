@@ -32,6 +32,8 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
+| [`tempest_common.br`](br.md) | validated CPF, CNPJ, CEP, phone and PIX, plus Brazil's states and municipalities, offline |
+| [`tempest_common.errors`](errors.md) | `ValidationValueError`, the `ValueError` with a stable code for translating the message |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.

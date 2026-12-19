@@ -6,6 +6,10 @@ description: "API reference generated from the docstrings of every tempest-commo
 
 Generated from the docstrings, one subpackage per section.
 
+## `tempest_common.br`
+
+::: tempest_common.br
+
 ## `tempest_common.context`
 
 ::: tempest_common.context
@@ -13,6 +17,10 @@ Generated from the docstrings, one subpackage per section.
 ## `tempest_common.enums`
 
 ::: tempest_common.enums
+
+## `tempest_common.errors`
+
+::: tempest_common.errors
 
 ## `tempest_common.http`
 

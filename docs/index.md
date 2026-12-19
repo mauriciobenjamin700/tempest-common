@@ -33,6 +33,8 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.text`](text.md) | normalização, distância de edição e busca tolerante a erro de digitação |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada (extra `[image]`) |
+| [`tempest_common.br`](br.md) | CPF, CNPJ, CEP, telefone e PIX validados, e os estados e municípios do Brasil, offline |
+| [`tempest_common.errors`](errors.md) | `ValidationValueError`, o `ValueError` com código estável para traduzir a mensagem |
 
 A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.
 
