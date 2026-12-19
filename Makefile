@@ -82,8 +82,15 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		from $(PACKAGE).errors import ValidationValueError; \
 		from $(PACKAGE).br import list_states, normalize_cpf, normalize_city; \
 		from $(PACKAGE).lazy import load_lazy_attribute; \
+		from $(PACKAGE).logging import configure_logging, JSONFormatter, LogUtils; \
+		from $(PACKAGE).redaction import RedactionPolicy, make_sentry_before_send; \
+		from $(PACKAGE).security import constant_time_equal, generate_opaque_token, TOTPHelper; \
+		from $(PACKAGE).money import format_currency_br, split_net; \
+		from $(PACKAGE).introspection import accepts_keyword; \
 		import importlib.util, sys; \
 		assert 'mypy' not in sys.modules, 'mypy leaked into the base import'; \
+		assert importlib.util.find_spec('pyotp') is None, 'pyotp leaked into the base install'; \
+		assert format_currency_br(__import__('decimal').Decimal('1234.5')) == 'R$$ 1.234,50', 'currency broken'; \
 		assert importlib.util.find_spec('PIL') is None, 'Pillow leaked into the base install'; \
 		assert not {'fastapi', 'starlette', 'sqlalchemy', 'alembic'} & set(sys.modules), 'framework imported'; \
 		assert FuzzyIndex([('Sao Paulo', 1)]).search('sao paolo')[0].value == 1, 'fuzzy broken'; \

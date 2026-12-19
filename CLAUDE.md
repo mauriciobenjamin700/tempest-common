@@ -16,8 +16,10 @@ global. Aqui fica só o que difere.
 - **Os nomes públicos são os do SDK**, e o SDK reexporta **os mesmos
   objetos**. Renomear aqui quebra o SDK: trate como quebra de API.
 - **Estado compartilhado mora aqui:** `request_id_ctx` (o middleware do SDK
-  escreve, o `HTTPClient` lê) e o `threading.local` de
-  `lifecycle/model.py`. Nunca duplique esses objetos no SDK.
+  escreve, o `HTTPClient` lê), o `threading.local` de
+  `lifecycle/model.py` e a trava `_root_configured` de `logging/config.py`
+  (o `configure_root_once` lê; a suíte do SDK escreve nela pelo módulo do
+  common). Nunca duplique esses objetos no SDK.
 - **Raiz exporta só `__version__`.** Nome público sai do subpacote
   (`tempest_common.http`, `.schemas`...), com `from x import Y as Y` +
   `__all__`.
