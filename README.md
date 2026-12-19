@@ -1,0 +1,83 @@
+# tempest-common
+
+> **Docs:** [PT-BR](https://mauriciobenjamin700.github.io/tempest-common/) · [EN-US](https://mauriciobenjamin700.github.io/tempest-common/en/)
+
+Framework-free building blocks shared by the Tempest packages
+(`tempest-fastapi-sdk` and `tempest-agents`). Depends only on `pydantic` and
+`httpx`; no FastAPI, Starlette, SQLAlchemy or Alembic — not even
+transitively, and the test suite proves it.
+
+## Install
+
+```bash
+uv add tempest-common            # base: pydantic + httpx
+uv add "tempest-common[image]"   # + Pillow, for tempest_common.images
+```
+
+Python 3.12+. If you use `tempest-fastapi-sdk` you already have it, and the
+SDK keeps exporting these names from its usual paths.
+
+## What is in it
+
+| Subpackage | Public names |
+| --- | --- |
+| `tempest_common.schemas` | `BaseSchema` |
+| `tempest_common.enums` | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum`, `normalize_locale_tag` |
+| `tempest_common.context` | `request_id_ctx`, `get_request_id`, `set_request_id`, `clear_request_id` |
+| `tempest_common.http` | `HTTPClient`, `CircuitOpenError`, `RetryPolicy`, `async_retry`, `RetryLogger`, `pin_public_address`, `is_public_address`, `NonPublicAddressError`, `system_resolver`, `tls_name_matches`, ... |
+| `tempest_common.lifecycle` | `ModelLifecycle` |
+| `tempest_common.text` | `FuzzyIndex`, `FuzzyMatch`, `normalize_text`, `tokenize`, `levenshtein`, `similarity`, `trigrams`, ... |
+| `tempest_common.utils` | `modify_dict`, `utcnow`, `to_utc` |
+| `tempest_common.images` | `decode_image`, `ImageStream`, `TruncatedImageError` (`[image]` extra) |
+
+The package root only exports `__version__`.
+
+## Example
+
+```python
+import asyncio
+
+import httpx
+
+from tempest_common.http import HTTPClient, RetryPolicy
+from tempest_common.schemas import BaseSchema
+
+
+class OrderSchema(BaseSchema):
+    id: int
+    status: str
+
+
+def handler(request: httpx.Request) -> httpx.Response:
+    return httpx.Response(200, json={"id": 1, "status": "paid", "extra": True})
+
+
+async def main() -> None:
+    async with HTTPClient(
+        base_url="https://api.example.test",
+        retry_policy=RetryPolicy(max_attempts=3),
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        response: httpx.Response = await client.get("/orders/1")
+    order: OrderSchema = OrderSchema.model_validate(response.json())
+    print(order.to_dict())  # {'id': 1, 'status': 'paid'}
+
+
+asyncio.run(main())
+```
+
+## Development
+
+```bash
+make install      # uv sync --all-extras --group docs
+make check        # ruff + format check + mypy --strict + pytest
+make docs-build   # mkdocs build --strict (PT-BR + EN)
+make smoke        # build the wheel and import it in a clean venv
+```
+
+Releases run locally (`make release`, `make publish`, `make docs-deploy`);
+nothing in this repository depends on GitHub Actions.
+
+## License
+
+MIT

@@ -1,0 +1,54 @@
+---
+description: "How to install tempest-common with uv or pip, what the base brings and what the [image] extra adds."
+---
+
+# Installation
+
+Python **3.12 or newer**.
+
+=== "uv"
+
+    ```bash
+    uv add tempest-common
+    ```
+
+=== "pip"
+
+    ```bash
+    pip install tempest-common
+    ```
+
+The base brings only two dependencies, with no upper bound (a cap here
+would cap the lock of every project that installs the package):
+
+| Dependency | Floor |
+| --- | --- |
+| `pydantic` | `>=2.13.5` |
+| `httpx` | `>=0.28.1` |
+
+## The `[image]` extra
+
+`tempest_common.images.decode_image` uses Pillow. It stays out of the base:
+
+```bash
+uv add "tempest-common[image]"
+```
+
+Without the extra, `import tempest_common.images` works; Pillow is only
+imported on the first `decode_image` call.
+
+## Checking
+
+```python
+import tempest_common
+from tempest_common.text import FuzzyIndex
+
+print(tempest_common.__version__)
+index: FuzzyIndex[int] = FuzzyIndex([("São Paulo", 1)])
+print(index.search("sao paolo")[0].value)  # 1
+```
+
+## Recap
+
+- `uv add tempest-common` installs the base (`pydantic` + `httpx`).
+- `[image]` adds Pillow for `decode_image`.

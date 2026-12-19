@@ -1,0 +1,43 @@
+---
+description: "O que é o tempest-common, por que ele existe e o mapa dos subpacotes compartilhados pelo SDK e pelo tempest-agents."
+---
+
+# tempest-common
+
+**Os blocos sem framework que os pacotes Tempest compartilham.**
+
+O `tempest-fastapi-sdk` nasceu como uma biblioteca só: schema base, cliente
+HTTP, ciclo de vida de modelo, agentes, RAG — tudo junto com o FastAPI e o
+SQLAlchemy. Quem só queria um agente num projeto Django levava o FastAPI de
+brinde.
+
+O `tempest-common` separa a parte que **não depende de framework nenhum**.
+Ele depende só de `pydantic` e `httpx`, e é a base que o
+`tempest-fastapi-sdk` e o `tempest-agents` importam.
+
+!!! info "Você provavelmente não instala isto direto"
+    Quem usa o `tempest-fastapi-sdk` recebe o `tempest-common` como
+    dependência, e os nomes continuam saindo dos caminhos de sempre
+    (`tempest_fastapi_sdk.schemas.BaseSchema`, `tempest_fastapi_sdk.utils.HTTPClient`).
+    Instale o `tempest-common` direto quando o projeto **não** é FastAPI.
+
+## O que tem aqui
+
+| Subpacote | Para quê |
+| --- | --- |
+| [`tempest_common.schemas`](schemas.md) | `BaseSchema`, a base Pydantic de todo DTO |
+| [`tempest_common.enums`](enums.md) | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum` |
+| [`tempest_common.context`](context.md) | o `ContextVar` do request id |
+| [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry` e a proteção anti-SSRF |
+| [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle`: carregar um modelo uma vez e soltar com segurança |
+| [`tempest_common.text`](text.md) | normalização, distância de edição e busca tolerante a erro de digitação |
+| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
+| [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada (extra `[image]`) |
+
+A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.
+
+## Recapitulando
+
+- `tempest-common` = a parte sem FastAPI e sem SQLAlchemy.
+- Base mínima: `pydantic` + `httpx`. Pillow só no extra `[image]`.
+- Próximo passo: [Instalação](installation.md).

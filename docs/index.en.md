@@ -1,0 +1,43 @@
+---
+description: "What tempest-common is, why it exists, and a map of the subpackages the SDK and tempest-agents share."
+---
+
+# tempest-common
+
+**The framework-free building blocks the Tempest packages share.**
+
+`tempest-fastapi-sdk` started as one library: base schema, HTTP client,
+model lifecycle, agents, RAG — all bundled with FastAPI and SQLAlchemy.
+Anyone who only wanted an agent in a Django project got FastAPI for free.
+
+`tempest-common` splits off the part that **depends on no framework at
+all**. It depends only on `pydantic` and `httpx`, and it is the base that
+`tempest-fastapi-sdk` and `tempest-agents` import.
+
+!!! info "You probably do not install this directly"
+    `tempest-fastapi-sdk` users get `tempest-common` as a dependency, and the
+    names keep coming from the usual paths
+    (`tempest_fastapi_sdk.schemas.BaseSchema`, `tempest_fastapi_sdk.utils.HTTPClient`).
+    Install `tempest-common` directly when the project is **not** FastAPI.
+
+## What is in here
+
+| Subpackage | What for |
+| --- | --- |
+| [`tempest_common.schemas`](schemas.md) | `BaseSchema`, the Pydantic base of every DTO |
+| [`tempest_common.enums`](enums.md) | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum` |
+| [`tempest_common.context`](context.md) | the request-id `ContextVar` |
+| [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry` and the SSRF guard |
+| [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle`: load a model once and release it safely |
+| [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
+| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
+| [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
+
+The package root only carries `__version__`: every public name comes from
+its subpackage.
+
+## Recap
+
+- `tempest-common` = the part without FastAPI and without SQLAlchemy.
+- Minimal base: `pydantic` + `httpx`. Pillow only in the `[image]` extra.
+- Next step: [Installation](installation.md).

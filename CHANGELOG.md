@@ -1,0 +1,34 @@
+# Changelog
+
+Todas as mudanças relevantes deste pacote. O formato segue o
+[Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento,
+o [SemVer](https://semver.org/lang/pt-BR/).
+
+## [Unreleased]
+
+## [0.1.0] — 2026-12-19
+
+Primeira versão. Os módulos foram copiados do `tempest-fastapi-sdk` 1.3.0
+(issue #1099 de lá), com os mesmos nomes públicos, para o SDK e o
+`tempest-agents` reexportarem os mesmos objetos.
+
+### Adicionado
+
+- `tempest_common.schemas`: `BaseSchema` (de `schemas/base.py` do SDK).
+- `tempest_common.enums`: `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum`,
+  `normalize_locale_tag` (de `core/enums.py`).
+- `tempest_common.context`: `request_id_ctx`, `get_request_id`,
+  `set_request_id`, `clear_request_id` (de `core/context.py`).
+- `tempest_common.http`: `HTTPClient` e companhia (de `utils/http_client.py`),
+  `RetryPolicy`, `async_retry`, `RetryLogger` (de `utils/retry.py`) e a
+  política de egress anti-SSRF (de `utils/_egress.py`).
+- `tempest_common.lifecycle`: `ModelLifecycle` (de `utils/_lifecycle.py`).
+- `tempest_common.text`: `FuzzyIndex`, `normalize_text`, `levenshtein` e o
+  resto de `text/`.
+- `tempest_common.utils`: `modify_dict`, `utcnow`, `to_utc`.
+- `tempest_common.images`: `decode_image`, `ImageStream`,
+  `TruncatedImageError` (de `utils/_image_decode.py`), com o Pillow no extra
+  `[image]`.
+- Guard `tests/test_no_framework_import_guard.py`: todo módulo importa num
+  subprocesso que recusa `fastapi`, `starlette`, `sqlalchemy` e `alembic`.
+- Site bilíngue (PT-BR + EN-US) com uma página por módulo e a referência.
