@@ -87,6 +87,9 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		from $(PACKAGE).security import constant_time_equal, generate_opaque_token, TOTPHelper; \
 		from $(PACKAGE).money import format_currency_br, split_net; \
 		from $(PACKAGE).introspection import accepts_keyword; \
+		from $(PACKAGE).media import sniff_mime, guess_media_type, ImageMediaTypeEnum; \
+		from $(PACKAGE).fields import CentsField, RawTextField, image_media_type_field; \
+		from $(PACKAGE).schemas import BaseResponseSchema, ErrorResponseSchema, build_pagination_link_header; \
 		import importlib.util, sys; \
 		assert 'mypy' not in sys.modules, 'mypy leaked into the base import'; \
 		assert importlib.util.find_spec('pyotp') is None, 'pyotp leaked into the base install'; \
@@ -97,6 +100,8 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image])
 		assert len(list_states()) == 27, 'br_locations.json missing from the wheel'; \
 		assert normalize_city('SP', 'sao paulo') == 'São Paulo', 'city lookup broken'; \
 		assert normalize_cpf('529.982.247-25') == '52998224725', 'cpf broken'; \
+		assert sniff_mime(b'\\x89PNG\\r\\n\\x1a\\n' + bytes(24)) == 'image/png', 'sniff broken'; \
+		assert guess_media_type('a.xlsx').endswith('spreadsheetml.sheet'), 'media table missing'; \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \

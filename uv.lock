@@ -1326,6 +1326,7 @@ source = { editable = "." }
 dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
+    { name = "typing-extensions" },
 ]
 
 [package.optional-dependencies]
@@ -1377,6 +1378,7 @@ requires-dist = [
     { name = "pyotp", marker = "extra == 'totp'", specifier = ">=2.10.0" },
     { name = "segno", marker = "extra == 'all'", specifier = ">=1.6.6" },
     { name = "segno", marker = "extra == 'totp'", specifier = ">=1.6.6" },
+    { name = "typing-extensions", specifier = ">=4.16.0" },
 ]
 provides-extras = ["image", "totp", "all"]
 

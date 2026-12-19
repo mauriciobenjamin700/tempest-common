@@ -72,11 +72,13 @@ plugins:
               - Context: context.md
               - Enums: enums.md
               - Errors: errors.md
+              - Fields: fields.md
               - HTTP: http.md
               - Images: images.md
               - Introspection: introspection.md
               - Lazy re-exports: lazy.md
               - Logging: logging.md
+              - Media types: media.md
               - Model lifecycle: lifecycle.md
               - Money: money.md
               - Mypy plugin: mypy.md
@@ -125,6 +127,7 @@ nav:
   - Instalação: installation.md
   - Módulos:
     - Brasil: br.md
+    - Campos: fields.md
     - Ciclo de vida de modelo: lifecycle.md
     - Contexto: context.md
     - Dinheiro: money.md
@@ -140,5 +143,6 @@ nav:
     - Schemas: schemas.md
     - Segurança: security.md
     - Texto: text.md
+    - Tipos de mídia: media.md
     - Utilitários: utils.md
   - Referência: reference.md

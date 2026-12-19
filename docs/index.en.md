@@ -24,7 +24,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 
 | Subpackage | What for |
 | --- | --- |
-| [`tempest_common.schemas`](schemas.md) | `BaseSchema`, the Pydantic base of every DTO |
+| [`tempest_common.schemas`](schemas.md) | `BaseSchema`, the Pydantic base of every DTO, and the `BaseResponseSchema`, `ErrorResponseSchema` and `build_pagination_link_header` envelopes |
 | [`tempest_common.enums`](enums.md) | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum` |
 | [`tempest_common.context`](context.md) | the request-id `ContextVar` |
 | [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry` and the SSRF guard |
@@ -41,6 +41,8 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.errors`](errors.md) | `ValidationValueError`, the `ValueError` with a stable code for translating the message |
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, the PEP 562 `__getattr__` for re-exporting without importing too early |
 | [`tempest_common.mypy`](mypy.md) | mypy plugin: an enum field of a `use_enum_values` model reads as its value |
+| [`tempest_common.media`](media.md) | `sniff_mime`, `guess_media_type` and `ImageMediaTypeEnum`: a file's type from its bytes and its name |
+| [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `LocaleField`, `image_media_type_field`... |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.
