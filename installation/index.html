@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password] e [jwt] acrescentam.">
+        <meta name="description" content="Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*] e [spreadsheet] acrescentam.">
       
       
       
@@ -414,6 +414,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#o-extra-redis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O extra [redis]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#os-extras-pdf-pdf-read-pdf-layout-e-spreadsheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os extras [pdf], [pdf-read], [pdf-layout] e [spreadsheet]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#os-extras-s3-e-storage-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os extras [s3] e [storage-encryption]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conferindo" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -451,6 +484,14 @@
   
     
     
+      
+        
+      
+        
+      
+        
+      
+        
       
         
       
@@ -596,6 +637,34 @@
     
   
     Brasil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
   
 
     
@@ -1036,6 +1105,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../pagination/" class="md-nav__link">
         
   
@@ -1044,6 +1141,34 @@
     
   
     Paginação e busca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spreadsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planilhas
   
 
     
@@ -1212,6 +1337,34 @@
     
   
     Senhas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
   
 
     
@@ -1431,6 +1584,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#o-extra-redis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O extra [redis]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#os-extras-pdf-pdf-read-pdf-layout-e-spreadsheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os extras [pdf], [pdf-read], [pdf-layout] e [spreadsheet]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#os-extras-s3-e-storage-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os extras [s3] e [storage-encryption]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conferindo" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1527,13 +1713,42 @@ mesmos pisos do extra <code>[auth]</code> do <code>tempest-fastapi-sdk</code>:</
 </code></pre></div>
 <p>Sem eles, <code>import tempest_common.security</code> funciona; instanciar a classe
 levanta <code>ImportError</code> com o nome do extra.</p>
+<h2 id="o-extra-redis">O extra <code>[redis]</code><a class="headerlink" href="#o-extra-redis" title="Permanent link">&para;</a></h2>
+<p><code>tempest_common.cache.AsyncRedisManager</code> usa o <code>redis</code> (<code>redis.asyncio</code>),
+com o mesmo piso do extra <code>[cache]</code> do <code>tempest-fastapi-sdk</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[redis]"</span>
+</code></pre></div>
+<p>Sem o extra, <code>import tempest_common.cache</code> funciona; <code>connect()</code> levanta
+<code>ImportError</code> com o nome dos extras <code>tempest-common[redis]</code> e
+<code>tempest-fastapi-sdk[cache]</code>.</p>
+<h2 id="os-extras-pdf-pdf-read-pdf-layout-e-spreadsheet">Os extras <code>[pdf]</code>, <code>[pdf-read]</code>, <code>[pdf-layout]</code> e <code>[spreadsheet]</code><a class="headerlink" href="#os-extras-pdf-pdf-read-pdf-layout-e-spreadsheet" title="Permanent link">&para;</a></h2>
+<p><code>tempest_common.pdf</code> e <code>tempest_common.spreadsheet</code> são <em>lazy</em> e separam
+cada biblioteca opcional no próprio extra, com os mesmos pisos do
+<code>tempest-fastapi-sdk</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[pdf]"</span><span class="w">         </span><span class="c1"># weasyprint, jinja2, segno</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[pdf-read]"</span><span class="w">    </span><span class="c1"># pypdf</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[pdf-layout]"</span><span class="w">  </span><span class="c1"># pdfplumber</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[spreadsheet]"</span><span class="w"> </span><span class="c1"># openpyxl</span>
+</code></pre></div>
+<p>O <code>weasyprint</code> exige também Pango e fontconfig do sistema operacional; o
+caminho CSV de Google Sheets (<code>read_google_sheet</code>, <code>read_google_sheet_as</code>)
+e todos os schemas/formatadores funcionam na base.</p>
+<h2 id="os-extras-s3-e-storage-encryption">Os extras <code>[s3]</code> e <code>[storage-encryption]</code><a class="headerlink" href="#os-extras-s3-e-storage-encryption" title="Permanent link">&para;</a></h2>
+<p><code>tempest_common.storage</code> importa o <code>minio</code> ao instanciar <code>AsyncS3Client</code>, e o
+<code>cryptography</code> ao instanciar <code>LocalObjectCipher</code>, com os mesmos pisos dos
+extras do <code>tempest-fastapi-sdk</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[s3]"</span><span class="w">                  </span><span class="c1"># minio</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[storage-encryption]"</span><span class="w">  </span><span class="c1"># cryptography</span>
+</code></pre></div>
+<p>Sem o extra, <code>import tempest_common.storage</code> funciona; <code>AsyncS3Client(...)</code>
+levanta <code>ImportError</code> citando <code>tempest-common[s3]</code>.</p>
 <h2 id="conferindo">Conferindo<a class="headerlink" href="#conferindo" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempest_common</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuzzyIndex</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tempest_common</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">index</span><span class="p">:</span> <span class="n">FuzzyIndex</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">FuzzyIndex</span><span class="p">([(</span><span class="s2">"São Paulo"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"sao paolo"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># 1</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempest_common</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuzzyIndex</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tempest_common</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">index</span><span class="p">:</span> <span class="n">FuzzyIndex</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">FuzzyIndex</span><span class="p">([(</span><span class="s2">"São Paulo"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"sao paolo"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># 1</span>
 </code></pre></div>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1541,6 +1756,9 @@ levanta <code>ImportError</code> com o nome do extra.</p>
 <li><code>[image]</code> acrescenta o Pillow para <code>decode_image</code>.</li>
 <li><code>[totp]</code> acrescenta o <code>pyotp</code> e o <code>segno</code> para o TOTP.</li>
 <li><code>[password]</code> acrescenta o <code>bcrypt</code>, e <code>[jwt]</code> o PyJWT.</li>
+<li><code>[redis]</code> acrescenta o <code>redis</code> para <code>tempest_common.cache</code>.</li>
+<li><code>[s3]</code> e <code>[storage-encryption]</code> acrescentam o <code>minio</code> e o <code>cryptography</code> para <code>tempest_common.storage</code>.</li>
+<li><code>[pdf]</code>, <code>[pdf-read]</code> e <code>[pdf-layout]</code> acrescentam WeasyPrint/Jinja2/segno, <code>pypdf</code> e <code>pdfplumber</code> para <code>tempest_common.pdf</code>; <code>[spreadsheet]</code>, o <code>openpyxl</code>.</li>
 </ul>
 
 

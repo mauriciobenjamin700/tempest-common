@@ -475,6 +475,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -591,6 +599,34 @@
     
   
     Brazil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
   
 
     
@@ -1087,6 +1123,34 @@
   
   
     <li class="md-nav__item">
+      <a href="pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="pagination/" class="md-nav__link">
         
   
@@ -1235,6 +1299,62 @@
     
   
     Signed URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="spreadsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spreadsheets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
   
 
     
@@ -1448,7 +1568,7 @@ Install <code>tempest-common</code> directly when the project is <strong>not</st
 </tr>
 <tr>
 <td><a href="lifecycle/"><code>tempest_common.lifecycle</code></a></td>
-<td><code>ModelLifecycle</code>: load a model once and release it safely</td>
+<td><code>ModelLifecycle</code> and <code>AsyncResourceLifecycle</code>: in-memory models and async resources with <code>async with</code></td>
 </tr>
 <tr>
 <td><a href="text/"><code>tempest_common.text</code></a></td>
@@ -1456,7 +1576,7 @@ Install <code>tempest-common</code> directly when the project is <strong>not</st
 </tr>
 <tr>
 <td><a href="utils/"><code>tempest_common.utils</code></a></td>
-<td><code>modify_dict</code>, <code>utcnow</code>, <code>to_utc</code></td>
+<td><code>modify_dict</code>, <code>utcnow</code>, <code>to_utc</code>, <code>mask_url_password</code></td>
 </tr>
 <tr>
 <td><a href="logging/"><code>tempest_common.logging</code></a></td>
@@ -1525,6 +1645,22 @@ Install <code>tempest-common</code> directly when the project is <strong>not</st
 <tr>
 <td><a href="eventsourcing/"><code>tempest_common.eventsourcing</code></a></td>
 <td><code>DomainEvent</code>, <code>EventRegistry</code>, the <code>EventStore</code> protocol, <code>Aggregate</code>/<code>AggregateRepository</code> and <code>WrongExpectedVersionError</code></td>
+</tr>
+<tr>
+<td><a href="cache/"><code>tempest_common.cache</code></a></td>
+<td><code>AsyncRedisManager</code> (over <code>AsyncResourceLifecycle</code>), <code>@cached</code> and <code>CacheInvalidator</code> (<code>[redis]</code> extra)</td>
+</tr>
+<tr>
+<td><a href="storage/"><code>tempest_common.storage</code></a></td>
+<td><code>AsyncS3Client</code>, <code>BucketRoutedS3Client</code> (<code>[s3]</code> extra), <code>LocalObjectStorageClient</code> (encryption in <code>[storage-encryption]</code>), protocols and <code>tus</code></td>
+</tr>
+<tr>
+<td><a href="pdf/"><code>tempest_common.pdf</code></a></td>
+<td>PDF generation and reading (<code>PdfRenderer</code>, bundled templates, <code>AssetPolicy</code>, <code>qr_data_uri</code>, <code>extract_pdf_text</code>, <code>read_pdf_pages</code>) in <code>[pdf]</code>, <code>[pdf-read]</code> and <code>[pdf-layout]</code></td>
+</tr>
+<tr>
+<td><a href="spreadsheet/"><code>tempest_common.spreadsheet</code></a></td>
+<td><code>.xlsx</code> writing and reading (<code>SheetWriter</code>, <code>read_xlsx*</code> in <code>[spreadsheet]</code>) and public Google Sheets (CSV in base)</td>
 </tr>
 </tbody>
 </table>

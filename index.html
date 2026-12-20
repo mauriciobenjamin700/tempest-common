@@ -473,6 +473,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -561,6 +569,34 @@
     
   
     Brasil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
   
 
     
@@ -1001,6 +1037,34 @@
   
   
     <li class="md-nav__item">
+      <a href="pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="pagination/" class="md-nav__link">
         
   
@@ -1009,6 +1073,34 @@
     
   
     Paginação e busca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="spreadsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planilhas
   
 
     
@@ -1177,6 +1269,34 @@
     
   
     Senhas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
   
 
     
@@ -1447,7 +1567,7 @@ Instale o <code>tempest-common</code> direto quando o projeto <strong>não</stro
 </tr>
 <tr>
 <td><a href="lifecycle/"><code>tempest_common.lifecycle</code></a></td>
-<td><code>ModelLifecycle</code>: carregar um modelo uma vez e soltar com segurança</td>
+<td><code>ModelLifecycle</code> e <code>AsyncResourceLifecycle</code>: modelos em memória e recursos assíncronos com <code>async with</code></td>
 </tr>
 <tr>
 <td><a href="text/"><code>tempest_common.text</code></a></td>
@@ -1455,7 +1575,7 @@ Instale o <code>tempest-common</code> direto quando o projeto <strong>não</stro
 </tr>
 <tr>
 <td><a href="utils/"><code>tempest_common.utils</code></a></td>
-<td><code>modify_dict</code>, <code>utcnow</code>, <code>to_utc</code></td>
+<td><code>modify_dict</code>, <code>utcnow</code>, <code>to_utc</code>, <code>mask_url_password</code></td>
 </tr>
 <tr>
 <td><a href="logging/"><code>tempest_common.logging</code></a></td>
@@ -1524,6 +1644,22 @@ Instale o <code>tempest-common</code> direto quando o projeto <strong>não</stro
 <tr>
 <td><a href="eventsourcing/"><code>tempest_common.eventsourcing</code></a></td>
 <td><code>DomainEvent</code>, <code>EventRegistry</code>, o protocolo <code>EventStore</code>, <code>Aggregate</code>/<code>AggregateRepository</code> e <code>WrongExpectedVersionError</code></td>
+</tr>
+<tr>
+<td><a href="cache/"><code>tempest_common.cache</code></a></td>
+<td><code>AsyncRedisManager</code> (sobre <code>AsyncResourceLifecycle</code>), <code>@cached</code> e <code>CacheInvalidator</code> (extra <code>[redis]</code>)</td>
+</tr>
+<tr>
+<td><a href="storage/"><code>tempest_common.storage</code></a></td>
+<td><code>AsyncS3Client</code>, <code>BucketRoutedS3Client</code> (extra <code>[s3]</code>), <code>LocalObjectStorageClient</code> (criptografia no extra <code>[storage-encryption]</code>), protocolos e <code>tus</code></td>
+</tr>
+<tr>
+<td><a href="pdf/"><code>tempest_common.pdf</code></a></td>
+<td>geração e leitura de PDF (<code>PdfRenderer</code>, templates embutidos, <code>AssetPolicy</code>, <code>qr_data_uri</code>, <code>extract_pdf_text</code>, <code>read_pdf_pages</code>) nos extras <code>[pdf]</code>, <code>[pdf-read]</code> e <code>[pdf-layout]</code></td>
+</tr>
+<tr>
+<td><a href="spreadsheet/"><code>tempest_common.spreadsheet</code></a></td>
+<td>escrita e leitura de <code>.xlsx</code> (<code>SheetWriter</code>, <code>read_xlsx*</code> no extra <code>[spreadsheet]</code>) e Google Sheets públicos (CSV na base)</td>
 </tr>
 </tbody>
 </table>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="ModelLifecycle: carregar um modelo em memória uma vez, mesmo com várias threads, e soltar sem derrubar chamada em andamento.">
+        <meta name="description" content="ModelLifecycle para modelos em memória com threads e AsyncResourceLifecycle para recursos assíncronos gerenciados com async with.">
       
       
       
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ciclo-de-vida-de-modelo" class="md-skip">
+        <a href="#ciclo-de-vida" class="md-skip">
           Ir para o conteúdo
         </a>
       
@@ -408,6 +408,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -516,6 +524,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../fields/" class="md-nav__link">
         
   
@@ -604,10 +640,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#exemplo-completo" class="md-nav__link">
+  <a href="#exemplo-de-modellifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exemplo completo
+        Exemplo de ModelLifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemplo-de-asyncresourcelifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo de AsyncResourceLifecycle
       
     </span>
   </a>
@@ -1016,6 +1063,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../pagination/" class="md-nav__link">
         
   
@@ -1024,6 +1099,34 @@
     
   
     Paginação e busca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spreadsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planilhas
   
 
     
@@ -1212,6 +1315,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../text/" class="md-nav__link">
         
   
@@ -1378,10 +1509,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#exemplo-completo" class="md-nav__link">
+  <a href="#exemplo-de-modellifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exemplo completo
+        Exemplo de ModelLifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemplo-de-asyncresourcelifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo de AsyncResourceLifecycle
       
     </span>
   </a>
@@ -1430,7 +1572,16 @@
   
 
 
-<h1 id="ciclo-de-vida-de-modelo">Ciclo de vida de modelo<a class="headerlink" href="#ciclo-de-vida-de-modelo" title="Permanent link">&para;</a></h1>
+<h1 id="ciclo-de-vida">Ciclo de vida<a class="headerlink" href="#ciclo-de-vida" title="Permanent link">&para;</a></h1>
+<p>Este subpacote reúne dois contratos sem framework:</p>
+<ul>
+<li><code>ModelLifecycle</code>: carrega um modelo em memória uma vez entre várias
+  threads e solta com segurança.</li>
+<li><code>AsyncResourceLifecycle</code>: contrato assíncrono (<code>is_connected</code>,
+  <code>connect()</code>, <code>disconnect()</code>, <code>lifespan()</code> e <code>async with</code>) para recursos
+  de processo, como clientes Redis ou pools de banco.</li>
+</ul>
+<h2 id="exemplo-de-modellifecycle">Exemplo de <code>ModelLifecycle</code><a class="headerlink" href="#exemplo-de-modellifecycle" title="Permanent link">&para;</a></h2>
 <p>Um modelo grande (pesos de rede neural, um índice) é caro de carregar.
 Duas coisas dão errado quando cada classe resolve isso sozinha:</p>
 <ul>
@@ -1440,7 +1591,6 @@ Duas coisas dão errado quando cada classe resolve isso sozinha:</p>
   quando a chamada termina, e uma chamada longa parece ociosa.</li>
 </ul>
 <p><code>ModelLifecycle</code> resolve as duas num lugar só.</p>
-<h2 id="exemplo-completo">Exemplo completo<a class="headerlink" href="#exemplo-completo" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.lifecycle</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelLifecycle</span>
@@ -1483,6 +1633,55 @@ Duas coisas dão errado quando cada classe resolve isso sozinha:</p>
 </code></pre></div>
 <p>Oito threads chamaram <code>translate</code> ao mesmo tempo e o modelo foi construído
 <strong>uma</strong> vez.</p>
+<h2 id="exemplo-de-asyncresourcelifecycle">Exemplo de <code>AsyncResourceLifecycle</code><a class="headerlink" href="#exemplo-de-asyncresourcelifecycle" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncIterator</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">asynccontextmanager</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.lifecycle</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncResourceLifecycle</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">Pool</span><span class="p">(</span><span class="n">AsyncResourceLifecycle</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]]):</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="nd">@property</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_connected</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">connect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"open"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="nd">@asynccontextmanager</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">lifespan</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]]:</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>            <span class="k">yield</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>        <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>    <span class="n">pool</span><span class="p">:</span> <span class="n">Pool</span> <span class="o">=</span> <span class="n">Pool</span><span class="p">()</span>
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">pool</span><span class="o">.</span><span class="n">is_connected</span><span class="p">)</span>  <span class="c1"># False</span>
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>    <span class="k">async</span> <span class="k">with</span> <span class="n">pool</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">pool</span><span class="o">.</span><span class="n">is_connected</span><span class="p">)</span>  <span class="c1"># True</span>
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">conn</span><span class="p">)</span>  <span class="c1"># {'open': True}</span>
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">pool</span><span class="o">.</span><span class="n">is_connected</span><span class="p">)</span>  <span class="c1"># False</span>
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>
+<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>
+<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">No <code>tempest-fastapi-sdk</code></p>
+<p>O <code>LifespanDependencyMixin</code> do SDK acrescenta apenas o adaptador
+<code>lifespan_dependency</code> (<code>Depends(..., scope="lifespan")</code>) do FastAPI.</p>
+</div>
 <h2 id="regras">Regras<a class="headerlink" href="#regras" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>use()</code> registra a chamada, carrega se preciso e, ao sair, roda um
@@ -1490,13 +1689,19 @@ Duas coisas dão errado quando cada classe resolve isso sozinha:</p>
 <li><code>unload()</code> durante uma chamada devolve <code>False</code> e fica pendente; o modelo
   sai quando a última chamada termina.</li>
 <li><code>unload_if_idle(segundos)</code> nunca adia: com chamada em andamento, <code>False</code>.</li>
-<li><code>build</code>, <code>release</code> e <code>is_loaded</code> são do dono — o lifecycle só decide
-  <strong>quando</strong> chamar.</li>
+<li><code>build</code>, <code>release</code> e <code>is_loaded</code> são do dono — o <code>ModelLifecycle</code> só
+  decide <strong>quando</strong> chamar.</li>
+<li>Em <code>AsyncResourceLifecycle</code>, cada entrada via <code>async with</code> é rastreada
+  por instância e por <code>asyncio.Task</code>, então entradas aninhadas e
+  concorrentes fecham o contexto certo sem estado global.</li>
 </ul>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Envolva cada uso do modelo em <code>with lifecycle.use():</code>.</li>
 <li><code>load()</code>, <code>unload()</code> e <code>unload_if_idle()</code> são seguros entre threads.</li>
+<li>Subclasses de <code>AsyncResourceLifecycle</code> implementam <code>is_connected</code>,
+  <code>connect()</code>, <code>disconnect()</code> e <code>lifespan()</code>, e ganham <code>async with</code> de
+  graça.</li>
 </ul>
 
 

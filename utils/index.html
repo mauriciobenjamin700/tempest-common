@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Helpers pequenos do tempest-common: modify_dict para filtrar e estender dict, utcnow e to_utc para datetime em UTC.">
+        <meta name="description" content="Helpers pequenos do tempest-common: modify_dict, utcnow, to_utc e mask_url_password para mascarar credenciais em URLs.">
       
       
       
@@ -408,6 +408,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -496,6 +504,34 @@
     
   
     Brasil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
   
 
     
@@ -936,6 +972,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../pagination/" class="md-nav__link">
         
   
@@ -944,6 +1008,34 @@
     
   
     Paginação e busca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spreadsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planilhas
   
 
     
@@ -1112,6 +1204,34 @@
     
   
     Senhas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
   
 
     
@@ -1412,13 +1532,15 @@
 <h2 id="exemplo-completo">Exemplo completo<a class="headerlink" href="#exemplo-completo" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">modify_dict</span><span class="p">,</span> <span class="n">to_utc</span><span class="p">,</span> <span class="n">utcnow</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">mask_url_password</span><span class="p">,</span> <span class="n">modify_dict</span><span class="p">,</span> <span class="n">to_utc</span><span class="p">,</span> <span class="n">utcnow</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">modify_dict</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"secret"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="n">exclude</span><span class="o">=</span><span class="p">[</span><span class="s2">"secret"</span><span class="p">],</span> <span class="n">include</span><span class="o">=</span><span class="p">{</span><span class="s2">"b"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}))</span>  <span class="c1"># {'a': 1, 'b': 3}</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">utcnow</span><span class="p">()</span><span class="o">.</span><span class="n">tzinfo</span><span class="p">)</span>  <span class="c1"># UTC</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">brasilia</span><span class="p">:</span> <span class="n">timezone</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=-</span><span class="mi">3</span><span class="p">))</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">to_utc</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">brasilia</span><span class="p">)))</span>  <span class="c1"># 2026-12-19 12:00:00+00:00</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">to_utc</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>  <span class="c1"># 2026-12-19 09:00:00+00:00</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">mask_url_password</span><span class="p">(</span><span class="s2">"redis://:s3cret@cache.local:6379/0"</span><span class="p">))</span>  <span class="c1"># redis://:***@cache.local:6379/0</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">mask_url_password</span><span class="p">(</span><span class="s2">"amqp://u:p@ss@h1,u:pw2@h2/?password=zzz"</span><span class="p">))</span>  <span class="c1"># amqp://u:***@h1,u:***@h2/?password=***</span>
 </code></pre></div>
 <ul>
 <li><code>modify_dict(data, exclude=..., include=...)</code> tira chaves e acrescenta
@@ -1426,10 +1548,14 @@
 <li><code>utcnow()</code> é o <code>datetime.now(UTC)</code> com fuso.</li>
 <li><code>to_utc</code> converte um <code>datetime</code> com fuso para UTC, e trata um <code>datetime</code>
   <strong>sem</strong> fuso como se já fosse UTC.</li>
+<li><code>mask_url_password(url)</code> troca por <code>***</code> senhas no userinfo (inclusive
+  com <code>@</code> e listas de hosts separadas por <code>,</code>) e parâmetros de query
+  <code>password</code>, <code>passwd</code>, <code>pwd</code> e <code>secret</code>, sem importar SQLAlchemy.</li>
 </ul>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Use <code>utcnow()</code> em vez de <code>datetime.utcnow()</code>, que devolve <code>datetime</code> sem fuso.</li>
+<li>Use <code>mask_url_password()</code> antes de logar ou formatar qualquer DSN.</li>
 </ul>
 
 
