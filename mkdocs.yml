@@ -88,12 +88,14 @@ plugins:
               - Model lifecycle: lifecycle.md
               - Money: money.md
               - Mypy plugin: mypy.md
+              - PDF: pdf.md
               - Pagination and search: pagination.md
               - Passwords: passwords.md
               - Redaction: redaction.md
               - Schemas: schemas.md
               - Security: security.md
               - Signed URLs: signed-urls.md
+              - Spreadsheets: spreadsheet.md
               - Text: text.md
               - Utilities: utils.md
             - Reference: reference.md
@@ -152,7 +154,9 @@ nav:
     - Limite de tentativas: throttle.md
     - Logging: logging.md
     - Mensagens (i18n): i18n.md
+    - PDF: pdf.md
     - Paginação e busca: pagination.md
+    - Planilhas: spreadsheet.md
     - Plugin do mypy: mypy.md
     - Redação de credenciais: redaction.md
     - Reexportação lazy: lazy.md

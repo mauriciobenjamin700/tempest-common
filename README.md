@@ -15,6 +15,10 @@ uv add "tempest-common[image]"   # + Pillow, for tempest_common.images
 uv add "tempest-common[totp]"    # + pyotp and segno, for TOTPHelper
 uv add "tempest-common[password]"  # + bcrypt, for PasswordUtils
 uv add "tempest-common[jwt]"       # + PyJWT, for JWTUtils
+uv add "tempest-common[pdf]"       # + weasyprint, jinja2, segno, for PdfRenderer
+uv add "tempest-common[pdf-read]"  # + pypdf, for extract_pdf_text / read_pdf_pages
+uv add "tempest-common[pdf-layout]" # + pdfplumber, for PdfExtractorEnum.LAYOUT
+uv add "tempest-common[spreadsheet]" # + openpyxl, for SheetWriter / read_xlsx*
 ```
 
 Python 3.12+. If you use `tempest-fastapi-sdk` you already have it, and the
@@ -48,6 +52,8 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.flags` | `FeatureFlags`, `FeatureFlagBackend`, `MemoryFeatureFlagBackend`, `EnvFeatureFlagBackend`, `RedisFeatureFlagBackend`, `CompositeFeatureFlagBackend`, `coerce_flag` |
 | `tempest_common.schemas` (paginação e busca) | `BasePaginationFilterSchema`, `BasePaginationSchema`, `CompactPaginationFilterSchema`, `CompactPaginationSchema`, `CursorPaginationFilterSchema`, `CursorPaginationSchema`, `SyncFilterSchema`, `SyncPaginationSchema`, `BaseSearchSchema`, `encode_cursor`, `decode_cursor`, `DEFAULT_MAX_PAGE_SIZE`, `DEFAULT_MAX_CURSOR_LIMIT`, `DEFAULT_MAX_SEARCH_TERM`, `OrderByNotAllowedError` |
 | `tempest_common.eventsourcing` | `DomainEvent`, `EventRegistry`, `EventMetadata`, `RecordedEvent`, `AppendResult`, `Snapshot`, `StreamStateEnum`, `UnknownEventTypeError`, `EventStore`, `Aggregate`, `AggregateRepository`, `WrongExpectedVersionError`, `wrong_expected_version_error` |
+| `tempest_common.pdf` | `PdfRenderer`, `AssetPolicy`, `AssetRefused`, `TemplateNotFound`, `PdfDecryptError`, `PdfExtractError`, `ReceiptDocument`, `QuoteDocument`, `ReportDocument`, `ContractDocument`, `VoucherDocument`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`, `format_cents`, `valor_por_extenso`, ... (lazy; `[pdf]`, `[pdf-read]`, `[pdf-layout]`) |
+| `tempest_common.spreadsheet` | `SheetWriter`, `Column`, `Formula`, `SheetStyle`, `BR_CURRENCY_FORMAT`, `new_workbook`, `workbook_to_bytes`, `read_xlsx*`, `read_google_sheet*`, `InvalidSpreadsheetError`, `SheetNotFoundError`, `SpreadsheetRowError`, `SpreadsheetTooLargeError`, `GoogleSheetAccessError`, `GoogleSheetRowError`, ... (lazy; `.xlsx` in `[spreadsheet]`, CSV in base) |
 
 The package root only exports `__version__`.
 

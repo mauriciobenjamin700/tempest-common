@@ -62,6 +62,23 @@ uv add "tempest-common[password,jwt]"
 Without them, `import tempest_common.security` works; instantiating the
 class raises `ImportError` naming the extra.
 
+## The `[pdf]`, `[pdf-read]`, `[pdf-layout]` and `[spreadsheet]` extras
+
+`tempest_common.pdf` and `tempest_common.spreadsheet` are lazy and keep
+each optional library in its own extra, matching `tempest-fastapi-sdk`'s
+floors:
+
+```bash
+uv add "tempest-common[pdf]"         # weasyprint, jinja2, segno
+uv add "tempest-common[pdf-read]"    # pypdf
+uv add "tempest-common[pdf-layout]"  # pdfplumber
+uv add "tempest-common[spreadsheet]" # openpyxl
+```
+
+WeasyPrint also requires Pango and fontconfig from the operating system;
+the Google Sheets CSV path (`read_google_sheet`, `read_google_sheet_as`)
+and every schema/formatter work on the base install.
+
 ## Checking
 
 ```python

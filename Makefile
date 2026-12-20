@@ -132,6 +132,25 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert type(make_error(OrderByNotAllowedError)) is OrderByNotAllowedError, 'order_by error broken'; \
 		assert type(wrong_expected_version_error('s', expected_version=0, actual_version=1)) is WrongExpectedVersionError, 'eventsourcing error broken'; \
 		assert EventRegistry(DomainEvent).types == frozenset({'DomainEvent'}), 'event registry broken'; \
+		from $(PACKAGE).pdf import PdfRenderer, ReceiptDocument, Party, AssetRefused, TemplateNotFound, PdfDecryptError, PdfExtractError, format_cents, valor_por_extenso, bundled_document_names, document_schema; \
+		from $(PACKAGE).spreadsheet import BR_CURRENCY_FORMAT, DEFAULT_SHEET_STYLE, SheetStyle, Formula, Column, InvalidSpreadsheetError, SheetNotFoundError, SpreadsheetRowError, SpreadsheetTooLargeError, GoogleSheetAccessError, GoogleSheetRowError, google_sheet_export_url, read_google_sheet; \
+		assert importlib.util.find_spec('weasyprint') is None, 'weasyprint leaked into the base install'; \
+		assert importlib.util.find_spec('jinja2') is None, 'jinja2 leaked into the base install'; \
+		assert importlib.util.find_spec('pypdf') is None, 'pypdf leaked into the base install'; \
+		assert importlib.util.find_spec('pdfplumber') is None, 'pdfplumber leaked into the base install'; \
+		assert importlib.util.find_spec('openpyxl') is None, 'openpyxl leaked into the base install'; \
+		assert format_cents(123456) == 'R$$ 1.234,56', 'pdf formatting broken'; \
+		assert valor_por_extenso(100) == 'um real', 'pdf extenso broken'; \
+		assert 'receipt' in bundled_document_names(), 'pdf bundled docs missing'; \
+		assert type(make_error(AssetRefused)) is AssetRefused, 'pdf error broken'; \
+		assert type(make_error(TemplateNotFound)) is TemplateNotFound, 'pdf template error broken'; \
+		assert type(make_error(PdfDecryptError)) is PdfDecryptError, 'pdf decrypt error broken'; \
+		assert type(make_error(PdfExtractError)) is PdfExtractError, 'pdf extract error broken'; \
+		assert type(make_error(GoogleSheetAccessError)) is GoogleSheetAccessError and GoogleSheetAccessError.status_code == 502, 'google sheet error broken'; \
+		assert type(make_error(SpreadsheetTooLargeError)) is SpreadsheetTooLargeError and SpreadsheetTooLargeError.status_code == 413, 'spreadsheet error broken'; \
+		assert google_sheet_export_url('abc123') == 'https://docs.google.com/spreadsheets/d/abc123/export?format=csv', 'google sheet url broken'; \
+		exec('try:\n from $(PACKAGE).pdf import extract_pdf_text\n extract_pdf_text(b\"\")\nexcept ImportError as e:\n assert \"tempest-common[pdf-read]\" in str(e), e\nelse:\n raise AssertionError(\"extract_pdf_text without pypdf\")'); \
+		exec('try:\n from $(PACKAGE).spreadsheet import read_xlsx\n read_xlsx(b\"\")\nexcept ImportError as e:\n assert \"tempest-common[spreadsheet]\" in str(e), e\nelse:\n raise AssertionError(\"read_xlsx without openpyxl\")'); \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \
