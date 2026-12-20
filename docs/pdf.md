@@ -18,10 +18,11 @@ Os imports são *lazy* (`load_lazy_attribute`): importar
 | `[pdf-layout]` | `pdfplumber>=0.11.7` | extração de colunas e tabelas (`PdfExtractorEnum.LAYOUT`) |
 
 !!! warning "Bibliotecas de sistema do WeasyPrint"
-    O WeasyPrint exige Pango e fontconfig do sistema. Em Debian/Ubuntu:
-    `apt-get install libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b fontconfig fonts-dejavu-core`.
+    O WeasyPrint exige Pango e fontconfig do sistema; a lista de pacotes por
+    sistema operacional está na
+    [documentação de instalação do WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html).
     A instalação base e o `read_pdf_pages(extractor=PdfExtractorEnum.TEXT)`
-    não precisam deles.
+    (que só precisa do `[pdf-read]`) não precisam deles.
 
 O router FastAPI (`make_pdf_router`, `DocumentListSchema`,
 `DocumentRequestSchema`, `PDF_MEDIA_TYPE`, `safe_filename`) fica no

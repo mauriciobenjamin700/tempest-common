@@ -18,11 +18,11 @@ loads no submodule and no optional dependency.
 | `[pdf-layout]` | `pdfplumber>=0.11.7` | column and table extraction (`PdfExtractorEnum.LAYOUT`) |
 
 !!! warning "WeasyPrint system libraries"
-    WeasyPrint requires Pango and fontconfig from the host. On
-    Debian/Ubuntu:
-    `apt-get install libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b fontconfig fonts-dejavu-core`.
+    WeasyPrint requires Pango and fontconfig from the host; the package list
+    per operating system is in
+    [WeasyPrint's installation docs](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html).
     The base install and `read_pdf_pages(extractor=PdfExtractorEnum.TEXT)`
-    do not need them.
+    (which only needs `[pdf-read]`) do not need them.
 
 The FastAPI router (`make_pdf_router`, `DocumentListSchema`,
 `DocumentRequestSchema`, `PDF_MEDIA_TYPE`, `safe_filename`) stays in

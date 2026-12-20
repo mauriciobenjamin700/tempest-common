@@ -1,5 +1,5 @@
 ---
-description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt] and [redis] extras add."
+description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*] and [spreadsheet] extras add."
 ---
 
 # Installation
@@ -74,6 +74,7 @@ uv add "tempest-common[redis]"
 Without the extra, `import tempest_common.cache` works; `connect()` raises
 `ImportError` naming both `tempest-common[redis]` and
 `tempest-fastapi-sdk[cache]`.
+
 ## The `[pdf]`, `[pdf-read]`, `[pdf-layout]` and `[spreadsheet]` extras
 
 `tempest_common.pdf` and `tempest_common.spreadsheet` are lazy and keep
@@ -90,6 +91,20 @@ uv add "tempest-common[spreadsheet]" # openpyxl
 WeasyPrint also requires Pango and fontconfig from the operating system;
 the Google Sheets CSV path (`read_google_sheet`, `read_google_sheet_as`)
 and every schema/formatter work on the base install.
+
+## The `[s3]` and `[storage-encryption]` extras
+
+`tempest_common.storage` imports `minio` when `AsyncS3Client` is
+instantiated, and `cryptography` when `LocalObjectCipher` is, with the floors
+of `tempest-fastapi-sdk`'s extras:
+
+```bash
+uv add "tempest-common[s3]"                  # minio
+uv add "tempest-common[storage-encryption]"  # cryptography
+```
+
+Without the extra, `import tempest_common.storage` works; `AsyncS3Client(...)`
+raises `ImportError` naming `tempest-common[s3]`.
 
 ## Checking
 
@@ -109,3 +124,5 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
 - `[redis]` adds `redis` for `tempest_common.cache`.
+- `[s3]` and `[storage-encryption]` add `minio` and `cryptography` for `tempest_common.storage`.
+- `[pdf]`, `[pdf-read]` and `[pdf-layout]` add WeasyPrint/Jinja2/segno, `pypdf` and `pdfplumber` for `tempest_common.pdf`; `[spreadsheet]` adds `openpyxl`.

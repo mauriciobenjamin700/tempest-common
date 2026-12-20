@@ -6,6 +6,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-20
+
 ### Adicionado
 
 - Grupo K da onda 0.5.0 (issue #1104 do SDK): `AsyncResourceLifecycle` em
@@ -53,7 +55,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `tempest-fastapi-sdk` 1.3.5 com os mesmos nomes públicos e `__init__`
   lazy (`load_lazy_attribute`):
   - `tempest_common.pdf`: `assets`, `documents`, `formatting`, `pages`,
-    `qr`, `reader`, `renderer` e os 8 templates embutidos. O `router.py`
+    `qr`, `reader`, `renderer` e os templates embutidos (5 documentos, mais
+    base, partes e CSS). O `router.py`
     (FastAPI) fica no SDK. Novos extras `[pdf]` (`weasyprint>=69.0`,
     `jinja2>=3.1.6`, `segno>=1.6.6`), `[pdf-read]` (`pypdf>=6.21.4`) e
     `[pdf-layout]` (`pdfplumber>=0.11.7`). Exceções sem framework em

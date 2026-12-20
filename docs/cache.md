@@ -17,6 +17,9 @@ Sem o extra, `import tempest_common.cache` funciona; o `redis.asyncio` só
 
 ## Exemplo completo
 
+O exemplo roda contra o `fakeredis`; o `CacheInvalidator` usa um script Lua,
+então instale o `fakeredis` com o extra `lua` (`uv add --dev "fakeredis[lua]"`).
+
 ```python
 import asyncio
 from types import SimpleNamespace

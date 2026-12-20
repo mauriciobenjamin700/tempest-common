@@ -1,5 +1,5 @@
 ---
-description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password], [jwt] e [redis] acrescentam."
+description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*] e [spreadsheet] acrescentam."
 ---
 
 # Instalação
@@ -74,6 +74,7 @@ uv add "tempest-common[redis]"
 Sem o extra, `import tempest_common.cache` funciona; `connect()` levanta
 `ImportError` com o nome dos extras `tempest-common[redis]` e
 `tempest-fastapi-sdk[cache]`.
+
 ## Os extras `[pdf]`, `[pdf-read]`, `[pdf-layout]` e `[spreadsheet]`
 
 `tempest_common.pdf` e `tempest_common.spreadsheet` são *lazy* e separam
@@ -90,6 +91,20 @@ uv add "tempest-common[spreadsheet]" # openpyxl
 O `weasyprint` exige também Pango e fontconfig do sistema operacional; o
 caminho CSV de Google Sheets (`read_google_sheet`, `read_google_sheet_as`)
 e todos os schemas/formatadores funcionam na base.
+
+## Os extras `[s3]` e `[storage-encryption]`
+
+`tempest_common.storage` importa o `minio` ao instanciar `AsyncS3Client`, e o
+`cryptography` ao instanciar `LocalObjectCipher`, com os mesmos pisos dos
+extras do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[s3]"                  # minio
+uv add "tempest-common[storage-encryption]"  # cryptography
+```
+
+Sem o extra, `import tempest_common.storage` funciona; `AsyncS3Client(...)`
+levanta `ImportError` citando `tempest-common[s3]`.
 
 ## Conferindo
 
@@ -109,3 +124,5 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.
+- `[s3]` e `[storage-encryption]` acrescentam o `minio` e o `cryptography` para `tempest_common.storage`.
+- `[pdf]`, `[pdf-read]` e `[pdf-layout]` acrescentam WeasyPrint/Jinja2/segno, `pypdf` e `pdfplumber` para `tempest_common.pdf`; `[spreadsheet]`, o `openpyxl`.
