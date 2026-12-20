@@ -274,8 +274,11 @@ class AttemptThrottle:
         Args:
             key (str): The domain key.
             message (str | None): Optional override for the 429 message.
-            exception (type[TooManyRequestsError]): The class to raise,
-                built through :func:`~tempest_common.errors.make_error`.
+            exception (type[TooManyRequestsError]): The class to raise.
+                The default goes through
+                :func:`~tempest_common.errors.make_error`; any other class
+                is built as ``exception(message=message,
+                retry_after_seconds=n)`` (see :func:`_refusal`).
 
         Returns:
             ThrottleStatus: The status after the reservation, when it fits
@@ -289,11 +292,7 @@ class AttemptThrottle:
         """
         current = await self.hit(key)
         if current.attempts > self.max_attempts:
-            raise make_error(
-                exception,
-                message,
-                details={"retry_after_seconds": current.retry_after_seconds},
-            )
+            raise _refusal(exception, message, current.retry_after_seconds)
         return current
 
     async def release(self, key: str) -> None:
@@ -333,8 +332,11 @@ class AttemptThrottle:
         Args:
             key (str): The domain key.
             message (str | None): Optional override for the 429 message.
-            exception (type[TooManyRequestsError]): The class to raise,
-                built through :func:`~tempest_common.errors.make_error` — a
+            exception (type[TooManyRequestsError]): The class to raise.
+                The default goes through
+                :func:`~tempest_common.errors.make_error`; any other class
+                is built as ``exception(message=message,
+                retry_after_seconds=n)`` (see :func:`_refusal`) — a
                 subclass carrying its own ``code`` (``LOGIN_THROTTLED``)
                 keeps the status and the cooldown and lets the client tell
                 this refusal from any other 429.
@@ -353,12 +355,42 @@ class AttemptThrottle:
         """
         current = await self.status(key)
         if current.blocked:
-            raise make_error(
-                exception,
-                message,
-                details={"retry_after_seconds": current.retry_after_seconds},
-            )
+            raise _refusal(exception, message, current.retry_after_seconds)
         return current
+
+
+def _refusal(
+    exception: type[TooManyRequestsError],
+    message: str | None,
+    retry_after_seconds: int,
+) -> TooManyRequestsError:
+    """Build the error a blocked :class:`AttemptThrottle` raises.
+
+    With the default class the error goes through
+    :func:`~tempest_common.errors.make_error`, so a web layer's registered
+    subclass comes back, with the cooldown in ``details``. A class the
+    caller named in ``exception=`` is called directly, as
+    ``exception(message=message, retry_after_seconds=n)``: the call
+    ``tempest-fastapi-sdk`` 1.3.3 made, so a subclass whose ``__init__``
+    takes only ``(message=None, *, retry_after_seconds=None)`` keeps
+    working. :class:`~tempest_common.errors.TooManyRequestsError` itself
+    accepts that form.
+
+    Args:
+        exception (type[TooManyRequestsError]): The class to raise.
+        message (str | None): The 429 message; ``None`` keeps the class's.
+        retry_after_seconds (int): Seconds until the window resets.
+
+    Returns:
+        TooManyRequestsError: The error to raise.
+    """
+    if exception is TooManyRequestsError:
+        return make_error(
+            TooManyRequestsError,
+            message,
+            details={"retry_after_seconds": retry_after_seconds},
+        )
+    return exception(message=message, retry_after_seconds=retry_after_seconds)
 
 
 def login_throttle_key(identifier: str) -> str:

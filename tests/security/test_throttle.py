@@ -148,6 +148,85 @@ class TestRaiseIfBlocked:
         with pytest.raises(LoginThrottledError):
             await t.reserve("k", exception=LoginThrottledError)
 
+    async def test_the_default_goes_through_make_error(self) -> None:
+        """The default class reaches a registered replacement."""
+        from tempest_common.errors import register_error_class
+
+        class RegisteredThrottledError(TooManyRequestsError):
+            code: str = "TOO_MANY_REQUESTS"
+
+        previous = register_error_class(TooManyRequestsError, RegisteredThrottledError)
+        try:
+            t = _throttle(FakeRedis(), max_attempts=1)
+            await t.hit("k")
+            with pytest.raises(RegisteredThrottledError) as exc:
+                await t.raise_if_blocked("k")
+            with pytest.raises(RegisteredThrottledError):
+                await t.reserve("k")
+        finally:
+            register_error_class(TooManyRequestsError, previous)
+        assert exc.value.details == {"retry_after_seconds": 900}
+
+    async def test_an_explicit_class_is_called_with_the_1_3_3_keywords(
+        self,
+    ) -> None:
+        """``exception=`` is built with the two keywords of the 1.3.3 call.
+
+        The consumer's shape from ``tempest-fastapi-sdk`` 1.3.3: an
+        ``__init__`` that takes only those two keywords. ``make_error`` would
+        call it with ``code=``/``details=`` and fail with ``TypeError``.
+        """
+        calls: list[dict[str, Any]] = []
+
+        class ConsumerThrottledError(TooManyRequestsError):
+            code: str = "OTP_THROTTLED"
+
+            def __init__(
+                self,
+                message: str | None = None,
+                *,
+                retry_after_seconds: int | None = None,
+            ) -> None:
+                calls.append(
+                    {"message": message, "retry_after_seconds": retry_after_seconds}
+                )
+                super().__init__(message, retry_after_seconds=retry_after_seconds)
+
+        t = _throttle(FakeRedis(), max_attempts=1)
+        await t.hit("k")
+        with pytest.raises(ConsumerThrottledError) as blocked:
+            await t.raise_if_blocked(
+                "k", message="wait", exception=ConsumerThrottledError
+            )
+        with pytest.raises(ConsumerThrottledError) as reserved:
+            await t.reserve("k", exception=ConsumerThrottledError)
+
+        assert calls == [
+            {"message": "wait", "retry_after_seconds": 900},
+            {"message": None, "retry_after_seconds": 900},
+        ]
+        assert blocked.value.code == "OTP_THROTTLED"
+        assert blocked.value.message == "wait"
+        assert reserved.value.message == ConsumerThrottledError.message
+        assert reserved.value.retry_after_seconds == 900
+        assert reserved.value.details == {"retry_after_seconds": 900}
+
+    async def test_the_consumer_shape_breaks_under_make_error(self) -> None:
+        """Why an explicit class is not built by ``make_error``."""
+        from tempest_common.errors import make_error
+
+        class ConsumerThrottledError(TooManyRequestsError):
+            def __init__(
+                self,
+                message: str | None = None,
+                *,
+                retry_after_seconds: int | None = None,
+            ) -> None:
+                super().__init__(message, retry_after_seconds=retry_after_seconds)
+
+        with pytest.raises(TypeError):
+            make_error(ConsumerThrottledError, details={"retry_after_seconds": 1})
+
     async def test_returns_status_when_within_budget(self) -> None:
         t = _throttle(FakeRedis(), max_attempts=3)
         await t.hit("k")
@@ -360,3 +439,35 @@ class TestReserve:
         await throttle.release("k")
         with pytest.raises(TooManyRequestsError):
             await throttle.reserve("k")
+
+
+class TestTooManyRequestsErrorKeywords:
+    def test_keyword_form_fills_details_and_the_attribute(self) -> None:
+        error = TooManyRequestsError(message="slow", retry_after_seconds=30)
+
+        assert error.message == "slow"
+        assert error.details == {"retry_after_seconds": 30}
+        assert error.retry_after_seconds == 30
+        assert error.code == "TOO_MANY_REQUESTS"
+
+    def test_details_wins_over_the_keyword(self) -> None:
+        error = TooManyRequestsError(
+            details={"retry_after_seconds": 5}, retry_after_seconds=30
+        )
+
+        assert error.details == {"retry_after_seconds": 5}
+        assert error.retry_after_seconds == 5
+
+    def test_the_make_error_form_still_works(self) -> None:
+        error = TooManyRequestsError("x", code="Y", details={"retry_after_seconds": 7})
+
+        assert (error.message, error.code, error.retry_after_seconds) == ("x", "Y", 7)
+
+    def test_a_non_integer_cooldown_is_not_an_attribute(self) -> None:
+        assert TooManyRequestsError().retry_after_seconds is None
+        assert (
+            TooManyRequestsError(
+                details={"retry_after_seconds": True}
+            ).retry_after_seconds
+            is None
+        )
