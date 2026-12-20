@@ -29,9 +29,9 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.enums`](enums.md) | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum` |
 | [`tempest_common.context`](context.md) | o `ContextVar` do request id |
 | [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry` e a proteção anti-SSRF |
-| [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle`: carregar um modelo uma vez e soltar com segurança |
+| [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` e `AsyncResourceLifecycle`: modelos em memória e recursos assíncronos com `async with` |
 | [`tempest_common.text`](text.md) | normalização, distância de edição e busca tolerante a erro de digitação |
-| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc` |
+| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
 | [`tempest_common.logging`](logging.md) | log JSON com request id, um arquivo por nível com rotação, `LogUtils` |
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter` e o `before_send` do Sentry |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada (extra `[image]`) |
@@ -49,6 +49,8 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.flags`](flags.md) | `FeatureFlags` sobre backends de memória, variável de ambiente e Redis, em camadas |
 | [`tempest_common.schemas`](pagination.md) (paginação e busca) | `BasePaginationFilterSchema`, `CursorPaginationFilterSchema`, `SyncFilterSchema`, `BaseSearchSchema`, os envelopes, `encode_cursor`/`decode_cursor` e `OrderByNotAllowedError` |
 | [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, o protocolo `EventStore`, `Aggregate`/`AggregateRepository` e `WrongExpectedVersionError` |
+| [`tempest_common.cache`](cache.md) | `AsyncRedisManager` (sobre `AsyncResourceLifecycle`), `@cached` e `CacheInvalidator` (extra `[redis]`) |
+| [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (extra `[s3]`), `LocalObjectStorageClient` (criptografia no extra `[storage-encryption]`), protocolos e `tus` |
 | [`tempest_common.pdf`](pdf.md) | geração e leitura de PDF (`PdfRenderer`, templates embutidos, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) nos extras `[pdf]`, `[pdf-read]` e `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | escrita e leitura de `.xlsx` (`SheetWriter`, `read_xlsx*` no extra `[spreadsheet]`) e Google Sheets públicos (CSV na base) |
 

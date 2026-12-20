@@ -71,6 +71,7 @@ plugins:
               - Attempt throttle: throttle.md
               - Authorization: authz.md
               - Brazil: br.md
+              - Cache: cache.md
               - Context: context.md
               - Enums: enums.md
               - Errors: errors.md
@@ -96,6 +97,7 @@ plugins:
               - Security: security.md
               - Signed URLs: signed-urls.md
               - Spreadsheets: spreadsheet.md
+              - Storage: storage.md
               - Text: text.md
               - Utilities: utils.md
             - Reference: reference.md
@@ -139,6 +141,7 @@ nav:
   - Módulos:
     - Autorização: authz.md
     - Brasil: br.md
+    - Cache: cache.md
     - Campos: fields.md
     - Ciclo de vida de modelo: lifecycle.md
     - Contexto: context.md
@@ -163,6 +166,7 @@ nav:
     - Schemas: schemas.md
     - Segurança: security.md
     - Senhas: passwords.md
+    - Storage: storage.md
     - Texto: text.md
     - Tipos de mídia: media.md
     - URLs assinadas: signed-urls.md

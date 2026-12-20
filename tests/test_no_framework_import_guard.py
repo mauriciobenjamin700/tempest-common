@@ -108,6 +108,8 @@ def test_the_walk_finds_every_subpackage() -> None:
         "authz",
         "flags",
         "eventsourcing",
+        "cache",
+        "storage",
         "pdf",
         "spreadsheet",
     ):
