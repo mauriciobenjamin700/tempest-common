@@ -71,6 +71,7 @@ plugins:
               - Attempt throttle: throttle.md
               - Authorization: authz.md
               - Brazil: br.md
+              - Cache: cache.md
               - Context: context.md
               - Enums: enums.md
               - Errors: errors.md
@@ -137,6 +138,7 @@ nav:
   - Módulos:
     - Autorização: authz.md
     - Brasil: br.md
+    - Cache: cache.md
     - Campos: fields.md
     - Ciclo de vida de modelo: lifecycle.md
     - Contexto: context.md

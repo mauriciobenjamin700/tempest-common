@@ -1,5 +1,5 @@
 ---
-description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password] and [jwt] extras add."
+description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt] and [redis] extras add."
 ---
 
 # Installation
@@ -62,6 +62,19 @@ uv add "tempest-common[password,jwt]"
 Without them, `import tempest_common.security` works; instantiating the
 class raises `ImportError` naming the extra.
 
+## The `[redis]` extra
+
+`tempest_common.cache.AsyncRedisManager` uses `redis` (`redis.asyncio`),
+with the floor of `tempest-fastapi-sdk`'s `[cache]` extra:
+
+```bash
+uv add "tempest-common[redis]"
+```
+
+Without the extra, `import tempest_common.cache` works; `connect()` raises
+`ImportError` naming both `tempest-common[redis]` and
+`tempest-fastapi-sdk[cache]`.
+
 ## Checking
 
 ```python
@@ -79,3 +92,4 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[image]` adds Pillow for `decode_image`.
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
+- `[redis]` adds `redis` for `tempest_common.cache`.
