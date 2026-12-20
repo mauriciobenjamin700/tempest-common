@@ -69,6 +69,17 @@ registers its own class reads the value from `details`. Pass `exception=`
 a subclass with its own `code` (`LOGIN_THROTTLED`) so the client can tell
 this refusal from any other `429`.
 
+!!! info "The `exception=` contract"
+    With the default (`TooManyRequestsError`), the refusal goes through
+    `make_error`, and the class a web layer registered is the one raised. A
+    class passed as `exception=` is called directly, as
+    `exception(message=message, retry_after_seconds=n)`: the call
+    `tempest-fastapi-sdk` 1.3.3 made, so a subclass whose `__init__` takes
+    only `(message=None, *, retry_after_seconds=None)` keeps working.
+    `TooManyRequestsError` accepts that form, and keeps the value in
+    `details["retry_after_seconds"]` and in the `retry_after_seconds`
+    attribute.
+
 With `fail_open=True` (the default), a backend error becomes "allowed"
 instead of locking everyone out during a cache outage.
 

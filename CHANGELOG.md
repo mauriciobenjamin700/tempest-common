@@ -6,6 +6,21 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- O `AttemptThrottle` (`reserve` e `raise_if_blocked`) volta a chamar a
+  classe passada em `exception=` como o `tempest-fastapi-sdk` 1.3.3 chamava,
+  `exception(message=message, retry_after_seconds=n)`. A 0.4.0 a construía por
+  `make_error`, que passa `code=` e `details=`, e uma subclasse de consumidor
+  cujo `__init__` aceita só `(message=None, *, retry_after_seconds=None)`
+  levantava `TypeError` no lugar do `429`
+  (`tests/security/test_throttle.py`). Com o padrão (`TooManyRequestsError`)
+  a recusa continua saindo de `make_error`, e a classe registrada por uma
+  camada web é a que sobe. `TooManyRequestsError` passa a aceitar
+  `retry_after_seconds` (keyword-only), guardado em
+  `details["retry_after_seconds"]` e no atributo novo `retry_after_seconds`,
+  e aceita `message` também por keyword.
+
 ## [0.4.0] — 2026-12-19
 
 ### Adicionado

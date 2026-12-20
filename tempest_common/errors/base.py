@@ -161,12 +161,53 @@ class ConflictError(TempestError):
 
 
 class TooManyRequestsError(TempestError):
-    """The caller exceeded a rate limit or attempt budget (category ``429``)."""
+    """The caller exceeded a rate limit or attempt budget (category ``429``).
+
+    Besides :class:`TempestError`'s constructor it takes the keyword form
+    ``tempest-fastapi-sdk``'s ``TooManyRequestsException`` takes,
+    ``(message=..., retry_after_seconds=...)``, which is how
+    :class:`~tempest_common.security.AttemptThrottle` builds a class passed as
+    ``exception=``.
+
+    Attributes:
+        retry_after_seconds (int | None): The cooldown in seconds, read from
+            ``details["retry_after_seconds"]`` when it is an integer, else
+            ``None``.
+    """
 
     kind: ClassVar[ErrorKindEnum] = ErrorKindEnum.TOO_MANY_REQUESTS
     message: str = "Too many requests"
     code: str = "TOO_MANY_REQUESTS"
     status_code: int = 429
+
+    def __init__(
+        self,
+        message: str | None = None,
+        *,
+        code: str | None = None,
+        details: dict[str, Any] | None = None,
+        retry_after_seconds: int | None = None,
+    ) -> None:
+        """Initialize the error, with an optional cooldown.
+
+        Args:
+            message (str | None): Human-readable explanation; ``None``
+                keeps the class-level ``message``. Also accepted by keyword.
+            code (str | None): Override the class-level ``code`` on this
+                instance only.
+            details (dict[str, Any] | None): Context for the caller, copied.
+            retry_after_seconds (int | None): The cooldown in seconds. When
+                given, it is stored in ``details["retry_after_seconds"]``
+                unless ``details`` already carries that key.
+        """
+        context: dict[str, Any] = dict(details or {})
+        if retry_after_seconds is not None:
+            context.setdefault("retry_after_seconds", retry_after_seconds)
+        super().__init__(message, code=code, details=context)
+        stored: object = self.details.get("retry_after_seconds")
+        self.retry_after_seconds: int | None = (
+            stored if isinstance(stored, int) and not isinstance(stored, bool) else None
+        )
 
 
 DEFAULT_ERRORS: dict[ErrorKindEnum, type[TempestError]] = {

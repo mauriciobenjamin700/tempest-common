@@ -69,6 +69,16 @@ classe lê o valor de `details`. Passe `exception=` com uma subclasse que
 tenha `code` próprio (`LOGIN_THROTTLED`) para o cliente distinguir esta
 recusa de outro `429`.
 
+!!! info "O contrato do `exception=`"
+    Com o padrão (`TooManyRequestsError`), a recusa sai de `make_error`, e a
+    classe que uma camada web registrou é a que sobe. Uma classe passada em
+    `exception=` é chamada direto, como
+    `exception(message=message, retry_after_seconds=n)`: a chamada que o
+    `tempest-fastapi-sdk` 1.3.3 fazia, então uma subclasse cujo `__init__`
+    aceita só `(message=None, *, retry_after_seconds=None)` continua
+    funcionando. O `TooManyRequestsError` aceita essa forma, guarda o valor em
+    `details["retry_after_seconds"]` e no atributo `retry_after_seconds`.
+
 Com `fail_open=True` (padrão), um erro do backend vira "permitido" em vez
 de travar todo mundo numa queda do cache.
 
