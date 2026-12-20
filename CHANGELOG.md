@@ -6,6 +6,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-12-19
+
 ### Corrigido
 
 - O `AttemptThrottle` (`reserve` e `raise_if_blocked`) volta a chamar a
