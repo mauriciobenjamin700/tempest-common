@@ -74,6 +74,22 @@ uv add "tempest-common[redis]"
 Sem o extra, `import tempest_common.cache` funciona; `connect()` levanta
 `ImportError` com o nome dos extras `tempest-common[redis]` e
 `tempest-fastapi-sdk[cache]`.
+## Os extras `[pdf]`, `[pdf-read]`, `[pdf-layout]` e `[spreadsheet]`
+
+`tempest_common.pdf` e `tempest_common.spreadsheet` são *lazy* e separam
+cada biblioteca opcional no próprio extra, com os mesmos pisos do
+`tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[pdf]"         # weasyprint, jinja2, segno
+uv add "tempest-common[pdf-read]"    # pypdf
+uv add "tempest-common[pdf-layout]"  # pdfplumber
+uv add "tempest-common[spreadsheet]" # openpyxl
+```
+
+O `weasyprint` exige também Pango e fontconfig do sistema operacional; o
+caminho CSV de Google Sheets (`read_google_sheet`, `read_google_sheet_as`)
+e todos os schemas/formatadores funcionam na base.
 
 ## Conferindo
 

@@ -49,6 +49,34 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `serve_object`, `object_download_response`, `verify_link`,
   `signature_dependency`, `make_local_storage_router` e `make_tus_router`)
   ficam no SDK. Página bilíngue Storage.
+- Grupo M da onda 0.5.0 (issue #1104 do SDK), copiado do
+  `tempest-fastapi-sdk` 1.3.5 com os mesmos nomes públicos e `__init__`
+  lazy (`load_lazy_attribute`):
+  - `tempest_common.pdf`: `assets`, `documents`, `formatting`, `pages`,
+    `qr`, `reader`, `renderer` e os 8 templates embutidos. O `router.py`
+    (FastAPI) fica no SDK. Novos extras `[pdf]` (`weasyprint>=69.0`,
+    `jinja2>=3.1.6`, `segno>=1.6.6`), `[pdf-read]` (`pypdf>=6.21.4`) e
+    `[pdf-layout]` (`pdfplumber>=0.11.7`). Exceções sem framework em
+    `tempest_common.pdf.errors`, levantadas sempre por `make_error`:
+    `AssetRefused` (422 `PDF_ASSET_REFUSED`), `TemplateNotFound` (404
+    `PDF_TEMPLATE_NOT_FOUND`), `PdfDecryptError` (400
+    `PDF_DECRYPT_FAILED`) e `PdfExtractError` (422 `PDF_EXTRACT_FAILED`).
+  - `tempest_common.spreadsheet`: `_rows`, `formats`, `google`, `reader`,
+    `styles` e `writer`, reutilizando `XLSX_MEDIA_TYPE` de
+    `tempest_common.media`. Novo extra `[spreadsheet]` (`openpyxl>=3.1.5`);
+    o caminho CSV do Google Sheets fica na base. Exceções sem framework em
+    `tempest_common.spreadsheet.errors`, levantadas sempre por
+    `make_error`: `InvalidSpreadsheetError` (422 `SPREADSHEET_INVALID`),
+    `SheetNotFoundError` (422 `SPREADSHEET_SHEET_NOT_FOUND`),
+    `SpreadsheetRowError` (422 `SPREADSHEET_ROW_INVALID`),
+    `SpreadsheetTooLargeError` (413 `SPREADSHEET_TOO_LARGE`),
+    `GoogleSheetAccessError` (502 `GOOGLE_SHEET_UNAVAILABLE`) e
+    `GoogleSheetRowError` (422 `GOOGLE_SHEET_ROW_INVALID`, subclasse de
+    `SpreadsheetRowError`).
+  - Guard `tests/test_spreadsheet_event_loop_guard.py` portado do SDK,
+    provando que os leitores assíncronos executam fora do event loop.
+  - Páginas bilíngues PDF e Planilhas, com entradas na referência, no
+    índice, na instalação e no README.
 
 ## [0.4.1] — 2026-12-19
 
