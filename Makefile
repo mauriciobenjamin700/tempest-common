@@ -132,6 +132,14 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert type(make_error(OrderByNotAllowedError)) is OrderByNotAllowedError, 'order_by error broken'; \
 		assert type(wrong_expected_version_error('s', expected_version=0, actual_version=1)) is WrongExpectedVersionError, 'eventsourcing error broken'; \
 		assert EventRegistry(DomainEvent).types == frozenset({'DomainEvent'}), 'event registry broken'; \
+		from $(PACKAGE).storage import AsyncS3Client, BucketRoutedS3Client, LocalObjectCipher, LocalObjectStorageClient, StorageError, TusInvalidHeaderError; \
+		from $(PACKAGE).storage.tus import LocalTusStore, S3TusStore, TusUpload, parse_upload_metadata, encode_upload_metadata; \
+		assert importlib.util.find_spec('minio') is None, 'minio leaked into the base install'; \
+		assert importlib.util.find_spec('cryptography') is None, 'cryptography leaked into the base install'; \
+		exec('try:\n AsyncS3Client(\"h:9000\", \"a\", \"s\")\nexcept ImportError as e:\n assert \"tempest-common[s3]\" in str(e), e\nelse:\n raise AssertionError(\"AsyncS3Client without minio\")'); \
+		exec('try:\n LocalObjectCipher({\"k\": bytes(32)})\nexcept ImportError as e:\n assert \"tempest-common[storage-encryption]\" in str(e), e\nelse:\n raise AssertionError(\"LocalObjectCipher without cryptography\")'); \
+		assert type(make_error(StorageError)) is StorageError, 'storage error broken'; \
+		assert parse_upload_metadata(encode_upload_metadata({'filename': 'a.txt'})) == {'filename': 'a.txt'}, 'tus metadata broken'; \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \

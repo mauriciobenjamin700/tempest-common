@@ -45,12 +45,21 @@ totp = ["pyotp>=2.10.0", "segno>=1.6.6"]
 # [auth] extra declares.
 password = ["bcrypt>=5.0.0"]
 jwt = ["pyjwt>=2.13.0"]
+# AsyncS3Client (tempest_common.storage) imports minio on instantiation; the
+# floor matches the one tempest-fastapi-sdk's [s3] extra declares.
+s3 = ["minio>=7.2.20"]
+# LocalObjectCipher (tempest_common.storage) imports cryptography on
+# instantiation; the floor matches the one tempest-fastapi-sdk's
+# [storage-encryption] extra declares.
+storage-encryption = ["cryptography>=50.0.1"]
 all = [
     "pillow>=13.0.0",
     "pyotp>=2.10.0",
     "segno>=1.6.6",
     "bcrypt>=5.0.0",
     "pyjwt>=2.13.0",
+    "minio>=7.2.20",
+    "cryptography>=50.0.1",
 ]
 
 [project.urls]
@@ -75,7 +84,9 @@ exclude = ["**/CLAUDE.md"]
 [dependency-groups]
 dev = [
     "bcrypt>=5.0.0",
+    "cryptography>=50.0.1",
     "fakeredis>=2.41.0",
+    "minio>=7.2.20",
     "mypy>=2.3.1",
     "opentelemetry-sdk>=1.44.0",
     "pillow>=13.0.0",
@@ -85,6 +96,7 @@ dev = [
     "pytest-asyncio>=1.4.0",
     "pytest-timeout>=2.4.0",
     "pytest-xdist>=3.8.0",
+    "python-multipart>=0.0.32",
     "pyyaml>=6.0.3",
     "ruff>=0.16.5",
     "segno>=1.6.6",

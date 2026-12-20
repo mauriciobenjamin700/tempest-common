@@ -49,6 +49,7 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.flags`](flags.md) | `FeatureFlags` sobre backends de memória, variável de ambiente e Redis, em camadas |
 | [`tempest_common.schemas`](pagination.md) (paginação e busca) | `BasePaginationFilterSchema`, `CursorPaginationFilterSchema`, `SyncFilterSchema`, `BaseSearchSchema`, os envelopes, `encode_cursor`/`decode_cursor` e `OrderByNotAllowedError` |
 | [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, o protocolo `EventStore`, `Aggregate`/`AggregateRepository` e `WrongExpectedVersionError` |
+| [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (extra `[s3]`), `LocalObjectStorageClient` (criptografia no extra `[storage-encryption]`), protocolos e `tus` |
 
 A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.
 
