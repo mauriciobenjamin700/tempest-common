@@ -23,6 +23,32 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `connect()` levanta `ImportError` citando `tempest-common[redis]` e
   `tempest-fastapi-sdk[cache]`. Página bilíngue Cache e seções novas em
   Ciclo de vida, Utilitários e Instalação.
+- Grupo L da onda 0.5.0 (issue #1104 do SDK), copiado do
+  `tempest-fastapi-sdk` 1.3.5 com os mesmos nomes públicos, em
+  `tempest_common.storage` e `tempest_common.storage.tus`: `AsyncS3Client`,
+  `BucketRoutedS3Client`, `ObjectStat`, `PutObjectItem`,
+  `ObjectDeleteError`, `PresignedPost`, `POST_FILE_FIELD`,
+  `DownloadableStore`, `LocalObjectStorageClient`,
+  `LocalObjectNotFoundError`, `LocalObjectCipher`,
+  `DEFAULT_LOCAL_STORAGE_ROUTE_PREFIX`, `DEFAULT_LOCAL_MAX_UPLOAD_BYTES`,
+  constantes `LOCAL_*`, `bound_purpose`, `TusUpload`, `TusStore`,
+  `LocalTusStore`, `S3TusStore`, `TusObjectClient` e os codecs de
+  metadados tus. Novo protocolo `BucketCredentialLike` no lugar de
+  `StorageBucketCredential`. Extras novos `[s3]` (`minio>=7.2.20`) e
+  `[storage-encryption]` (`cryptography>=50.0.1`), ambos importados de forma
+  lazy. Erros sem framework em `tempest_common.storage.errors`, sempre
+  construídos por `make_error`: `StorageError` (502 `STORAGE_ERROR`),
+  `StorageUnavailableError` (503 `STORAGE_UNAVAILABLE`),
+  `StorageObjectNotFoundError` (404 `STORAGE_OBJECT_NOT_FOUND`, também
+  `NotFoundError` e `FileNotFoundError`), `StorageIntegrityError` (500
+  `STORAGE_INTEGRITY_ERROR`), `IntegrationDisabledError` (503
+  `INTEGRATION_DISABLED`) e `TusInvalidHeaderError` (400
+  `TUS_HEADER_INVALID`); `write_stream` reutiliza `PayloadTooLargeError`.
+  Os `__init__` de `storage` e `storage.tus` usam `load_lazy_attribute`.
+  As respostas e rotas HTTP (`download_response`, `accel_redirect_response`,
+  `serve_object`, `object_download_response`, `verify_link`,
+  `signature_dependency`, `make_local_storage_router` e `make_tus_router`)
+  ficam no SDK. Página bilíngue Storage.
 
 ## [0.4.1] — 2026-12-19
 

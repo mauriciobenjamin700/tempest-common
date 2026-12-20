@@ -16,6 +16,8 @@ uv add "tempest-common[totp]"    # + pyotp and segno, for TOTPHelper
 uv add "tempest-common[password]"  # + bcrypt, for PasswordUtils
 uv add "tempest-common[jwt]"       # + PyJWT, for JWTUtils
 uv add "tempest-common[redis]"     # + redis, for tempest_common.cache
+uv add "tempest-common[s3]"        # + minio, for AsyncS3Client
+uv add "tempest-common[storage-encryption]"  # + cryptography, for LocalObjectCipher
 ```
 
 Python 3.12+. If you use `tempest-fastapi-sdk` you already have it, and the
@@ -50,6 +52,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.schemas` (paginação e busca) | `BasePaginationFilterSchema`, `BasePaginationSchema`, `CompactPaginationFilterSchema`, `CompactPaginationSchema`, `CursorPaginationFilterSchema`, `CursorPaginationSchema`, `SyncFilterSchema`, `SyncPaginationSchema`, `BaseSearchSchema`, `encode_cursor`, `decode_cursor`, `DEFAULT_MAX_PAGE_SIZE`, `DEFAULT_MAX_CURSOR_LIMIT`, `DEFAULT_MAX_SEARCH_TERM`, `OrderByNotAllowedError` |
 | `tempest_common.eventsourcing` | `DomainEvent`, `EventRegistry`, `EventMetadata`, `RecordedEvent`, `AppendResult`, `Snapshot`, `StreamStateEnum`, `UnknownEventTypeError`, `EventStore`, `Aggregate`, `AggregateRepository`, `WrongExpectedVersionError`, `wrong_expected_version_error` |
 | `tempest_common.cache` | `AsyncRedisManager`, `CacheInvalidator`, `cached`, `namespace_registry_key`, `tag_registry_key` (`[redis]` extra) |
+| `tempest_common.storage` | `AsyncS3Client`, `BucketRoutedS3Client`, `BucketCredentialLike`, `DownloadableStore`, `ObjectStat`, `PutObjectItem`, `ObjectDeleteError`, `PresignedPost`, `LocalObjectStorageClient`, `LocalObjectCipher`, `LocalObjectNotFoundError`, `StorageError`, `StorageUnavailableError`, `StorageObjectNotFoundError`, `StorageIntegrityError`, `IntegrationDisabledError`, `TusInvalidHeaderError`, `TusUpload`, `TusStore`, `LocalTusStore`, `S3TusStore`, `TusObjectClient` (`[s3]` and `[storage-encryption]` extras) |
 
 The package root only exports `__version__`.
 

@@ -95,6 +95,7 @@ plugins:
               - Schemas: schemas.md
               - Security: security.md
               - Signed URLs: signed-urls.md
+              - Storage: storage.md
               - Text: text.md
               - Utilities: utils.md
             - Reference: reference.md
@@ -161,6 +162,7 @@ nav:
     - Schemas: schemas.md
     - Segurança: security.md
     - Senhas: passwords.md
+    - Storage: storage.md
     - Texto: text.md
     - Tipos de mídia: media.md
     - URLs assinadas: signed-urls.md
