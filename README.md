@@ -15,6 +15,7 @@ uv add "tempest-common[image]"   # + Pillow, for tempest_common.images
 uv add "tempest-common[totp]"    # + pyotp and segno, for TOTPHelper
 uv add "tempest-common[password]"  # + bcrypt, for PasswordUtils
 uv add "tempest-common[jwt]"       # + PyJWT, for JWTUtils
+uv add "tempest-common[redis]"     # + redis, for tempest_common.cache
 uv add "tempest-common[s3]"        # + minio, for AsyncS3Client
 uv add "tempest-common[storage-encryption]"  # + cryptography, for LocalObjectCipher
 ```
@@ -30,9 +31,9 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.enums` | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum`, `normalize_locale_tag` |
 | `tempest_common.context` | `request_id_ctx`, `get_request_id`, `set_request_id`, `clear_request_id` |
 | `tempest_common.http` | `HTTPClient`, `CircuitOpenError`, `RetryPolicy`, `async_retry`, `RetryLogger`, `pin_public_address`, `is_public_address`, `NonPublicAddressError`, `system_resolver`, `tls_name_matches`, ... |
-| `tempest_common.lifecycle` | `ModelLifecycle` |
+| `tempest_common.lifecycle` | `ModelLifecycle`, `AsyncResourceLifecycle` |
 | `tempest_common.text` | `FuzzyIndex`, `FuzzyMatch`, `normalize_text`, `tokenize`, `levenshtein`, `similarity`, `trigrams`, ... |
-| `tempest_common.utils` | `modify_dict`, `utcnow`, `to_utc` |
+| `tempest_common.utils` | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
 | `tempest_common.logging` | `configure_logging`, `configure_root_once`, `reinitialize_logging`, `JSONFormatter`, `LogUtils`, ... |
 | `tempest_common.redaction` | `RedactionPolicy`, `RedactionFilter`, `redact_capability_url`, `make_sentry_before_send`, ... |
 | `tempest_common.images` | `decode_image`, `ImageStream`, `TruncatedImageError` (`[image]` extra) |
@@ -50,6 +51,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.flags` | `FeatureFlags`, `FeatureFlagBackend`, `MemoryFeatureFlagBackend`, `EnvFeatureFlagBackend`, `RedisFeatureFlagBackend`, `CompositeFeatureFlagBackend`, `coerce_flag` |
 | `tempest_common.schemas` (paginação e busca) | `BasePaginationFilterSchema`, `BasePaginationSchema`, `CompactPaginationFilterSchema`, `CompactPaginationSchema`, `CursorPaginationFilterSchema`, `CursorPaginationSchema`, `SyncFilterSchema`, `SyncPaginationSchema`, `BaseSearchSchema`, `encode_cursor`, `decode_cursor`, `DEFAULT_MAX_PAGE_SIZE`, `DEFAULT_MAX_CURSOR_LIMIT`, `DEFAULT_MAX_SEARCH_TERM`, `OrderByNotAllowedError` |
 | `tempest_common.eventsourcing` | `DomainEvent`, `EventRegistry`, `EventMetadata`, `RecordedEvent`, `AppendResult`, `Snapshot`, `StreamStateEnum`, `UnknownEventTypeError`, `EventStore`, `Aggregate`, `AggregateRepository`, `WrongExpectedVersionError`, `wrong_expected_version_error` |
+| `tempest_common.cache` | `AsyncRedisManager`, `CacheInvalidator`, `cached`, `namespace_registry_key`, `tag_registry_key` (`[redis]` extra) |
 | `tempest_common.storage` | `AsyncS3Client`, `BucketRoutedS3Client`, `BucketCredentialLike`, `DownloadableStore`, `ObjectStat`, `PutObjectItem`, `ObjectDeleteError`, `PresignedPost`, `LocalObjectStorageClient`, `LocalObjectCipher`, `LocalObjectNotFoundError`, `StorageError`, `StorageUnavailableError`, `StorageObjectNotFoundError`, `StorageIntegrityError`, `IntegrationDisabledError`, `TusInvalidHeaderError`, `TusUpload`, `TusStore`, `LocalTusStore`, `S3TusStore`, `TusObjectClient` (`[s3]` and `[storage-encryption]` extras) |
 
 The package root only exports `__version__`.

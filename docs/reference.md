@@ -97,6 +97,9 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 
 ::: tempest_common.flags
 
+## `tempest_common.cache`
+
+::: tempest_common.cache
 ## `tempest_common.storage`
 
 ::: tempest_common.storage

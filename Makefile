@@ -98,6 +98,9 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).flags import FeatureFlags, MemoryFeatureFlagBackend, EnvFeatureFlagBackend; \
 		import asyncio; \
 		from $(PACKAGE).eventsourcing import Aggregate, AggregateRepository, DomainEvent, EventRegistry, EventStore, WrongExpectedVersionError, wrong_expected_version_error; \
+		from $(PACKAGE).lifecycle import AsyncResourceLifecycle; \
+		from $(PACKAGE).utils import mask_url_password; \
+		from $(PACKAGE).cache import AsyncRedisManager, CacheInvalidator, cached, namespace_registry_key, tag_registry_key; \
 		import importlib.util, sys; \
 		assert 'mypy' not in sys.modules, 'mypy leaked into the base import'; \
 		assert importlib.util.find_spec('pyotp') is None, 'pyotp leaked into the base install'; \
@@ -132,6 +135,11 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert type(make_error(OrderByNotAllowedError)) is OrderByNotAllowedError, 'order_by error broken'; \
 		assert type(wrong_expected_version_error('s', expected_version=0, actual_version=1)) is WrongExpectedVersionError, 'eventsourcing error broken'; \
 		assert EventRegistry(DomainEvent).types == frozenset({'DomainEvent'}), 'event registry broken'; \
+		assert importlib.util.find_spec('redis') is None, 'redis leaked into the base install'; \
+		assert mask_url_password('redis://:s3cret@h:6379/0') == 'redis://:***@h:6379/0', 'mask_url_password broken'; \
+		assert issubclass(AsyncRedisManager, AsyncResourceLifecycle), 'AsyncRedisManager base broken'; \
+		assert 's3cret' not in repr(AsyncRedisManager('redis://:s3cret@h:6379/0').client_proxy), 'proxy repr leaked secret'; \
+		exec('try:\n asyncio.run(AsyncRedisManager(\"redis://h:6379/0\").connect())\nexcept ImportError as e:\n assert \"tempest-common[redis]\" in str(e) and \"tempest-fastapi-sdk[cache]\" in str(e), e\nelse:\n raise AssertionError(\"AsyncRedisManager connected without redis\")'); \
 		from $(PACKAGE).storage import AsyncS3Client, BucketRoutedS3Client, LocalObjectCipher, LocalObjectStorageClient, StorageError, TusInvalidHeaderError; \
 		from $(PACKAGE).storage.tus import LocalTusStore, S3TusStore, TusUpload, parse_upload_metadata, encode_upload_metadata; \
 		assert importlib.util.find_spec('minio') is None, 'minio leaked into the base install'; \

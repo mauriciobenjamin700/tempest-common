@@ -8,6 +8,21 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
+- Grupo K da onda 0.5.0 (issue #1104 do SDK): `AsyncResourceLifecycle` em
+  `tempest_common.lifecycle` (B4, o contrato assíncrono sem framework de
+  `is_connected`, `connect`, `disconnect`, `lifespan` e `async with`,
+  rastreando entradas por instância e por `asyncio.Task`, deixando no SDK
+  apenas o adaptador `Depends(..., scope="lifespan")`); `mask_url_password`
+  em `tempest_common.utils` (versão pura por regex de `utils/_url.py`, sem
+  `sqlalchemy.engine.make_url`); e `tempest_common.cache` (`AsyncRedisManager`,
+  `CacheInvalidator`, `cached`, `namespace_registry_key` e
+  `tag_registry_key`), copiado do `tempest-fastapi-sdk` 1.3.5 com os
+  mesmos nomes públicos e o extra novo `[redis]` (`redis>=8.1.0`, mesmo
+  piso do `[cache]` do SDK). `AsyncRedisManager` herda
+  `AsyncResourceLifecycle` e acrescenta `is_connected`; sem o extra,
+  `connect()` levanta `ImportError` citando `tempest-common[redis]` e
+  `tempest-fastapi-sdk[cache]`. Página bilíngue Cache e seções novas em
+  Ciclo de vida, Utilitários e Instalação.
 - Grupo L da onda 0.5.0 (issue #1104 do SDK), copiado do
   `tempest-fastapi-sdk` 1.3.5 com os mesmos nomes públicos, em
   `tempest_common.storage` e `tempest_common.storage.tus`: `AsyncS3Client`,
