@@ -1532,6 +1532,18 @@ HTTP response here to carry a <code>Retry-After</code> header: a web layer that
 registers its own class reads the value from <code>details</code>. Pass <code>exception=</code>
 a subclass with its own <code>code</code> (<code>LOGIN_THROTTLED</code>) so the client can tell
 this refusal from any other <code>429</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">The <code>exception=</code> contract</p>
+<p>With the default (<code>TooManyRequestsError</code>), the refusal goes through
+<code>make_error</code>, and the class a web layer registered is the one raised. A
+class passed as <code>exception=</code> is called directly, as
+<code>exception(message=message, retry_after_seconds=n)</code>: the call
+<code>tempest-fastapi-sdk</code> 1.3.3 made, so a subclass whose <code>__init__</code> takes
+only <code>(message=None, *, retry_after_seconds=None)</code> keeps working.
+<code>TooManyRequestsError</code> accepts that form, and keeps the value in
+<code>details["retry_after_seconds"]</code> and in the <code>retry_after_seconds</code>
+attribute.</p>
+</div>
 <p>With <code>fail_open=True</code> (the default), a backend error becomes "allowed"
 instead of locking everyone out during a cache outage.</p>
 <div class="admonition warning">

@@ -16297,6 +16297,38 @@ this package reads it; a Django view can answer with it.</p>
 
 
         <p>The caller exceeded a rate limit or attempt budget (category <code>429</code>).</p>
+<p>Besides :class:<code>TempestError</code>'s constructor it takes the keyword form
+<code>tempest-fastapi-sdk</code>'s <code>TooManyRequestsException</code> takes,
+<code>(message=..., retry_after_seconds=...)</code>, which is how
+:class:<code>~tempest_common.security.AttemptThrottle</code> builds a class passed as
+<code>exception=</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_common.errors.TooManyRequestsError.retry_after_seconds">retry_after_seconds</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The cooldown in seconds, read from
+<code>details["retry_after_seconds"]</code> when it is an integer, else
+<code>None</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -37126,8 +37158,11 @@ while blocked stays blocked until the window ends.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The class to raise,
-built through :func:<code>~tempest_common.errors.make_error</code>.</p>
+                <p>The class to raise.
+The default goes through
+:func:<code>~tempest_common.errors.make_error</code>; any other class
+is built as <code>exception(message=message,
+retry_after_seconds=n)</code> (see :func:<code>_refusal</code>).</p>
               </div>
             </td>
             <td>
@@ -37364,8 +37399,11 @@ which errs towards throttling.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The class to raise,
-built through :func:<code>~tempest_common.errors.make_error</code> — a
+                <p>The class to raise.
+The default goes through
+:func:<code>~tempest_common.errors.make_error</code>; any other class
+is built as <code>exception(message=message,
+retry_after_seconds=n)</code> (see :func:<code>_refusal</code>) — a
 subclass carrying its own <code>code</code> (<code>LOGIN_THROTTLED</code>)
 keeps the status and the cooldown and lets the client tell
 this refusal from any other 429.</p>

@@ -1530,6 +1530,17 @@ aqui para levar o header <code>Retry-After</code>: a camada web que registra a s
 classe lê o valor de <code>details</code>. Passe <code>exception=</code> com uma subclasse que
 tenha <code>code</code> próprio (<code>LOGIN_THROTTLED</code>) para o cliente distinguir esta
 recusa de outro <code>429</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">O contrato do <code>exception=</code></p>
+<p>Com o padrão (<code>TooManyRequestsError</code>), a recusa sai de <code>make_error</code>, e a
+classe que uma camada web registrou é a que sobe. Uma classe passada em
+<code>exception=</code> é chamada direto, como
+<code>exception(message=message, retry_after_seconds=n)</code>: a chamada que o
+<code>tempest-fastapi-sdk</code> 1.3.3 fazia, então uma subclasse cujo <code>__init__</code>
+aceita só <code>(message=None, *, retry_after_seconds=None)</code> continua
+funcionando. O <code>TooManyRequestsError</code> aceita essa forma, guarda o valor em
+<code>details["retry_after_seconds"]</code> e no atributo <code>retry_after_seconds</code>.</p>
+</div>
 <p>Com <code>fail_open=True</code> (padrão), um erro do backend vira "permitido" em vez
 de travar todo mundo numa queda do cache.</p>
 <div class="admonition warning">
