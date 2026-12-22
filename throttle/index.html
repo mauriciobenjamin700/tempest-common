@@ -1669,6 +1669,10 @@ de travar todo mundo numa queda do cache.</p>
 <code>max_attempts * workers</code>. Mais de um processo pede um backend
 compartilhado (Redis).</p>
 </div>
+<p>O <code>InMemoryThrottleBackend</code> guarda os prazos num heap: cada <code>incr</code> tira só
+as chaves vencidas, sem varrer as vivas. Uma chave nova por requisição
+anônima (um e-mail inventado por tentativa) não deixa o <code>hit</code> de outra
+chave mais caro — o custo de uma escrita é <code>O(log n)</code>, não <code>O(n)</code>.</p>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>AttemptThrottle(backend, max_attempts=, window_seconds=)</code>.</li>

@@ -1672,6 +1672,10 @@ instead of locking everyone out during a cache outage.</p>
 <code>max_attempts * workers</code>. More than one process needs a shared backend
 (Redis).</p>
 </div>
+<p><code>InMemoryThrottleBackend</code> keeps the deadlines in a heap: each <code>incr</code> pops
+only the expired keys, without walking the live ones. A fresh key per
+anonymous request (a made-up e-mail per attempt) does not make another
+key's <code>hit</code> more expensive — a write costs <code>O(log n)</code>, not <code>O(n)</code>.</p>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>AttemptThrottle(backend, max_attempts=, window_seconds=)</code>.</li>

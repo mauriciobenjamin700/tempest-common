@@ -1685,6 +1685,17 @@ requisições concorrentes.</p>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">code</span><span class="p">)</span>  <span class="c1"># PDF_ASSET_REFUSED</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">take_refusals</span><span class="p">()))</span>  <span class="c1"># 1</span>
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Campos que vão para a folha de estilo</p>
+<p>O Jinja escapa HTML, não CSS: dentro de <code>&lt;style&gt;</code>, <code>}</code> e <code>;</code> passam e
+fecham a regra. Por isso todo campo de documento escrito em CSS tem
+formato restrito — <code>Branding.accent_color</code>, <code>page_size</code>, <code>margin</code> e
+<code>VoucherDocument.height</code> (<code>^[A-Za-z0-9 .%]{1,40}$</code>: <code>99mm</code>, <code>4in</code>,
+<code>50%</code>). Um <code>height</code> com <code>}</code> ou <code>url(</code> falha na validação, antes de
+chegar ao renderizador. Com <code>allow_remote=True</code>, <code>max_bytes</code> vale também
+para <code>http(s)://</code>: o corpo é lido até um byte além do teto e recusado
+com <code>AssetRefused</code>.</p>
+</div>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>tempest_common.pdf</code> é lazy: importar o pacote não exige WeasyPrint,

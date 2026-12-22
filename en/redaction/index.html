@@ -1658,6 +1658,18 @@ string of the event, at any depth, and writes <code>[Filtered]</code> like Sentr
 </code></pre></div>
 <p>In a real project: <code>sentry_sdk.init(dsn=..., before_send=make_sentry_before_send())</code>.
 Nothing here imports <code>sentry_sdk</code>; the callback only needs the event's shape.</p>
+<div class="admonition info">
+<p class="admonition-title">Header pairs of the ASGI <code>scope</code></p>
+<p>In frame vars, the <code>scope</code> carries headers as pairs
+<code>["b'cookie'", "b'...'"]</code>: the name is the sibling item, not a dict key,
+and a <code>Cookie</code> or <code>X-Token</code> value has no shape a text pattern
+recognises. So <code>redact_in_place</code> (and <code>redact_value</code>) reads every
+two-item list or tuple whose first item is a sensitive name as a
+<code>(name, value)</code> pair and replaces the whole value, keeping its type
+(<code>b'[Filtered]'</code>, <code>bytes</code>, <code>str</code>). The default Sentry policy adds the
+<code>session</code> fragment to the keys, so <code>tempest_session=...</code> quoted in text
+is hidden too.</p>
+</div>
 <h2 id="capability-urls">Capability URLs<a class="headerlink" href="#capability-urls" title="Permanent link">&para;</a></h2>
 <p><code>redact_capability_url</code> hides the token of a route like <code>/activate/{token}</code>
 and the value of <code>signature=</code> / <code>*token=</code> in the query string.</p>

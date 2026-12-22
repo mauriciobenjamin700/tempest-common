@@ -39322,9 +39322,11 @@ turned into <code>_</code>. It matches when it equals one of
         <p>Redact a value of any shape, recursing into containers.</p>
 <p>Mappings have sensitive keys replaced and the remaining values
 redacted; lists, tuples and sets are redacted item by item (and
-come back as lists); strings go through :meth:<code>redact_text</code>;
-<code>bool</code>/<code>int</code>/<code>float</code>/<code>None</code> are kept. Anything else is
-rendered with <code>str</code> first — which is what
+come back as lists), and a two-item list or tuple whose first item
+is a sensitive name (<code>(b"cookie", b"...")</code>, <code>["X-Token",
+"..."]</code>) has its text value replaced whole; strings go through
+:meth:<code>redact_text</code>; <code>bool</code>/<code>int</code>/<code>float</code>/<code>None</code> are kept.
+Anything else is rendered with <code>str</code> first — which is what
 :class:<code>~tempest_common.logging.JSONFormatter</code> would write for it
 anyway — so an object whose <code>repr</code> quotes an e-mail does not slip
 past.</p>
@@ -39447,6 +39449,13 @@ Differences:</p>
 <p>Keys are never rewritten, only tested with :meth:<code>is_sensitive_key</code>
 (<code>str(key)</code> for a non-string key, so <code>b"authorization"</code> is
 sensitive too).</p>
+<p>A two-item list or tuple is also read as a <code>(name, value)</code> pair:
+when its first item is a header- or field-shaped name (<code>str</code>,
+<code>bytes</code>, or the <code>b'...'</code> rendering <code>sentry-sdk</code> writes for
+<code>bytes</code>) that :meth:<code>is_sensitive_key</code> accepts, and its second is
+text, the second is replaced whole, keeping its type. That is what
+hides the <code>Cookie</code> and <code>X-Token</code> headers of an ASGI <code>scope</code>,
+whose values have no recognisable shape.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -39763,8 +39772,11 @@ it.</p>
               <div class="doc-md-description">
                 <p>What to redact. <code>None</code> uses the
 default keys and patterns (e-mail, <code>Bearer</code>, JWT, tempest-fastapi-sdk's
-capability URLs) plus :data:<code>SECRET_KEY_PATTERN</code>, written as
-:data:<code>SENTRY_FILTERED</code>.</p>
+capability URLs) plus the <code>session</code> key fragment and
+:data:<code>SECRET_KEY_PATTERN</code>, written as :data:<code>SENTRY_FILTERED</code>.
+Either way, a header pair such as <code>["b'cookie'", "b'...'"]</code>
+or <code>["b'x-token'", "b'...'"]</code> has its value replaced, because
+its name is sensitive.</p>
               </div>
             </td>
             <td>
@@ -45311,7 +45323,11 @@ deployment, a dev server, and tests.</p>
 </div>
 <p>Every <code>incr</code> first drops the entries whose TTL already passed, so the
 dict stays bounded by the keys touched inside one window and a key
-nobody touches again does not live as long as the process.</p>
+nobody touches again does not live as long as the process. The
+deadlines sit in a min-heap, so that sweep pops only the expired ones
+and never walks the live keys: a write costs <code>O(log n)</code> however many
+keys anonymous callers have minted in the window, instead of a scan
+of every one of them.</p>
 
 
 <details class="example" open>
@@ -56909,6 +56925,21 @@ bytes.</p>
             <td>
               <div class="doc-md-description">
                 <p>Which integrity check failed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="tempest_common.storage.StorageIntegrityError.failed_keys">failed_keys</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Set by <code>encrypt_existing</code> and
+<code>reencrypt</code> of the local store to every key they could not
+rewrite, so the operator can find them. Kept out of
+<code>details</code> -- and so out of any HTTP response built from it.
+Empty everywhere else.</p>
               </div>
             </td>
           </tr>
@@ -69762,7 +69793,10 @@ from inside your network.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Ceiling for a single asset.</p>
+                <p>Ceiling for a single asset, <code>file://</code> and
+<code>http(s)://</code> alike. A remote body is read up to one byte
+past it and refused there, so an oversized response is never
+held whole.</p>
               </div>
             </td>
           </tr>
@@ -71945,7 +71979,8 @@ Mutually exclusive with <code>qr_content</code>.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>CSS height of the printed area.</p>
+                <p>CSS height of the printed area, shape-constrained
+because it is written into a stylesheet.</p>
               </div>
             </td>
           </tr>

@@ -1687,6 +1687,17 @@ refusals.</p>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">code</span><span class="p">)</span>  <span class="c1"># PDF_ASSET_REFUSED</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">take_refusals</span><span class="p">()))</span>  <span class="c1"># 1</span>
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Fields written into the stylesheet</p>
+<p>Jinja escapes HTML, not CSS: inside <code>&lt;style&gt;</code>, <code>}</code> and <code>;</code> pass through
+and close the rule. So every document field written into CSS is
+shape-constrained — <code>Branding.accent_color</code>, <code>page_size</code>, <code>margin</code> and
+<code>VoucherDocument.height</code> (<code>^[A-Za-z0-9 .%]{1,40}$</code>: <code>99mm</code>, <code>4in</code>,
+<code>50%</code>). A <code>height</code> carrying <code>}</code> or <code>url(</code> fails validation before it
+reaches the renderer. With <code>allow_remote=True</code>, <code>max_bytes</code> holds for
+<code>http(s)://</code> too: the body is read up to one byte past the cap and
+refused with <code>AssetRefused</code>.</p>
+</div>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>tempest_common.pdf</code> is lazy: importing it requires no WeasyPrint,

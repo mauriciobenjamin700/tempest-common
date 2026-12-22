@@ -1317,6 +1317,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migrar-para-criptografia-em-repouso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrar para criptografia em repouso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recapitulando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1542,6 +1553,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migrar-para-criptografia-em-repouso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrar para criptografia em repouso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recapitulando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1690,6 +1712,20 @@ categoria HTTP do SDK:</p>
 </table>
 <p><code>write_stream</code> reutiliza <code>PayloadTooLargeError</code> (<code>413</code>, <code>FILE_TOO_LARGE</code>) de
 <code>tempest_common.errors</code>.</p>
+<h2 id="migrar-para-criptografia-em-repouso">Migrar para criptografia em repouso<a class="headerlink" href="#migrar-para-criptografia-em-repouso" title="Permanent link">&para;</a></h2>
+<p><code>encrypt_existing()</code> cifra os objetos que já estavam no disco quando
+<code>encryption_keys</code> foi ligado. Os bytes desses objetos são os que o uploader
+mandou, então começar com a mágica <code>TFSDKENC</code> não prova nada: um objeto só
+conta como cifrado quando o cabeçalho é válido <strong>e</strong> o primeiro bloco
+autentica com uma chave do anel. Cabeçalho que não é do formato vira
+plaintext e é cifrado. Cabeçalho bem formado que não verifica (id de chave
+fora do anel, bloco forjado) não é pulado nem cifrado de novo — pode ser
+objeto legítimo de uma chave aposentada.</p>
+<p>Um objeto que falha não para a varredura: <code>encrypt_existing()</code> e
+<code>reencrypt()</code> processam todos os outros e, no fim, levantam
+<code>StorageIntegrityError</code> com <code>failed_keys</code>, a tupla das chaves que ficaram
+para trás. As chaves não vão para <code>details</code>, então não chegam a uma resposta
+HTTP montada a partir dele.</p>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Base sem extra: disco local (<code>LocalObjectStorageClient</code>) e <code>tus</code>

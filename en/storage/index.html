@@ -1375,6 +1375,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migrating-to-encryption-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrating to encryption at rest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1544,6 +1555,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migrating-to-encryption-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrating to encryption at rest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1692,6 +1714,20 @@ status semantics:</p>
 </table>
 <p><code>write_stream</code> reuses <code>PayloadTooLargeError</code> (<code>413</code>, <code>FILE_TOO_LARGE</code>) from
 <code>tempest_common.errors</code>.</p>
+<h2 id="migrating-to-encryption-at-rest">Migrating to encryption at rest<a class="headerlink" href="#migrating-to-encryption-at-rest" title="Permanent link">&para;</a></h2>
+<p><code>encrypt_existing()</code> encrypts the objects already on disk when
+<code>encryption_keys</code> was turned on. Their bytes are whatever the uploader sent,
+so starting with the <code>TFSDKENC</code> magic proves nothing: an object counts as
+encrypted only when its header is valid <strong>and</strong> its first block
+authenticates under a key of the ring. A header that is not the format is
+plaintext and gets encrypted. A well-formed header that does not verify (a
+key id outside the ring, a forged block) is neither skipped nor encrypted
+again — it may be a genuine object under a retired key.</p>
+<p>One failing object does not stop the walk: <code>encrypt_existing()</code> and
+<code>reencrypt()</code> handle every other object and then raise
+<code>StorageIntegrityError</code> with <code>failed_keys</code>, the tuple of keys left behind.
+The keys stay out of <code>details</code>, so they never reach an HTTP response built
+from it.</p>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Base install: local disk (<code>LocalObjectStorageClient</code>) and <code>tus</code>

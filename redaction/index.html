@@ -1658,6 +1658,18 @@ Sentry.</p>
 </code></pre></div>
 <p>Num projeto real: <code>sentry_sdk.init(dsn=..., before_send=make_sentry_before_send())</code>.
 Nada aqui importa <code>sentry_sdk</code>; o callback só precisa do formato do evento.</p>
+<div class="admonition info">
+<p class="admonition-title">Par de header do <code>scope</code> ASGI</p>
+<p>Nos vars do frame, o <code>scope</code> traz os headers como pares
+<code>["b'cookie'", "b'...'"]</code>: o nome é o item vizinho, não chave de dict, e
+o valor de <code>Cookie</code> ou <code>X-Token</code> não tem formato que um padrão de texto
+reconheça. Por isso <code>redact_in_place</code> (e <code>redact_value</code>) lê toda lista ou
+tupla de dois itens cujo primeiro é um nome sensível como par
+<code>(nome, valor)</code> e troca o valor inteiro, mantendo o tipo
+(<code>b'[Filtered]'</code>, <code>bytes</code>, <code>str</code>). A política padrão do Sentry soma o
+fragmento <code>session</code> às chaves, então <code>tempest_session=...</code> citado em
+texto também some.</p>
+</div>
 <h2 id="urls-de-capacidade">URLs de capacidade<a class="headerlink" href="#urls-de-capacidade" title="Permanent link">&para;</a></h2>
 <p><code>redact_capability_url</code> esconde o token de rota como <code>/activate/{token}</code> e o
 valor de <code>signature=</code> / <code>*token=</code> na query string.</p>
