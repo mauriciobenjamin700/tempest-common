@@ -36,8 +36,17 @@ global. Aqui fica só o que difere.
 
 Igual ao SDK, local: `make release VERSION=X.Y.Z SUBJECT="..."` →
 `git push origin main && git push origin vX.Y.Z` → `make publish
-VERSION=X.Y.Z` (com `UV_PUBLISH_TOKEN` do projeto `tempest-common`) →
-`make docs-deploy`. `make publish DRY_RUN=1` ensaia sem token e só avisa
+VERSION=X.Y.Z` → `make docs-deploy`. O token do PyPI do projeto
+`tempest-common` é digitado no prompt oculto ou chega por uma linha do
+stdin, nunca exportado:
+`grep -oP '^UV_PUBLISH_TOKEN_TEMPEST_ACCOUNT=\K.*' ~/.config/tempest/pypi.env | make publish VERSION=X.Y.Z`.
+O script recusa começar com `UV_PUBLISH_TOKEN` no ambiente (também com
+`DRY_RUN`), lê o token antes do primeiro subprocesso e o entrega só ao
+`uv publish`; todo outro filho nasce sem a variável e com `/dev/null` no
+stdin, e o smoke instala as dependências de um `uv export --locked` com
+`--require-hashes` e a wheel com `--no-deps`. Guards:
+`tests/test_publish_guard.py` e `tests/test_publish_token_guard.py`.
+`make publish DRY_RUN=1` ensaia sem token e só avisa
 (não recusa) quando a tag ainda não está no `origin`. Sem
 `.github/workflows/` e sem Dependabot (`tests/test_release_flow_guard.py`);
 o Actions do repo fica ligado só para o `pages-build-deployment` do Pages.
