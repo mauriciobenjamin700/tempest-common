@@ -6,6 +6,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-22
+
 ### Segurança
 
 - `make_sentry_before_send` (e `RedactionPolicy.redact_in_place` /
