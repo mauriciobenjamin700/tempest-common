@@ -105,6 +105,11 @@ class StorageIntegrityError(TempestError):
 
     Attributes:
         reason (str): Which integrity check failed.
+        failed_keys (tuple[str, ...]): Set by ``encrypt_existing`` and
+            ``reencrypt`` of the local store to every key they could not
+            rewrite, so the operator can find them. Kept out of
+            ``details`` -- and so out of any HTTP response built from it.
+            Empty everywhere else.
     """
 
     status_code: int = 500
@@ -131,6 +136,7 @@ class StorageIntegrityError(TempestError):
         super().__init__(message, code=code, details=details)
         reason: object = self.details.get("reason", "")
         self.reason: str = str(reason)
+        self.failed_keys: tuple[str, ...] = ()
 
 
 class IntegrationDisabledError(TempestError):

@@ -92,6 +92,23 @@ categoria HTTP do SDK:
 `write_stream` reutiliza `PayloadTooLargeError` (`413`, `FILE_TOO_LARGE`) de
 `tempest_common.errors`.
 
+## Migrar para criptografia em repouso
+
+`encrypt_existing()` cifra os objetos que já estavam no disco quando
+`encryption_keys` foi ligado. Os bytes desses objetos são os que o uploader
+mandou, então começar com a mágica `TFSDKENC` não prova nada: um objeto só
+conta como cifrado quando o cabeçalho é válido **e** o primeiro bloco
+autentica com uma chave do anel. Cabeçalho que não é do formato vira
+plaintext e é cifrado. Cabeçalho bem formado que não verifica (id de chave
+fora do anel, bloco forjado) não é pulado nem cifrado de novo — pode ser
+objeto legítimo de uma chave aposentada.
+
+Um objeto que falha não para a varredura: `encrypt_existing()` e
+`reencrypt()` processam todos os outros e, no fim, levantam
+`StorageIntegrityError` com `failed_keys`, a tupla das chaves que ficaram
+para trás. As chaves não vão para `details`, então não chegam a uma resposta
+HTTP montada a partir dele.
+
 ## Recapitulando
 
 - Base sem extra: disco local (`LocalObjectStorageClient`) e `tus`

@@ -547,7 +547,8 @@ class VoucherDocument(PdfDocument):
             URI -- for a caller that needs its own encoder or settings.
             Mutually exclusive with ``qr_content``.
         note (str | None): Small print at the foot.
-        height (str): CSS height of the printed area.
+        height (str): CSS height of the printed area, shape-constrained
+            because it is written into a stylesheet.
     """
 
     template: ClassVar[str] = "voucher.html"
@@ -597,8 +598,14 @@ class VoucherDocument(PdfDocument):
     )
     height: str = Field(
         default="99mm",
+        pattern=r"^[A-Za-z0-9 .%]{1,40}$",
         title="Altura da área impressa",
-        description="CSS height. Half of A4 by default, so two fit a sheet.",
+        description=(
+            "CSS height. Half of A4 by default, so two fit a sheet. "
+            "Constrained like ``Branding.margin`` -- it is written into a "
+            "stylesheet, and ``;``, ``}`` or ``url(`` would let it close the "
+            "rule and make the renderer fetch."
+        ),
         examples=["99mm", "148mm", "70mm"],
     )
 

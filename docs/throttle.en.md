@@ -88,6 +88,11 @@ instead of locking everyone out during a cache outage.
     `max_attempts * workers`. More than one process needs a shared backend
     (Redis).
 
+`InMemoryThrottleBackend` keeps the deadlines in a heap: each `incr` pops
+only the expired keys, without walking the live ones. A fresh key per
+anonymous request (a made-up e-mail per attempt) does not make another
+key's `hit` more expensive — a write costs `O(log n)`, not `O(n)`.
+
 ## Recap
 
 - `AttemptThrottle(backend, max_attempts=, window_seconds=)`.

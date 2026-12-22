@@ -110,6 +110,16 @@ except AssetRefused as exc:
 print(len(policy.take_refusals()))  # 1
 ```
 
+!!! warning "Campos que vão para a folha de estilo"
+    O Jinja escapa HTML, não CSS: dentro de `<style>`, `}` e `;` passam e
+    fecham a regra. Por isso todo campo de documento escrito em CSS tem
+    formato restrito — `Branding.accent_color`, `page_size`, `margin` e
+    `VoucherDocument.height` (`^[A-Za-z0-9 .%]{1,40}$`: `99mm`, `4in`,
+    `50%`). Um `height` com `}` ou `url(` falha na validação, antes de
+    chegar ao renderizador. Com `allow_remote=True`, `max_bytes` vale também
+    para `http(s)://`: o corpo é lido até um byte além do teto e recusado
+    com `AssetRefused`.
+
 ## Recapitulando
 
 - `tempest_common.pdf` é lazy: importar o pacote não exige WeasyPrint,

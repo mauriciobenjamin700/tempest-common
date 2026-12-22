@@ -87,6 +87,11 @@ de travar todo mundo numa queda do cache.
     `max_attempts * workers`. Mais de um processo pede um backend
     compartilhado (Redis).
 
+O `InMemoryThrottleBackend` guarda os prazos num heap: cada `incr` tira só
+as chaves vencidas, sem varrer as vivas. Uma chave nova por requisição
+anônima (um e-mail inventado por tentativa) não deixa o `hit` de outra
+chave mais caro — o custo de uma escrita é `O(log n)`, não `O(n)`.
+
 ## Recapitulando
 
 - `AttemptThrottle(backend, max_attempts=, window_seconds=)`.

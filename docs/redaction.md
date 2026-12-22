@@ -80,6 +80,17 @@ print(before_send(event, {}))  # {'extra': {'header': '[Filtered]'}}
 Num projeto real: `sentry_sdk.init(dsn=..., before_send=make_sentry_before_send())`.
 Nada aqui importa `sentry_sdk`; o callback só precisa do formato do evento.
 
+!!! info "Par de header do `scope` ASGI"
+    Nos vars do frame, o `scope` traz os headers como pares
+    `["b'cookie'", "b'...'"]`: o nome é o item vizinho, não chave de dict, e
+    o valor de `Cookie` ou `X-Token` não tem formato que um padrão de texto
+    reconheça. Por isso `redact_in_place` (e `redact_value`) lê toda lista ou
+    tupla de dois itens cujo primeiro é um nome sensível como par
+    `(nome, valor)` e troca o valor inteiro, mantendo o tipo
+    (`b'[Filtered]'`, `bytes`, `str`). A política padrão do Sentry soma o
+    fragmento `session` às chaves, então `tempest_session=...` citado em
+    texto também some.
+
 ## URLs de capacidade
 
 `redact_capability_url` esconde o token de rota como `/activate/{token}` e o

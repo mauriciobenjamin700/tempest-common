@@ -110,6 +110,16 @@ except AssetRefused as exc:
 print(len(policy.take_refusals()))  # 1
 ```
 
+!!! warning "Fields written into the stylesheet"
+    Jinja escapes HTML, not CSS: inside `<style>`, `}` and `;` pass through
+    and close the rule. So every document field written into CSS is
+    shape-constrained — `Branding.accent_color`, `page_size`, `margin` and
+    `VoucherDocument.height` (`^[A-Za-z0-9 .%]{1,40}$`: `99mm`, `4in`,
+    `50%`). A `height` carrying `}` or `url(` fails validation before it
+    reaches the renderer. With `allow_remote=True`, `max_bytes` holds for
+    `http(s)://` too: the body is read up to one byte past the cap and
+    refused with `AssetRefused`.
+
 ## Recap
 
 - `tempest_common.pdf` is lazy: importing it requires no WeasyPrint,

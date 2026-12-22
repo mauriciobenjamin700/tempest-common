@@ -92,6 +92,23 @@ status semantics:
 `write_stream` reuses `PayloadTooLargeError` (`413`, `FILE_TOO_LARGE`) from
 `tempest_common.errors`.
 
+## Migrating to encryption at rest
+
+`encrypt_existing()` encrypts the objects already on disk when
+`encryption_keys` was turned on. Their bytes are whatever the uploader sent,
+so starting with the `TFSDKENC` magic proves nothing: an object counts as
+encrypted only when its header is valid **and** its first block
+authenticates under a key of the ring. A header that is not the format is
+plaintext and gets encrypted. A well-formed header that does not verify (a
+key id outside the ring, a forged block) is neither skipped nor encrypted
+again — it may be a genuine object under a retired key.
+
+One failing object does not stop the walk: `encrypt_existing()` and
+`reencrypt()` handle every other object and then raise
+`StorageIntegrityError` with `failed_keys`, the tuple of keys left behind.
+The keys stay out of `details`, so they never reach an HTTP response built
+from it.
+
 ## Recap
 
 - Base install: local disk (`LocalObjectStorageClient`) and `tus`

@@ -307,6 +307,26 @@ class _Clock:
         return self.now
 
 
+class _ScanCountingDict(dict[str, tuple[int, float | None]]):
+    """A counters dict that counts whole-dict scans."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.scans: int = 0
+
+    def items(self) -> Any:
+        self.scans += 1
+        return super().items()
+
+    def values(self) -> Any:
+        self.scans += 1
+        return super().values()
+
+    def __iter__(self) -> Any:
+        self.scans += 1
+        return super().__iter__()
+
+
 class TestInMemoryThrottleBackend:
     """The bundled process-local backend honours the Redis contract."""
 
@@ -377,6 +397,51 @@ class TestInMemoryThrottleBackend:
         clock.now += 11
         await backend.incr("new")
         assert "old" not in backend._counters
+
+    async def test_write_does_not_scan_live_keys(self) -> None:
+        """
+        Cenário: 5 000 chaves vivas criadas por quem não se autentica
+        Esperado: um incr não percorre o dict inteiro -- o custo de um
+            hit não cresce com as chaves que o atacante cunha
+        """
+        backend = InMemoryThrottleBackend(clock=_Clock())
+        counters = _ScanCountingDict()
+        backend._counters = counters
+        for index in range(5000):
+            await backend.incr(f"login:{index}")
+            await backend.expire(f"login:{index}", 900)
+
+        assert counters.scans == 0
+        assert len(counters) == 5000
+
+    async def test_every_expired_key_is_evicted_by_later_writes(self) -> None:
+        """
+        Cenário: 1 000 chaves com janela vencida e uma escrita depois
+        Esperado: todas saem do dict, a nova fica
+        """
+        clock = _Clock()
+        backend = InMemoryThrottleBackend(clock=clock)
+        for index in range(1000):
+            await backend.incr(f"old:{index}")
+            await backend.expire(f"old:{index}", 10)
+        clock.now += 11
+        await backend.incr("new")
+        assert set(backend._counters) == {"new"}
+
+    async def test_renewed_ttl_outlives_its_first_deadline(self) -> None:
+        """
+        Cenário: expire chamado de novo, mais longo, na mesma chave
+        Esperado: o primeiro prazo passa e a chave continua viva
+        """
+        clock = _Clock()
+        backend = InMemoryThrottleBackend(clock=clock)
+        await backend.incr("k")
+        await backend.expire("k", 10)
+        await backend.expire("k", 100)
+        clock.now += 11
+        await backend.incr("other")
+        assert await backend.get("k") == "1"
+        assert await backend.ttl("k") == 89
 
     async def test_matches_fakeredis_step_for_step(self) -> None:
         """Same operations, same answers as the client the recipe names."""
