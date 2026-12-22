@@ -168,6 +168,45 @@ dict whose keys are the input's keys, unchanged.
 _EXCEPTION_FORMATTER: logging.Formatter = logging.Formatter()
 """Renders ``exc_info`` the way the stdlib formatter would."""
 
+_PAIR_NAME_PATTERN: re.Pattern[str] = re.compile(r"[A-Za-z0-9_.-]{1,128}")
+"""What the first item of a ``(name, value)`` pair must look like.
+
+A header or field name: no spaces, no punctuation beyond ``_``, ``.`` and
+``-``. A two-item list of sentences that merely quotes ``token`` is not a
+pair.
+"""
+
+_RENDERED_BYTES_PATTERN: re.Pattern[str] = re.compile(
+    r"b(?P<quote>['\"])(?P<inner>.*)(?P=quote)", re.DOTALL
+)
+"""A ``bytes`` object as ``repr`` writes it, ``b'...'``.
+
+``sentry-sdk`` serializes the ASGI scope's ``bytes`` header names and
+values this way, so ``(b"cookie", b"...")`` reaches ``before_send`` as
+``["b'cookie'", "b'...'"]``.
+"""
+
+
+def _pair_name(item: object) -> str | None:
+    """Return the name a pair's first item spells, when it is name-shaped.
+
+    Args:
+        item (object): The first item of a two-item list or tuple.
+
+    Returns:
+        str | None: The name -- decoded from ``bytes``, or unwrapped from
+        its ``b'...'`` rendering -- or ``None`` when ``item`` is not text
+        or does not look like a header or field name.
+    """
+    if isinstance(item, bytes | bytearray):
+        text = bytes(item).decode("latin-1")
+    elif isinstance(item, str):
+        rendered = _RENDERED_BYTES_PATTERN.fullmatch(item)
+        text = rendered["inner"] if rendered is not None else item
+    else:
+        return None
+    return text if _PAIR_NAME_PATTERN.fullmatch(text) is not None else None
+
 
 def redact_capability_url(value: str, *, replacement: str = REDACTED) -> str:
     """Hide the credentials tempest-fastapi-sdk puts in URLs.
@@ -402,6 +441,58 @@ class RedactionPolicy:
         del match
         return self.replacement
 
+    def _is_sensitive_pair(self, name: object, value: object) -> bool:
+        """Tell whether ``(name, value)`` is a sensitive name next to text.
+
+        Args:
+            name (object): The pair's first item.
+            value (object): The pair's second item.
+
+        Returns:
+            bool: ``True`` when ``name`` is name-shaped and sensitive under
+            :meth:`is_sensitive_key`, and ``value`` is ``str``, ``bytes``
+            or ``bytearray``. A container value is walked, never replaced.
+        """
+        if not isinstance(value, str | bytes | bytearray):
+            return False
+        header = _pair_name(name)
+        return header is not None and self.is_sensitive_key(header)
+
+    def _masked_pair(self, name: object, value: object) -> object | None:
+        """Return the masked value of a sensitive ``(name, value)`` pair.
+
+        The ASGI ``scope`` carries headers as ``(name, value)`` tuples, and
+        ``sentry-sdk`` renders them as ``["b'cookie'", "b'...'"]``. The
+        name is a sibling item, not a mapping key, and the value of a
+        ``Cookie`` or ``X-Token`` header has no shape a text pattern
+        recognises, so without this the session cookie and the shared
+        token reach the event in clear.
+
+        Args:
+            name (object): The pair's first item.
+            value (object): The pair's second item.
+
+        Returns:
+            object | None: The replacement for ``value`` -- of the same
+            type, and in its ``b'...'`` rendering when it was rendered --
+            or ``None`` when the pair is not a sensitive name next to a
+            text value. A ``bytearray`` is rewritten in place and returned.
+        """
+        if not self._is_sensitive_pair(name, value):
+            return None
+        if isinstance(value, str):
+            rendered = _RENDERED_BYTES_PATTERN.fullmatch(value)
+            if rendered is None:
+                return self.replacement
+            quote = rendered["quote"]
+            return f"b{quote}{self.replacement}{quote}"
+        if isinstance(value, bytes):
+            return self.replacement.encode("utf-8")
+        if isinstance(value, bytearray):
+            value[:] = self.replacement.encode("utf-8")
+            return value
+        return None
+
     def redact_text(self, text: str) -> str:
         """Redact sensitive ``key=value`` pairs and pattern matches.
 
@@ -438,9 +529,11 @@ class RedactionPolicy:
 
         Mappings have sensitive keys replaced and the remaining values
         redacted; lists, tuples and sets are redacted item by item (and
-        come back as lists); strings go through :meth:`redact_text`;
-        ``bool``/``int``/``float``/``None`` are kept. Anything else is
-        rendered with ``str`` first — which is what
+        come back as lists), and a two-item list or tuple whose first item
+        is a sensitive name (``(b"cookie", b"...")``, ``["X-Token",
+        "..."]``) has its text value replaced whole; strings go through
+        :meth:`redact_text`; ``bool``/``int``/``float``/``None`` are kept.
+        Anything else is rendered with ``str`` first — which is what
         :class:`~tempest_common.logging.JSONFormatter` would write for it
         anyway — so an object whose ``repr`` quotes an e-mail does not slip
         past.
@@ -482,7 +575,14 @@ class RedactionPolicy:
                 for key, item in value.items()
             }
         if isinstance(value, list | tuple | set | frozenset):
-            return [self._redact(item, depth + 1) for item in value]
+            items = [self._redact(item, depth + 1) for item in value]
+            if (
+                isinstance(value, list | tuple)
+                and len(value) == 2
+                and self._is_sensitive_pair(value[0], value[1])
+            ):
+                items[1] = self.replacement
+            return items
         return self.redact_text(str(value))
 
     def redact_in_place[T](self, value: T) -> T:
@@ -514,6 +614,14 @@ class RedactionPolicy:
         (``str(key)`` for a non-string key, so ``b"authorization"`` is
         sensitive too).
 
+        A two-item list or tuple is also read as a ``(name, value)`` pair:
+        when its first item is a header- or field-shaped name (``str``,
+        ``bytes``, or the ``b'...'`` rendering ``sentry-sdk`` writes for
+        ``bytes``) that :meth:`is_sensitive_key` accepts, and its second is
+        text, the second is replaced whole, keeping its type. That is what
+        hides the ``Cookie`` and ``X-Token`` headers of an ASGI ``scope``,
+        whose values have no recognisable shape.
+
         Args:
             value (T): The structure to redact.
 
@@ -544,6 +652,10 @@ class RedactionPolicy:
             elif isinstance(container, MutableSequence):
                 for index, item in enumerate(container):
                     container[index] = self._redact_node(item, seen, pending)
+                if len(container) == 2:
+                    masked = self._masked_pair(container[0], container[1])
+                    if masked is not None:
+                        container[1] = masked
             elif isinstance(container, set):
                 items = [self._redact_node(item, seen, pending) for item in container]
                 container.clear()
@@ -593,6 +705,10 @@ class RedactionPolicy:
             redacted = node
         elif isinstance(node, tuple):
             items = [self._redact_node(item, seen, pending) for item in node]
+            if len(items) == 2:
+                masked = self._masked_pair(items[0], items[1])
+                if masked is not None:
+                    items[1] = masked
             make = getattr(type(node), "_make", None)
             redacted = make(items) if callable(make) else tuple(items)
         elif isinstance(node, frozenset):

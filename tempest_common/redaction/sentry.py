@@ -4,7 +4,10 @@ Sentry's ``EventScrubber`` hides a value by the **name of its key**. A
 credential that has no key of its own passes through: with stack-frame
 variables on, the ASGI ``scope`` shows up in the frame's ``vars`` with its
 headers as a list of pairs, rendered ``["b'authorization'", "b'Bearer
-eyJ...'"]``, and the token reaches Sentry in clear text.
+eyJ...'"]``, and the token reaches Sentry in clear text. The
+``Authorization`` value is caught by its ``Bearer`` shape; the ``Cookie``
+and ``X-Token`` values have no shape, so the policy reads every two-item
+list whose first item is a sensitive name as a ``(name, value)`` pair.
 :func:`make_sentry_before_send` builds a ``before_send`` that runs a
 :class:`~tempest_common.redaction.RedactionPolicy` over every string of the
 event, at any depth, in place, so the event keeps its shape.
@@ -33,6 +36,16 @@ annotated value: a truncated frame variable named ``token`` yields
 ``_meta.exception.values.0.stacktrace.frames.1.vars.token`` holding
 ``{"": {"rem": [...]}}``. It carries no event data, and redacting it by key
 would turn that annotation into a string.
+"""
+
+
+_SENTRY_EXTRA_KEYS: Final[tuple[str, ...]] = ("session",)
+"""Key fragments the default Sentry policy adds to the default keys.
+
+The session cookie (``tempest_session`` by default in tempest-fastapi-sdk)
+carries an opaque id with no recognisable shape, so ``tempest_session=...``
+quoted in an exception message or a frame variable named ``session_id``
+would otherwise reach Sentry in clear.
 """
 
 
@@ -76,8 +89,11 @@ def make_sentry_before_send(policy: RedactionPolicy | None = None) -> SentryBefo
     Args:
         policy (RedactionPolicy | None): What to redact. ``None`` uses the
             default keys and patterns (e-mail, ``Bearer``, JWT, tempest-fastapi-sdk's
-            capability URLs) plus :data:`SECRET_KEY_PATTERN`, written as
-            :data:`SENTRY_FILTERED`.
+            capability URLs) plus the ``session`` key fragment and
+            :data:`SECRET_KEY_PATTERN`, written as :data:`SENTRY_FILTERED`.
+            Either way, a header pair such as ``["b'cookie'", "b'...'"]``
+            or ``["b'x-token'", "b'...'"]`` has its value replaced, because
+            its name is sensitive.
 
     Returns:
         SentryBeforeSend: The callback. It returns the event it was given,
@@ -90,7 +106,9 @@ def make_sentry_before_send(policy: RedactionPolicy | None = None) -> SentryBefo
         'Authorization: [Filtered]'
     """
     active = policy or RedactionPolicy(
-        extra_patterns=(SECRET_KEY_PATTERN,), replacement=SENTRY_FILTERED
+        extra_keys=_SENTRY_EXTRA_KEYS,
+        extra_patterns=(SECRET_KEY_PATTERN,),
+        replacement=SENTRY_FILTERED,
     )
 
     def before_send[E: Mapping[str, object]](event: E, hint: object, /) -> E:

@@ -78,7 +78,10 @@ class AssetPolicy:
             anything that reaches the template controls a request made
             from inside your network.
         remote_timeout (float): Seconds a remote asset has to answer.
-        max_bytes (int): Ceiling for a single asset.
+        max_bytes (int): Ceiling for a single asset, ``file://`` and
+            ``http(s)://`` alike. A remote body is read up to one byte
+            past it and refused there, so an oversized response is never
+            held whole.
         refusals (list[str]): Human-readable reasons collected by
             :meth:`refuse`. :class:`~tempest_common.pdf.PdfRenderer`
             never writes here: every render fetches through its own
@@ -290,12 +293,23 @@ class _PolicyUrlFetcher:
         if scheme in ("http", "https"):
             if not self._policy.allow_remote:
                 self._policy.refuse(url, "remote assets are not allowed by this policy")
+            remote = URLFetcher(
+                timeout=self._policy.remote_timeout,
+                allowed_protocols=("http", "https"),
+            ).fetch(url)
+            try:
+                body = remote.read(self._policy.max_bytes + 1)
+            finally:
+                remote.close()
+            if len(body) > self._policy.max_bytes:
+                self._policy.refuse(
+                    url, f"asset is larger than {self._policy.max_bytes} bytes"
+                )
             return cast(
                 "UrlFetcherResponse",
-                URLFetcher(
-                    timeout=self._policy.remote_timeout,
-                    allowed_protocols=("http", "https"),
-                ).fetch(url),
+                URLFetcherResponse(
+                    remote.url, body=body, headers=remote.headers, status=remote.status
+                ),
             )
         self._policy.refuse(url, f"scheme {scheme!r} is not allowed")
         raise AssertionError("unreachable")  # pragma: no cover

@@ -10,7 +10,9 @@ import asyncio
 import os
 from collections.abc import Iterable
 from pathlib import Path
+from typing import IO
 
+from tempest_common.errors import make_error
 from tempest_common.storage._local_base import (
     _META_DIR,
     _OBJECTS_DIR,
@@ -19,6 +21,7 @@ from tempest_common.storage._local_base import (
     _ObjectMeta,
     _segment_ok,
 )
+from tempest_common.storage.errors import StorageIntegrityError
 from tempest_common.storage.local_crypto import EncryptedHeader, LocalObjectCipher
 from tempest_common.storage.s3_client import ObjectDeleteError
 
@@ -206,6 +209,52 @@ class _LocalMaintenanceMixin(_LocalClientSurface):
             raise ValueError("this store has no encryption_keys to encrypt with")
         return self._cipher
 
+    @staticmethod
+    def _sealed_by_ring(
+        handle: IO[bytes],
+        cipher: LocalObjectCipher,
+        *,
+        file_size: int,
+        object_name: str,
+    ) -> bool:
+        """Tell an encrypted object from a plaintext one during migration.
+
+        Before encryption is on, an object's bytes are whatever its
+        uploader sent, so the magic alone proves nothing. The object
+        counts as encrypted only when its header parses **and** its first
+        block authenticates under a key of the ring with this object's
+        associated data. A header that does not parse is not the format,
+        so the file is plaintext.
+
+        Args:
+            handle (IO[bytes]): The object, positioned at byte 0.
+            cipher (LocalObjectCipher): The key ring.
+            file_size (int): Size of the file on disk.
+            object_name (str): ``<bucket>/<key>``, bound into every block.
+
+        Returns:
+            bool: ``True`` when the object is already sealed by the ring;
+            ``False`` for plaintext, with ``handle`` rewound to byte 0.
+
+        Raises:
+            StorageIntegrityError: When the header is well formed but does
+                not verify -- a key id outside the ring, or a block that
+                fails authentication. Neither can be told apart from a
+                genuine object under a retired key, so it is neither
+                skipped nor wrapped a second time.
+        """
+        try:
+            header = EncryptedHeader.read(handle)
+        except StorageIntegrityError:
+            handle.seek(0)
+            return False
+        if header is None:
+            return False
+        cipher.reader(
+            handle, header, file_size=file_size, object_name=object_name
+        ).read_block(0)
+        return True
+
     def _rewrite_sync(self, key: str, bucket: str | None, *, rotate: bool) -> bool:
         """Rewrite one object sealed with the write key, when needed.
 
@@ -220,7 +269,8 @@ class _LocalMaintenanceMixin(_LocalClientSurface):
 
         Raises:
             StorageIntegrityError: When an object to rotate fails to
-                decrypt.
+                decrypt, or when an object to encrypt carries a well-formed
+                header that does not verify.
         """
         cipher = self._require_cipher()
         path = self.object_path(key, bucket=bucket)
@@ -230,19 +280,22 @@ class _LocalMaintenanceMixin(_LocalClientSurface):
             return False
         with handle:
             before = os.fstat(handle.fileno())
-            header = EncryptedHeader.read(handle)
+            object_name = self._object_name(key, bucket)
             source: Iterable[bytes]
             if rotate:
+                header = EncryptedHeader.read(handle)
                 if header is None or header.key_id == cipher.write_key_id:
                     return False
                 source = cipher.reader(
                     handle,
                     header,
                     file_size=before.st_size,
-                    object_name=self._object_name(key, bucket),
+                    object_name=object_name,
                 ).iter_range(0, None)
             else:
-                if header is not None:
+                if self._sealed_by_ring(
+                    handle, cipher, file_size=before.st_size, object_name=object_name
+                ):
                     return False
                 source = iter(lambda: handle.read(LOCAL_STORAGE_CHUNK_SIZE), b"")
             meta = self._read_meta(key, bucket)
@@ -291,14 +344,39 @@ class _LocalMaintenanceMixin(_LocalClientSurface):
             bucket (str | None): Bucket; ``None`` for the default.
             rotate (bool): Forwarded to :meth:`_rewrite_sync`.
 
+        One object that fails is set aside and the walk goes on, so a
+        single planted or damaged file cannot leave every key after it in
+        plaintext (or under the old key). The failures are raised together
+        at the end.
+
         Returns:
             int: Objects rewritten.
+
+        Raises:
+            StorageIntegrityError: After the walk, when any object failed.
+                ``reason`` is the first failure's, and ``failed_keys``
+                names every failed key in listing order; ``details`` stays
+                free of keys.
         """
         self._require_cipher()
-        return sum(
-            self._rewrite_sync(key, bucket, rotate=rotate)
-            for key in self._list_sync(prefix, bucket, True)
-        )
+        rewritten = 0
+        failures: list[tuple[str, str]] = []
+        for key in self._list_sync(prefix, bucket, True):
+            try:
+                rewritten += self._rewrite_sync(key, bucket, rotate=rotate)
+            except StorageIntegrityError as exc:
+                failures.append((key, exc.reason))
+        if failures:
+            error = make_error(
+                StorageIntegrityError,
+                f"{len(failures)} object(s) could not be "
+                f"{'re-encrypted' if rotate else 'encrypted'}; "
+                f"{rewritten} were rewritten",
+                details={"reason": failures[0][1]},
+            )
+            error.failed_keys = tuple(key for key, _ in failures)
+            raise error
+        return rewritten
 
     async def encrypt_existing(
         self,
@@ -312,12 +390,22 @@ class _LocalMaintenanceMixin(_LocalClientSurface):
             prefix (str): Only keys starting with it.
             bucket (str | None): Bucket; ``None`` for the default.
 
+        An object already counts as encrypted only when its header parses
+        and its first block authenticates under the ring -- the magic bytes
+        alone are whatever the uploader sent. A file whose header does not
+        parse is plaintext and is encrypted. A well-formed header that does
+        not verify (a key id outside the ring, a forged block) is reported,
+        not skipped and not wrapped again, and the walk goes on.
+
         Returns:
             int: Objects encrypted by this call.
 
         Raises:
             ValueError: When the client has no ``encryption_keys`` or the
                 bucket is invalid.
+            StorageIntegrityError: After every other object was handled,
+                when one or more carried a header that does not verify;
+                ``failed_keys`` names them.
             OSError: When a file cannot be read or written.
             IntegrationDisabledError: When built with ``enabled=False``.
         """
@@ -344,7 +432,9 @@ class _LocalMaintenanceMixin(_LocalClientSurface):
         Raises:
             ValueError: When the client has no ``encryption_keys`` or the
                 bucket is invalid.
-            StorageIntegrityError: When an object fails to decrypt.
+            StorageIntegrityError: After every other object was rotated,
+                when one or more failed to decrypt; ``failed_keys`` names
+                them.
             OSError: When a file cannot be read or written.
             IntegrationDisabledError: When built with ``enabled=False``.
         """

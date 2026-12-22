@@ -42,6 +42,7 @@ Example:
 from __future__ import annotations
 
 import hashlib
+import heapq
 import math
 import time
 from collections.abc import Awaitable, Callable
@@ -432,7 +433,11 @@ class InMemoryThrottleBackend:
 
     Every ``incr`` first drops the entries whose TTL already passed, so the
     dict stays bounded by the keys touched inside one window and a key
-    nobody touches again does not live as long as the process.
+    nobody touches again does not live as long as the process. The
+    deadlines sit in a min-heap, so that sweep pops only the expired ones
+    and never walks the live keys: a write costs ``O(log n)`` however many
+    keys anonymous callers have minted in the window, instead of a scan
+    of every one of them.
 
     Example:
         >>> backend = InMemoryThrottleBackend()
@@ -451,6 +456,7 @@ class InMemoryThrottleBackend:
         """
         self._clock: Callable[[], float] = clock
         self._counters: dict[str, tuple[int, float | None]] = {}
+        self._deadlines: list[tuple[float, str]] = []
 
     def _live(self, name: str) -> tuple[int, float | None] | None:
         """Return the entry for ``name``, evicting it once its TTL passed.
@@ -477,15 +483,20 @@ class InMemoryThrottleBackend:
         """Drop every entry whose TTL already passed.
 
         Runs on the write path only: a key that stops being touched would
-        otherwise stay in the dict for the life of the process.
+        otherwise stay in the dict for the life of the process. Pops the
+        due deadlines off the heap instead of scanning the dict, so live
+        keys cost nothing here. A popped deadline whose key has since been
+        deleted, recreated or given a later TTL is stale and only dropped
+        from the heap; the entry goes only when its **current** deadline
+        has passed.
         """
         now = self._clock()
-        for name in [
-            name
-            for name, (_, expires_at) in self._counters.items()
-            if expires_at is not None and expires_at <= now
-        ]:
-            del self._counters[name]
+        deadlines = self._deadlines
+        while deadlines and deadlines[0][0] <= now:
+            _, name = heapq.heappop(deadlines)
+            entry = self._counters.get(name)
+            if entry is not None and entry[1] is not None and entry[1] <= now:
+                del self._counters[name]
 
     async def incr(self, name: str, /) -> int:
         """Atomically increment ``name`` and return the new count.
@@ -537,7 +548,9 @@ class InMemoryThrottleBackend:
         entry = self._live(name)
         if entry is None:
             return
-        self._counters[name] = (entry[0], self._clock() + seconds)
+        expires_at = self._clock() + seconds
+        self._counters[name] = (entry[0], expires_at)
+        heapq.heappush(self._deadlines, (expires_at, name))
 
     async def ttl(self, name: str, /) -> int:
         """Return remaining TTL in seconds (``-1``/``-2`` when unset).

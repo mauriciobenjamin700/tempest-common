@@ -24,6 +24,9 @@ JWT: str = (
     "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
 )
 
+SESSION_ID: str = "OPAQUESESSIONIDVALUE"
+X_TOKEN: str = "SHAREDXTOKENSECRETVALUE"
+
 
 class TestCallback:
     """The callback on hand-built events."""
@@ -131,6 +134,8 @@ def capture_sentry() -> Iterator[Callable[[bool], dict[str, object]]]:
                 "headers": [
                     (b"host", b"api.example.com"),
                     (b"authorization", f"Bearer {JWT}".encode()),
+                    (b"cookie", f"tempest_session={SESSION_ID}".encode()),
+                    (b"x-token", X_TOKEN.encode()),
                 ],
                 "state": {"a": {"b": "ok"}},
             }
@@ -179,14 +184,16 @@ class TestRealSentry:
         event = capture_sentry(False)
 
         assert JWT in str(_handler_vars(event))
+        assert SESSION_ID in str(_handler_vars(event))
+        assert X_TOKEN in str(_handler_vars(event))
 
     def test_with_callback_token_filtered(
         self, capture_sentry: Callable[[bool], dict[str, object]]
     ) -> None:
         """
         Cenário: o mesmo erro com make_sentry_before_send
-        Esperado: o JWT some, o nome do header e o host ficam, o dict
-            aninhado continua dict
+        Esperado: o JWT, o cookie de sessão e o X-Token somem; o nome do
+            header e o host ficam, o dict aninhado continua dict
         """
         event = capture_sentry(True)
 
@@ -194,8 +201,12 @@ class TestRealSentry:
         scope = variables["scope"]
         assert isinstance(scope, dict)
         assert JWT not in str(event)
+        assert SESSION_ID not in str(event)
+        assert X_TOKEN not in str(event)
         assert scope["headers"] == [
             ["b'host'", "b'api.example.com'"],
-            ["b'authorization'", f"b'Bearer {SENTRY_FILTERED}'"],
+            ["b'authorization'", f"b'{SENTRY_FILTERED}'"],
+            ["b'cookie'", f"b'{SENTRY_FILTERED}'"],
+            ["b'x-token'", f"b'{SENTRY_FILTERED}'"],
         ]
         assert scope["state"] == {"a": {"b": "'ok'"}}

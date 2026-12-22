@@ -6,6 +6,48 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Segurança
+
+- `make_sentry_before_send` (e `RedactionPolicy.redact_in_place` /
+  `redact_value`) passa a ler toda lista ou tupla de dois itens cujo
+  primeiro item é um nome sensível (`str`, `bytes` ou a renderização
+  `b'...'` do `sentry-sdk`) como par `(nome, valor)` e troca o valor
+  inteiro, mantendo o tipo. Antes, os headers `Cookie` (com
+  `tempest_session` e `tempest_admin`) e `X-Token` do `scope` ASGI nos vars
+  do frame chegavam ao Sentry em claro; só o `Authorization` era filtrado,
+  pelo formato `Bearer`. A política padrão do Sentry soma o fragmento
+  `session` às chaves. Muda a saída: o `Authorization` do `scope` passa de
+  `b'Bearer [Filtered]'` para `b'[Filtered]'`, e uma variável ou chave
+  com `session` no nome vira `[Filtered]` no Sentry. Para manter o
+  comportamento antigo de chaves, passe a sua `RedactionPolicy` a
+  `make_sentry_before_send(policy)`.
+- `InMemoryThrottleBackend` guarda os prazos num heap e o `incr` tira só as
+  chaves vencidas, em vez de varrer o dicionário inteiro a cada escrita.
+  Medido no `AttemptThrottle.hit` de uma chave fixa: com 32 000 chaves
+  vivas, a mediana caiu de ~650 µs para ~1 µs, e não cresce mais com o
+  número de chaves que uma rota anônima deixa criar.
+- `VoucherDocument.height` ganha o `pattern` de `Branding.margin`
+  (`^[A-Za-z0-9 .%]{1,40}$`). O valor é escrito dentro de `<style>`, e um
+  `height` com `}` fechava a regra e acrescentava `url(...)`, que o
+  renderizador buscava com `AssetPolicy(allow_remote=True)`. **Quebra:**
+  `height` com outro formato (`calc(...)`, por exemplo) agora falha na
+  validação. **Migração:** passe um comprimento simples (`99mm`, `4in`,
+  `50%`). Um teste novo exige `pattern` em todo campo que um template
+  embutido escreve em CSS.
+- `AssetPolicy.max_bytes` passa a valer para assets `http(s)://` (antes só
+  para `file://`): o corpo é lido até um byte além do teto e recusado com
+  `AssetRefused`.
+- `LocalObjectStorageClient.encrypt_existing()` só pula um objeto quando o
+  cabeçalho é válido **e** o primeiro bloco autentica com uma chave do
+  anel. Antes bastava começar com `TFSDKENC`: um upload com cabeçalho
+  forjado ficava em plaintext, e um com versão inválida abortava a
+  migração e deixava em plaintext toda chave listada depois dele.
+  Cabeçalho que não é do formato vira plaintext e é cifrado; cabeçalho bem
+  formado que não verifica é reportado. `encrypt_existing()` e
+  `reencrypt()` processam todos os objetos e só então levantam
+  `StorageIntegrityError`, cujo novo atributo `failed_keys` nomeia as
+  chaves que falharam (fora de `details`).
+
 ## [0.5.0] — 2026-12-20
 
 ### Adicionado
