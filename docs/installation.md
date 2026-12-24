@@ -92,6 +92,21 @@ O `weasyprint` exige também Pango e fontconfig do sistema operacional; o
 caminho CSV de Google Sheets (`read_google_sheet`, `read_google_sheet_as`)
 e todos os schemas/formatadores funcionam na base.
 
+## Os extras `[slides]` e `[slides-mermaid]`
+
+`tempest_common.slides` importa cada motor no primeiro render, com os mesmos
+pisos do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[slides]"          # weasyprint, jinja2, python-pptx, python-docx, markdown
+uv add "tempest-common[slides-mermaid]"  # playwright
+uv run playwright install chromium       # o navegador do [slides-mermaid]
+```
+
+Os parsers (`parse_slides`, `parse_answer_key`) e os schemas funcionam na
+base. O `[slides-mermaid]` fica fora do `[all]`, porque pede o download de um
+navegador.
+
 ## Os extras `[s3]` e `[storage-encryption]`
 
 `tempest_common.storage` importa o `minio` ao instanciar `AsyncS3Client`, e o
@@ -141,4 +156,5 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.
 - `[s3]` e `[storage-encryption]` acrescentam o `minio` e o `cryptography` para `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` e `[pdf-layout]` acrescentam WeasyPrint/Jinja2/segno, `pypdf` e `pdfplumber` para `tempest_common.pdf`; `[spreadsheet]`, o `openpyxl`.
+- `[slides]` acrescenta WeasyPrint/Jinja2, `python-pptx`, `python-docx` e `markdown` para `tempest_common.slides`; `[slides-mermaid]`, o Playwright (fora do `[all]`).
 - `[metrics]` acrescenta `psutil` e `nvidia-ml-py`, e `[prometheus]` o `prometheus-client`, para `tempest_common.metrics`.
