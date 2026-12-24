@@ -1,16 +1,17 @@
 ---
-description: "HTTPClient with retries, circuit breaker and X-Request-ID; RetryPolicy and async_retry; and the SSRF egress guard."
+description: "HTTPClient with retries, circuit breaker and X-Request-ID; RetryPolicy and async_retry; the SSRF egress guard; and form_encode for form-encoded APIs."
 ---
 
 # HTTP
 
-Three pieces for talking to the outside world:
+Four pieces for talking to the outside world:
 
 1. `HTTPClient` — `httpx.AsyncClient` with retries, a circuit breaker and
    `X-Request-ID`.
 2. `RetryPolicy` + `async_retry` — the backoff, for any `async def`.
 3. `pin_public_address` / `is_public_address` — refuse destinations inside
    the server's own network (SSRF).
+4. `form_encode` — a nested body for an API that only takes forms.
 
 ## `HTTPClient`
 
@@ -135,8 +136,47 @@ asyncio.run(main())
   DNS answer that changes after the check never reaches the connection.
 - In production, pass `system_resolver` as the resolver.
 
+## Form body: `form_encode`
+
+Stripe (among other APIs) takes writes as
+`application/x-www-form-urlencoded`, with nested objects in bracket
+notation. `form_encode` flattens the dict:
+
+```python
+from decimal import Decimal
+
+from tempest_common.http import form_encode
+
+fields: dict[str, str] = form_encode(
+    {
+        "amount": Decimal("10.50"),
+        "metadata": {"user_id": 42},
+        "items": [{"price": "price_123", "quantity": 2}],
+        "paid": True,
+        "note": None,
+    }
+)
+for name, value in fields.items():
+    print(name, value)
+```
+
+```text
+amount 10.50
+metadata[user_id] 42
+items[0][price] price_123
+items[0][quantity] 2
+paid true
+```
+
+- Pass the result as `data=` to `HTTPClient` or `httpx`.
+- `None` is **dropped** instead of becoming `""`: on these APIs an empty
+  string clears the field. `0` and `""` are sent.
+- A boolean becomes `true`/`false`, an `Enum` its value, a date ISO 8601,
+  and `Decimal` keeps its exact text.
+
 ## Recap
 
 - `HTTPClient` for HTTP calls with retries and the request id.
 - `async_retry` to retry any coroutine.
 - `pin_public_address` before connecting to a URL you did not choose.
+- `form_encode` in `data=` when the API only takes forms.
