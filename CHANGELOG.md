@@ -8,15 +8,6 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
-- `tempest_common.alerts` (#23), copiado do `tempest-fastapi-sdk` 1.9.0 com os
-  mesmos nomes públicos e assinaturas: `AlertNotifier` (um alerta por
-  `fingerprint` por janela, teto por origem, contagem em memória quando o backend
-  falha, nunca levanta exceção), `EmailAlertChannel`, `AlertSchema`,
-  `AlertSourceEnum`, os Protocols `AlertChannel`, `AdminMailer` e
-  `AlertRecipientsProvider`, e o conteúdo de `core.alerting`
-  (`AppErrorSeverityEnum` e os `DEFAULT_ALERT_*`). O logger passa de
-  `tempest_fastapi_sdk.alerts` a `tempest_common.alerts`. Ficam no SDK
-  `builders.py` e `recipients.py`. Página bilíngue Alertas.
 - CNPJ alfanumérico (#30), o formato que a Receita Federal emite desde julho
   de 2026: `CNPJ_PATTERN`, `CPF_CNPJ_PATTERN`, `is_valid_cnpj`,
   `is_valid_cpf_cnpj`, `normalize_cnpj`, `normalize_cpf_cnpj`,
@@ -103,6 +94,23 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   época (era um laço no `RedisLatencyStore.series` e outro igual no
   `LatencyRollup` do SDK), e `canonical_labels_hash` vem de
   `tempest_fastapi_sdk.metrics.rollup` com o mesmo digest.
+- `ProductMetrics` (tempest-fastapi-sdk#1217): métrica de produto no Redis, uma
+  chave por dia. `count` soma, `unique` conta membros diferentes por HyperLogLog
+  e `journey` marca a etapa de um funil; `counts`/`uniques` devolvem uma
+  `DailySeries` (`days`, `total` e `points`) e `funnel`, um `FunnelStep` por
+  etapa. Cada chave expira no fim do dia mais `retention_days`, no mesmo script da
+  escrita. Escrita que falha é registrada em `tempest.metrics`; leitura que falha
+  levanta. O membro e a sessão devem chegar anonimizados. Página bilíngue Métricas
+  de produto.
+- `tempest_common.alerts` (#23), copiado do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes públicos e assinaturas: `AlertNotifier` (um alerta por
+  `fingerprint` por janela, teto por origem, contagem em memória quando o backend
+  falha, nunca levanta exceção), `EmailAlertChannel`, `AlertSchema`,
+  `AlertSourceEnum`, os Protocols `AlertChannel`, `AdminMailer` e
+  `AlertRecipientsProvider`, e o conteúdo de `core.alerting`
+  (`AppErrorSeverityEnum` e os `DEFAULT_ALERT_*`). O logger passa de
+  `tempest_fastapi_sdk.alerts` a `tempest_common.alerts`. Ficam no SDK
+  `builders.py` e `recipients.py`. Página bilíngue Alertas.
 
 ### Corrigido
 
