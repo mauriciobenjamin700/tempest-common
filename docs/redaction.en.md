@@ -1,5 +1,5 @@
 ---
-description: "RedactionPolicy, RedactionFilter, make_sentry_before_send, describe_exception and safe_exc_info: hide passwords, tokens, e-mails and the refused value before they reach the log or Sentry."
+description: "RedactionPolicy, RedactionFilter, init_sentry, redact_request_url, describe_exception and safe_exc_info: hide passwords, tokens, e-mails and the refused value before they reach the log or Sentry."
 ---
 
 # Credential redaction
@@ -107,6 +107,75 @@ from tempest_common.redaction import redact_capability_url
 print(redact_capability_url("/auth/activate/abc123?next=/home"))  # /auth/activate/[REDACTED]?next=/home
 print(redact_capability_url("/files/a.pdf?signature=f00&expires=1"))  # /files/a.pdf?signature=[REDACTED]&expires=1
 ```
+
+### The whole URL of a request: `redact_request_url`
+
+Other credentials travel in the query: `code` and `state` in the OAuth
+callback, `ticket` in a stream, `token` in a WebSocket. `redact_request_url`
+hides those four **and** does what `redact_capability_url` does. Run it on
+every path or query before writing it to a log, a trace or an error report:
+
+```python
+from tempest_common.redaction import redact_request_url, register_credential_query_keys
+
+print(redact_request_url("/auth/callback?code=4/0Ab&state=xyz"))  # /auth/callback?code=[REDACTED]&state=[REDACTED]
+print(redact_request_url("ticket=eyJ&page=2"))  # ticket=[REDACTED]&page=2
+print(redact_request_url("country_code=BR"))  # country_code=BR
+
+print(redact_request_url("invite_key=abc"))  # invite_key=abc
+register_credential_query_keys("invite_key")
+print(redact_request_url("invite_key=abc"))  # invite_key=[REDACTED]
+```
+
+The name is matched whole, which is why `country_code` stays. A parameter of
+yours that carries a credential is added once, with
+`register_credential_query_keys`, and holds for the whole process.
+
+## Turning Sentry on: `init_sentry`
+
+`init_sentry` calls `sentry_sdk.init` the same way in the API and in every
+worker, with the redaction above already installed. `sentry-sdk` comes in the
+`[sentry]` extra, and is imported only when there is a DSN.
+
+```python
+from dataclasses import dataclass
+
+from tempest_common.redaction import init_sentry
+
+
+@dataclass(frozen=True)
+class Settings:
+    SENTRY_DSN: str = ""
+    SENTRY_ENVIRONMENT: str = ""
+    SENTRY_TRACES_SAMPLE_RATE: float | None = None
+    SENTRY_PROFILES_SAMPLE_RATE: float | None = None
+
+    @property
+    def sentry_configured(self) -> bool:
+        return bool(self.SENTRY_DSN)
+
+
+print(init_sentry(Settings(), component="worker"))  # False
+```
+
+Without a DSN it does nothing and returns `False`. With one, it returns `True`
+and:
+
+- installs `before_send` and the trace and log hooks, so the URL of a span
+  leaves without the credential too;
+- turns an `ERROR` log record into an event. `sentry-sdk` 3.x does not do that
+  by itself, and it is how a worker's failure shows up;
+- tags every event with `component` (`api` or `worker`);
+- in a process that already has an active client, changes nothing and returns
+  `False`.
+
+The settings only need the five names of the example (`SentrySettingsLike`);
+`tempest-fastapi-sdk`'s `SentrySettings` has that shape. Anything else you pass
+(`release=`, `traces_sampler=`...) goes to `sentry_sdk.init`.
+
+!!! note "`component=\"api\"` needs FastAPI"
+    It turns on the Starlette and FastAPI integrations. Without both installed,
+    `sentry-sdk` raises `DidNotEnable`.
 
 ## An exception without the refused value
 
@@ -236,6 +305,10 @@ data.
 - `RedactionPolicy`: sensitive key by name, sensitive value by shape.
 - `RedactionFilter` goes on the **handler**.
 - `make_sentry_before_send()` covers what `EventScrubber` cannot see.
+- `redact_request_url` on the path and query of a request;
+  `register_credential_query_keys` for a parameter of yours.
+- `init_sentry` turns Sentry on in the API and the workers, with the redaction
+  installed.
 - `describe_exception` and `safe_exc_info`: the exception in the log without
   the refused value; `register_exception_describer` teaches other types.
 - `tempest-fastapi-sdk` re-exports these same objects from

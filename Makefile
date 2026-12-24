@@ -94,7 +94,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).br import list_states, normalize_cpf, normalize_city; \
 		from $(PACKAGE).lazy import load_lazy_attribute; \
 		from $(PACKAGE).logging import configure_logging, JSONFormatter, LogUtils; \
-		from $(PACKAGE).redaction import RedactionPolicy, make_sentry_before_send; \
+		from $(PACKAGE).redaction import RedactionPolicy, make_sentry_before_send, init_sentry; \
 		from $(PACKAGE).security import constant_time_equal, generate_opaque_token, TOTPHelper; \
 		from $(PACKAGE).money import format_currency_br, split_net; \
 		from $(PACKAGE).introspection import accepts_keyword; \

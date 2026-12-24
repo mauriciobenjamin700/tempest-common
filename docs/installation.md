@@ -1,5 +1,5 @@
 ---
-description: "Como instalar o tempest-common com uv ou pip, a base e o que os extras [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*], [spreadsheet] e [slides*] acrescentam."
+description: "Como instalar o tempest-common com uv ou pip, a base e o que os extras [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*], [spreadsheet], [slides*] e [sentry] acrescentam."
 ---
 
 # Instalação
@@ -128,6 +128,18 @@ levanta `ImportError` citando `tempest-common[s3]`.
 O `[storage-encryption]` também serve o `RSAWebhookSignatureVerifier`
 ([webhooks](webhooks.md)).
 
+## O extra `[sentry]`
+
+`tempest_common.redaction.init_sentry` importa o `sentry-sdk` quando há DSN,
+com o mesmo piso do extra `[sentry]` do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[sentry]"
+```
+
+Sem o extra, `init_sentry` com DSN levanta `ImportError` citando
+`tempest-common[sentry]`; sem DSN, não precisa dele.
+
 ## Conferindo
 
 ```python
@@ -149,3 +161,4 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[s3]` e `[storage-encryption]` acrescentam o `minio` e o `cryptography` para `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` e `[pdf-layout]` acrescentam WeasyPrint/Jinja2/segno, `pypdf` e `pdfplumber` para `tempest_common.pdf`; `[spreadsheet]`, o `openpyxl`.
 - `[slides]` acrescenta WeasyPrint/Jinja2, `python-pptx`, `python-docx` e `markdown` para `tempest_common.slides`; `[slides-mermaid]`, o Playwright (fora do `[all]`).
+- `[sentry]` acrescenta o `sentry-sdk` para `init_sentry`.

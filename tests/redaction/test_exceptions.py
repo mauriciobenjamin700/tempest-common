@@ -495,5 +495,5 @@ class TestLogUtils:
         with caplog.at_level(logging.INFO, logger="safe.outside"):
             log.info("late", exc_info=error)
         attached = caplog.records[-1].exc_info
-        assert attached is not None
+        assert attached
         assert attached[1] is error

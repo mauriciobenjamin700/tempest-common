@@ -9,6 +9,10 @@
 * :func:`mask_email`, :func:`mask_person_name` and :func:`mask_ip` show just
   enough of one value for a person to recognize it.
 * :func:`hash_client_ip` counts a client without storing its address.
+* :func:`redact_request_url` hides every credential of a request path or query,
+  with the names :func:`register_credential_query_keys` added.
+* :func:`init_sentry` turns Sentry on, the same way in the API and in the
+  workers, with that redaction installed.
 * :func:`describe_exception` and :func:`safe_exc_info` describe and log an
   exception without the value that caused it.
 """
@@ -74,6 +78,37 @@ from tempest_common.redaction.sentry import SentryBeforeSend as SentryBeforeSend
 from tempest_common.redaction.sentry import (
     make_sentry_before_send as make_sentry_before_send,
 )
+from tempest_common.redaction.sentry_init import (
+    SENTRY_COMPONENT_TAG as SENTRY_COMPONENT_TAG,
+)
+from tempest_common.redaction.sentry_init import (
+    SENTRY_INSTALL_HINT as SENTRY_INSTALL_HINT,
+)
+from tempest_common.redaction.sentry_init import (
+    SentryComponentEnum as SentryComponentEnum,
+)
+from tempest_common.redaction.sentry_init import (
+    SentrySettingsLike as SentrySettingsLike,
+)
+from tempest_common.redaction.sentry_init import init_sentry as init_sentry
+from tempest_common.redaction.url_redaction import (
+    CREDENTIAL_QUERY_KEYS as CREDENTIAL_QUERY_KEYS,
+)
+from tempest_common.redaction.url_redaction import (
+    CREDENTIAL_QUERY_PATTERN as CREDENTIAL_QUERY_PATTERN,
+)
+from tempest_common.redaction.url_redaction import (
+    credential_query_keys as credential_query_keys,
+)
+from tempest_common.redaction.url_redaction import (
+    credential_query_pattern as credential_query_pattern,
+)
+from tempest_common.redaction.url_redaction import (
+    redact_request_url as redact_request_url,
+)
+from tempest_common.redaction.url_redaction import (
+    register_credential_query_keys as register_credential_query_keys,
+)
 
 __all__: list[str] = [
     "BEARER_PATTERN",
@@ -81,6 +116,8 @@ __all__: list[str] = [
     "CAPABILITY_PATH_SEGMENTS",
     "CAPABILITY_QUERY_PATTERN",
     "CLIENT_HASH_LENGTH",
+    "CREDENTIAL_QUERY_KEYS",
+    "CREDENTIAL_QUERY_PATTERN",
     "DEFAULT_REDACT_KEYS",
     "DEFAULT_REDACT_PATTERNS",
     "DISPLAY_MASK",
@@ -91,7 +128,9 @@ __all__: list[str] = [
     "NAME_PARTICLES",
     "REDACTED",
     "SECRET_KEY_PATTERN",
+    "SENTRY_COMPONENT_TAG",
     "SENTRY_FILTERED",
+    "SENTRY_INSTALL_HINT",
     "SENTRY_META_KEY",
     "WITHHELD_VALIDATION_MESSAGE",
     "ExceptionRedactor",
@@ -100,17 +139,24 @@ __all__: list[str] = [
     "RedactionFilter",
     "RedactionPolicy",
     "SentryBeforeSend",
+    "SentryComponentEnum",
+    "SentrySettingsLike",
+    "credential_query_keys",
+    "credential_query_pattern",
     "describe_exception",
     "describe_validation_error",
     "describe_validation_errors",
     "dotted_type_name",
     "hash_client_ip",
+    "init_sentry",
     "make_sentry_before_send",
     "mask_email",
     "mask_ip",
     "mask_person_name",
     "normalize_client_ip",
     "redact_capability_url",
+    "redact_request_url",
+    "register_credential_query_keys",
     "register_exception_describer",
     "safe_exc_info",
 ]

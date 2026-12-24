@@ -23,7 +23,8 @@ global. Aqui fica só o que difere.
   common), e os dois registros de `tempest_common/errors/factories.py`
   (`_FACTORIES` por kind e `_CLASS_FACTORIES` por classe), que o SDK e o
   `tempest-agents` preenchem, e o registro `_DESCRIBERS` de
-  `redaction/exceptions.py` (tipo de exceção -> resumo seguro), e o conjunto
+  `redaction/exceptions.py` (tipo de exceção -> resumo seguro), o
+  `_registered_keys` de `redaction/url_redaction.py`, e o conjunto
   `_BACKGROUND_TASKS` de `lifecycle/background.py`. Nunca duplique esses
   objetos no SDK.
 - **Raiz exporta só `__version__`.** Nome público sai do subpacote

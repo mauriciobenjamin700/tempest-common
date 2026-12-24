@@ -97,6 +97,17 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `to_snake_case` em `tempest_common.text`, vindos do `tempest-fastapi-sdk`
   (`core/typed.py` e `utils/naming.py`) com os mesmos nomes e o mesmo
   comportamento (#22). Página nova: Tipagem em runtime.
+- `redact_request_url`, `CREDENTIAL_QUERY_KEYS`, `CREDENTIAL_QUERY_PATTERN`,
+  `credential_query_keys`, `credential_query_pattern` e
+  `register_credential_query_keys` em `tempest_common.redaction`, vindos do
+  `tempest-fastapi-sdk` (`core/url_redaction.py`, com as chaves e o registro da
+  tempest-fastapi-sdk#1244).
+- `init_sentry`, `SentryComponentEnum`, `SENTRY_COMPONENT_TAG` e
+  `SENTRY_INSTALL_HINT` em `tempest_common.redaction`, vindos do
+  `tempest-fastapi-sdk` (`core/sentry_init.py`), com o extra `[sentry]`
+  (`sentry-sdk>=2.56.0`). As settings entram pelo protocolo
+  `SentrySettingsLike`, e a mensagem do `ImportError` cita
+  `tempest-common[sentry]` (#22).
 - `describe_exception` e `safe_exc_info` em `tempest_common.redaction`
   (tempest-fastapi-sdk#1207): a mensagem e o traceback de uma exceção sem o
   valor que a causou, também em `__cause__`, `__context__` e `ExceptionGroup`.
