@@ -17,7 +17,7 @@ uv add "tempest-common[password]"  # + bcrypt, for PasswordUtils
 uv add "tempest-common[jwt]"       # + PyJWT, for JWTUtils
 uv add "tempest-common[redis]"     # + redis, for tempest_common.cache
 uv add "tempest-common[s3]"        # + minio, for AsyncS3Client
-uv add "tempest-common[storage-encryption]"  # + cryptography, for LocalObjectCipher
+uv add "tempest-common[storage-encryption]"  # + cryptography, for LocalObjectCipher and RSAWebhookSignatureVerifier
 uv add "tempest-common[pdf]"       # + weasyprint, jinja2, segno, for PdfRenderer
 uv add "tempest-common[pdf-read]"  # + pypdf, for extract_pdf_text / read_pdf_pages
 uv add "tempest-common[pdf-layout]" # + pdfplumber, for PdfExtractorEnum.LAYOUT
@@ -36,14 +36,14 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.schemas` | `BaseSchema`, `BaseResponseSchema`, `PrimaryKeySchemaMixin`, `ActiveFlagSchemaMixin`, `TimestampSchemaMixin`, `ErrorResponseSchema`, `build_pagination_link_header` |
 | `tempest_common.enums` | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum`, `normalize_locale_tag` |
 | `tempest_common.context` | `request_id_ctx`, `get_request_id`, `set_request_id`, `clear_request_id` |
-| `tempest_common.http` | `HTTPClient`, `CircuitOpenError`, `RetryPolicy`, `async_retry`, `RetryLogger`, `pin_public_address`, `is_public_address`, `NonPublicAddressError`, `system_resolver`, `tls_name_matches`, ... |
+| `tempest_common.http` | `HTTPClient`, `CircuitOpenError`, `RetryPolicy`, `async_retry`, `RetryLogger`, `pin_public_address`, `is_public_address`, `NonPublicAddressError`, `system_resolver`, `tls_name_matches`, `form_encode`, ... |
 | `tempest_common.lifecycle` | `ModelLifecycle`, `AsyncResourceLifecycle` |
 | `tempest_common.text` | `FuzzyIndex`, `FuzzyMatch`, `normalize_text`, `tokenize`, `levenshtein`, `similarity`, `trigrams`, ... |
 | `tempest_common.utils` | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
 | `tempest_common.logging` | `configure_logging`, `configure_root_once`, `reinitialize_logging`, `JSONFormatter`, `LogUtils`, ... |
 | `tempest_common.redaction` | `RedactionPolicy`, `RedactionFilter`, `redact_capability_url`, `make_sentry_before_send`, `mask_email`, `mask_person_name`, `mask_ip`, `hash_client_ip`, ... |
 | `tempest_common.images` | `decode_image`, `ImageStream`, `TruncatedImageError` (`[image]` extra) |
-| `tempest_common.security` | `constant_time_equal`, `generate_opaque_token`, `hash_opaque_token`, `verify_opaque_token`, `TOTPHelper`, `provisioning_qr_terminal`, `provisioning_qr_data_uri` (TOTP in the `[totp]` extra); `PasswordUtils` (`[password]` extra), `PasswordPolicy`, `check_password_policy`, `generate_password`, `JWTUtils` (`[jwt]` extra), `sign_path`, `verify_path`, `AttemptThrottle`, `InMemoryThrottleBackend`, `login_throttle_key`, and their errors `PasswordTooLongError`, `InvalidTokenError`, `ExpiredTokenError`, `InvalidSignedURLError`, `ExpiredSignedURLError` |
+| `tempest_common.security` | `constant_time_equal`, `generate_opaque_token`, `hash_opaque_token`, `verify_opaque_token`, `TOTPHelper`, `provisioning_qr_terminal`, `provisioning_qr_data_uri` (TOTP in the `[totp]` extra); `PasswordUtils` (`[password]` extra), `PasswordPolicy`, `check_password_policy`, `generate_password`, `JWTUtils` (`[jwt]` extra), `sign_path`, `verify_path`, `WebhookSignatureVerifier`, `RSAWebhookSignatureVerifier` (`[storage-encryption]` extra), `AttemptThrottle`, `InMemoryThrottleBackend`, `login_throttle_key`, and their errors `PasswordTooLongError`, `InvalidTokenError`, `ExpiredTokenError`, `InvalidSignedURLError`, `ExpiredSignedURLError` |
 | `tempest_common.money` | `parse_currency_br`, `format_currency_br`, `format_percent_br`, `format_quantity_br`, `quantize_money`, `openpix_fee_cents`, `split_net`, `allocate_cents`, `NetSplit`, ... |
 | `tempest_common.introspection` | `accepts_keyword` |
 | `tempest_common.br` | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `is_valid_cpf`, `normalize_cpf`, `cnpj_check_digits`, `format_cpf_cnpj`, `validate_pix_key`, `normalize_car_plate`, `BrazilianRedactionPolicy`, `mask_cpf_cnpj`, `mask_pix_key`, `parse_phone_br`, `UFEnum`, `RegionEnum`, `list_states`, `get_state`, `normalize_city`, ... |

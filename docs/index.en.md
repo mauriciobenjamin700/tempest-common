@@ -27,14 +27,14 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.schemas`](schemas.md) | `BaseSchema`, the Pydantic base of every DTO, and the `BaseResponseSchema`, `ErrorResponseSchema` and `build_pagination_link_header` envelopes |
 | [`tempest_common.enums`](enums.md) | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum` |
 | [`tempest_common.context`](context.md) | the request-id `ContextVar` |
-| [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry` and the SSRF guard |
+| [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry`, the SSRF guard and `form_encode` |
 | [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` and `AsyncResourceLifecycle`: in-memory models and async resources with `async with` |
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
 | [`tempest_common.logging`](logging.md) | JSON logs with the request id, one rotating file per level, `LogUtils` |
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, the Sentry `before_send`, [display masks](masking.md) and [IP hashing](client-ip.md) |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
-| [`tempest_common.security`](security.md) | `constant_time_equal`, opaque tokens and `TOTPHelper` (TOTP in the `[totp]` extra); [passwords](passwords.md) (`PasswordUtils` in the `[password]` extra), [JWT](jwt.md) (`JWTUtils` in the `[jwt]` extra), [signed URLs](signed-urls.md) and the [attempt throttle](throttle.md) |
+| [`tempest_common.security`](security.md) | `constant_time_equal`, opaque tokens and `TOTPHelper` (TOTP in the `[totp]` extra); [passwords](passwords.md) (`PasswordUtils` in the `[password]` extra), [JWT](jwt.md) (`JWTUtils` in the `[jwt]` extra), [signed URLs](signed-urls.md), the [webhook signature](webhooks.md) and the [attempt throttle](throttle.md) |
 | [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net`, `allocate_cents` |
 | [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
 | [`tempest_common.br`](br.md) | validated CPF, CNPJ, CEP, phone, vehicle plate and PIX, plus Brazil's states and municipalities, offline |
