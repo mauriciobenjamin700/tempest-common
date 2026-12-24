@@ -28,7 +28,9 @@ o lock de todo projeto que instala o pacote):
 
 ## O extra `[image]`
 
-`tempest_common.images.decode_image` usa o Pillow. Ele fica fora da base:
+`tempest_common.images.decode_image` usa o Pillow, e os renderizadores de
+[`tempest_common.share`](share.md) (card, QR Code com logo e moldura) usam o
+Pillow e o `segno`. Os dois ficam fora da base:
 
 ```bash
 uv add "tempest-common[image]"
@@ -150,7 +152,7 @@ print(index.search("sao paolo")[0].value)  # 1
 ## Recapitulando
 
 - `uv add tempest-common` instala a base (`pydantic` + `httpx`).
-- `[image]` acrescenta o Pillow para `decode_image`.
+- `[image]` acrescenta o Pillow e o `segno` para `decode_image` e os renderizadores de `tempest_common.share`.
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.

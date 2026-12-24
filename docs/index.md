@@ -54,6 +54,7 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.pdf`](pdf.md) | geração e leitura de PDF (`PdfRenderer`, templates embutidos, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) nos extras `[pdf]`, `[pdf-read]` e `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | escrita e leitura de `.xlsx` (`SheetWriter`, `read_xlsx*` no extra `[spreadsheet]`) e Google Sheets públicos (CSV na base) |
 | [`tempest_common.slides`](slides.md) | texto estruturado vira apresentação ou gabarito (HTML, PDF, PPTX, DOCX, Markdown), e Markdown vira PDF, nos extras `[slides]` e `[slides-mermaid]` |
+| [`tempest_common.share`](share.md) | prévia de link: página Open Graph (`render_share_page`, na base), card PNG, QR Code com logo e moldura para postar (extra `[image]`) |
 | [`tempest_common.metrics`](metrics.md) | `MetricSink` e os sinks ([Prometheus](metrics.md#prometheus) no extra `[prometheus]`), [`timed`](timing.md), `DependencyMetrics`, [`RedisLatencyStore`](latency-store.md), [`LoopLagMonitor`](loop-lag.md) e [as leituras do host](host-metrics.md) (extra `[metrics]`) |
 
 A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.
@@ -61,5 +62,5 @@ A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.
 ## Recapitulando
 
 - `tempest-common` = a parte sem FastAPI e sem SQLAlchemy.
-- Base mínima: `pydantic` + `httpx`. Pillow só no extra `[image]`.
+- Base mínima: `pydantic` + `httpx`. Pillow e segno só no extra `[image]`.
 - Próximo passo: [Instalação](installation.md).

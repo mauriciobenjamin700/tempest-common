@@ -33,9 +33,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# decode_image (tempest_common.images) imports Pillow on its first call; the
-# floor matches the one tempest-fastapi-sdk's [image] extra declares.
-image = ["pillow>=13.0.0"]
+# decode_image (tempest_common.images) imports Pillow on its first call, and
+# the share renderers (tempest_common.share) import Pillow and segno when they
+# are built; the floors match the ones tempest-fastapi-sdk's [image] extra
+# declares.
+image = ["pillow>=13.0.0", "segno>=1.6.6"]
 # TOTPHelper (tempest_common.security) imports pyotp, and the provisioning QR
 # helpers import segno, on their first call; the floors match the ones
 # tempest-fastapi-sdk's [mfa] extra declares.
