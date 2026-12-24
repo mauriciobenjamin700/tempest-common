@@ -31,6 +31,15 @@ o [SemVer](https://semver.org/lang/pt-BR/).
     `format_http_date`, `parse_http_date`, `to_http_datetime`), que no SDK
     eram um módulo privado.
 
+### Corrigido
+
+- `resolve_byte_range` e `parse_http_date` ignoram um header que o `int` ou o
+  `datetime` não leem: `Range: bytes=` com mais de 4300 dígitos levantava
+  `ValueError`, e `If-Modified-Since`/`If-Range` com ano ou fuso fora de
+  faixa, `OverflowError`. No `tempest-fastapi-sdk` até a 1.9.0, que tem o
+  mesmo código, o cliente derruba a rota de arquivo com um `500`; a correção
+  chega lá quando ele passar a usar estas funções.
+
 ## [0.6.0] — 2026-12-22
 
 ### Segurança

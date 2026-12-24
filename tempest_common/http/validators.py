@@ -19,6 +19,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import format_datetime, parsedate_to_datetime
+from typing import Final
+
+_MAX_RANGE_DIGITS: Final[int] = 640
+"""Longest digit run read from a ``Range`` header.
+
+``int`` raises ``ValueError`` past ``sys.get_int_max_str_digits()``, 4300 by
+default and never configurable below 640. No representation has an offset
+near that size, so a longer run is an invalid header, not a number.
+"""
 
 
 @dataclass(frozen=True, slots=True)
@@ -137,13 +146,13 @@ def parse_http_date(value: str) -> datetime | None:
 
     Returns:
         datetime | None: The aware UTC timestamp, or ``None`` when the
-        value is not a valid date — RFC 9110 says to ignore it then.
+        value is not a valid date, or is one no UTC ``datetime`` can hold —
+        RFC 9110 says to ignore it then.
     """
     try:
-        parsed = parsedate_to_datetime(value.strip())
-    except (TypeError, ValueError, IndexError):
+        return to_http_datetime(parsedate_to_datetime(value.strip()))
+    except (TypeError, ValueError, IndexError, OverflowError):
         return None
-    return to_http_datetime(parsed)
 
 
 def is_not_modified(
@@ -215,22 +224,24 @@ def if_range_allows(
 
 
 def _is_digits(value: str, *, allow_empty: bool) -> bool:
-    """Return whether ``value`` is a run of ASCII digits.
+    """Return whether ``value`` is a run of ASCII digits ``int`` can read.
 
     ``str.isdigit`` alone accepts characters such as ``"²"`` that ``int``
-    then rejects, so the ASCII check is what keeps a hostile header from
-    raising instead of being ignored.
+    then rejects, and ``int`` also rejects a run that is too long, so the
+    ASCII check and :data:`_MAX_RANGE_DIGITS` are what keep a hostile header
+    from raising instead of being ignored.
 
     Args:
         value (str): The candidate text.
         allow_empty (bool): Whether ``""`` counts as valid.
 
     Returns:
-        bool: ``True`` for ASCII digits (or an allowed empty string).
+        bool: ``True`` for at most :data:`_MAX_RANGE_DIGITS` ASCII digits
+        (or an allowed empty string).
     """
     if not value:
         return allow_empty
-    return value.isascii() and value.isdigit()
+    return len(value) <= _MAX_RANGE_DIGITS and value.isascii() and value.isdigit()
 
 
 def resolve_byte_range(header: str | None, size: int) -> ByteRange | None:

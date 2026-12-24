@@ -176,3 +176,50 @@ class TestResolveByteRange:
     def test_an_empty_object_satisfies_no_range(self, header: str) -> None:
         with pytest.raises(RangeNotSatisfiableError):
             resolve_byte_range(header, 0)
+
+
+class TestHostileHeaders:
+    """A header the client controls is ignored, never an exception.
+
+    ``int`` refuses more than 4300 digits with ``ValueError``, and a date far
+    out of range is an ``OverflowError``: both escaped, so one header turned
+    a file route into a ``500``.
+    """
+
+    @pytest.mark.parametrize(
+        "header",
+        [
+            f"bytes={'9' * 5000}-",
+            f"bytes=0-{'9' * 5000}",
+            f"bytes=-{'9' * 5000}",
+            f"bytes={'0' * 5000}-",
+        ],
+        ids=["start", "end", "suffix", "zeros"],
+    )
+    def test_a_number_int_cannot_read_is_ignored(self, header: str) -> None:
+        assert resolve_byte_range(header, 100) is None
+
+    def test_a_large_but_readable_number_is_still_clamped(self) -> None:
+        huge = "9" * 640
+        assert resolve_byte_range(f"bytes=0-{huge}", 100) == ByteRange(0, 99, 100)
+        with pytest.raises(RangeNotSatisfiableError):
+            resolve_byte_range(f"bytes={huge}-", 100)
+
+    @pytest.mark.parametrize(
+        "value",
+        [
+            "Mon, 01 Jan 99999999999999999999 00:00:00 GMT",
+            "Mon, 01 Jan 2020 00:00:00 +99999999999999999",
+            "Fri, 31 Dec 9999 23:59:59 -2300",
+        ],
+        ids=["year", "offset", "past-the-last-year-in-utc"],
+    )
+    def test_a_date_out_of_range_is_ignored(self, value: str) -> None:
+        assert parse_http_date(value) is None
+        assert not is_not_modified(
+            if_none_match=None,
+            if_modified_since=value,
+            etag=None,
+            last_modified=MODIFIED,
+        )
+        assert not if_range_allows(value, etag=None, last_modified=MODIFIED)
