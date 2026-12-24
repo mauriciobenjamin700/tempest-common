@@ -27,7 +27,13 @@ import tempest_common
 
 ROOT: Path = Path(__file__).resolve().parent.parent
 
-BLOCKED: tuple[str, ...] = ("fastapi", "starlette", "sqlalchemy", "alembic")
+BLOCKED: tuple[str, ...] = (
+    "fastapi",
+    "starlette",
+    "sqlalchemy",
+    "alembic",
+    "tempest_fastapi_sdk",
+)
 """Top-level packages the probe refuses to import."""
 
 PROBE: str = """

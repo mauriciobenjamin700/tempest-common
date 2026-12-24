@@ -28,7 +28,7 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.schemas`](schemas.md) | `BaseSchema`, a base Pydantic de todo DTO, e os envelopes `BaseResponseSchema`, `ErrorResponseSchema` e `build_pagination_link_header` |
 | [`tempest_common.enums`](enums.md) | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum` |
 | [`tempest_common.context`](context.md) | o `ContextVar` do request id |
-| [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry` e a proteção anti-SSRF |
+| [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry`, a proteção anti-SSRF e `form_encode` |
 | [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` e `AsyncResourceLifecycle`: modelos em memória e recursos assíncronos com `async with` |
 | [`tempest_common.text`](text.md) | normalização, distância de edição e busca tolerante a erro de digitação |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |

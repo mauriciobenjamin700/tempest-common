@@ -1,16 +1,17 @@
 ---
-description: "HTTPClient com retry, circuit breaker e X-Request-ID; RetryPolicy e async_retry; e a proteção anti-SSRF do egress."
+description: "HTTPClient com retry, circuit breaker e X-Request-ID; RetryPolicy e async_retry; a proteção anti-SSRF do egress; e form_encode para API form-encoded."
 ---
 
 # HTTP
 
-Três peças para falar com o mundo de fora:
+Quatro peças para falar com o mundo de fora:
 
 1. `HTTPClient` — `httpx.AsyncClient` com retry, circuit breaker e
    `X-Request-ID`.
 2. `RetryPolicy` + `async_retry` — o backoff, para qualquer `async def`.
 3. `pin_public_address` / `is_public_address` — recusar destino dentro da
    rede do próprio servidor (SSRF).
+4. `form_encode` — corpo aninhado para API que só aceita formulário.
 
 ## `HTTPClient`
 
@@ -136,8 +137,47 @@ asyncio.run(main())
   resposta de DNS que muda depois da checagem não chega à conexão.
 - Em produção, passe `system_resolver` como resolver.
 
+## Corpo de formulário: `form_encode`
+
+A Stripe (e outras APIs) recebe escrita em
+`application/x-www-form-urlencoded`, com objeto aninhado em notação de
+colchete. `form_encode` achata o dict:
+
+```python
+from decimal import Decimal
+
+from tempest_common.http import form_encode
+
+fields: dict[str, str] = form_encode(
+    {
+        "amount": Decimal("10.50"),
+        "metadata": {"user_id": 42},
+        "items": [{"price": "price_123", "quantity": 2}],
+        "paid": True,
+        "note": None,
+    }
+)
+for name, value in fields.items():
+    print(name, value)
+```
+
+```text
+amount 10.50
+metadata[user_id] 42
+items[0][price] price_123
+items[0][quantity] 2
+paid true
+```
+
+- Passe o resultado em `data=` do `HTTPClient` ou do `httpx`.
+- `None` **some**, em vez de virar `""`: nessas APIs a string vazia limpa o
+  campo. `0` e `""` são mandados.
+- Booleano vira `true`/`false`, `Enum` vira o valor, data vira ISO 8601 e
+  `Decimal` mantém o texto exato.
+
 ## Recapitulando
 
 - `HTTPClient` para chamadas HTTP com retry e request id.
 - `async_retry` para repetir qualquer corrotina.
 - `pin_public_address` antes de conectar numa URL que você não escolheu.
+- `form_encode` em `data=` quando a API só aceita formulário.
