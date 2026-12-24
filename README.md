@@ -3,14 +3,14 @@
 > **Docs:** [PT-BR](https://mauriciobenjamin700.github.io/tempest-common/) · [EN-US](https://mauriciobenjamin700.github.io/tempest-common/en/)
 
 Framework-free building blocks shared by the Tempest packages
-(`tempest-fastapi-sdk` and `tempest-agents`). Depends only on `pydantic` and
-`httpx`; no FastAPI, Starlette, SQLAlchemy or Alembic — not even
-transitively, and the test suite proves it.
+(`tempest-fastapi-sdk` and `tempest-agents`). Depends only on `pydantic`,
+`httpx`, `typing-extensions` and `tzdata`; no FastAPI, Starlette, SQLAlchemy
+or Alembic — not even transitively, and the test suite proves it.
 
 ## Install
 
 ```bash
-uv add tempest-common            # base: pydantic + httpx
+uv add tempest-common            # base: pydantic, httpx, tzdata
 uv add "tempest-common[image]"   # + Pillow and segno, for tempest_common.images and .share
 uv add "tempest-common[totp]"    # + pyotp and segno, for TOTPHelper
 uv add "tempest-common[password]"  # + bcrypt, for PasswordUtils
@@ -46,7 +46,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.http` | `HTTPClient`, `CircuitOpenError`, `RetryPolicy`, `async_retry`, `RetryLogger`, `pin_public_address`, `is_public_address`, `NonPublicAddressError`, `system_resolver`, `tls_name_matches`, `form_encode`, `is_not_modified`, `if_range_allows`, `resolve_byte_range`, `ByteRange`, `RangeNotSatisfiableError`, `etag_matches`, ... |
 | `tempest_common.lifecycle` | `ModelLifecycle`, `AsyncResourceLifecycle` |
 | `tempest_common.text` | `FuzzyIndex`, `FuzzyMatch`, `normalize_text`, `tokenize`, `levenshtein`, `similarity`, `trigrams`, ... |
-| `tempest_common.utils` | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
+| `tempest_common.utils` | `modify_dict`, `utcnow`, `to_utc`, `to_local`, `local_date`, `local_day_start`, `local_day_end`, `month_key`, `iso_week_key`, `format_local_date`, `format_local_time`, `format_local_datetime`, `timezone_for_uf`, `mask_url_password` |
 | `tempest_common.logging` | `configure_logging`, `configure_root_once`, `reinitialize_logging`, `JSONFormatter`, `LogUtils`, ... |
 | `tempest_common.redaction` | `RedactionPolicy`, `RedactionFilter`, `redact_capability_url`, `make_sentry_before_send`, `mask_email`, `mask_person_name`, `mask_ip`, `hash_client_ip`, ... |
 | `tempest_common.images` | `decode_image`, `strip_image_metadata`, `ImageStream`, `TruncatedImageError`, `ImageDecodeError`, `ImageTypeMismatchError`, `ImageFormatUnsupportedError`, `ImageTooLargeError` (`[image]` extra) |
@@ -60,7 +60,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.lazy` | `load_lazy_attribute` (PEP 562 lazy re-exports) |
 | `tempest_common.mypy` | mypy plugin: `plugins = ["pydantic.mypy", "tempest_common.mypy"]` |
 | `tempest_common.media` | `sniff_mime`, `SNIFFABLE_MIMETYPES`, `HEIC_BRANDS`, `HEIF_STRUCTURAL_BRANDS`, `guess_media_type`, `ImageMediaTypeEnum`, `XLSX_MEDIA_TYPE`, `DOCX_MEDIA_TYPE`, `PPTX_MEDIA_TYPE`, `InvalidFileTypeError`, `sniff_audio`, `canonical_audio_mime`, `SNIFFABLE_AUDIO_MIMETYPES` |
-| `tempest_common.fields` | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `PriceField`, `LocaleField`, `image_media_type_field`, `AllowedImageMediaTypes`, ... |
+| `tempest_common.fields` | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `OptionalTextField`, `CollapsedStrField`, `PriceField`, `LocaleField`, `blank_text_as_none`, `collapse_whitespace`, `image_media_type_field`, `AllowedImageMediaTypes`, ... |
 | `tempest_common.i18n` | `MessageCatalog`, `default_message_catalog`, `parse_accept_language`, `DEFAULT_LOCALE`, `VALIDATION_KEY_PREFIX` |
 | `tempest_common.authz` | `PermissionRegistry`, `permission`, `has_perm`, `check_permission`, `default_registry`, `PermissionMixin`, `requires`, `register_user_type`, `register_denial_type`, `declared_guards`, `TempestPermissionError`, `GuardContractWarning`, ... |
 | `tempest_common.flags` | `FeatureFlags`, `FeatureFlagBackend`, `MemoryFeatureFlagBackend`, `EnvFeatureFlagBackend`, `RedisFeatureFlagBackend`, `CompositeFeatureFlagBackend`, `coerce_flag` |

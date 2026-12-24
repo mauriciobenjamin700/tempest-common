@@ -3212,6 +3212,7 @@ dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
     { name = "typing-extensions" },
+    { name = "tzdata" },
 ]
 
 [package.optional-dependencies]
@@ -3414,6 +3415,7 @@ requires-dist = [
     { name = "segno", marker = "extra == 'pdf'", specifier = ">=1.6.6" },
     { name = "segno", marker = "extra == 'totp'", specifier = ">=1.6.6" },
     { name = "typing-extensions", specifier = ">=4.16.0" },
+    { name = "tzdata", specifier = ">=2025.2" },
     { name = "weasyprint", marker = "extra == 'all'", specifier = ">=69.0" },
     { name = "weasyprint", marker = "extra == 'pdf'", specifier = ">=69.0" },
     { name = "weasyprint", marker = "extra == 'slides'", specifier = ">=69.0" },

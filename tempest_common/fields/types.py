@@ -143,6 +143,95 @@ type overrides the model-wide setting for that field only, on construction
 and on assignment (``validate_assignment``). Measured on pydantic 2.13.5.
 """
 
+
+def blank_text_as_none(value: object) -> object:
+    """Trim a text and turn a blank one into ``None``.
+
+    A form sends an untouched optional field as ``""`` (or spaces), and
+    storing it next to ``None`` leaves the database with two ways of saying
+    "no value".
+
+    Args:
+        value (object): The raw value.
+
+    Returns:
+        object: The trimmed text, ``None`` when nothing is left of it, or
+        ``value`` untouched when it is not a ``str``.
+
+    Examples:
+        >>> blank_text_as_none("   ") is None
+        True
+        >>> blank_text_as_none(" Mimosa ")
+        'Mimosa'
+    """
+    if not isinstance(value, str):
+        return value
+    return value.strip() or None
+
+
+def collapse_whitespace(value: str) -> str:
+    """Trim a text and turn every run of whitespace inside it into one space.
+
+    Tabs, line breaks and non-breaking spaces count as whitespace, as in
+    :meth:`str.split`.
+
+    Args:
+        value (str): The text.
+
+    Returns:
+        str: The collapsed text, ``""`` when it had only whitespace.
+
+    Examples:
+        >>> collapse_whitespace("  A   12 ")
+        'A 12'
+    """
+    return " ".join(value.split())
+
+
+def _collapse_when_text(value: object) -> object:
+    """Collapse a ``str`` and leave anything else to the type validation.
+
+    Args:
+        value (object): The raw value.
+
+    Returns:
+        object: The collapsed text, or ``value`` untouched.
+    """
+    return collapse_whitespace(value) if isinstance(value, str) else value
+
+
+OptionalTextField = Annotated[str | None, BeforeValidator(blank_text_as_none)]
+"""Optional string in which blank text means ``None``.
+
+``""`` and ``"   "`` become ``None``, any other text is trimmed, and a value
+that is not text goes on to the type validation. It works without
+:class:`~tempest_common.schemas.BaseSchema`, on construction and on assignment
+(``validate_assignment``).
+
+Declare limits in the field default, where they measure the normalized text
+and skip ``None``::
+
+    nickname: OptionalTextField = Field(default=None, max_length=40)
+
+``Annotated[OptionalTextField, Field(max_length=40)]`` is a different order:
+pydantic measures the *result*, so a blank text raises ``TypeError``, as with
+any ``BeforeValidator`` that returns ``None``. Where ``Annotated`` is needed,
+put the limit before the validator::
+
+    Annotated[str | None, Field(max_length=40), BeforeValidator(blank_text_as_none)]
+
+Measured on pydantic 2.13.5 and 2.14.4 (``tests/fields/test_text_fields.py``).
+"""
+
+CollapsedStrField = Annotated[str, BeforeValidator(_collapse_when_text)]
+"""String trimmed, with every run of inner whitespace turned into one space.
+
+For an identifier someone types: ``"A  12 "`` and ``"A 12"`` are the same key.
+``min_length`` / ``max_length`` measure the collapsed text; add
+``min_length=1`` to refuse a blank one. A value that is not text goes on to
+the type validation.
+"""
+
 HexColorField = Annotated[
     str,
     StringConstraints(pattern=r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"),
@@ -293,6 +382,7 @@ def image_media_type_field(
 __all__: list[str] = [
     "AllowedImageMediaTypes",
     "CentsField",
+    "CollapsedStrField",
     "DecimalPercentField",
     "DecimalRatioField",
     "HexColorField",
@@ -302,6 +392,7 @@ __all__: list[str] = [
     "NonEmptyStrField",
     "NonNegativeFloatField",
     "NonNegativeIntField",
+    "OptionalTextField",
     "PercentField",
     "PortField",
     "PositiveFloatField",
@@ -312,5 +403,7 @@ __all__: list[str] = [
     "RawTextField",
     "SignedDecimalRatioField",
     "SlugField",
+    "blank_text_as_none",
+    "collapse_whitespace",
     "image_media_type_field",
 ]

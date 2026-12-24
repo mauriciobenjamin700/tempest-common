@@ -10,9 +10,9 @@ description: "What tempest-common is, why it exists, and a map of the subpackage
 model lifecycle, agents, RAG — all bundled with FastAPI and SQLAlchemy.
 Anyone who only wanted an agent in a Django project got FastAPI for free.
 
-`tempest-common` splits off the part that **depends on no framework at
-all**. It depends only on `pydantic` and `httpx`, and it is the base that
-`tempest-fastapi-sdk` and `tempest-agents` import.
+`tempest-common` splits off the part that **depends on no framework at all**.
+It depends only on `pydantic`, `httpx`, `typing-extensions` and `tzdata`, and
+it is the base that `tempest-fastapi-sdk` and `tempest-agents` import.
 
 !!! info "You probably do not install this directly"
     `tempest-fastapi-sdk` users get `tempest-common` as a dependency, and the
@@ -30,7 +30,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry`, the SSRF guard and `form_encode` |
 | [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` and `AsyncResourceLifecycle`: in-memory models and async resources with `async with` |
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
-| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
+| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password`, and the [local dates](dates.md): `local_date`, `local_day_start`, `month_key`, `format_local_datetime`, `timezone_for_uf`... |
 | [`tempest_common.logging`](logging.md) | JSON logs with the request id, one rotating file per level, `LogUtils` |
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, the Sentry `before_send`, [display masks](masking.md) and [IP hashing](client-ip.md) |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image, and `strip_image_metadata`, which drops GPS and EXIF (`[image]` extra) |
@@ -43,7 +43,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, the PEP 562 `__getattr__` for re-exporting without importing too early |
 | [`tempest_common.mypy`](mypy.md) | mypy plugin: an enum field of a `use_enum_values` model reads as its value |
 | [`tempest_common.media`](media.md) | `sniff_mime`, `sniff_audio`, `guess_media_type` and `ImageMediaTypeEnum`: a file's type from its bytes and its name |
-| [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `LocaleField`, `image_media_type_field`... |
+| [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `OptionalTextField`, `CollapsedStrField`, `LocaleField`, `image_media_type_field`... |
 | [`tempest_common.i18n`](i18n.md) | `MessageCatalog`, `default_message_catalog` (PT-BR + EN-US) and `parse_accept_language` |
 | [`tempest_common.authz`](authz.md) | `PermissionRegistry`, `has_perm`, `check_permission` and the `@requires` guard decorator, at any layer |
 | [`tempest_common.flags`](flags.md) | `FeatureFlags` over layered memory, environment-variable and Redis backends |
@@ -67,4 +67,5 @@ its subpackage.
 
 - `tempest-common` = the part without FastAPI and without SQLAlchemy.
 - Minimal base: `pydantic` + `httpx`. Pillow and segno only in the `[image]` extra.
+- Minimal base: `pydantic`, `httpx`, `typing-extensions` and `tzdata`. Pillow only in the `[image]` extra.
 - Next step: [Installation](installation.md).
