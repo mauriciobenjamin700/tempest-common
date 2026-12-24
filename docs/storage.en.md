@@ -14,7 +14,10 @@ depend on FastAPI, Starlette, or SQLAlchemy:
 - `LocalObjectCipher` and AES-256-GCM format constants (lazily importing
   `cryptography` in the `[storage-encryption]` extra);
 - `UploadStorage`, the protocol of an upload's destination, with
-  `LocalUploadStorage` (a directory) and `S3UploadStorage` (a bucket);
+  `LocalUploadStorage` (a directory), `S3UploadStorage` (a bucket) and
+  `ObjectUploadStorage` (any client);
+- `ObjectStorageClient`, the protocol the local and the S3 clients satisfy, with
+  `copy_storage` and `StoredPathLayout` on top of it;
 - `PresignedPost`, `POST_FILE_FIELD`, and the `DownloadableStore`,
   `BucketCredentialLike`, and `TusObjectClient` protocols;
 - `tempest_common.storage.tus` with `TusUpload`, `TusStore`,
@@ -77,6 +80,51 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
+## One type for disk and S3: `ObjectStorageClient`
+
+The service uses the disk on a laptop and S3 in production.
+`ObjectStorageClient` is the protocol `LocalObjectStorageClient`,
+`AsyncS3Client` and `BucketRoutedS3Client` satisfy, so a function annotates one
+type and serves all three:
+
+```python
+import asyncio
+import tempfile
+
+from tempest_common.storage import LocalObjectStorageClient, ObjectStorageClient
+
+
+async def save_report(client: ObjectStorageClient, body: bytes) -> bool:
+    created: bool = await client.ensure_bucket("reports")
+    await client.put_object("2026/12.pdf", body, bucket="reports")
+    return created
+
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        client = LocalObjectStorageClient(
+            tmp, public_url="https://api.example.com", signing_secret="example-secret"
+        )
+        print(await save_report(client, b"%PDF"))  # True
+        print(await save_report(client, b"%PDF"))  # False
+
+
+asyncio.run(main())
+```
+
+The protocol has `bucket_exists`, `ensure_bucket`, `put_object`,
+`write_stream`, `stat_object`, `stream_object`, `list_objects`,
+`remove_object`, `remove_objects`, `presigned_get_url`, `presigned_put_url` and
+`presigned_post_policy`. A missing object is a `FileNotFoundError` in both.
+
+!!! tip "Call `ensure_bucket` on disk too"
+    On disk, the first `put_object` already creates the bucket's folder. On S3,
+    writing to a bucket that does not exist fails. With `ensure_bucket` at the
+    start, the code behaves the same in both.
+
+For a function that only reads, annotate `ReadableObjectStore`
+(`stat_object`, `stream_object` and `list_objects`).
+
 ## Where an upload goes: `UploadStorage`
 
 An upload has to go somewhere, and that place changes: a directory on the
@@ -127,7 +175,185 @@ asyncio.run(main())
   URL: `presigned_url` returns `None`.
 - `S3UploadStorage(client, bucket=...)` writes to a bucket and returns a
   signed URL. It gathers the body in memory before sending; for a large file,
-  prefer `presigned_put_url`.
+  use `ObjectUploadStorage`, right below, or `presigned_put_url`.
+
+### In the storage the rest of the service uses: `ObjectUploadStorage`
+
+`ObjectUploadStorage` writes through an `ObjectStorageClient`, so the upload
+lands in the same storage as the rest of the service, with a bucket, a content
+type, metadata and a signed link, on disk or on S3:
+
+```python
+import asyncio
+import tempfile
+from collections.abc import AsyncIterator
+
+from tempest_common.storage import LocalObjectStorageClient, ObjectUploadStorage
+
+
+async def body() -> AsyncIterator[bytes]:
+    yield b"onnx "
+    yield b"weights"
+
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        client = LocalObjectStorageClient(
+            tmp, public_url="https://api.example.com", signing_secret="example-secret"
+        )
+        storage = ObjectUploadStorage(client, bucket="models")
+        result = await storage.write_stream(
+            "yolo.onnx", body(), content_type="application/x-onnx"
+        )
+        stat = await client.stat_object("yolo.onnx", bucket="models")
+        print(result.size, stat.content_type)  # 12 application/x-onnx
+
+
+asyncio.run(main())
+```
+
+- The body goes through in chunks. On S3 it goes to a temporary file first (up
+  to 1 MiB stays in memory), because S3 wants the size before the first byte.
+- A refused first chunk or a payload over `max_size_bytes` stores nothing, and
+  an object already under that key stays.
+- `exists` answers `False` only for a missing object. An unreachable store or a
+  refused credential raises.
+- `result.path` is always `None`: on disk, the file may be encrypted. Read it
+  through the client.
+
+When the storage is built before the client exists (a router registered before
+the lifespan), pass a function. It is called on every operation:
+
+```py
+storage = ObjectUploadStorage(lambda: app.state.storage, bucket="models")
+```
+
+## The path the database keeps: `StoredPathLayout`
+
+The table keeps `/images/7.png` or `/documents/contract.pdf`. Declare once which
+bucket each kind lives in and whether it is public:
+
+```python
+import asyncio
+import tempfile
+from datetime import timedelta
+
+from tempest_common.storage import (
+    LocalObjectStorageClient,
+    StoredPathKind,
+    StoredPathLayout,
+)
+
+KINDS: dict[str, StoredPathKind] = {
+    "images": StoredPathKind(
+        path_prefix="/images/",
+        bucket="images",
+        public_base_url="https://cdn.example.com/images",
+    ),
+    "documents": StoredPathKind(path_prefix="/documents/", bucket="private"),
+}
+
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        client = LocalObjectStorageClient(
+            tmp, public_url="https://api.example.com", signing_secret="example-secret"
+        )
+        layout = StoredPathLayout(client, KINDS)
+
+        photo: str = await layout.save("images", b"...", "image/png", name="7.png")
+        print(photo)  # /images/7.png
+        print(layout.public_url(photo))  # https://cdn.example.com/images/7.png
+
+        contract: str = await layout.save("documents", b"%PDF", "application/pdf")
+        print(contract.startswith("/documents/"))  # True
+        print(layout.bucket_of(contract))  # private
+        link: str = await layout.link(contract, timedelta(minutes=5))
+        print(link.startswith("https://api.example.com/"))  # True
+
+        rows: list[str] = [photo, contract, "/documents/lost.pdf"]
+        print(await layout.find_missing(rows))  # ['/documents/lost.pdf']
+
+
+asyncio.run(main())
+```
+
+- `public_url` only answers for a kind with a `public_base_url`; for a private
+  one it raises `ValueError`. `link` signs a URL that expires.
+- `save` without `name` generates a random name with the content type's
+  extension. It does not create the bucket: call `ensure_bucket` when the
+  service starts.
+- `find_missing` lists each bucket once, however many paths it gets.
+- A name that does not work as a key (`../a`, `a//b`, a backslash, a control
+  character) is refused. The same rule is in `check_object_key`.
+
+Two kinds may share a bucket, each with its own `key_prefix`. A public and a
+private one may not: the `public_base_url` reaches the whole bucket, and the
+declaration is refused with `ValueError`.
+
+## Moving from one storage to another: `copy_storage`
+
+The database keeps the object's key, not its URL. Copying the objects and
+switching the client is the whole migration, from disk to S3 or back:
+
+```python
+import asyncio
+import tempfile
+from pathlib import Path
+
+from tempest_common.storage import (
+    LocalObjectStorageClient,
+    StorageCopyReport,
+    copy_storage,
+)
+
+
+def open_store(folder: Path) -> LocalObjectStorageClient:
+    return LocalObjectStorageClient(
+        folder, public_url="https://api.example.com", signing_secret="example-secret"
+    )
+
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        source = open_store(Path(tmp) / "old")
+        target = open_store(Path(tmp) / "new")
+        await source.put_object("a.txt", b"hello", content_type="text/plain")
+
+        plan: StorageCopyReport = await copy_storage(source, target, dry_run=True)
+        print(plan.copied, await target.list_objects())  # ('a.txt',) []
+
+        report: StorageCopyReport = await copy_storage(source, target)
+        print(report.copied, report.skipped)  # ('a.txt',) ()
+
+        again: StorageCopyReport = await copy_storage(source, target)
+        print(again.copied, again.skipped)  # () ('a.txt',)
+
+
+asyncio.run(main())
+```
+
+- Each object is read back from the target and compared by SHA-256. If it
+  differs, the bad copy is deleted and `StorageIntegrityError` comes out, with
+  the key in `failed_keys`.
+- Interrupted? Run it again: whatever is already at the target with the same
+  size is skipped, without reading either side.
+- The content type and the metadata go along, and the source is only read.
+- Objects go through in chunks, one at a time, never whole in memory.
+- `print(report.render())` sums the run up in text.
+
+!!! warning "The same size counts as already copied"
+    An object that changed at the source without changing size is not copied
+    again. Stop the writes before the last run, or delete the object from the
+    target.
+
+One call copies one bucket; use `source_bucket` and `target_bucket` to choose.
+For a plain folder, written without `LocalObjectStorageClient`, the source is
+`DirectoryObjectSource`:
+
+```py
+await copy_storage(DirectoryObjectSource("static/images"), s3, target_bucket="images")
+```
 
 ## Framework-free errors
 
@@ -172,5 +398,8 @@ from it.
 - `[s3]` lazily loads `minio` for `AsyncS3Client` and
   `BucketRoutedS3Client`.
 - `[storage-encryption]` lazily loads `cryptography` for `encryption_keys`.
+- `ObjectStorageClient` is the type to annotate: it covers disk and S3.
+- `ObjectUploadStorage` takes uploads, `StoredPathLayout` translates the paths in
+  the database and `copy_storage` moves one storage to another.
 - `BucketRoutedS3Client` accepts any credential matching
   `BucketCredentialLike`.
