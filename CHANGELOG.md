@@ -129,6 +129,29 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   (tempest-fastapi-sdk#1226).
 - `make test-docker` roda os testes marcados com `docker`, fora da suíte
   padrão.
+- Peças pequenas do `tempest-fastapi-sdk` 1.9.0 (#22), com os mesmos nomes:
+  - `tempest_common.security`: o vocabulário `typ`/`amr`/`act`
+    (`token_type_allowed`, `token_amr`, `token_actor`, `ACCESS_TOKEN_TYPE`,
+    `MFA_AMR`...); `token_deadline` e `unverified_jwt_expiry`, que leem o
+    `exp` de um token já aceito; e a regra do `sub` VAPID
+    (`check_vapid_subject`, `is_valid_vapid_subject`,
+    `VAPID_SUBJECT_PATTERN`).
+  - `tempest_common.http`: requisição condicional e intervalo de bytes da
+    RFC 9110 (`is_not_modified`, `if_range_allows`, `etag_matches`,
+    `resolve_byte_range`, `ByteRange`, `RangeNotSatisfiableError`,
+    `format_http_date`, `parse_http_date`, `to_http_datetime`), que no SDK
+    eram um módulo privado.
+- `IdTokenSigner` em `tempest_common.security` (issue #1215 do SDK): token
+  compacto, determinístico e sem estado sobre um UUID,
+  `v<versão>.<id hex>.<HMAC-SHA256 em base64url>`, com a chave derivada por
+  contexto. `verify` devolve o id ou `None`, em tempo constante, e recusa
+  outro contexto, outra versão, assinatura alterada ou truncada e qualquer
+  outra grafia do mesmo token. Página nova Ids assinados.
+- `DeferredJWTUtils` em `tempest_common.security` (parte da issue #1230 do
+  SDK): um `JWTUtils` construído sem chave, que a recebe em `bind(secret)`
+  no boot, do banco ou de um cofre. Antes do `bind`, `encode` e `decode`
+  levantam `RuntimeError` e `decode_or_none` devolve `None`; chave vazia é
+  recusada.
 
 ### Corrigido
 
@@ -181,6 +204,12 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   bucket (ou uma pasta comum) para outro storage, confere cada objeto por
   SHA-256 e, rodado de novo, pula o que já está lá com o mesmo tamanho
   (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+- `resolve_byte_range` e `parse_http_date` ignoram um header que o `int` ou o
+  `datetime` não leem: `Range: bytes=` com mais de 4300 dígitos levantava
+  `ValueError`, e `If-Modified-Since`/`If-Range` com ano ou fuso fora de
+  faixa, `OverflowError`. No `tempest-fastapi-sdk` até a 1.9.0, que tem o
+  mesmo código, o cliente derruba a rota de arquivo com um `500`; a correção
+  chega lá quando ele passar a usar estas funções.
 
 ## [0.6.0] — 2026-12-22
 

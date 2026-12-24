@@ -16,8 +16,9 @@ Three pieces for secrets that travel to the user and back:
   the QR code the app scans.
 
 The same subpackage carries [passwords](passwords.md), [JWT](jwt.md),
-[signed URLs](signed-urls.md), the [webhook signature](webhooks.md) and the
-[attempt throttle](throttle.md), each with its own page.
+[signed URLs](signed-urls.md), [signed ids](signed-ids.md), the
+[webhook signature](webhooks.md) and the [attempt throttle](throttle.md),
+each with its own page.
 
 ## Installation
 
@@ -91,6 +92,27 @@ A database leak hands out no usable token: only the digests.
 !!! warning "The QR code is the secret"
     Whoever photographs the QR code can generate every future code. Show it
     once, never log it and never store the image.
+
+## VAPID subject
+
+Web Push signs a JWT whose `sub` must be `mailto:<email>` or
+`https://<host>`. `py_vapid` refuses anything else only on the first send,
+with the message of a missing claim. `check_vapid_subject` applies the same
+rule where the configuration is read:
+
+```python
+from tempest_common.security import check_vapid_subject, is_valid_vapid_subject
+
+print(is_valid_vapid_subject("mailto:ops@example.com"))  # True
+
+try:
+    check_vapid_subject("ops@example.com")
+except ValueError as error:
+    print(error)  # VAPID_SUBJECT must be 'mailto:<email>' or 'https://<host>' (got a bare e-mail; prefix it with 'mailto:')
+```
+
+Standard library only; the pattern is the one of `py_vapid` 1.9.4, checked by
+a test.
 
 ## Recap
 

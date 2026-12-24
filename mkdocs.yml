@@ -106,6 +106,7 @@ plugins:
               - Security: security.md
               - Sharing and QR codes: share.md
               - Signed URLs: signed-urls.md
+              - Signed ids: signed-ids.md
               - Slides and answer keys: slides.md
               - Spreadsheets: spreadsheet.md
               - Storage: storage.md
@@ -169,6 +170,7 @@ nav:
     - Event sourcing: eventsourcing.md
     - Feature flags: flags.md
     - HTTP: http.md
+    - Ids assinados: signed-ids.md
     - Imagens: images.md
     - Introspecção: introspection.md
     - JWT: jwt.md

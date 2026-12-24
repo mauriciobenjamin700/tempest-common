@@ -86,7 +86,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).schemas import BaseSchema; \
 		from $(PACKAGE).enums import BaseStrEnum, LocaleEnum; \
 		from $(PACKAGE).context import request_id_ctx, get_request_id; \
-		from $(PACKAGE).http import HTTPClient, RetryPolicy, async_retry, form_encode, pin_public_address; \
+		from $(PACKAGE).http import HTTPClient, RetryPolicy, async_retry, form_encode, is_not_modified, pin_public_address, resolve_byte_range; \
 		from $(PACKAGE).lifecycle import ModelLifecycle; \
 		from $(PACKAGE).text import FuzzyIndex; \
 		from $(PACKAGE).utils import utcnow, modify_dict; \
@@ -106,6 +106,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).errors import ErrorKindEnum, NotFoundError, TempestError, make_error, register_error_class; \
 		from $(PACKAGE).i18n import MessageCatalog, default_message_catalog, parse_accept_language; \
 		from $(PACKAGE).security import RSAWebhookSignatureVerifier, WebhookSignatureVerifier; \
+		from $(PACKAGE).security import IdTokenSigner, check_vapid_subject, token_type_allowed; \
 		from $(PACKAGE).security import PasswordUtils, JWTUtils, PasswordTooLongError, InvalidSignedURLError, sign_path, verify_path, AttemptThrottle, InMemoryThrottleBackend, check_password_policy, generate_password; \
 		from $(PACKAGE).authz import PermissionRegistry, requires, register_user_type, register_denial_type; \
 		from $(PACKAGE).flags import FeatureFlags, MemoryFeatureFlagBackend, EnvFeatureFlagBackend; \
@@ -136,6 +137,10 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		hook = WebhookSignatureVerifier('s', prefix='sha256='); \
 		assert hook.verify(b'b', 'sha256=' + hook.expected(b'b')) and not hook.verify(b'c', hook.expected(b'b')), 'webhook hmac broken'; \
 		exec('try:\n RSAWebhookSignatureVerifier(\"k\").verify(b\"b\", \"AA==\")\nexcept ImportError as e:\n assert \"tempest-common[storage-encryption]\" in str(e), e\nelse:\n raise AssertionError(\"RSA verify without cryptography\")'); \
+		record = __import__('uuid').uuid4(); \
+		assert IdTokenSigner('s', 'a').verify(IdTokenSigner('s', 'a').sign(record)) == record and IdTokenSigner('s', 'b').verify(IdTokenSigner('s', 'a').sign(record)) is None, 'id signer broken'; \
+		assert not token_type_allowed({'typ': 'refresh'}, ['access']) and check_vapid_subject('mailto:a@b.co') is None, 'token pieces broken'; \
+		assert resolve_byte_range('bytes=-5', 10).content_range() == 'bytes 5-9/10', 'byte range broken'; \
 		assert check_password_policy(generate_password()) is None, 'password policy broken'; \
 		url = sign_path('/f/a', secret='s', purpose='p', expires_in=__import__('datetime').timedelta(minutes=1)); \
 		q = dict(kv.split('=') for kv in url.split('?')[1].split('&')); \
@@ -217,13 +222,17 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert render_qr('x', logo=buf.getvalue()).startswith(b'\x89PNG'), 'qr broken'; \
 		print('Smoke OK ([image])')"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[password,jwt]"
-	/tmp/$(PACKAGE)-smoke/bin/python -c "from $(PACKAGE).security import PasswordUtils, PasswordTooLongError, JWTUtils; \
+	/tmp/$(PACKAGE)-smoke/bin/python -c "from $(PACKAGE).security import PasswordUtils, PasswordTooLongError, JWTUtils, DeferredJWTUtils; \
 		import datetime; \
 		p = PasswordUtils(rounds=4); \
 		assert p.verify('hunter2', p.hash('hunter2')), 'bcrypt broken'; \
 		exec('try:\n p.hash(\"a\" * 73)\nexcept PasswordTooLongError as e:\n assert e.details == {\"max_bytes\": 72, \"length_bytes\": 73}, e.details\nelse:\n raise AssertionError(\"73 bytes hashed\")'); \
 		j = JWTUtils('x' * 32); \
 		assert j.decode(j.encode({'sub': 'u'}))['sub'] == 'u', 'jwt broken'; \
+		late = DeferredJWTUtils(); \
+		assert late.decode_or_none(j.encode({'sub': 'u'})) is None, 'deferred jwt accepted a token without a key'; \
+		late.bind('x' * 32); \
+		assert late.decode(j.encode({'sub': 'u'}))['sub'] == 'u', 'deferred jwt broken'; \
 		assert JWTUtils('x' * 32, default_ttl=datetime.timedelta(seconds=-1)).decode_or_none(j.encode({'sub': 'u'}, ttl=datetime.timedelta(seconds=-1))) is None, 'expiry broken'; \
 		print('Smoke OK ([password,jwt])')"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[email]"

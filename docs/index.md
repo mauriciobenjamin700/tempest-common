@@ -35,8 +35,8 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.logging`](logging.md) | log JSON com request id, um arquivo por nível com rotação, `LogUtils` |
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, o `before_send` do Sentry, [máscara de exibição](masking.md) e [hash de IP](client-ip.md) |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada, e `strip_image_metadata`, que tira GPS e EXIF (extra `[image]`) |
+| [`tempest_common.security`](security.md) | `constant_time_equal`, tokens opacos e `TOTPHelper` (TOTP no extra `[totp]`); [senhas](passwords.md) (`PasswordUtils` no extra `[password]`), [JWT](jwt.md) (`JWTUtils` no extra `[jwt]`), [URLs assinadas](signed-urls.md), [ids assinados](signed-ids.md), a [assinatura de webhook](webhooks.md) e o [limite de tentativas](throttle.md) |
 | [`tempest_common.email`](email.md) | `EmailUtils`: SMTP com anexos, envio em lote e templates por idioma (extra `[email]`); `FakeEmailUtils` em `tempest_common.testing` |
-| [`tempest_common.security`](security.md) | `constant_time_equal`, tokens opacos e `TOTPHelper` (TOTP no extra `[totp]`); [senhas](passwords.md) (`PasswordUtils` no extra `[password]`), [JWT](jwt.md) (`JWTUtils` no extra `[jwt]`), [URLs assinadas](signed-urls.md), a [assinatura de webhook](webhooks.md) e o [limite de tentativas](throttle.md) |
 | [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net`, `allocate_cents` |
 | [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
 | [`tempest_common.br`](br.md) | CPF, CNPJ, CEP, telefone, placa e PIX validados, e os estados e municípios do Brasil, offline |

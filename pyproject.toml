@@ -162,6 +162,7 @@ dev = [
     "prometheus-client>=0.26.0",
     "psutil>=7.2.2",
     "pyjwt>=2.13.0",
+    "py-vapid>=1.9.4",
     "pyotp>=2.10.0",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
