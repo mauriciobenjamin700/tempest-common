@@ -98,6 +98,7 @@ plugins:
               - Schemas: schemas.md
               - Security: security.md
               - Signed URLs: signed-urls.md
+              - Slides and answer keys: slides.md
               - Spreadsheets: spreadsheet.md
               - Storage: storage.md
               - Text: text.md
@@ -170,6 +171,7 @@ nav:
     - Schemas: schemas.md
     - Segurança: security.md
     - Senhas: passwords.md
+    - Slides e gabaritos: slides.md
     - Storage: storage.md
     - Texto: text.md
     - Tipos de mídia: media.md

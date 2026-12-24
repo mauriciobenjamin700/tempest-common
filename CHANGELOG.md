@@ -58,6 +58,17 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   entrou.
 - `is_valid_cnpj` recusa dígito fora do ASCII. Antes aceitava algarismo
   arábico-índico e `normalize_cnpj` o devolvia sem converter.
+- `tempest_common.slides` (#25), vindo do `tempest-fastapi-sdk`: o texto
+  estruturado de uma aula vira `SlideDeck` (`parse_slides`) e sai em HTML,
+  PDF, PPTX, DOCX e Markdown (`SlideRenderer`); gabarito
+  (`parse_answer_key`, `AnswerKeyRenderer`); e Markdown, solto ou em `.zip`,
+  vira PDF (`MarkdownPdfRenderer`), com diagramas Mermaid opcionais. Nomes
+  públicos, assinaturas e saída iguais aos do SDK 1.9.0. As três exceções
+  (`SlideSourceEmptyError`, `SlideSourceTooLargeError`,
+  `MarkdownArchiveError`) são `TempestError` construídos por `make_error`,
+  com os mesmos `code`, status, mensagem e `details`; o construtor delas
+  passa a ser o de `TempestError`. Extras novos: `[slides]` e
+  `[slides-mermaid]` (este fora do `[all]`).
 
 ## [0.6.0] — 2026-12-22
 
