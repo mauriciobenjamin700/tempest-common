@@ -16,8 +16,9 @@ Três peças para lidar com segredo que vai e volta do usuário:
   desenham o QR code que o app lê.
 
 O mesmo subpacote traz [senhas](passwords.md), [JWT](jwt.md),
-[URLs assinadas](signed-urls.md), a [assinatura de webhook](webhooks.md) e o
-[limite de tentativas](throttle.md), cada um com a sua página.
+[URLs assinadas](signed-urls.md), [ids assinados](signed-ids.md), a
+[assinatura de webhook](webhooks.md) e o [limite de tentativas](throttle.md),
+cada um com a sua página.
 
 ## Instalação
 

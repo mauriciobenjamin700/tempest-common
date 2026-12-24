@@ -18,6 +18,7 @@
   for, how the session was authenticated and who acts behind it.
 * :func:`token_deadline` — the event-loop time at which an accepted token
   expires, to close the connection it opened.
+* :class:`IdTokenSigner` — a compact stateless token over one UUID.
 * :func:`sign_path` / :func:`verify_path` — short-lived signed URLs to the
   app's own routes.
 * :class:`WebhookSignatureVerifier` (HMAC) and
@@ -49,6 +50,7 @@ from tempest_common.security.errors import InvalidTokenError as InvalidTokenErro
 from tempest_common.security.errors import (
     PasswordTooLongError as PasswordTooLongError,
 )
+from tempest_common.security.id_signer import IdTokenSigner as IdTokenSigner
 from tempest_common.security.jwt import JWTUtils as JWTUtils
 from tempest_common.security.opaque_token import (
     generate_opaque_token as generate_opaque_token,
@@ -176,6 +178,7 @@ __all__: list[str] = [
     "AttemptThrottle",
     "ExpiredSignedURLError",
     "ExpiredTokenError",
+    "IdTokenSigner",
     "InMemoryThrottleBackend",
     "InvalidSignedURLError",
     "InvalidTokenError",

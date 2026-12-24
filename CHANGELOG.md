@@ -30,6 +30,12 @@ o [SemVer](https://semver.org/lang/pt-BR/).
     `resolve_byte_range`, `ByteRange`, `RangeNotSatisfiableError`,
     `format_http_date`, `parse_http_date`, `to_http_datetime`), que no SDK
     eram um módulo privado.
+- `IdTokenSigner` em `tempest_common.security` (issue #1215 do SDK): token
+  compacto, determinístico e sem estado sobre um UUID,
+  `v<versão>.<id hex>.<HMAC-SHA256 em base64url>`, com a chave derivada por
+  contexto. `verify` devolve o id ou `None`, em tempo constante, e recusa
+  outro contexto, outra versão, assinatura alterada ou truncada e qualquer
+  outra grafia do mesmo token. Página nova Ids assinados.
 
 ### Corrigido
 

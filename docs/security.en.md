@@ -16,8 +16,9 @@ Three pieces for secrets that travel to the user and back:
   the QR code the app scans.
 
 The same subpackage carries [passwords](passwords.md), [JWT](jwt.md),
-[signed URLs](signed-urls.md), the [webhook signature](webhooks.md) and the
-[attempt throttle](throttle.md), each with its own page.
+[signed URLs](signed-urls.md), [signed ids](signed-ids.md), the
+[webhook signature](webhooks.md) and the [attempt throttle](throttle.md),
+each with its own page.
 
 ## Installation
 
