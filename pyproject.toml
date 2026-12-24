@@ -218,6 +218,17 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = ["-ra", "--strict-markers", "--strict-config", "-n", "auto"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "-n",
+    "auto",
+    "-m",
+    "not docker",
+]
+markers = [
+    "docker: starts a real container; opt-in, needs a running daemon (make test-docker)",
+]
 timeout = 300
 timeout_method = "thread"

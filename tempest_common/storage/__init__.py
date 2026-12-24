@@ -10,8 +10,14 @@
 * :class:`UploadStorage` is where an uploaded file goes:
   :class:`LocalUploadStorage` (a directory) and :class:`S3UploadStorage` (a
   bucket) implement it.
-* :class:`DownloadableStore`, :class:`BucketCredentialLike` and
-  :class:`~tempest_common.storage.tus.TusObjectClient` are the protocols.
+* :class:`ObjectStorageClient` is the protocol both clients satisfy: code
+  that runs over a directory and over S3 names it. :class:`ReadableObjectStore`
+  and :class:`DownloadableStore` are its read-only parts.
+* :class:`ObjectUploadStorage` is an :class:`UploadStorage` over such a
+  client.
+* :class:`BucketCredentialLike` and
+  :class:`~tempest_common.storage.tus.TusObjectClient` are the other
+  protocols.
 * :mod:`tempest_common.storage.tus` provides :class:`TusUpload`,
   :class:`TusStore`, :class:`LocalTusStore` and :class:`S3TusStore`.
 * Framework-free error classes live in
@@ -39,6 +45,8 @@ if TYPE_CHECKING:
     from tempest_common.storage.bucket_router import (
         BucketRoutedS3Client as BucketRoutedS3Client,
     )
+    from tempest_common.storage.client import ObjectStorageClient as ObjectStorageClient
+    from tempest_common.storage.client import ReadableObjectStore as ReadableObjectStore
     from tempest_common.storage.errors import (
         IntegrationDisabledError as IntegrationDisabledError,
     )
@@ -109,6 +117,9 @@ if TYPE_CHECKING:
     from tempest_common.storage.local_crypto import (
         LocalObjectCipher as LocalObjectCipher,
     )
+    from tempest_common.storage.object_upload import (
+        ObjectUploadStorage as ObjectUploadStorage,
+    )
     from tempest_common.storage.presign import (
         POST_FILE_FIELD as POST_FILE_FIELD,
     )
@@ -172,8 +183,11 @@ _LAZY_EXPORTS: dict[str, str] = {
     "LocalUploadStorage": "tempest_common.storage.upload_storage",
     "ObjectDeleteError": "tempest_common.storage.s3_client",
     "ObjectStat": "tempest_common.storage.s3_client",
+    "ObjectStorageClient": "tempest_common.storage.client",
+    "ObjectUploadStorage": "tempest_common.storage.object_upload",
     "PresignedPost": "tempest_common.storage.presign",
     "PutObjectItem": "tempest_common.storage.s3_client",
+    "ReadableObjectStore": "tempest_common.storage.client",
     "S3TusStore": "tempest_common.storage.tus",
     "S3UploadStorage": "tempest_common.storage.upload_storage",
     "StorageError": "tempest_common.storage.errors",
@@ -219,8 +233,11 @@ __all__: list[str] = [
     "LocalUploadStorage",
     "ObjectDeleteError",
     "ObjectStat",
+    "ObjectStorageClient",
+    "ObjectUploadStorage",
     "PresignedPost",
     "PutObjectItem",
+    "ReadableObjectStore",
     "S3TusStore",
     "S3UploadStorage",
     "StorageError",

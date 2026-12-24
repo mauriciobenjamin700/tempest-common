@@ -9,7 +9,7 @@ PACKAGE := tempest_common
 PYTHON_VERSION := 3.12
 
 .DEFAULT_GOAL := help
-.PHONY: help install lint fix fmt fmt-check type test check build smoke audit version release publish docs-build docs-serve docs-deploy clean
+.PHONY: help install lint fix fmt fmt-check type test test-docker check build smoke audit version release publish docs-build docs-serve docs-deploy clean
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -41,6 +41,9 @@ type: ## Run mypy in strict mode
 # `-n auto` comes from [tool.pytest.ini_options].
 test: ## Run pytest in parallel
 	uv run pytest -p no:cacheprovider
+
+test-docker: ## Run the tests that start a real container (needs a docker daemon)
+	uv run pytest -p no:cacheprovider -m docker
 
 check: lint fmt-check type test ## Run every gate (lint + format check + mypy + tests)
 
