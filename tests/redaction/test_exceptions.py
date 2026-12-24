@@ -368,6 +368,21 @@ class TestSafeExcInfo:
         last = formatted(safe_exc_info(error)).strip().splitlines()[-1]
         assert last.endswith(describe_exception(error))
 
+    def test_notes_are_kept_without_the_value(self) -> None:
+        def raiser() -> None:
+            try:
+                raise refused_password()
+            except ValidationError as error:
+                outer = GatewayError("could not sign up")
+                outer.add_note("tenant 7")
+                outer.add_note(f"detail: {error}")
+                raise outer from error
+
+        text = formatted(safe_exc_info(caught(raiser)))
+        assert "tenant 7" in text
+        assert "detail: SignupSchema: 1 validation error" in text
+        assert SECRET not in text
+
     def test_a_cycle_in_the_chain_ends(self) -> None:
         first = GatewayError("first")
         first.__context__ = refused_password()

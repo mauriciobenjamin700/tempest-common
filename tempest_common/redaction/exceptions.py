@@ -416,10 +416,11 @@ def _rebuild(
     """Build the safe-to-log copy of one link and everything it reaches.
 
     A registered type becomes a :class:`RedactedError` carrying its summary,
-    and its own chain is dropped: what lies below it (a driver's exception)
-    repeats the same data. Any other link is rebuilt so its ``__cause__`` can
-    point at the redacted copy; the original is never mutated. An exception
-    group is rebuilt as a group, member by member.
+    and its own chain and notes are dropped: what lies below it (a driver's
+    exception) repeats the same data. Any other link is rebuilt, notes
+    included, so its ``__cause__`` can point at the redacted copy; the original
+    is never mutated. An exception group is rebuilt as a group, member by
+    member.
 
     Every copy is an ``Exception``, even when the original is a bare
     ``BaseException`` such as ``KeyboardInterrupt``. That is what lets a
@@ -454,6 +455,8 @@ def _rebuild(
     else:
         copy = RedactedError(name, _hide(_text_of(error), quoted))
     memo[id(error)] = copy
+    for note in getattr(error, "__notes__", ()):
+        copy.add_note(_hide(str(note), quoted))
     copy.__suppress_context__ = error.__suppress_context__
     if error.__cause__ is not None:
         copy.__cause__ = _rebuild(error.__cause__, quoted, memo)
@@ -496,8 +499,8 @@ def safe_exc_info(error: BaseException) -> BaseException:
     chain is rebuilt from :class:`RedactedError` links that keep every frame
     and replace only the text.
 
-    Two things are lost, on purpose: the chain below a registered error, which
-    repeats its data, and the notes (``add_note``) of a rebuilt link.
+    What a registered error carries besides its summary is lost, on purpose:
+    its notes (``add_note``) and the chain below it, which repeats its data.
 
     Args:
         error (BaseException): The exception a handler caught.
