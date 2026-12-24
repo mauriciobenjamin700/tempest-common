@@ -408,6 +408,23 @@ def _links(error: BaseException) -> list[BaseException]:
     return reachable
 
 
+def _renderings(raw: str) -> tuple[str, ...]:
+    """Write a text the ways it shows up inside another one.
+
+    ``f"{error}"`` copies it as it is. ``f"{error!r}"``, a ``KeyError`` and a
+    list of errors go through ``repr``, which escapes line breaks and, when
+    the text has both kinds of quote, the single ones.
+
+    Args:
+        raw (str): The text of an exception.
+
+    Returns:
+        tuple[str, ...]: The text, and its two escaped forms.
+    """
+    parts = [repr(part)[1:-1] for part in raw.split("'")]
+    return raw, "'".join(parts), "\\'".join(parts)
+
+
 def _quoted_texts(error: BaseException) -> dict[str, str]:
     """Collect the raw texts to hide anywhere in ``error``'s graph.
 
@@ -439,9 +456,10 @@ def _quoted_texts(error: BaseException) -> dict[str, str]:
         visited: set[int] = set()
         while below is not None and id(below) not in visited:
             visited.add(id(below))
-            for raw in (_text_of(below), repr(below)):
-                if raw.strip():
-                    found.setdefault(raw, summary)
+            for text in (_text_of(below), repr(below)):
+                if text.strip():
+                    for raw in _renderings(text):
+                        found.setdefault(raw, summary)
             below = below.__cause__
     return dict(sorted(found.items(), key=lambda item: len(item[0]), reverse=True))
 

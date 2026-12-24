@@ -96,6 +96,18 @@ Nothing here imports `sentry_sdk`; the callback only needs the event's shape.
     `session` fragment to the keys, so `tempest_session=...` quoted in text
     is hidden too.
 
+The value a validation refused is hidden too. The callback reads the exception
+off Sentry's `hint` and writes the summary of
+[`describe_exception`](#an-exception-without-the-refused-value) in place of its text,
+in the whole chain and in the frames' variables. In a log with no exception
+(`logger.error(f"refused: {error}")`) it hides the `input_value`.
+
+!!! warning "A local variable with a harmless name still goes"
+    Sentry sends each frame's variables. A value in `nickname` or in
+    `payload["notes"]` has no sensitive name and no known shape, and goes
+    through. If your service handles data like that, pass
+    `include_local_variables=False` to `sentry_sdk.init`.
+
 ## Capability URLs
 
 `redact_capability_url` hides the token of a route like `/activate/{token}`

@@ -314,6 +314,20 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   recusado em toda versão do Python. Só importa em rede com tradutor ou túnel
   IPv6. `::ffff:x.x.x.x` e NAT64 (`64:ff9b::/96`) continuam julgados pelo IPv4
   que carregam. Teste: `tests/http/test_egress.py`.
+- `make_sentry_before_send` esconde o valor que uma validação recusou. O texto
+  de um `ValidationError` imprime `input_value=...`, e o Sentry o manda uma vez
+  por exceção da cadeia e de novo nas variáveis de cada frame. O callback lê a
+  exceção no `hint` e escreve o resumo do `describe_exception`, também quando o
+  Sentry cortou o texto. Num erro que chega só como texto
+  (`logger.error(f"recusado: {error}")`), o `input_value` some. Testes com o
+  `sentry-sdk` real: `tests/redaction/test_sentry_refused_values.py`.
+- `describe_exception` e `safe_exc_info` reconhecem o erro citado por `repr`
+  (`f"{error!r}"`, um `KeyError`, uma lista de erros), que troca a quebra de
+  linha por `\n` e não casava com o texto original.
+- O `EMAIL_PATTERN` lê o texto em tempo linear. O custo crescia com o quadrado
+  do tamanho: uma sequência de 100 000 letras numa linha de log levava 4,6 s, e
+  agora fica abaixo do 1 s que `tests/redaction/test_redaction_cost.py` cobra.
+  Endereços colados (`a@b.co1@c.com`) viram um `[REDACTED]` só.
 
 ## [0.6.0] — 2026-12-22
 

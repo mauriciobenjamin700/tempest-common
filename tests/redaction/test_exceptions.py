@@ -193,6 +193,39 @@ class TestDescribeException:
         assert text.startswith(f"{__name__}.GatewayError: could not sign up: ")
         assert "password: String should have at least 8 characters" in text
 
+    @pytest.mark.parametrize(
+        "render",
+        [
+            lambda error: f"job: {error!r}",
+            lambda error: f"job: {[str(error)]}",
+            lambda error: f"job: {[str(error) + chr(34) + chr(39)]}",
+        ],
+        ids=["repr", "in a list", "with both quotes"],
+    )
+    @pytest.mark.parametrize("value", ["Xanadu", "Xana'du", 'Xana"du'])
+    def test_an_error_quoted_through_repr_is_cleaned(
+        self, render: Callable[[BaseException], str], value: str
+    ) -> None:
+        """``repr`` escapes the line breaks, and the text is another one."""
+
+        class CitySchema(BaseModel):
+            city: str
+
+            @field_validator("city")
+            @classmethod
+            def _refuse(cls, city: str) -> str:
+                raise ValueError(f"{city} is unknown")
+
+        cause = refuse(CitySchema, city=value)
+        wrapper = GatewayError(f"refused: {cause}")
+        wrapper.__cause__ = cause
+        outer = GatewayError(render(wrapper))
+        outer.__cause__ = wrapper
+
+        text = formatted(safe_exc_info(outer))
+        assert "Xana" not in text
+        assert "CitySchema: 1 validation error; city:" in text
+
     def test_a_failing_str_does_not_raise(self) -> None:
         class BrokenError(Exception):
             def __str__(self) -> str:
