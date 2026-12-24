@@ -6,6 +6,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-24
+
 ### Adicionado
 
 - CNPJ alfanumérico (#30), o formato que a Receita Federal emite desde julho
