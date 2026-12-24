@@ -1,5 +1,5 @@
 ---
-description: "sniff_mime, guess_media_type and ImageMediaTypeEnum: tell what a file is from its bytes and its name, independent of the host."
+description: "sniff_mime, sniff_audio, guess_media_type and ImageMediaTypeEnum: tell what a file is from its bytes and its name, independent of the host."
 ---
 
 # Media types
@@ -13,6 +13,7 @@ machine and `None` inside a `python:3.13-slim` image, which ships no
 `tempest_common.media` covers both ends without a framework:
 
 - `sniff_mime` reads the first bytes and says what the file **is**;
+- `sniff_audio` does the same for audio;
 - `guess_media_type` answers from the name with its own table before
   `mimetypes`;
 - `ImageMediaTypeEnum` is the Pydantic enum of the image types whose bytes
@@ -68,10 +69,42 @@ codec-neutral one (`HEIF_STRUCTURAL_BRANDS`, `mif1`/`msf1`) is HEIC only when
 a compatible brand of the box is in `HEIC_BRANDS`. AVIF shares the container
 and returns `None`. Read at least 32 bytes to cover the brands.
 
+## Audio: `sniff_audio`
+
+The endpoint that takes a voice message uses `sniff_audio`, and compares it
+with the declared type after `canonical_audio_mime`:
+
+```python
+from tempest_common.media import canonical_audio_mime, sniff_audio, sniff_mime
+
+voice: bytes = bytes.fromhex(
+    "1a45dfa39f4286810142f7810142f2810442f381084282847765626d42878104"
+)
+print(sniff_audio(voice))  # audio/webm
+print(canonical_audio_mime("audio/webm;codecs=opus"))  # audio/webm
+print(sniff_audio(b"<!DOCTYPE html>"))  # None
+print(sniff_mime(voice))  # None
+```
+
+`SNIFFABLE_AUDIO_MIMETYPES` lists the answers: `audio/wav`, `audio/ogg`,
+`audio/webm`, `audio/mp4` (M4A included), `audio/mpeg`, `audio/aac` (ADTS),
+`audio/amr` and `audio/amr-wb`. `canonical_audio_mime` resolves the names
+browsers and phones send, such as `audio/x-m4a`, `audio/mp3` and
+`audio/x-wav`.
+
+- **It is opt-in.** `sniff_mime` keeps answering `None` for audio: an upload
+  that passes today keeps passing.
+- **It checks the container, not the tracks.** Ogg, WebM and MP4 also carry
+  video, and a video in one of them answers the same `audio/*`.
+- **Read 8200 bytes.** MP3 and ADTS have no magic number, only a short
+  header; when the slice reaches the second frame, that one is checked too.
+  On fewer bytes a random file can match.
+
 ## Recap
 
 - Trust the bytes (`sniff_mime`, `ImageMediaTypeEnum.matches`), not the
   `Content-Type`.
+- For audio, `sniff_audio(data) == canonical_audio_mime(declared)`.
 - `guess_media_type` gives the same answer on a laptop and in a slim
   container.
 - Standard library and Pydantic only, no framework.

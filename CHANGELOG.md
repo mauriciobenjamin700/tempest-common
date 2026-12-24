@@ -20,6 +20,10 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `tempest_fastapi_sdk.artifacts`, e `read_file_digest`, o nome público do
   antigo `_read_file_digest`: síncrona e sem cache, para arquivo que muda.
   `object_digest` aceita qualquer `DownloadableStore` (#22).
+- `tempest_common.media.sniff_audio`, `canonical_audio_mime` e
+  `SNIFFABLE_AUDIO_MIMETYPES`: WAV, Ogg, WebM, MP4/M4A, MP3 (ID3v2 e quadro),
+  AAC em ADTS, AMR e AMR-WB. É opt-in: o `sniff_mime` não mudou
+  (tempest-fastapi-sdk#1226).
 - `make test-docker` roda os testes marcados com `docker`, fora da suíte
   padrão.
 

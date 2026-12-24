@@ -41,7 +41,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.errors`](errors.md) | `TempestError` and the framework-free 4xx categories, `make_error` with a process-wide registry, and `ValidationValueError` |
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, the PEP 562 `__getattr__` for re-exporting without importing too early |
 | [`tempest_common.mypy`](mypy.md) | mypy plugin: an enum field of a `use_enum_values` model reads as its value |
-| [`tempest_common.media`](media.md) | `sniff_mime`, `guess_media_type` and `ImageMediaTypeEnum`: a file's type from its bytes and its name |
+| [`tempest_common.media`](media.md) | `sniff_mime`, `sniff_audio`, `guess_media_type` and `ImageMediaTypeEnum`: a file's type from its bytes and its name |
 | [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `LocaleField`, `image_media_type_field`... |
 | [`tempest_common.i18n`](i18n.md) | `MessageCatalog`, `default_message_catalog` (PT-BR + EN-US) and `parse_accept_language` |
 | [`tempest_common.authz`](authz.md) | `PermissionRegistry`, `has_perm`, `check_permission` and the `@requires` guard decorator, at any layer |
