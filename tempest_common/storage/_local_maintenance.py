@@ -443,6 +443,68 @@ class _LocalMaintenanceMixin(_LocalClientSurface):
             self._rewrite_all_sync, prefix, bucket, rotate=True
         )
 
+    def _bucket_dir(self, bucket: str | None) -> Path:
+        """Return the directory that holds a bucket's objects.
+
+        Args:
+            bucket (str | None): Bucket; ``None`` for the default.
+
+        Returns:
+            Path: The directory; it may not exist.
+        """
+        return self.base_dir / _OBJECTS_DIR / self._bucket(bucket)
+
+    async def bucket_exists(self, bucket: str | None = None) -> bool:
+        """Tell whether the bucket has a directory on disk.
+
+        A bucket comes to exist through :meth:`ensure_bucket` or its first
+        object, and stays after its last object is removed.
+
+        Args:
+            bucket (str | None): Bucket; ``None`` for the default.
+
+        Returns:
+            bool: ``True`` when it does.
+
+        Raises:
+            ValueError: When the bucket name is invalid.
+            IntegrationDisabledError: When built with ``enabled=False``.
+        """
+        self._check_enabled()
+        return await asyncio.to_thread(self._bucket_dir(bucket).is_dir)
+
+    async def ensure_bucket(self, bucket: str | None = None) -> bool:
+        """Create the bucket's directory when it does not exist yet.
+
+        Writing an object creates it too, so on disk this only matters to
+        code that also runs over S3, where a write to a missing bucket
+        fails.
+
+        Args:
+            bucket (str | None): Bucket; ``None`` for the default.
+
+        Returns:
+            bool: ``True`` when created, ``False`` when it already existed.
+
+        Raises:
+            ValueError: When the bucket name is invalid.
+            OSError: When the directory cannot be created.
+            IntegrationDisabledError: When built with ``enabled=False``.
+        """
+        self._check_enabled()
+        path = self._bucket_dir(bucket)
+
+        def _ensure() -> bool:
+            try:
+                path.mkdir(parents=True)
+            except FileExistsError:
+                if path.is_dir():
+                    return False
+                raise
+            return True
+
+        return await asyncio.to_thread(_ensure)
+
     def _list_buckets_sync(self) -> list[str]:
         """List bucket directories; the blocking half of :meth:`list_buckets`.
 

@@ -68,6 +68,7 @@ plugins:
             - Home: index.md
             - Installation: installation.md
             - Modules:
+              - Alerts: alerts.md
               - Attempt throttle: throttle.md
               - Authorization: authz.md
               - Background tasks: background.md
@@ -76,39 +77,49 @@ plugins:
               - Context: context.md
               - Dates and time zones: dates.md
               - Display masks: masking.md
+              - E-mail: email.md
               - Enums: enums.md
               - Errors: errors.md
+              - Event loop lag: loop-lag.md
               - Event sourcing: eventsourcing.md
               - Feature flags: flags.md
               - Fields: fields.md
               - HTTP: http.md
+              - Host metrics: host-metrics.md
               - IP anonymization: client-ip.md
               - Images: images.md
               - Introspection: introspection.md
               - JWT: jwt.md
+              - Latency in Redis: latency-store.md
               - Lazy re-exports: lazy.md
               - Logging: logging.md
               - Media types: media.md
               - Messages (i18n): i18n.md
+              - Metrics: metrics.md
               - Model lifecycle: lifecycle.md
               - Money: money.md
               - Mypy plugin: mypy.md
+              - OAuth and OIDC: oauth.md
               - PDF: pdf.md
               - Pagination and search: pagination.md
               - Passwords: passwords.md
+              - Product metrics: product-metrics.md
               - Redaction: redaction.md
               - Runtime types: runtime-types.md
               - Schemas: schemas.md
               - Security: security.md
               - Sharing and QR codes: share.md
               - Signed URLs: signed-urls.md
+              - Signed ids: signed-ids.md
               - Slides and answer keys: slides.md
               - Spreadsheets: spreadsheet.md
               - Status transitions: status.md
               - Storage: storage.md
               - Streaks: streak.md
               - Text: text.md
+              - Time per layer: timing.md
               - Utilities: utils.md
+              - Web Push: webpush.md
               - Webhooks: webhooks.md
             - Reference: reference.md
   # Each locale renders the reference, so every object has two primary URLs
@@ -149,7 +160,9 @@ nav:
   - Início: index.md
   - Instalação: installation.md
   - Módulos:
+    - Alertas: alerts.md
     - Anonimização de IP: client-ip.md
+    - Atraso do event loop: loop-lag.md
     - Autorização: authz.md
     - Brasil: br.md
     - Cache: cache.md
@@ -159,18 +172,25 @@ nav:
     - Contexto: context.md
     - Datas e fusos: dates.md
     - Dinheiro: money.md
+    - E-mail: email.md
     - Enums: enums.md
     - Erros: errors.md
     - Event sourcing: eventsourcing.md
     - Feature flags: flags.md
     - HTTP: http.md
+    - Ids assinados: signed-ids.md
     - Imagens: images.md
     - Introspecção: introspection.md
     - JWT: jwt.md
+    - Latência no Redis: latency-store.md
     - Limite de tentativas: throttle.md
     - Logging: logging.md
     - Mascaramento para exibição: masking.md
     - Mensagens (i18n): i18n.md
+    - Métricas: metrics.md
+    - Métricas de produto: product-metrics.md
+    - Métricas do host: host-metrics.md
+    - OAuth e OIDC: oauth.md
     - PDF: pdf.md
     - Paginação e busca: pagination.md
     - Planilhas: spreadsheet.md
@@ -184,11 +204,13 @@ nav:
     - Slides e gabaritos: slides.md
     - Storage: storage.md
     - Tarefas em segundo plano: background.md
+    - Tempo por camada: timing.md
     - Texto: text.md
     - Tipagem em runtime: runtime-types.md
     - Tipos de mídia: media.md
     - Transições de status: status.md
     - URLs assinadas: signed-urls.md
     - Utilitários: utils.md
+    - Web Push: webpush.md
     - Webhooks: webhooks.md
   - Referência: reference.md

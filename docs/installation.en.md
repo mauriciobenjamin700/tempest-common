@@ -1,5 +1,5 @@
 ---
-description: "Install tempest-common with uv or pip: the base and what the [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*], [spreadsheet], [slides*] and [sentry] extras add."
+description: "How to install tempest-common with uv or pip, what the base brings and what each extra adds."
 ---
 
 # Installation
@@ -30,16 +30,16 @@ would cap the lock of every project that installs the package):
 
 ## The `[image]` extra
 
-`tempest_common.images.decode_image` uses Pillow, and the renderers of
-[`tempest_common.share`](share.md) (card, QR code with a logo and frame) use
-Pillow and `segno`. Both stay out of the base:
+`tempest_common.images` (`decode_image`, `strip_image_metadata`) uses Pillow,
+and the renderers of [`tempest_common.share`](share.md) (card, QR code with a
+logo and frame) use Pillow and `segno`. Both stay out of the base:
 
 ```bash
 uv add "tempest-common[image]"
 ```
 
 Without the extra, `import tempest_common.images` works; Pillow is only
-imported on the first `decode_image` call.
+imported on the first call of either function.
 
 ## The `[totp]` extra
 
@@ -65,6 +65,18 @@ uv add "tempest-common[password,jwt]"
 
 Without them, `import tempest_common.security` works; instantiating the
 class raises `ImportError` naming the extra.
+
+## The `[oauth]` extra
+
+`tempest_common.security.oauth.OIDCTokenVerifier` uses PyJWT with
+`cryptography`, which checks the realm's RS256 signature, with the floors of
+`tempest-fastapi-sdk`'s `[oidc]` extra:
+
+```bash
+uv add "tempest-common[oauth]"
+```
+
+The Google and GitHub clients and `OIDCProvider` need no extra.
 
 ## The `[redis]` extra
 
@@ -95,6 +107,31 @@ uv add "tempest-common[spreadsheet]" # openpyxl
 WeasyPrint also requires Pango and fontconfig from the operating system;
 the Google Sheets CSV path (`read_google_sheet`, `read_google_sheet_as`)
 and every schema/formatter work on the base install.
+
+## The `[kurrentdb]` extra
+
+`tempest_common.eventsourcing.KurrentDBEventStore` uses `kurrentdbclient`,
+with the floor of `tempest-fastapi-sdk`'s `[kurrentdb]` extra:
+
+```bash
+uv add "tempest-common[kurrentdb]"
+```
+
+Without the extra, `import tempest_common.eventsourcing` works;
+`KurrentDBEventStore.from_uri(...)` raises `ImportError` naming
+`tempest-common[kurrentdb]`.
+## The `[email]` extra
+
+`tempest_common.email.EmailUtils` imports `aiosmtplib` when instantiated and
+Jinja2 on the first `render_template`, with the floors of
+`tempest-fastapi-sdk`'s `[email]` extra:
+
+```bash
+uv add "tempest-common[email]"
+```
+
+Without the extra, `import tempest_common.email` works; `EmailUtils(...)`
+raises `ImportError` naming `tempest-common[email]`.
 
 ## The `[slides]` and `[slides-mermaid]` extras
 
@@ -139,6 +176,21 @@ uv add "tempest-common[sentry]"
 
 Without the extra, `init_sentry` with a DSN raises `ImportError` naming
 `tempest-common[sentry]`; without a DSN it is not needed.
+## The `[metrics]` and `[prometheus]` extras
+
+`tempest_common.metrics` works with the base install. `[metrics]` brings
+`psutil` and `nvidia-ml-py` for `MetricsUtils` and the machine and process
+probes; `[prometheus]`, `prometheus-client` for `PrometheusSink`. The floors
+are the ones of the extras with the same name in `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[metrics]"     # psutil, nvidia-ml-py
+uv add "tempest-common[prometheus]"  # prometheus-client
+```
+
+Without the extra, `import tempest_common.metrics` works;
+`MetricsUtils.cpu()` and `PrometheusSink(...)` raise `ImportError` naming the
+extra.
 
 ## Checking
 
@@ -151,14 +203,30 @@ index: FuzzyIndex[int] = FuzzyIndex([("São Paulo", 1)])
 print(index.search("sao paolo")[0].value)  # 1
 ```
 
+## The `[webpush]` extra
+
+`tempest_common.webpush.WebPushDispatcher` uses `pywebpush`, imported by the
+first send, with the floor of `tempest-fastapi-sdk`'s `[webpush]` extra:
+
+```bash
+uv add "tempest-common[webpush]"
+```
+
 ## Recap
 
 - `uv add tempest-common` installs the base (`pydantic`, `httpx`, `typing-extensions` and `tzdata`).
-- `[image]` adds Pillow and `segno` for `decode_image` and the `tempest_common.share` renderers.
+- `uv add tempest-common` installs the base: `pydantic`, `httpx`, `typing-extensions` and `tzdata`.
+- `[image]` adds Pillow and `segno` for `tempest_common.images` and the
+  renderers of `tempest_common.share`.
+- `[email]` adds `aiosmtplib` and Jinja2 for `tempest_common.email`.
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
+- `[oauth]` adds PyJWT and `cryptography` for `OIDCTokenVerifier`.
+- `[webpush]` adds `pywebpush` and `cryptography` for `WebPushDispatcher`.
 - `[redis]` adds `redis` for `tempest_common.cache`.
+- `[kurrentdb]` adds `kurrentdbclient` for `KurrentDBEventStore`.
 - `[s3]` and `[storage-encryption]` add `minio` and `cryptography` for `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` and `[pdf-layout]` add WeasyPrint/Jinja2/segno, `pypdf` and `pdfplumber` for `tempest_common.pdf`; `[spreadsheet]` adds `openpyxl`.
 - `[slides]` adds WeasyPrint/Jinja2, `python-pptx`, `python-docx` and `markdown` for `tempest_common.slides`; `[slides-mermaid]` adds Playwright (out of `[all]`).
 - `[sentry]` adds `sentry-sdk` for `init_sentry`.
+- `[metrics]` adds `psutil` and `nvidia-ml-py`, and `[prometheus]` adds `prometheus-client`, for `tempest_common.metrics`.

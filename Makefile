@@ -9,7 +9,7 @@ PACKAGE := tempest_common
 PYTHON_VERSION := 3.12
 
 .DEFAULT_GOAL := help
-.PHONY: help install lint fix fmt fmt-check type test check build smoke audit version release publish docs-build docs-serve docs-deploy clean
+.PHONY: help install lint fix fmt fmt-check type test test-docker check build smoke audit version release publish docs-build docs-serve docs-deploy clean
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -41,6 +41,9 @@ type: ## Run mypy in strict mode
 # `-n auto` comes from [tool.pytest.ini_options].
 test: ## Run pytest in parallel
 	uv run pytest -p no:cacheprovider
+
+test-docker: ## Run the tests that start a real container (needs a docker daemon)
+	uv run pytest -p no:cacheprovider -m docker
 
 check: lint fmt-check type test ## Run every gate (lint + format check + mypy + tests)
 
@@ -75,7 +78,7 @@ build: ## Build sdist + wheel into dist/
 	rm -rf dist
 	uv build
 
-smoke: build ## Install the built wheel in a clean venv (no extra, then [image], then [password,jwt]), import every subpackage and read the bundled BR dataset
+smoke: build ## Install the built wheel in a clean venv (no extra, then [image], then [password,jwt], then [metrics,prometheus], then [oauth], then [webpush]), import every subpackage and read the bundled BR dataset
 	@rm -rf /tmp/$(PACKAGE)-smoke
 	uv venv --quiet --python $(PYTHON_VERSION) /tmp/$(PACKAGE)-smoke
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)"
@@ -83,7 +86,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).schemas import BaseSchema; \
 		from $(PACKAGE).enums import BaseStrEnum, LocaleEnum; \
 		from $(PACKAGE).context import request_id_ctx, get_request_id; \
-		from $(PACKAGE).http import HTTPClient, RetryPolicy, async_retry, form_encode, pin_public_address; \
+		from $(PACKAGE).http import HTTPClient, RetryPolicy, async_retry, form_encode, is_not_modified, pin_public_address, resolve_byte_range; \
 		from $(PACKAGE).lifecycle import ModelLifecycle; \
 		from $(PACKAGE).text import FuzzyIndex; \
 		from $(PACKAGE).utils import utcnow, modify_dict, local_date, timezone_for_uf; \
@@ -105,6 +108,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).errors import ErrorKindEnum, NotFoundError, TempestError, make_error, register_error_class; \
 		from $(PACKAGE).i18n import MessageCatalog, default_message_catalog, parse_accept_language; \
 		from $(PACKAGE).security import RSAWebhookSignatureVerifier, WebhookSignatureVerifier; \
+		from $(PACKAGE).security import IdTokenSigner, check_vapid_subject, token_type_allowed; \
 		from $(PACKAGE).security import PasswordUtils, JWTUtils, PasswordTooLongError, InvalidSignedURLError, sign_path, verify_path, AttemptThrottle, InMemoryThrottleBackend, check_password_policy, generate_password; \
 		from $(PACKAGE).authz import PermissionRegistry, requires, register_user_type, register_denial_type; \
 		from $(PACKAGE).flags import FeatureFlags, MemoryFeatureFlagBackend, EnvFeatureFlagBackend; \
@@ -135,6 +139,10 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		hook = WebhookSignatureVerifier('s', prefix='sha256='); \
 		assert hook.verify(b'b', 'sha256=' + hook.expected(b'b')) and not hook.verify(b'c', hook.expected(b'b')), 'webhook hmac broken'; \
 		exec('try:\n RSAWebhookSignatureVerifier(\"k\").verify(b\"b\", \"AA==\")\nexcept ImportError as e:\n assert \"tempest-common[storage-encryption]\" in str(e), e\nelse:\n raise AssertionError(\"RSA verify without cryptography\")'); \
+		record = __import__('uuid').uuid4(); \
+		assert IdTokenSigner('s', 'a').verify(IdTokenSigner('s', 'a').sign(record)) == record and IdTokenSigner('s', 'b').verify(IdTokenSigner('s', 'a').sign(record)) is None, 'id signer broken'; \
+		assert not token_type_allowed({'typ': 'refresh'}, ['access']) and check_vapid_subject('mailto:a@b.co') is None, 'token pieces broken'; \
+		assert resolve_byte_range('bytes=-5', 10).content_range() == 'bytes 5-9/10', 'byte range broken'; \
 		assert check_password_policy(generate_password()) is None, 'password policy broken'; \
 		url = sign_path('/f/a', secret='s', purpose='p', expires_in=__import__('datetime').timedelta(minutes=1)); \
 		q = dict(kv.split('=') for kv in url.split('?')[1].split('&')); \
@@ -191,7 +199,22 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert 'og:title' in render_share_page(SharePreviewSchema(title='t', description='d', redirect_url='https://a.example.com'), url='https://a.example.com', image_url=None), 'share page broken'; \
 		exec('try:\n render_qr(\"x\")\nexcept ImportError as e:\n assert \"tempest-common[image]\" in str(e), e\nelse:\n raise AssertionError(\"render_qr without segno\")'); \
 		exec('try:\n from $(PACKAGE).spreadsheet import read_xlsx\n read_xlsx(b\"\")\nexcept ImportError as e:\n assert \"tempest-common[spreadsheet]\" in str(e), e\nelse:\n raise AssertionError(\"read_xlsx without openpyxl\")'); \
+		from $(PACKAGE).metrics import DependencyMetrics, LoopLagMonitor, MetricsUtils, PrometheusSink, RecordingSink, RedisInfoProbe, RedisLatencyStore, timed; \
+		assert importlib.util.find_spec('psutil') is None, 'psutil leaked into the base install'; \
+		assert importlib.util.find_spec('prometheus_client') is None, 'prometheus_client leaked into the base install'; \
+		rec = RecordingSink(); \
+		timed('svc', op='x', sink=rec)(lambda: None)(); \
+		assert [r.key for r in rec.records] == ['svc.x'], 'timed broken'; \
+		exec('try:\n MetricsUtils.cpu()\nexcept ImportError as e:\n assert \"tempest-common[metrics]\" in str(e), e\nelse:\n raise AssertionError(\"MetricsUtils without psutil\")'); \
+		exec('try:\n PrometheusSink(None)\nexcept ImportError as e:\n assert \"tempest-common[prometheus]\" in str(e), e\nelse:\n raise AssertionError(\"PrometheusSink without prometheus_client\")'); \
 		print('Smoke OK (base) · version =', m.__version__)"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import importlib.util; \
+		from $(PACKAGE).email import EmailAttachment, EmailUtils; \
+		assert importlib.util.find_spec('aiosmtplib') is None, 'aiosmtplib leaked into the base install'; \
+		assert EmailAttachment('a.pdf', b'x').resolved_content_type == 'application/pdf', 'attachment broken'; \
+		assert EmailUtils('h', 25, from_addr='a@example.com', enabled=False).enabled is False, 'disabled mailer broken'; \
+		exec('try:\n EmailUtils(\"h\", 25, from_addr=\"a@example.com\")\nexcept ImportError as e:\n assert \"tempest-common[email]\" in str(e), e\nelse:\n raise AssertionError(\"EmailUtils without aiosmtplib\")'); \
+		print('Smoke OK (email without the extra)')"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \
 		from $(PACKAGE).images import decode_image; \
@@ -201,15 +224,59 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert render_qr('x', logo=buf.getvalue()).startswith(b'\x89PNG'), 'qr broken'; \
 		print('Smoke OK ([image])')"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[password,jwt]"
-	/tmp/$(PACKAGE)-smoke/bin/python -c "from $(PACKAGE).security import PasswordUtils, PasswordTooLongError, JWTUtils; \
+	/tmp/$(PACKAGE)-smoke/bin/python -c "from $(PACKAGE).security import PasswordUtils, PasswordTooLongError, JWTUtils, DeferredJWTUtils; \
 		import datetime; \
 		p = PasswordUtils(rounds=4); \
 		assert p.verify('hunter2', p.hash('hunter2')), 'bcrypt broken'; \
 		exec('try:\n p.hash(\"a\" * 73)\nexcept PasswordTooLongError as e:\n assert e.details == {\"max_bytes\": 72, \"length_bytes\": 73}, e.details\nelse:\n raise AssertionError(\"73 bytes hashed\")'); \
 		j = JWTUtils('x' * 32); \
 		assert j.decode(j.encode({'sub': 'u'}))['sub'] == 'u', 'jwt broken'; \
+		late = DeferredJWTUtils(); \
+		assert late.decode_or_none(j.encode({'sub': 'u'})) is None, 'deferred jwt accepted a token without a key'; \
+		late.bind('x' * 32); \
+		assert late.decode(j.encode({'sub': 'u'}))['sub'] == 'u', 'deferred jwt broken'; \
 		assert JWTUtils('x' * 32, default_ttl=datetime.timedelta(seconds=-1)).decode_or_none(j.encode({'sub': 'u'}, ttl=datetime.timedelta(seconds=-1))) is None, 'expiry broken'; \
 		print('Smoke OK ([password,jwt])')"
+	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[email]"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import asyncio; \
+		from $(PACKAGE).testing import FakeEmailUtils; \
+		m = FakeEmailUtils(); asyncio.run(m.send('a@example.com', 's', 'b')); \
+		assert m.outbox[0].subject == 's', 'fake mailer broken'; \
+		print('Smoke OK ([email])')"
+	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[metrics,prometheus]"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "from prometheus_client import CollectorRegistry; \
+		from $(PACKAGE).metrics import MetricsUtils, PrometheusSink; \
+		registry = CollectorRegistry(); \
+		PrometheusSink(registry, namespace='app').record('a.b', 5.0); \
+		assert registry.get_sample_value('app_a_b_duration_seconds_count', {'outcome': 'ok'}) == 1.0, 'prometheus sink broken'; \
+		assert MetricsUtils.memory().total_bytes > 0, 'psutil broken'; \
+		print('Smoke OK ([metrics,prometheus])')"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "from $(PACKAGE).security.oauth import GoogleOAuthClient, OIDCTokenVerifier, generate_oauth_state; \
+		url = GoogleOAuthClient(client_id='id', client_secret='s', redirect_uri='https://a/cb').build_authorize_url(state=generate_oauth_state()); \
+		assert url.startswith('https://accounts.google.com/') and 'client_secret' not in url, 'authorize url broken'; \
+		exec('try:\n OIDCTokenVerifier(\"i\", \"u\")\nexcept ImportError as e:\n assert \"tempest-common[oauth]\" in str(e), e\nelse:\n raise AssertionError(\"OIDCTokenVerifier without cryptography\")')"
+	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[oauth]"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import asyncio, json, httpx, jwt; \
+		from cryptography.hazmat.primitives.asymmetric import rsa; \
+		from $(PACKAGE).http import HTTPClient; \
+		from $(PACKAGE).security.oauth import OIDCTokenVerifier; \
+		key = rsa.generate_private_key(65537, 2048); \
+		jwk = {**json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(key.public_key())), 'kid': 'k', 'use': 'sig'}; \
+		http = HTTPClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={'keys': [jwk]}))); \
+		token = jwt.encode({'iss': 'i', 'sub': 'u', 'azp': 'api', 'exp': 4102444800}, key, algorithm='RS256', headers={'kid': 'k'}); \
+		assert asyncio.run(OIDCTokenVerifier('i', 'https://i/certs', http_client=http).verify(token, accepted_audiences=['api']))['sub'] == 'u', 'oidc verify broken'; \
+		print('Smoke OK ([oauth])')"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import asyncio; \
+		from $(PACKAGE).webpush import WebPushDispatcher, WebPushSubscriptionSchema; \
+		push = WebPushDispatcher('k', vapid_subject='mailto:a@b.co'); \
+		subscription = WebPushSubscriptionSchema(endpoint='https://127.0.0.1/p', keys={'p256dh': 'p', 'auth': 'a'}); \
+		exec('try:\n asyncio.run(push.send(subscription, \"x\"))\nexcept ImportError as e:\n assert \"tempest-common[webpush]\" in str(e), e\nelse:\n raise AssertionError(\"WebPushDispatcher without pywebpush\")')"
+	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[webpush]"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import asyncio; \
+		from $(PACKAGE).webpush import WebPushDispatcher, WebPushSubscriptionSchema; \
+		subscription = WebPushSubscriptionSchema(endpoint='https://127.0.0.1/p', keys={'p256dh': 'p', 'auth': 'a'}); \
+		assert asyncio.run(WebPushDispatcher('k', vapid_subject='mailto:a@b.co').send_many([subscription], 'x')) == ['https://127.0.0.1/p'], 'loopback endpoint not refused'; \
+		print('Smoke OK ([webpush])')"
 	@rm -rf /tmp/$(PACKAGE)-smoke
 
 version: ## Print the version recorded in pyproject.toml and __init__.py

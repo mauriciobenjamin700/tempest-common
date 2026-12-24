@@ -74,6 +74,100 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   cru, sem framework. Copiados do `tempest-fastapi-sdk` 1.9.0 com as mesmas
   assinaturas; o `.dependency()` do FastAPI fica no SDK. Página nova
   Webhooks.
+- `tempest_common.metrics` (#19), copiado do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes públicos e assinaturas: `MetricSink`, `FanOutSink`,
+  `RecordingSink`, `PrometheusSink`, `DependencyMetrics`, `RedisLatencyStore`,
+  `LatencySummary`, `summarize_windows`, `estimate_percentile`,
+  `PerformanceMetrics`, `HostResourceProbe`, `ProcessResourceProbe`,
+  `RedisInfoProbe`; `timed`, `instrument_layer`, `start_layer_timings` e o resto
+  de `core.timing`; `LoopLagMonitor` (`core.loop_lag`); e `MetricsUtils` com as
+  dataclasses de `utils.metrics`. Extras novos `[metrics]` (`psutil`,
+  `nvidia-ml-py`) e `[prometheus]` (`prometheus-client`), com os pisos do SDK.
+  `import tempest_common.metrics` não importa nenhum deles, nem `redis`, `httpx`
+  ou `opentelemetry` (`tests/metrics/test_import_surface.py`). Os loggers que
+  levavam o caminho do módulo passam a `tempest_common.metrics.probes` e
+  `tempest_common.metrics.system`; `tempest.metrics`, `tempest.timing` e
+  `tempest.loop_lag` não mudam. Ficam no SDK os middlewares, as rotas,
+  `PoolMetrics` e o `LatencyRollup`. Páginas bilíngues Métricas, Tempo por
+  camada, Latência no Redis, Métricas do host e Atraso do event loop.
+- `summarize_steps(windows, step_seconds)` agrupa janelas por passo alinhado à
+  época (era um laço no `RedisLatencyStore.series` e outro igual no
+  `LatencyRollup` do SDK), e `canonical_labels_hash` vem de
+  `tempest_fastapi_sdk.metrics.rollup` com o mesmo digest.
+- `ProductMetrics` (tempest-fastapi-sdk#1217): métrica de produto no Redis, uma
+  chave por dia. `count` soma, `unique` conta membros diferentes por HyperLogLog
+  e `journey` marca a etapa de um funil; `counts`/`uniques` devolvem uma
+  `DailySeries` (`days`, `total` e `points`) e `funnel`, um `FunnelStep` por
+  etapa. Cada chave expira no fim do dia mais `retention_days`, no mesmo script da
+  escrita. Escrita que falha é registrada em `tempest.metrics`; leitura que falha
+  levanta. O membro e a sessão devem chegar anonimizados. Página bilíngue Métricas
+  de produto.
+- `tempest_common.alerts` (#23), copiado do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes públicos e assinaturas: `AlertNotifier` (um alerta por
+  `fingerprint` por janela, teto por origem, contagem em memória quando o backend
+  falha, nunca levanta exceção), `EmailAlertChannel`, `AlertSchema`,
+  `AlertSourceEnum`, os Protocols `AlertChannel`, `AdminMailer` e
+  `AlertRecipientsProvider`, e o conteúdo de `core.alerting`
+  (`AppErrorSeverityEnum` e os `DEFAULT_ALERT_*`). O logger passa de
+  `tempest_fastapi_sdk.alerts` a `tempest_common.alerts`. Ficam no SDK
+  `builders.py` e `recipients.py`. Página bilíngue Alertas.
+- `SubjectObjectStorage`, `SubjectStorageClient` e `SubjectErasureError` em
+  `tempest_common.storage`, copiados do `tempest_fastapi_sdk.privacy` 1.9.0
+  (#24).
+- `KurrentDBEventStore` e `SNAPSHOT_EVENT_TYPE` em
+  `tempest_common.eventsourcing` (extra novo `[kurrentdb]`:
+  `kurrentdbclient>=1.3.0`), do `tempest_fastapi_sdk.eventsourcing`. O
+  conflito de versão sai por `wrong_expected_version_error`, e `from_uri` sem
+  o extra levanta `ImportError` citando `tempest-common[kurrentdb]` (#24).
+- `file_digest` e `object_digest` em `tempest_common.storage`, do
+  `tempest_fastapi_sdk.artifacts`, e `read_file_digest`, o nome público do
+  antigo `_read_file_digest`: síncrona e sem cache, para arquivo que muda.
+  `object_digest` aceita qualquer `DownloadableStore` (#22).
+- `tempest_common.media.sniff_audio`, `canonical_audio_mime` e
+  `SNIFFABLE_AUDIO_MIMETYPES`: WAV, Ogg, WebM, MP4/M4A, MP3 (ID3v2 e quadro),
+  AAC em ADTS, AMR e AMR-WB. É opt-in: o `sniff_mime` não mudou
+  (tempest-fastapi-sdk#1226).
+- `make test-docker` roda os testes marcados com `docker`, fora da suíte
+  padrão.
+- Peças pequenas do `tempest-fastapi-sdk` 1.9.0 (#22), com os mesmos nomes:
+  - `tempest_common.security`: o vocabulário `typ`/`amr`/`act`
+    (`token_type_allowed`, `token_amr`, `token_actor`, `ACCESS_TOKEN_TYPE`,
+    `MFA_AMR`...); `token_deadline` e `unverified_jwt_expiry`, que leem o
+    `exp` de um token já aceito; e a regra do `sub` VAPID
+    (`check_vapid_subject`, `is_valid_vapid_subject`,
+    `VAPID_SUBJECT_PATTERN`).
+  - `tempest_common.http`: requisição condicional e intervalo de bytes da
+    RFC 9110 (`is_not_modified`, `if_range_allows`, `etag_matches`,
+    `resolve_byte_range`, `ByteRange`, `RangeNotSatisfiableError`,
+    `format_http_date`, `parse_http_date`, `to_http_datetime`), que no SDK
+    eram um módulo privado.
+- `IdTokenSigner` em `tempest_common.security` (issue #1215 do SDK): token
+  compacto, determinístico e sem estado sobre um UUID,
+  `v<versão>.<id hex>.<HMAC-SHA256 em base64url>`, com a chave derivada por
+  contexto. `verify` devolve o id ou `None`, em tempo constante, e recusa
+  outro contexto, outra versão, assinatura alterada ou truncada e qualquer
+  outra grafia do mesmo token. Página nova Ids assinados.
+- `DeferredJWTUtils` em `tempest_common.security` (parte da issue #1230 do
+  SDK): um `JWTUtils` construído sem chave, que a recebe em `bind(secret)`
+  no boot, do banco ou de um cofre. Antes do `bind`, `encode` e `decode`
+  levantam `RuntimeError` e `decode_or_none` devolve `None`; chave vazia é
+  recusada.
+- `tempest_common.security.oauth` (#20): `GoogleOAuthClient`,
+  `GitHubOAuthClient`, `OIDCProvider`, `OIDCTokenVerifier` e os tipos em
+  volta (`OAuthUser`, `OAuthTokens`, `OAuthClient`, `OAuthAudienceVerifier`,
+  `generate_oauth_state`), copiados do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes e assinaturas. Os erros são `OAuthError`,
+  `OAuthProviderUnavailableError`, `OAuthTokenRejectedError`,
+  `OAuthTokenAudienceMismatchError` e `OAuthAudienceUnverifiableError`, com
+  o status, o `code` e a mensagem das exceções do SDK, e saem por
+  `make_error`. Extra novo `[oauth]` (PyJWT e `cryptography`), só para o
+  `OIDCTokenVerifier`. Página nova OAuth e OIDC.
+- `tempest_common.webpush` (#29): `WebPushDispatcher`, os schemas da
+  inscrição e da notificação e os erros `WebPushError`, `WebPushGoneError`,
+  `WebPushEndpointRefusedError` e `WebPushConfigurationError`, copiados do
+  `tempest-fastapi-sdk` 1.9.0 com os mesmos nomes e assinaturas. Extra novo
+  `[webpush]` (`pywebpush` e `cryptography`), importado no primeiro envio.
+  O router, o serviço com banco e o FCM ficam no SDK. Página nova Web Push.
 - Datas no fuso local em `tempest_common.utils` (#17, e
   tempest-fastapi-sdk#1201): `to_local`, `local_date`, `local_day_start` e
   `local_day_end` (limites do dia em UTC, fim exclusivo, certos em dia de 23h e
@@ -146,6 +240,73 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   entrou.
 - `is_valid_cnpj` recusa dígito fora do ASCII. Antes aceitava algarismo
   arábico-índico e `normalize_cnpj` o devolvia sem converter.
+- `tempest_common.email` (extra novo `[email]`: `aiosmtplib>=5.1.2`,
+  `jinja2>=3.1.6`), copiado do `tempest-fastapi-sdk` 1.9.0: `EmailUtils`
+  (`send`, `send_many`, `render_template`, `require_enabled`),
+  `EmailAttachment`, `BulkEmailReport`, `FailedRecipient`,
+  `DEFAULT_BULK_BATCH_SIZE` e `DEFAULT_BULK_CONCURRENCY`. Falha de transporte
+  é `EmailDeliveryError` (503 `EMAIL_UNAVAILABLE`), e mailer desligado é
+  `IntegrationDisabledError`, os dois por `make_error`. Importar o módulo não
+  carrega `aiosmtplib` nem Jinja2. Os templates que o SDK embutia entram por
+  `register_bundled_templates(pasta, default_locale=...)`, consultado depois
+  do `template_dir` do projeto (#21).
+- `tempest_common.testing` com `FakeEmailUtils` e `SentEmail`, do
+  `tempest_fastapi_sdk.testing.fakes` (#21).
+- `tempest_common.images.strip_image_metadata` (extra `[image]`), do
+  `tempest_fastapi_sdk.utils.images`, com `ImageDecodeError` (422),
+  `ImageTypeMismatchError` e `ImageFormatUnsupportedError` (415, também
+  `InvalidFileTypeError`) e `ImageTooLargeError` (413, também
+  `PayloadTooLargeError`) (#21).
+- `tempest_common.media.InvalidFileTypeError` (415 `INVALID_FILE_TYPE`).
+- `UploadStorage`, `LocalUploadStorage`, `S3UploadStorage`, `UploadResult`,
+  `SupportsWebViewLink` e `ContentValidator` em `tempest_common.storage`, do
+  `tempest_fastapi_sdk.utils.storage_backends`. O `LocalUploadStorage` grava
+  por `asyncio.to_thread` e não precisa mais do `aiofiles` (#21).
+- `tempest_common.storage.ObjectStorageClient`, o protocolo único que
+  `LocalObjectStorageClient`, `AsyncS3Client` e `BucketRoutedS3Client`
+  cumprem, e `ReadableObjectStore`, a parte dele que só lê. Para isso o
+  client local ganha `ensure_bucket` e `bucket_exists`, e o S3 ganha
+  `write_stream`, que passa o corpo por um arquivo temporário e só envia
+  depois do último bloco (mauriciobenjamin700/tempest-fastapi-sdk#1245).
+- `ObjectUploadStorage`, um `UploadStorage` sobre qualquer
+  `ObjectStorageClient` (ou uma função que o devolve), com bucket, content
+  type, metadados e link assinado
+  (mauriciobenjamin700/tempest-fastapi-sdk#1231).
+- `StoredPathLayout`, `StoredPathKind` e `check_object_key`: o caminho que o
+  banco guarda vira bucket, chave, URL pública ou link assinado, e
+  `find_missing` acha os caminhos sem objeto com uma listagem por bucket
+  (mauriciobenjamin700/tempest-fastapi-sdk#1213).
+- `copy_storage`, `StorageCopyReport` e `DirectoryObjectSource`: copia um
+  bucket (ou uma pasta comum) para outro storage, confere cada objeto por
+  SHA-256 e, rodado de novo, pula o que já está lá com o mesmo tamanho
+  (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+- `resolve_byte_range` e `parse_http_date` ignoram um header que o `int` ou o
+  `datetime` não leem: `Range: bytes=` com mais de 4300 dígitos levantava
+  `ValueError`, e `If-Modified-Since`/`If-Range` com ano ou fuso fora de
+  faixa, `OverflowError`. No `tempest-fastapi-sdk` até a 1.9.0, que tem o
+  mesmo código, o cliente derruba a rota de arquivo com um `500`; a correção
+  chega lá quando ele passar a usar estas funções.
+- Os clientes OAuth levantam `OAuthError` (`502`) quando o provedor responde
+  `2xx` sem o que foi pedido: a troca do `code` sem `access_token` (por
+  exemplo `{"error": "bad_verification_code"}`) ou um corpo que não é um
+  objeto JSON. No SDK até a 1.9.0 era `KeyError`, `TypeError` ou
+  `JSONDecodeError`.
+
+### Segurança
+
+- `GoogleOAuthClient.verify_token_audience` manda o token no corpo de um
+  `POST`, não mais na URL de um `GET`: o `httpx` registra toda URL em `INFO`,
+  e o token de quem fazia login ia para o log do serviço. O
+  `OIDCProvider(tokeninfo_url=...)` continua com `GET ?access_token=`, o
+  único formato que um tokeninfo genérico garante.
+- O `repr` de `OAuthTokens` não mostra mais `access_token`, `refresh_token`,
+  `id_token` nem `raw`.
+- Um perfil com o id nulo (`{"sub": null}`) é recusado com `OAuthError`. No
+  SDK até a 1.9.0 ele virava o usuário de id `"None"` no cliente do Google e
+  no do GitHub, a mesma conta para toda resposta assim.
+- Web Push: o `repr` da inscrição não mostra mais o `endpoint` nem o `auth`,
+  e a mensagem e o log do `WebPushDispatcher` deixam de trazer o
+  `usuário:senha@` de um endpoint.
 
 ## [0.6.0] — 2026-12-22
 
