@@ -75,7 +75,7 @@ build: ## Build sdist + wheel into dist/
 	rm -rf dist
 	uv build
 
-smoke: build ## Install the built wheel in a clean venv (no extra, then [image], then [password,jwt]), import every subpackage and read the bundled BR dataset
+smoke: build ## Install the built wheel in a clean venv (no extra, then [image], then [password,jwt], then [metrics,prometheus]), import every subpackage and read the bundled BR dataset
 	@rm -rf /tmp/$(PACKAGE)-smoke
 	uv venv --quiet --python $(PYTHON_VERSION) /tmp/$(PACKAGE)-smoke
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)"
@@ -176,6 +176,14 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert google_sheet_export_url('abc123') == 'https://docs.google.com/spreadsheets/d/abc123/export?format=csv', 'google sheet url broken'; \
 		exec('try:\n from $(PACKAGE).pdf import extract_pdf_text\n extract_pdf_text(b\"\")\nexcept ImportError as e:\n assert \"tempest-common[pdf-read]\" in str(e), e\nelse:\n raise AssertionError(\"extract_pdf_text without pypdf\")'); \
 		exec('try:\n from $(PACKAGE).spreadsheet import read_xlsx\n read_xlsx(b\"\")\nexcept ImportError as e:\n assert \"tempest-common[spreadsheet]\" in str(e), e\nelse:\n raise AssertionError(\"read_xlsx without openpyxl\")'); \
+		from $(PACKAGE).metrics import DependencyMetrics, LoopLagMonitor, MetricsUtils, PrometheusSink, RecordingSink, RedisInfoProbe, RedisLatencyStore, timed; \
+		assert importlib.util.find_spec('psutil') is None, 'psutil leaked into the base install'; \
+		assert importlib.util.find_spec('prometheus_client') is None, 'prometheus_client leaked into the base install'; \
+		rec = RecordingSink(); \
+		timed('svc', op='x', sink=rec)(lambda: None)(); \
+		assert [r.key for r in rec.records] == ['svc.x'], 'timed broken'; \
+		exec('try:\n MetricsUtils.cpu()\nexcept ImportError as e:\n assert \"tempest-common[metrics]\" in str(e), e\nelse:\n raise AssertionError(\"MetricsUtils without psutil\")'); \
+		exec('try:\n PrometheusSink(None)\nexcept ImportError as e:\n assert \"tempest-common[prometheus]\" in str(e), e\nelse:\n raise AssertionError(\"PrometheusSink without prometheus_client\")'); \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \
@@ -193,6 +201,14 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert j.decode(j.encode({'sub': 'u'}))['sub'] == 'u', 'jwt broken'; \
 		assert JWTUtils('x' * 32, default_ttl=datetime.timedelta(seconds=-1)).decode_or_none(j.encode({'sub': 'u'}, ttl=datetime.timedelta(seconds=-1))) is None, 'expiry broken'; \
 		print('Smoke OK ([password,jwt])')"
+	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[metrics,prometheus]"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "from prometheus_client import CollectorRegistry; \
+		from $(PACKAGE).metrics import MetricsUtils, PrometheusSink; \
+		registry = CollectorRegistry(); \
+		PrometheusSink(registry, namespace='app').record('a.b', 5.0); \
+		assert registry.get_sample_value('app_a_b_duration_seconds_count', {'outcome': 'ok'}) == 1.0, 'prometheus sink broken'; \
+		assert MetricsUtils.memory().total_bytes > 0, 'psutil broken'; \
+		print('Smoke OK ([metrics,prometheus])')"
 	@rm -rf /tmp/$(PACKAGE)-smoke
 
 version: ## Print the version recorded in pyproject.toml and __init__.py

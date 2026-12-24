@@ -75,17 +75,21 @@ plugins:
               - Context: context.md
               - Enums: enums.md
               - Errors: errors.md
+              - Event loop lag: loop-lag.md
               - Event sourcing: eventsourcing.md
               - Feature flags: flags.md
               - Fields: fields.md
               - HTTP: http.md
+              - Host metrics: host-metrics.md
               - Images: images.md
               - Introspection: introspection.md
               - JWT: jwt.md
+              - Latency in Redis: latency-store.md
               - Lazy re-exports: lazy.md
               - Logging: logging.md
               - Media types: media.md
               - Messages (i18n): i18n.md
+              - Metrics: metrics.md
               - Model lifecycle: lifecycle.md
               - Money: money.md
               - Mypy plugin: mypy.md
@@ -99,6 +103,7 @@ plugins:
               - Spreadsheets: spreadsheet.md
               - Storage: storage.md
               - Text: text.md
+              - Time per layer: timing.md
               - Utilities: utils.md
             - Reference: reference.md
   # Each locale renders the reference, so every object has two primary URLs
@@ -139,6 +144,7 @@ nav:
   - Início: index.md
   - Instalação: installation.md
   - Módulos:
+    - Atraso do event loop: loop-lag.md
     - Autorização: authz.md
     - Brasil: br.md
     - Cache: cache.md
@@ -154,9 +160,12 @@ nav:
     - Imagens: images.md
     - Introspecção: introspection.md
     - JWT: jwt.md
+    - Latência no Redis: latency-store.md
     - Limite de tentativas: throttle.md
     - Logging: logging.md
     - Mensagens (i18n): i18n.md
+    - Métricas: metrics.md
+    - Métricas do host: host-metrics.md
     - PDF: pdf.md
     - Paginação e busca: pagination.md
     - Planilhas: spreadsheet.md
@@ -167,6 +176,7 @@ nav:
     - Segurança: security.md
     - Senhas: passwords.md
     - Storage: storage.md
+    - Tempo por camada: timing.md
     - Texto: text.md
     - Tipos de mídia: media.md
     - URLs assinadas: signed-urls.md

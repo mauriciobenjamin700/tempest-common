@@ -69,6 +69,15 @@ pdf-layout = ["pdfplumber>=0.11.7"]
 # SheetWriter and read_xlsx* (tempest_common.spreadsheet) import openpyxl on
 # first use; floor matches tempest-fastapi-sdk's [spreadsheet] extra.
 spreadsheet = ["openpyxl>=3.1.5"]
+# MetricsUtils and the resource probes (tempest_common.metrics) read the host
+# through psutil and pynvml (nvidia-ml-py); PrometheusSink imports
+# prometheus_client when it is built. Floors match tempest-fastapi-sdk's
+# [metrics] and [prometheus] extras.
+metrics = [
+    "psutil>=7.2.2",
+    "nvidia-ml-py>=13.610.43",
+]
+prometheus = ["prometheus-client>=0.26.0"]
 all = [
     "pillow>=13.0.0",
     "pyotp>=2.10.0",
@@ -83,6 +92,9 @@ all = [
     "pypdf>=6.21.4",
     "pdfplumber>=0.11.7",
     "openpyxl>=3.1.5",
+    "psutil>=7.2.2",
+    "nvidia-ml-py>=13.610.43",
+    "prometheus-client>=0.26.0",
 ]
 
 [project.urls]
@@ -112,8 +124,11 @@ dev = [
     "lupa>=2.8",
     "minio>=7.2.20",
     "mypy>=2.3.1",
+    "nvidia-ml-py>=13.610.43",
     "opentelemetry-sdk>=1.44.0",
     "pillow>=13.0.0",
+    "prometheus-client>=0.26.0",
+    "psutil>=7.2.2",
     "pyjwt>=2.13.0",
     "pyotp>=2.10.0",
     "pytest>=9.1.1",
@@ -200,6 +215,8 @@ disallow_untyped_defs = false
 module = [
     "openpyxl",
     "openpyxl.*",
+    "psutil",
+    "pynvml",
     "weasyprint",
     "weasyprint.*",
 ]
