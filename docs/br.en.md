@@ -1,5 +1,5 @@
 ---
-description: "CPF, CNPJ (numeric and alphanumeric), CEP, phone and PIX key validated and normalized, plus the 27 states with their municipalities, offline, for Pydantic fields."
+description: "CPF, CNPJ (numeric and alphanumeric), CEP, phone, vehicle plate and PIX key validated and normalized, plus the 27 states with their municipalities, offline, for Pydantic fields."
 ---
 
 # Brazil
@@ -9,13 +9,18 @@ code), phone, UF (state), city, PIX key. Each has a mask, check digits or a
 closed list of values, and writing the regex by hand in every service is the
 quickest way to accept `111.111.111-11` as a CPF.
 
-`tempest_common.br` covers that with three modules:
+`tempest_common.br` covers that with these modules:
 
 - `tempest_common.br.regex`: patterns, `is_valid_*`, `normalize_*` and
   ready-made `Annotated` types for Pydantic (`CPFField`, `CEPField`,
   `PixKeyField`...).
 - `tempest_common.br.cnpj`: the CNPJ check digits, numeric or alphanumeric,
   and a generator for tests.
+- `tempest_common.br.formatting`: CPF and CNPJ punctuated, for display.
+- `tempest_common.br.plates`: vehicle plates, old format and Mercosul.
+- `tempest_common.br.redaction`: `BrazilianRedactionPolicy`, which hides CPF,
+  CNPJ and phone inside free text.
+- `tempest_common.br.masking`: display masks.
 - `tempest_common.br.locations`: the 27 states, the IBGE regions and the
   municipalities of each UF, read from a JSON file shipped **inside the
   wheel**. No network.
@@ -143,6 +148,97 @@ modulo 11, each character worth its ASCII code minus 48. The
 `generate_cnpj` does not consult Receita: the number has correct check digits
 and may belong to a real company. It is for tests and seed data.
 
+## Show a document punctuated
+
+`normalize_cpf_cnpj` is for storing; `format_cpf_cnpj` is for showing. Both
+validate first and raise `ValidationValueError`:
+
+```python
+from tempest_common.br import format_cpf_cnpj
+
+print(format_cpf_cnpj("52998224725"))  # 529.982.247-25
+print(format_cpf_cnpj("11222333000181"))  # 11.222.333/0001-81
+print(format_cpf_cnpj("12ABC34501DE35"))  # 12.ABC.345/01DE-35
+```
+
+To show only part of the document, use the [display mask](masking.md).
+
+## PIX key with a declared type
+
+Eleven digits without `+55` can be a phone **and** a valid CPF at once: every
+CPF whose third digit is `9` has the shape of a mobile number. The key alone
+does not say which one it is, so ask the user for the type and pass it on:
+
+```python
+from typing import Self
+
+from pydantic import BaseModel, model_validator
+
+from tempest_common.br import PixKeyType, validate_pix_key
+
+print(validate_pix_key("52998224725", PixKeyType.PHONE))  # +5552998224725
+print(validate_pix_key("52998224725", PixKeyType.CPF))  # 52998224725
+print(validate_pix_key("52998224725"))  # 52998224725
+
+
+class WithdrawalSchema(BaseModel):
+    pix_key_type: PixKeyType
+    pix_key: str
+
+    @model_validator(mode="after")
+    def normalize_key(self) -> Self:
+        self.pix_key = validate_pix_key(self.pix_key, self.pix_key_type)
+        return self
+
+
+row = WithdrawalSchema(pix_key_type=PixKeyType.PHONE, pix_key="(11) 98888-7777")
+print(row.pix_key)  # +5511988887777
+```
+
+The declared type wins when the value is valid for it, and a phone comes out
+in E.164, the form the DICT (BACEN's key directory) stores. A value that is
+not of that type raises `ValidationValueError` with the code
+`INVALID_PIX_KEY`. Without a type, `normalize_pix_key`'s rule holds: eleven
+ambiguous digits are a CPF.
+
+## Vehicle plate
+
+```python
+from tempest_common.br import is_valid_car_plate, normalize_car_plate
+
+print(normalize_car_plate("abc1234"))  # ABC-1234
+print(normalize_car_plate("abc-1d23"))  # ABC1D23
+print(is_valid_car_plate("ABC12345"))  # False
+```
+
+The canonical spelling is `ABC-1234` for the old plate and `ABC1D23` for
+Mercosul. Always store the normalized one: the same plate typed two ways
+becomes the same text in the column. In a schema the field is
+`CarPlateField`. Only the format is checked, because a plate has no check
+digit.
+
+## Hide documents and phones in free text
+
+`BrazilianRedactionPolicy` is a [`RedactionPolicy`](redaction.md) that also
+hides CPF, CNPJ and phone numbers. It takes the same arguments and fits
+wherever a policy goes: `RedactionFilter`, `configure_logging`,
+`make_sentry_before_send`.
+
+```python
+from tempest_common.br import BrazilianRedactionPolicy
+
+policy = BrazilianRedactionPolicy()
+print(policy.redact_text("refund of 529.982.247-25"))  # refund of [REDACTED]
+print(policy.redact_text("invoice from 12ABC34501DE35"))  # invoice from [REDACTED]
+print(policy.redact_text("call (86) 99999-8888"))  # call [REDACTED]
+print(policy.redact_text("order 12345678901"))  # order 12345678901
+```
+
+A punctuated document always goes; without punctuation, only when the check
+digits are right, so an 11-digit order number stays in the log. A number
+shaped like an area code plus a phone goes, whatever it is. A person's name is
+not recognized by any pattern.
+
 ## States, regions and municipalities
 
 ```python
@@ -174,7 +270,7 @@ print(city_choices("AC")[0].model_dump())  # {'value': 'Acrelândia', 'label': '
 The JSON is read once, on the first call, and cached
 (`functools.lru_cache`) for the rest of the process.
 
-## The `regex` pieces
+## Every piece
 
 | Piece | What it does |
 | --- | --- |
@@ -182,9 +278,13 @@ The JSON is read once, on the first call, and cached
 | `is_valid_cpf`, `is_valid_cnpj`, `is_valid_cpf_cnpj` | format **and** check digits |
 | `is_valid_phone_br`, `is_valid_mobile_phone_br`, `parse_phone_br` | phone, mobile, and the number split into area code, number and E.164 |
 | `detect_pix_key_type`, `is_valid_pix_key`, `normalize_pix_key` | PIX key (CPF, CNPJ, e-mail, phone or random) |
+| `validate_pix_key` | the PIX key checked against the type the user declared |
+| `format_cpf_cnpj` | validates and returns the punctuated form |
+| `is_valid_car_plate`, `normalize_car_plate`, `CAR_PLATE_PATTERN` | old and Mercosul plates |
 | `cnpj_check_digits`, `generate_cnpj` | the two digits of a 12-position base, and a valid CNPJ for tests |
+| `mask_cpf_cnpj`, `mask_pix_key` | [display mask](masking.md) of a document and of a PIX key |
 | `only_digits` and the `normalize_*` | strip the mask; the `normalize_*` raise `ValidationValueError` on an invalid value |
-| `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `CityNameField` | `Annotated` types for Pydantic fields |
+| `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `CarPlateField`, `UFField`, `CityNameField` | `Annotated` types for Pydantic fields |
 
 !!! info "In tempest-fastapi-sdk"
     The same names are exported from `tempest_fastapi_sdk.utils`. There, the
@@ -195,5 +295,7 @@ The JSON is read once, on the first call, and cached
 
 - Use the `*Field` types in the schema and store the canonical value.
 - A CNPJ is 14 characters of text, with or without letters.
+- A PIX key typed by the user: ask for the type and use `validate_pix_key`.
 - `normalize_*` raises `ValidationValueError`, which is a `ValueError`.
+- Personal data in free text: `BrazilianRedactionPolicy`.
 - The municipality dataset ships in the wheel; no network call.

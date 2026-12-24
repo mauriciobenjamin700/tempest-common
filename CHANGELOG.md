@@ -20,6 +20,32 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 - `cnpj_check_digits(base)` calcula os dois dígitos de uma base de 12
   posições, pela regra do manual da Receita, e
   `generate_cnpj(alphanumeric=..., rng=...)` monta um CNPJ válido para teste.
+- `BrazilianRedactionPolicy` e `mask_pix_key` em `tempest_common.br` (#22),
+  vindos do `tempest-fastapi-sdk` (`core/br_redaction.py` e
+  `wallet/manual_payout.py`) com os mesmos nomes. A política passa a esconder
+  também o CNPJ alfanumérico digitado em minúsculas, quando o dígito
+  verificador confere (#30).
+- `format_cpf_cnpj` valida e devolve `529.982.247-25`, `11.222.333/0001-81` ou
+  `12.ABC.345/01DE-35` (tempest-fastapi-sdk#1219).
+- `validate_pix_key(key, declared_type)`: com o tipo declarado, ele vence
+  quando o valor é válido para ele. `52998224725` declarado como telefone vira
+  `+5552998224725`; declarado como CPF, ou sem tipo, continua CPF
+  (tempest-fastapi-sdk#1219).
+- Placa de veículo: `is_valid_car_plate`, `normalize_car_plate`,
+  `CarPlateField` e `CAR_PLATE_PATTERN`. A antiga sai `ABC-1234` e a Mercosul
+  `ABC1D23`; o erro tem o código `INVALID_CAR_PLATE`, traduzido no catálogo
+  PT-BR e EN-US (tempest-fastapi-sdk#1219).
+- Máscaras de exibição (tempest-fastapi-sdk#1199): `mask_email`,
+  `mask_person_name` e `mask_ip` em `tempest_common.redaction`, e
+  `mask_cpf_cnpj` em `tempest_common.br`. Valor vazio, `None` ou malformado
+  vira `***` (`DISPLAY_MASK`), sem exceção. A página Máscara de exibição diz
+  quando usar a máscara e quando usar a `RedactionPolicy`.
+- `normalize_client_ip` e `hash_client_ip` em `tempest_common.redaction`
+  (tempest-fastapi-sdk#1216): contar visitante sem guardar o IP. O IPv6 é
+  cortado em `/64`, e a chave do HMAC é derivada do segredo e da finalidade.
+- `allocate_cents(total_cents, weights)` em `tempest_common.money`
+  (tempest-fastapi-sdk#1214): rateio por peso pelo método do maior resto. A
+  soma é sempre o total, e o empate vai para o item anterior.
 
 ### Corrigido
 
