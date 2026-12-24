@@ -1,5 +1,5 @@
 ---
-description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password], [jwt], [oauth], [redis], [s3], [storage-encryption], [pdf*], [spreadsheet] e [webpush] acrescentam."
+description: "Como instalar o tempest-common, o que vem na base e o que acrescentam os extras [image], [totp], [password], [jwt], [oauth], [redis], [s3], [storage-encryption], [pdf*], [spreadsheet] e [webpush]."
 ---
 
 # Instalação
