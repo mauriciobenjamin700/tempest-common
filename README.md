@@ -41,12 +41,12 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.text` | `FuzzyIndex`, `FuzzyMatch`, `normalize_text`, `tokenize`, `levenshtein`, `similarity`, `trigrams`, ... |
 | `tempest_common.utils` | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
 | `tempest_common.logging` | `configure_logging`, `configure_root_once`, `reinitialize_logging`, `JSONFormatter`, `LogUtils`, ... |
-| `tempest_common.redaction` | `RedactionPolicy`, `RedactionFilter`, `redact_capability_url`, `make_sentry_before_send`, ... |
+| `tempest_common.redaction` | `RedactionPolicy`, `RedactionFilter`, `redact_capability_url`, `make_sentry_before_send`, `mask_email`, `mask_person_name`, `mask_ip`, `hash_client_ip`, ... |
 | `tempest_common.images` | `decode_image`, `ImageStream`, `TruncatedImageError` (`[image]` extra) |
 | `tempest_common.security` | `constant_time_equal`, `generate_opaque_token`, `hash_opaque_token`, `verify_opaque_token`, `TOTPHelper`, `provisioning_qr_terminal`, `provisioning_qr_data_uri` (TOTP in the `[totp]` extra); `PasswordUtils` (`[password]` extra), `PasswordPolicy`, `check_password_policy`, `generate_password`, `JWTUtils` (`[jwt]` extra), `sign_path`, `verify_path`, `AttemptThrottle`, `InMemoryThrottleBackend`, `login_throttle_key`, and their errors `PasswordTooLongError`, `InvalidTokenError`, `ExpiredTokenError`, `InvalidSignedURLError`, `ExpiredSignedURLError` |
-| `tempest_common.money` | `parse_currency_br`, `format_currency_br`, `format_percent_br`, `format_quantity_br`, `quantize_money`, `openpix_fee_cents`, `split_net`, `NetSplit`, ... |
+| `tempest_common.money` | `parse_currency_br`, `format_currency_br`, `format_percent_br`, `format_quantity_br`, `quantize_money`, `openpix_fee_cents`, `split_net`, `allocate_cents`, `NetSplit`, ... |
 | `tempest_common.introspection` | `accepts_keyword` |
-| `tempest_common.br` | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `is_valid_cpf`, `normalize_cpf`, `parse_phone_br`, `UFEnum`, `RegionEnum`, `list_states`, `get_state`, `normalize_city`, ... |
+| `tempest_common.br` | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `is_valid_cpf`, `normalize_cpf`, `cnpj_check_digits`, `format_cpf_cnpj`, `validate_pix_key`, `normalize_car_plate`, `BrazilianRedactionPolicy`, `mask_cpf_cnpj`, `mask_pix_key`, `parse_phone_br`, `UFEnum`, `RegionEnum`, `list_states`, `get_state`, `normalize_city`, ... |
 | `tempest_common.errors` | `TempestError`, `InvalidInputError`, `UnauthorizedError`, `ForbiddenError`, `NotFoundError`, `ConflictError`, `PayloadTooLargeError`, `TooManyRequestsError`, `ErrorKindEnum`, `DEFAULT_ERRORS`, `ErrorFactory`, `make_error`, `register_error_factory`, `register_error_class`, `ValidationValueError` |
 | `tempest_common.lazy` | `load_lazy_attribute` (PEP 562 lazy re-exports) |
 | `tempest_common.mypy` | mypy plugin: `plugins = ["pydantic.mypy", "tempest_common.mypy"]` |
