@@ -36,6 +36,11 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   contexto. `verify` devolve o id ou `None`, em tempo constante, e recusa
   outro contexto, outra versão, assinatura alterada ou truncada e qualquer
   outra grafia do mesmo token. Página nova Ids assinados.
+- `DeferredJWTUtils` em `tempest_common.security` (parte da issue #1230 do
+  SDK): um `JWTUtils` construído sem chave, que a recebe em `bind(secret)`
+  no boot, do banco ou de um cofre. Antes do `bind`, `encode` e `decode`
+  levantam `RuntimeError` e `decode_or_none` devolve `None`; chave vazia é
+  recusada.
 
 ### Corrigido
 

@@ -70,6 +70,47 @@ classes gets those (see [Errors](errors.md)).
     PyJWT warns (`InsecureKeyLengthWarning`) when the `HS256` HMAC key is
     shorter than 32 bytes.
 
+## A key that arrives later: `DeferredJWTUtils`
+
+The login router captures the instance while the application is being
+assembled, before the database or the vault that holds the key can be read.
+`DeferredJWTUtils` is a `JWTUtils` with no key until `bind`:
+
+```python
+import asyncio
+
+from tempest_common.security import DeferredJWTUtils, JWTUtils
+
+tokens: DeferredJWTUtils = DeferredJWTUtils(issuer="tempest")
+captured_by_the_router: JWTUtils = tokens
+
+print(captured_by_the_router.decode_or_none("any.thing.here"))  # None
+try:
+    captured_by_the_router.encode({"sub": "user-42"})
+except RuntimeError as error:
+    print(type(error).__name__)  # RuntimeError
+
+
+async def load_signing_key() -> str:
+    return "a-key-read-from-the-db-or-a-vault"
+
+
+async def startup() -> None:
+    tokens.bind(await load_signing_key())
+
+
+asyncio.run(startup())
+token: str = captured_by_the_router.encode({"sub": "user-42"})
+print(captured_by_the_router.decode(token)["sub"], tokens.is_bound)  # user-42 True
+```
+
+- Before `bind` no token is issued or accepted: `encode` and `decode` raise
+  `RuntimeError`, and `decode_or_none` returns `None`.
+- `bind` refuses an empty key with `ValueError`. If the key cannot be read,
+  let the exception stop the boot.
+- A second `bind` replaces the key: tokens signed with the previous one stop
+  being valid.
+
 ## What the token is for: `typ`
 
 One secret signs the access token, the refresh token and the intermediate MFA
@@ -160,7 +201,8 @@ print(asyncio.run(serve(tokens.encode({"sub": "u"}, ttl=timedelta(seconds=0)))))
 
 ## Recap
 
-- `JWTUtils(secret, issuer=...)` in the `[jwt]` extra.
+- `JWTUtils(secret, issuer=...)` in the `[jwt]` extra; `DeferredJWTUtils` when
+  the key only arrives at boot.
 - `encode(payload, ttl=...)` adds `iat`/`exp` (and `iss`).
 - `decode` raises `ExpiredTokenError` or `InvalidTokenError`;
   `decode_or_none` returns `None`.

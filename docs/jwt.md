@@ -70,6 +70,47 @@ com `exp == iat` e já nasce vencido.
     O PyJWT avisa (`InsecureKeyLengthWarning`) quando a chave HMAC de
     `HS256` tem menos de 32 bytes.
 
+## Chave que chega depois: `DeferredJWTUtils`
+
+O router de login captura a instância enquanto a aplicação é montada, antes
+de o banco ou o cofre que guarda a chave poder ser lido. `DeferredJWTUtils`
+é um `JWTUtils` sem chave até o `bind`:
+
+```python
+import asyncio
+
+from tempest_common.security import DeferredJWTUtils, JWTUtils
+
+tokens: DeferredJWTUtils = DeferredJWTUtils(issuer="tempest")
+captured_by_the_router: JWTUtils = tokens
+
+print(captured_by_the_router.decode_or_none("qualquer.coisa.aqui"))  # None
+try:
+    captured_by_the_router.encode({"sub": "user-42"})
+except RuntimeError as error:
+    print(type(error).__name__)  # RuntimeError
+
+
+async def load_signing_key() -> str:
+    return "chave-lida-do-banco-ou-do-cofre!!"
+
+
+async def startup() -> None:
+    tokens.bind(await load_signing_key())
+
+
+asyncio.run(startup())
+token: str = captured_by_the_router.encode({"sub": "user-42"})
+print(captured_by_the_router.decode(token)["sub"], tokens.is_bound)  # user-42 True
+```
+
+- Antes do `bind`, nenhum token é emitido nem aceito: `encode` e `decode`
+  levantam `RuntimeError`, e `decode_or_none` devolve `None`.
+- `bind` recusa chave vazia com `ValueError`. Se a chave não puder ser lida,
+  deixe a exceção parar o boot.
+- Um segundo `bind` troca a chave: os tokens assinados com a anterior deixam
+  de valer.
+
 ## Para que o token serve: `typ`
 
 O mesmo segredo assina o token de acesso, o de refresh e o intermediário do
@@ -158,7 +199,8 @@ print(asyncio.run(serve(tokens.encode({"sub": "u"}, ttl=timedelta(seconds=0)))))
 
 ## Recapitulando
 
-- `JWTUtils(secret, issuer=...)` no extra `[jwt]`.
+- `JWTUtils(secret, issuer=...)` no extra `[jwt]`; `DeferredJWTUtils` quando a
+  chave só chega no boot.
 - `encode(payload, ttl=...)` põe `iat`/`exp` (e `iss`).
 - `decode` levanta `ExpiredTokenError` ou `InvalidTokenError`;
   `decode_or_none` devolve `None`.

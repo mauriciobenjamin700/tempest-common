@@ -12,7 +12,8 @@
 * :class:`PasswordUtils` (bcrypt, the ``[password]`` extra),
   :class:`PasswordPolicy`, :func:`check_password_policy` and
   :func:`generate_password` — hash, check and mint passwords.
-* :class:`JWTUtils` (PyJWT, the ``[jwt]`` extra) — encode and verify JWTs.
+* :class:`JWTUtils` (PyJWT, the ``[jwt]`` extra) — encode and verify JWTs;
+  :class:`DeferredJWTUtils` takes its key after construction.
 * :func:`token_type_allowed`, :func:`token_amr` and :func:`token_actor`, with
   the ``typ``/``amr``/``act`` constants — what a decoded token may be used
   for, how the session was authenticated and who acts behind it.
@@ -51,6 +52,7 @@ from tempest_common.security.errors import (
     PasswordTooLongError as PasswordTooLongError,
 )
 from tempest_common.security.id_signer import IdTokenSigner as IdTokenSigner
+from tempest_common.security.jwt import DeferredJWTUtils as DeferredJWTUtils
 from tempest_common.security.jwt import JWTUtils as JWTUtils
 from tempest_common.security.opaque_token import (
     generate_opaque_token as generate_opaque_token,
@@ -176,6 +178,7 @@ __all__: list[str] = [
     "STREAM_TOKEN_TYPE",
     "VAPID_SUBJECT_PATTERN",
     "AttemptThrottle",
+    "DeferredJWTUtils",
     "ExpiredSignedURLError",
     "ExpiredTokenError",
     "IdTokenSigner",
