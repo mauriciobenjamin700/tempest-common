@@ -33,9 +33,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# decode_image (tempest_common.images) imports Pillow on its first call; the
-# floor matches the one tempest-fastapi-sdk's [image] extra declares.
-image = ["pillow>=13.0.0"]
+# decode_image (tempest_common.images) imports Pillow on its first call, and
+# the share renderers (tempest_common.share) import Pillow and segno when they
+# are built; the floors match the ones tempest-fastapi-sdk's [image] extra
+# declares.
+image = ["pillow>=13.0.0", "segno>=1.6.6"]
 # TOTPHelper (tempest_common.security) imports pyotp, and the provisioning QR
 # helpers import segno, on their first call; the floors match the ones
 # tempest-fastapi-sdk's [mfa] extra declares.
@@ -77,6 +79,21 @@ pdf-layout = ["pdfplumber>=0.11.7"]
 # SheetWriter and read_xlsx* (tempest_common.spreadsheet) import openpyxl on
 # first use; floor matches tempest-fastapi-sdk's [spreadsheet] extra.
 spreadsheet = ["openpyxl>=3.1.5"]
+# SlideRenderer, AnswerKeyRenderer and MarkdownPdfRenderer
+# (tempest_common.slides) import WeasyPrint, Jinja2, python-pptx, python-docx
+# and markdown on first render; the parsers and schemas need none of them.
+# Floors match tempest-fastapi-sdk's [slides] extra.
+slides = [
+    "weasyprint>=69.0",
+    "jinja2>=3.1.6",
+    "python-pptx>=1.0.2",
+    "python-docx>=1.2.0",
+    "markdown>=3.11.2",
+]
+# ```mermaid blocks drawn as SVG by headless Chromium. Separate from [slides]
+# and out of [all] because Playwright also needs `playwright install
+# chromium`; the floor matches tempest-fastapi-sdk's [slides-mermaid] extra.
+slides-mermaid = ["playwright>=1.64.1"]
 all = [
     "pillow>=13.0.0",
     "pyotp>=2.10.0",
@@ -91,6 +108,9 @@ all = [
     "pypdf>=6.21.4",
     "pdfplumber>=0.11.7",
     "openpyxl>=3.1.5",
+    "python-pptx>=1.0.2",
+    "python-docx>=1.2.0",
+    "markdown>=3.11.2",
 ]
 
 [project.urls]
@@ -137,10 +157,15 @@ dev = [
     "types-pyyaml>=6.0.12",
     "zxing-cpp>=3.1.1",
     "jinja2>=3.1.6",
+    "markdown>=3.11.2",
     "openpyxl>=3.1.5",
     "pdfplumber>=0.11.7",
+    "playwright>=1.64.1",
     "pymupdf>=1.28.0",
     "pypdf>=6.21.4",
+    "python-docx>=1.2.0",
+    "python-pptx>=1.0.2",
+    "types-markdown>=3.11.2.20261029",
     "weasyprint>=69.0",
 ]
 docs = [

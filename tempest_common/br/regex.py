@@ -13,10 +13,15 @@ contact fields that show up in almost every Brazilian API:
   question :func:`is_valid_phone_br` cannot answer -- *is this a mobile
   line?* -- which is what every WhatsApp/SMS delivery path needs.
 * :func:`only_digits` and the ``normalize_*`` helpers for stripping
-  masks down to a canonical digits-only representation.
+  masks down to the canonical representation: digits, plus the letters an
+  alphanumeric CNPJ carries.
 * :data:`CPFField`, :data:`CNPJField`, :data:`CPFOrCNPJField`,
   :data:`PhoneBRField` and :data:`MobilePhoneBRField` annotated types
   ready to drop into Pydantic schema fields.
+
+A CNPJ is accepted in both formats, the numeric one and the alphanumeric one
+Receita Federal issues since July 2026; :mod:`tempest_common.br.cnpj` holds the
+check-digit rule and its source.
 """
 
 import re
@@ -24,6 +29,7 @@ from typing import Annotated, Final
 
 from pydantic import AfterValidator, BaseModel, Field
 
+from tempest_common.br.cnpj import cnpj_check_digits, strip_cnpj_mask
 from tempest_common.enums import BaseStrEnum
 from tempest_common.errors import ValidationValueError
 
@@ -33,9 +39,13 @@ CPF_PATTERN: Final[re.Pattern[str]] = re.compile(
 """Match a CPF in either masked (``000.000.000-00``) or raw form."""
 
 CNPJ_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"^\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}$",
+    r"^[0-9A-Z]{2}\.?[0-9A-Z]{3}\.?[0-9A-Z]{3}/?[0-9A-Z]{4}-?[0-9]{2}$",
 )
-"""Match a CNPJ in either masked (``00.000.000/0000-00``) or raw form."""
+"""Match a CNPJ in either masked (``00.000.000/0000-00``) or raw form.
+
+Twelve digits or upper-case letters plus two digits, which is the official
+grammar. :func:`is_valid_cnpj` and :func:`normalize_cnpj` also read lower case.
+"""
 
 CPF_CNPJ_PATTERN: Final[re.Pattern[str]] = re.compile(
     rf"(?:{CPF_PATTERN.pattern[1:-1]})|(?:{CNPJ_PATTERN.pattern[1:-1]})",
@@ -95,28 +105,6 @@ def _cpf_check_digits(digits: str) -> bool:
     return True
 
 
-def _cnpj_check_digits(digits: str) -> bool:
-    """Validate the two CNPJ check digits.
-
-    Args:
-        digits (str): A 14-character digits-only CNPJ string.
-
-    Returns:
-        bool: ``True`` when both check digits are correct.
-    """
-    if len(digits) != 14 or len(set(digits)) == 1:
-        return False
-    weights_first: list[int] = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
-    weights_second: list[int] = [6, *weights_first]
-    for size, weights in ((12, weights_first), (13, weights_second)):
-        total = sum(int(digits[i]) * weights[i] for i in range(size))
-        rest = total % 11
-        check = 0 if rest < 2 else 11 - rest
-        if check != int(digits[size]):
-            return False
-    return True
-
-
 def is_valid_cpf(value: str) -> bool:
     """Check whether ``value`` is a syntactically valid CPF.
 
@@ -139,8 +127,10 @@ def is_valid_cpf(value: str) -> bool:
 def is_valid_cnpj(value: str) -> bool:
     """Check whether ``value`` is a syntactically valid CNPJ.
 
-    Accepts both masked (``00.000.000/0000-00``) and unmasked input.
-    Sequences with all repeated digits are rejected.
+    Accepts both masked (``00.000.000/0000-00``) and unmasked input, numeric
+    or alphanumeric (``12.ABC.345/01DE-35``). Letters may come in lower case:
+    like the mask, that is spelling, and :func:`normalize_cnpj` returns them
+    in upper case. Sequences with all repeated digits are rejected.
 
     Args:
         value (str): The CNPJ string to inspect.
@@ -149,9 +139,12 @@ def is_valid_cnpj(value: str) -> bool:
         bool: ``True`` when the value matches the CNPJ pattern and
         has correct check digits.
     """
-    if not CNPJ_PATTERN.fullmatch(value):
+    if not value.isascii() or not CNPJ_PATTERN.fullmatch(value.upper()):
         return False
-    return _cnpj_check_digits(only_digits(value))
+    canonical = strip_cnpj_mask(value)
+    if len(set(canonical)) == 1:
+        return False
+    return cnpj_check_digits(canonical[:12]) == canonical[12:]
 
 
 def is_valid_cpf_cnpj(value: str) -> bool:
@@ -164,12 +157,7 @@ def is_valid_cpf_cnpj(value: str) -> bool:
         bool: ``True`` when the value passes :func:`is_valid_cpf`
         or :func:`is_valid_cnpj`.
     """
-    digits = only_digits(value)
-    if len(digits) == 11:
-        return is_valid_cpf(value)
-    if len(digits) == 14:
-        return is_valid_cnpj(value)
-    return False
+    return is_valid_cpf(value) or is_valid_cnpj(value)
 
 
 def is_valid_cep(value: str) -> bool:
@@ -228,37 +216,39 @@ def normalize_cpf(value: str) -> str:
 
 
 def normalize_cnpj(value: str) -> str:
-    """Return ``value`` as 14 digits, validating along the way.
+    """Return ``value`` as 14 characters, validating along the way.
 
     Args:
         value (str): The CNPJ string (masked or unmasked).
 
     Returns:
-        str: The CNPJ stripped down to 14 digits.
+        str: The CNPJ without punctuation: 14 digits, or up to 12 upper-case
+        letters and digits plus the 2 check digits.
 
     Raises:
         ValueError: If ``value`` is not a valid CNPJ.
     """
     if not is_valid_cnpj(value):
         raise ValidationValueError("INVALID_CNPJ", "invalid CNPJ")
-    return only_digits(value)
+    return strip_cnpj_mask(value)
 
 
 def normalize_cpf_cnpj(value: str) -> str:
-    """Return ``value`` as 11 or 14 digits, validating along the way.
+    """Return ``value`` without its mask, validating along the way.
 
     Args:
         value (str): The document string (masked or unmasked).
 
     Returns:
-        str: The document stripped down to digits only.
+        str: The 11 digits of a CPF, or the 14 characters of a CNPJ as
+        :func:`normalize_cnpj` returns them.
 
     Raises:
         ValueError: If ``value`` is not a valid CPF nor CNPJ.
     """
     if not is_valid_cpf_cnpj(value):
         raise ValidationValueError("INVALID_CPF_CNPJ", "invalid CPF/CNPJ")
-    return only_digits(value)
+    return only_digits(value) if is_valid_cpf(value) else strip_cnpj_mask(value)
 
 
 def normalize_cep(value: str) -> str:
@@ -447,7 +437,8 @@ class PixKeyType(BaseStrEnum):
     """The five kinds of PIX key defined by BACEN.
 
     * ``CPF`` — an 11-digit CPF (individual taxpayer id).
-    * ``CNPJ`` — a 14-digit CNPJ (company taxpayer id).
+    * ``CNPJ`` — a 14-character CNPJ (company taxpayer id), numeric or
+      alphanumeric.
     * ``EMAIL`` — an e-mail address.
     * ``PHONE`` — an E.164 phone (``+55`` + DDD + number).
     * ``RANDOM`` — a random key (EVP), i.e. a UUID.
@@ -460,12 +451,54 @@ class PixKeyType(BaseStrEnum):
     RANDOM = "random"
 
 
+_PIX_CNPJ_SEPARATORS: Final[re.Pattern[str]] = re.compile(r"[./\s-]")
+"""What a person types between the characters of a CNPJ key."""
+
+
+def _read_pix_key(value: str) -> tuple[PixKeyType, str] | None:
+    """Read a PIX key: its type and its canonical form.
+
+    The CNPJ goes before the CPF, letters included. Reading the digits first
+    would take an alphanumeric CNPJ with three letters for the CPF its eleven
+    digits happen to form, which is somebody else's key.
+
+    Args:
+        value (str): The raw key.
+
+    Returns:
+        tuple[PixKeyType, str] | None: The type and the canonical key, or
+        ``None`` when it is not a valid key of any type.
+    """
+    candidate = value.strip()
+    if not candidate or len(candidate) > _PIX_KEY_MAX_LENGTH:
+        return None
+    if "@" in candidate:
+        if _PIX_EMAIL_PATTERN.match(candidate):
+            return PixKeyType.EMAIL, candidate.lower()
+        return None
+    if candidate.startswith("+"):
+        if _PIX_PHONE_PATTERN.match(candidate):
+            return PixKeyType.PHONE, candidate
+        return None
+    if _PIX_RANDOM_PATTERN.match(candidate):
+        return PixKeyType.RANDOM, candidate.lower()
+    compact = _PIX_CNPJ_SEPARATORS.sub("", candidate)
+    if is_valid_cnpj(compact):
+        return PixKeyType.CNPJ, compact.upper()
+    digits = only_digits(candidate)
+    if is_valid_cpf(digits):
+        return PixKeyType.CPF, digits
+    if is_valid_cnpj(digits):
+        return PixKeyType.CNPJ, digits
+    return None
+
+
 def detect_pix_key_type(value: str) -> PixKeyType | None:
     """Return the :class:`PixKeyType` a PIX key belongs to, or ``None``.
 
     Detection is by shape: ``@`` → e-mail, leading ``+`` → phone, UUID
-    shape → random, otherwise digits-only length + check digits decide
-    between CPF and CNPJ.
+    shape → random, otherwise length + check digits decide between CPF
+    and CNPJ (numeric or alphanumeric).
 
     Args:
         value (str): The raw PIX key (masked CPF/CNPJ accepted).
@@ -475,21 +508,8 @@ def detect_pix_key_type(value: str) -> PixKeyType | None:
         is not a valid key of any type, including any value longer than
         77 characters once trimmed.
     """
-    candidate = value.strip()
-    if not candidate or len(candidate) > _PIX_KEY_MAX_LENGTH:
-        return None
-    if "@" in candidate:
-        return PixKeyType.EMAIL if _PIX_EMAIL_PATTERN.match(candidate) else None
-    if candidate.startswith("+"):
-        return PixKeyType.PHONE if _PIX_PHONE_PATTERN.match(candidate) else None
-    if _PIX_RANDOM_PATTERN.match(candidate):
-        return PixKeyType.RANDOM
-    digits = only_digits(candidate)
-    if len(digits) == 11 and is_valid_cpf(digits):
-        return PixKeyType.CPF
-    if len(digits) == 14 and is_valid_cnpj(digits):
-        return PixKeyType.CNPJ
-    return None
+    read = _read_pix_key(value)
+    return None if read is None else read[0]
 
 
 def is_valid_pix_key(value: str) -> bool:
@@ -507,9 +527,10 @@ def is_valid_pix_key(value: str) -> bool:
 def normalize_pix_key(value: str) -> str:
     """Validate a PIX key and return it in canonical form.
 
-    Canonicalization per type: CPF/CNPJ → digits only; e-mail → trimmed +
-    lowercased; phone → the E.164 ``+55…`` string; random → lowercased
-    UUID.
+    Canonicalization per type: CPF → digits only; CNPJ → 14 characters
+    without punctuation, letters in upper case, the format the DICT stores;
+    e-mail → trimmed + lowercased; phone → the E.164 ``+55…`` string;
+    random → lowercased UUID.
 
     Args:
         value (str): The raw PIX key.
@@ -520,22 +541,55 @@ def normalize_pix_key(value: str) -> str:
     Raises:
         ValueError: When ``value`` is not a valid PIX key.
     """
-    key_type = detect_pix_key_type(value)
-    if key_type is None:
+    read = _read_pix_key(value)
+    if read is None:
         raise ValidationValueError("INVALID_PIX_KEY", "invalid PIX key")
-    candidate = value.strip()
-    if key_type in (PixKeyType.CPF, PixKeyType.CNPJ):
-        return only_digits(candidate)
-    if key_type is PixKeyType.PHONE:
-        return candidate
-    return candidate.lower()
+    return read[1]
+
+
+def validate_pix_key(key: str, declared_type: PixKeyType | None = None) -> str:
+    """Validate a PIX key against the type its owner declared.
+
+    Eleven digits without ``+55`` can be a phone and a valid CPF at once: any
+    CPF whose third digit is ``9`` has the shape of a mobile number. The
+    declared type settles it. Without one, such a value is a CPF, as in
+    :func:`normalize_pix_key`.
+
+    Args:
+        key (str): The raw PIX key.
+        declared_type (PixKeyType | None): What the user said the key is.
+
+    Returns:
+        str: The canonical key. A declared phone comes back in E.164
+        (``+55…``), whether or not the country code was typed.
+
+    Raises:
+        ValueError: When ``key`` is not valid for the declared type or, with
+            no type, for any type.
+    """
+    if declared_type is None:
+        return normalize_pix_key(key)
+    read = _read_pix_key(key)
+    if read is not None and read[0] == declared_type:
+        return read[1]
+    if declared_type == PixKeyType.PHONE and len(key) <= _PIX_KEY_MAX_LENGTH:
+        phone = parse_phone_br(key.strip())
+        if phone is not None:
+            return phone.e164
+    raise ValidationValueError(
+        "INVALID_PIX_KEY",
+        f"invalid PIX key of type {declared_type}",
+    )
 
 
 CPFField = Annotated[str, AfterValidator(normalize_cpf)]
 """Pydantic field type that validates and normalizes a CPF to 11 digits."""
 
 CNPJField = Annotated[str, AfterValidator(normalize_cnpj)]
-"""Pydantic field type that validates and normalizes a CNPJ to 14 digits."""
+"""Pydantic field type that validates and normalizes a CNPJ to 14 characters.
+
+Numeric and alphanumeric; a column behind it is text, not an integer.
+"""
 
 CPFOrCNPJField = Annotated[str, AfterValidator(normalize_cpf_cnpj)]
 """Pydantic field type that accepts either a CPF or a CNPJ."""
@@ -559,7 +613,8 @@ PixKeyField = Annotated[str, AfterValidator(normalize_pix_key)]
 
 Accepts a CPF, CNPJ, e-mail, E.164 phone (``+55…``) or random UUID key;
 raises ``ValidationError`` (HTTP 422) on anything else. Use
-:func:`detect_pix_key_type` when you also need to know *which* type.
+:func:`detect_pix_key_type` when you also need to know *which* type, and
+:func:`validate_pix_key` when the user declares it.
 """
 
 __all__: list[str] = [
@@ -594,4 +649,5 @@ __all__: list[str] = [
     "normalize_pix_key",
     "only_digits",
     "parse_phone_br",
+    "validate_pix_key",
 ]

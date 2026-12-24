@@ -8,6 +8,62 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
+- CNPJ alfanumérico (#30), o formato que a Receita Federal emite desde julho
+  de 2026: `CNPJ_PATTERN`, `CPF_CNPJ_PATTERN`, `is_valid_cnpj`,
+  `is_valid_cpf_cnpj`, `normalize_cnpj`, `normalize_cpf_cnpj`,
+  `detect_pix_key_type`, `is_valid_pix_key`, `normalize_pix_key`, os campos
+  `CNPJField`, `CPFOrCNPJField` e `PixKeyField`, e o `format_document` do PDF
+  aceitam `12.ABC.345/01DE-35` e devolvem `12ABC34501DE35`. Letra minúscula é
+  aceita na entrada e sai maiúscula. O CNPJ só numérico tem o mesmo resultado
+  de antes: `tests/br/test_cnpj_alphanumeric.py` compara com o cálculo da
+  0.6.0 em 10 000 números.
+- `cnpj_check_digits(base)` calcula os dois dígitos de uma base de 12
+  posições, pela regra do manual da Receita, e
+  `generate_cnpj(alphanumeric=..., rng=...)` monta um CNPJ válido para teste.
+- `BrazilianRedactionPolicy` e `mask_pix_key` em `tempest_common.br` (#22),
+  vindos do `tempest-fastapi-sdk` (`core/br_redaction.py` e
+  `wallet/manual_payout.py`) com os mesmos nomes. A política passa a esconder
+  também o CNPJ alfanumérico digitado em minúsculas, quando o dígito
+  verificador confere (#30).
+- `format_cpf_cnpj` valida e devolve `529.982.247-25`, `11.222.333/0001-81` ou
+  `12.ABC.345/01DE-35` (tempest-fastapi-sdk#1219).
+- `validate_pix_key(key, declared_type)`: com o tipo declarado, ele vence
+  quando o valor é válido para ele. `52998224725` declarado como telefone vira
+  `+5552998224725`; declarado como CPF, ou sem tipo, continua CPF
+  (tempest-fastapi-sdk#1219).
+- Placa de veículo: `is_valid_car_plate`, `normalize_car_plate`,
+  `CarPlateField` e `CAR_PLATE_PATTERN`. A antiga sai `ABC-1234` e a Mercosul
+  `ABC1D23`; o erro tem o código `INVALID_CAR_PLATE`, traduzido no catálogo
+  PT-BR e EN-US (tempest-fastapi-sdk#1219).
+- Máscaras de exibição (tempest-fastapi-sdk#1199): `mask_email`,
+  `mask_person_name` e `mask_ip` em `tempest_common.redaction`, e
+  `mask_cpf_cnpj` em `tempest_common.br`. Valor vazio, `None` ou malformado
+  vira `***` (`DISPLAY_MASK`), sem exceção. A página Máscara de exibição diz
+  quando usar a máscara e quando usar a `RedactionPolicy`.
+- `normalize_client_ip` e `hash_client_ip` em `tempest_common.redaction`
+  (tempest-fastapi-sdk#1216): contar visitante sem guardar o IP. O IPv6 é
+  cortado em `/64`, e a chave do HMAC é derivada do segredo e da finalidade.
+- `allocate_cents(total_cents, weights)` em `tempest_common.money`
+  (tempest-fastapi-sdk#1214): rateio por peso pelo método do maior resto. A
+  soma é sempre o total, e o empate vai para o item anterior.
+- `tempest_common.slides` (#25), vindo do `tempest-fastapi-sdk`: o texto
+  estruturado de uma aula vira `SlideDeck` (`parse_slides`) e sai em HTML,
+  PDF, PPTX, DOCX e Markdown (`SlideRenderer`); gabarito
+  (`parse_answer_key`, `AnswerKeyRenderer`); e Markdown, solto ou em `.zip`,
+  vira PDF (`MarkdownPdfRenderer`), com diagramas Mermaid opcionais. Nomes
+  públicos, assinaturas e saída iguais aos do SDK 1.9.0. As três exceções
+  (`SlideSourceEmptyError`, `SlideSourceTooLargeError`,
+  `MarkdownArchiveError`) são `TempestError` construídos por `make_error`,
+  com os mesmos `code`, status, mensagem e `details`; o construtor delas
+  passa a ser o de `TempestError`. Extras novos: `[slides]` e
+  `[slides-mermaid]` (este fora do `[all]`).
+- `tempest_common.share` (#26), vindo do `tempest-fastapi-sdk`: a página Open
+  Graph (`render_share_page`, `SharePreviewSchema`), o card PNG 1200×630
+  (`ShareCardRenderer`), o QR Code com logo (`render_qr`) e a moldura para
+  postar (`ShareFrameRenderer`). Nomes públicos, assinaturas e saída iguais
+  aos do SDK 1.9.0; `card_etag` e `require_absolute_http_url` também saem do
+  `__all__`, porque o router (`make_share_router`), que fica no SDK, precisa
+  deles. O extra `[image]` passa a trazer o `segno`, como o do SDK.
 - `form_encode` em `tempest_common.http` (#28): achata um corpo aninhado em
   campos com colchete (`items[0][price]=...`), o formato que a Stripe lê em
   `data=`. Copiado do `tempest-fastapi-sdk` 1.9.0 com a mesma assinatura;
@@ -60,6 +116,15 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   faixa, `OverflowError`. No `tempest-fastapi-sdk` até a 1.9.0, que tem o
   mesmo código, o cliente derruba a rota de arquivo com um `500`; a correção
   chega lá quando ele passar a usar estas funções.
+- Chave PIX que era um CNPJ alfanumérico com três letras podia ser lida como
+  CPF: as letras eram descartadas, e os 11 dígitos restantes às vezes formam
+  um CPF válido de outra pessoa (`66ABC950584660` virava `66950584660`).
+- `format_document` descartava as letras do documento: `12ABC345000188`, um
+  CNPJ alfanumérico, saía `123.450.001-88`, com cara de CPF. Agora sai
+  `12.ABC.345/0001-88`, e um valor com letras que não é CNPJ válido volta como
+  entrou.
+- `is_valid_cnpj` recusa dígito fora do ASCII. Antes aceitava algarismo
+  arábico-índico e `normalize_cnpj` o devolvia sem converter.
 - Os clientes OAuth levantam `OAuthError` (`502`) quando o provedor responde
   `2xx` sem o que foi pedido: a troca do `code` sem `access_token` (por
   exemplo `{"error": "bad_verification_code"}`) ou um corpo que não é um

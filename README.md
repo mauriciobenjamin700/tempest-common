@@ -11,7 +11,7 @@ transitively, and the test suite proves it.
 
 ```bash
 uv add tempest-common            # base: pydantic + httpx
-uv add "tempest-common[image]"   # + Pillow, for tempest_common.images
+uv add "tempest-common[image]"   # + Pillow and segno, for tempest_common.images and .share
 uv add "tempest-common[totp]"    # + pyotp and segno, for TOTPHelper
 uv add "tempest-common[password]"  # + bcrypt, for PasswordUtils
 uv add "tempest-common[jwt]"       # + PyJWT, for JWTUtils
@@ -23,6 +23,8 @@ uv add "tempest-common[pdf]"       # + weasyprint, jinja2, segno, for PdfRendere
 uv add "tempest-common[pdf-read]"  # + pypdf, for extract_pdf_text / read_pdf_pages
 uv add "tempest-common[pdf-layout]" # + pdfplumber, for PdfExtractorEnum.LAYOUT
 uv add "tempest-common[spreadsheet]" # + openpyxl, for SheetWriter / read_xlsx*
+uv add "tempest-common[slides]"    # + weasyprint, jinja2, python-pptx, python-docx, markdown
+uv add "tempest-common[slides-mermaid]" # + playwright, for render_mermaid=True (not in [all])
 ```
 
 Python 3.12+. If you use `tempest-fastapi-sdk` you already have it, and the
@@ -40,12 +42,12 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.text` | `FuzzyIndex`, `FuzzyMatch`, `normalize_text`, `tokenize`, `levenshtein`, `similarity`, `trigrams`, ... |
 | `tempest_common.utils` | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
 | `tempest_common.logging` | `configure_logging`, `configure_root_once`, `reinitialize_logging`, `JSONFormatter`, `LogUtils`, ... |
-| `tempest_common.redaction` | `RedactionPolicy`, `RedactionFilter`, `redact_capability_url`, `make_sentry_before_send`, ... |
+| `tempest_common.redaction` | `RedactionPolicy`, `RedactionFilter`, `redact_capability_url`, `make_sentry_before_send`, `mask_email`, `mask_person_name`, `mask_ip`, `hash_client_ip`, ... |
 | `tempest_common.images` | `decode_image`, `ImageStream`, `TruncatedImageError` (`[image]` extra) |
 | `tempest_common.security` | `constant_time_equal`, `generate_opaque_token`, `hash_opaque_token`, `verify_opaque_token`, `TOTPHelper`, `provisioning_qr_terminal`, `provisioning_qr_data_uri` (TOTP in the `[totp]` extra); `PasswordUtils` (`[password]` extra), `PasswordPolicy`, `check_password_policy`, `generate_password`, `JWTUtils` and `DeferredJWTUtils` (`[jwt]` extra), `token_type_allowed`, `token_amr`, `token_actor`, `ACCESS_TOKEN_TYPE`, `REFRESH_TOKEN_TYPE`, `token_deadline`, `check_vapid_subject`, `sign_path`, `verify_path`, `IdTokenSigner`, `WebhookSignatureVerifier`, `RSAWebhookSignatureVerifier` (`[storage-encryption]` extra), `AttemptThrottle`, `InMemoryThrottleBackend`, `login_throttle_key`, and their errors `PasswordTooLongError`, `InvalidTokenError`, `ExpiredTokenError`, `InvalidSignedURLError`, `ExpiredSignedURLError` |
-| `tempest_common.money` | `parse_currency_br`, `format_currency_br`, `format_percent_br`, `format_quantity_br`, `quantize_money`, `openpix_fee_cents`, `split_net`, `NetSplit`, ... |
+| `tempest_common.money` | `parse_currency_br`, `format_currency_br`, `format_percent_br`, `format_quantity_br`, `quantize_money`, `openpix_fee_cents`, `split_net`, `allocate_cents`, `NetSplit`, ... |
 | `tempest_common.introspection` | `accepts_keyword` |
-| `tempest_common.br` | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `is_valid_cpf`, `normalize_cpf`, `parse_phone_br`, `UFEnum`, `RegionEnum`, `list_states`, `get_state`, `normalize_city`, ... |
+| `tempest_common.br` | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `is_valid_cpf`, `normalize_cpf`, `cnpj_check_digits`, `format_cpf_cnpj`, `validate_pix_key`, `normalize_car_plate`, `BrazilianRedactionPolicy`, `mask_cpf_cnpj`, `mask_pix_key`, `parse_phone_br`, `UFEnum`, `RegionEnum`, `list_states`, `get_state`, `normalize_city`, ... |
 | `tempest_common.errors` | `TempestError`, `InvalidInputError`, `UnauthorizedError`, `ForbiddenError`, `NotFoundError`, `ConflictError`, `PayloadTooLargeError`, `TooManyRequestsError`, `ErrorKindEnum`, `DEFAULT_ERRORS`, `ErrorFactory`, `make_error`, `register_error_factory`, `register_error_class`, `ValidationValueError` |
 | `tempest_common.lazy` | `load_lazy_attribute` (PEP 562 lazy re-exports) |
 | `tempest_common.mypy` | mypy plugin: `plugins = ["pydantic.mypy", "tempest_common.mypy"]` |
@@ -61,6 +63,8 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.storage` | `AsyncS3Client`, `BucketRoutedS3Client`, `BucketCredentialLike`, `DownloadableStore`, `ObjectStat`, `PutObjectItem`, `ObjectDeleteError`, `PresignedPost`, `LocalObjectStorageClient`, `LocalObjectCipher`, `LocalObjectNotFoundError`, `StorageError`, `StorageUnavailableError`, `StorageObjectNotFoundError`, `StorageIntegrityError`, `IntegrationDisabledError`, `TusInvalidHeaderError`, `TusUpload`, `TusStore`, `LocalTusStore`, `S3TusStore`, `TusObjectClient` (`[s3]` and `[storage-encryption]` extras) |
 | `tempest_common.pdf` | `PdfRenderer`, `AssetPolicy`, `AssetRefused`, `TemplateNotFound`, `PdfDecryptError`, `PdfExtractError`, `ReceiptDocument`, `QuoteDocument`, `ReportDocument`, `ContractDocument`, `VoucherDocument`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`, `format_cents`, `valor_por_extenso`, ... (lazy; `[pdf]`, `[pdf-read]`, `[pdf-layout]`) |
 | `tempest_common.spreadsheet` | `SheetWriter`, `Column`, `Formula`, `SheetStyle`, `BR_CURRENCY_FORMAT`, `new_workbook`, `workbook_to_bytes`, `read_xlsx*`, `read_google_sheet*`, `InvalidSpreadsheetError`, `SheetNotFoundError`, `SpreadsheetRowError`, `SpreadsheetTooLargeError`, `GoogleSheetAccessError`, `GoogleSheetRowError`, ... (lazy; `.xlsx` in `[spreadsheet]`, CSV in base) |
+| `tempest_common.slides` | `parse_slides`, `SlideDeck`, `SlideRenderer` (HTML, PDF, PPTX, DOCX, Markdown), `parse_answer_key`, `AnswerKey`, `AnswerKeyRenderer`, `SlideVocabulary`, `AnswerKeyVocabulary`, `MarkdownPdfRenderer`, `DEFAULT_MARKDOWN_CSS`, `ABNT_MARKDOWN_CSS`, `SlideSourceEmptyError`, `SlideSourceTooLargeError`, `MarkdownArchiveError`, ... (`[slides]`, `[slides-mermaid]`; the parsers and schemas in base) |
+| `tempest_common.share` | `render_share_page`, `SharePreviewSchema`, `ShareCardRenderer`, `ShareCardSchema`, `ShareCardLineSchema`, `card_etag`, `ShareFrameRenderer`, `ShareFrameSchema`, `ShareFrameLayoutEnum`, `render_qr`, `MAX_QR_LOGO_FRACTION`, `require_absolute_http_url`, ... (drawing in `[image]`; the page and the schemas in base) |
 
 The package root only exports `__version__`.
 
