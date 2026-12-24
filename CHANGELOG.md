@@ -66,6 +66,13 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   com os mesmos `code`, status, mensagem e `details`; o construtor delas
   passa a ser o de `TempestError`. Extras novos: `[slides]` e
   `[slides-mermaid]` (este fora do `[all]`).
+- `tempest_common.share` (#26), vindo do `tempest-fastapi-sdk`: a página Open
+  Graph (`render_share_page`, `SharePreviewSchema`), o card PNG 1200×630
+  (`ShareCardRenderer`), o QR Code com logo (`render_qr`) e a moldura para
+  postar (`ShareFrameRenderer`). Nomes públicos, assinaturas e saída iguais
+  aos do SDK 1.9.0; `card_etag` e `require_absolute_http_url` também saem do
+  `__all__`, porque o router (`make_share_router`), que fica no SDK, precisa
+  deles. O extra `[image]` passa a trazer o `segno`, como o do SDK.
 
 ### Corrigido
 

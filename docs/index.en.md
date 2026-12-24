@@ -53,6 +53,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.pdf`](pdf.md) | PDF generation and reading (`PdfRenderer`, bundled templates, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) in `[pdf]`, `[pdf-read]` and `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | `.xlsx` writing and reading (`SheetWriter`, `read_xlsx*` in `[spreadsheet]`) and public Google Sheets (CSV in base) |
 | [`tempest_common.slides`](slides.md) | structured text turned into a deck or an answer key (HTML, PDF, PPTX, DOCX, Markdown), and Markdown turned into PDF, in `[slides]` and `[slides-mermaid]` |
+| [`tempest_common.share`](share.md) | link previews: the Open Graph page (`render_share_page`, in base), the PNG card, QR codes with a logo and a frame to post (`[image]` extra) |
 | [`tempest_common.alerts`](alerts.md) | `AlertNotifier`, `EmailAlertChannel`, `AlertSchema` and the channel, mailer and recipients Protocols: one alert per defect per window |
 
 The package root only carries `__version__`: every public name comes from
@@ -61,5 +62,5 @@ its subpackage.
 ## Recap
 
 - `tempest-common` = the part without FastAPI and without SQLAlchemy.
-- Minimal base: `pydantic` + `httpx`. Pillow only in the `[image]` extra.
+- Minimal base: `pydantic` + `httpx`. Pillow and segno only in the `[image]` extra.
 - Next step: [Installation](installation.md).
