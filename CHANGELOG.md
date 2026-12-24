@@ -6,6 +6,23 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `SubjectObjectStorage`, `SubjectStorageClient` e `SubjectErasureError` em
+  `tempest_common.storage`, copiados do `tempest_fastapi_sdk.privacy` 1.9.0
+  (#24).
+- `KurrentDBEventStore` e `SNAPSHOT_EVENT_TYPE` em
+  `tempest_common.eventsourcing` (extra novo `[kurrentdb]`:
+  `kurrentdbclient>=1.3.0`), do `tempest_fastapi_sdk.eventsourcing`. O
+  conflito de versão sai por `wrong_expected_version_error`, e `from_uri` sem
+  o extra levanta `ImportError` citando `tempest-common[kurrentdb]` (#24).
+- `file_digest` e `object_digest` em `tempest_common.storage`, do
+  `tempest_fastapi_sdk.artifacts`, e `read_file_digest`, o nome público do
+  antigo `_read_file_digest`: síncrona e sem cache, para arquivo que muda.
+  `object_digest` aceita qualquer `DownloadableStore` (#22).
+- `make test-docker` roda os testes marcados com `docker`, fora da suíte
+  padrão.
+
 ## [0.6.0] — 2026-12-22
 
 ### Segurança

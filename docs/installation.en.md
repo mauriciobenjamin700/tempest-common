@@ -1,5 +1,5 @@
 ---
-description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*] and [spreadsheet] extras add."
+description: "Install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [kurrentdb], [pdf*] and [spreadsheet] extras add."
 ---
 
 # Installation
@@ -92,6 +92,19 @@ WeasyPrint also requires Pango and fontconfig from the operating system;
 the Google Sheets CSV path (`read_google_sheet`, `read_google_sheet_as`)
 and every schema/formatter work on the base install.
 
+## The `[kurrentdb]` extra
+
+`tempest_common.eventsourcing.KurrentDBEventStore` uses `kurrentdbclient`,
+with the floor of `tempest-fastapi-sdk`'s `[kurrentdb]` extra:
+
+```bash
+uv add "tempest-common[kurrentdb]"
+```
+
+Without the extra, `import tempest_common.eventsourcing` works;
+`KurrentDBEventStore.from_uri(...)` raises `ImportError` naming
+`tempest-common[kurrentdb]`.
+
 ## The `[s3]` and `[storage-encryption]` extras
 
 `tempest_common.storage` imports `minio` when `AsyncS3Client` is
@@ -124,5 +137,6 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
 - `[redis]` adds `redis` for `tempest_common.cache`.
+- `[kurrentdb]` adds `kurrentdbclient` for `KurrentDBEventStore`.
 - `[s3]` and `[storage-encryption]` add `minio` and `cryptography` for `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` and `[pdf-layout]` add WeasyPrint/Jinja2/segno, `pypdf` and `pdfplumber` for `tempest_common.pdf`; `[spreadsheet]` adds `openpyxl`.
