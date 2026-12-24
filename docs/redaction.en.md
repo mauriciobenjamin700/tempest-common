@@ -261,10 +261,11 @@ with tempfile.TemporaryDirectory() as tmp:
 !!! note "Your validator's message"
     `raise ValueError(f"{value} is weak")` returns the password inside the
     message. When a validator's message repeats a value of the input, it is
-    written as `message withheld: it repeats the input`. With a very short
-    input (`"a"`), this may hide a message that merely had that letter. A
-    message that shows **a piece** of the value is not recognised: do not put
-    the value in the message.
+    written as `message withheld: it repeats the input`. A value with
+    fewer than four letters or digits only counts when it stands alone: `1`
+    is not found inside `10`. A field name (`start`) does not count as a
+    value. A message that shows **a piece** of the value is not recognised:
+    do not put the value in the message.
 
 ### Declaring other types
 

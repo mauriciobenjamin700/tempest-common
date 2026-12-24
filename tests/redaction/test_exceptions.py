@@ -201,6 +201,21 @@ class TestDescribeException:
         assert "str() failed" in describe_exception(BrokenError())
 
 
+def _entry_text(message: str, value: object) -> str:
+    """Summarize one entry of ``errors()``.
+
+    Args:
+        message (str): The entry's ``msg``.
+        value (object): The entry's ``input``.
+
+    Returns:
+        str: The summary.
+    """
+    return describe_validation_errors(
+        [{"type": "value_error", "loc": ("cpf",), "msg": message, "input": value}]
+    )
+
+
 class TestMessagesThatQuoteTheInput:
     """A validator's own message may carry the value back."""
 
@@ -285,6 +300,37 @@ class TestMessagesThatQuoteTheInput:
     def test_a_template_message_is_kept_whatever_the_input(self) -> None:
         text = describe_exception(refuse(SignupSchema, email="x", password="8"))
         assert "String should have at least 8 characters" in text
+
+    @pytest.mark.parametrize(
+        ("message", "value"),
+        [
+            ("wrong cvv123", {"cvv": "123"}),
+            ("CVV 1-2-3 refused", {"cvv": "123"}),
+            ("bad token xZuleide9y", {"token": "Zuleide9"}),
+            ("unknown contact ana@example.com", {"by": {"ana@example.com": 1}}),
+            ("unknown document 12345678900", {"by": {"12345678900": None}}),
+        ],
+    )
+    def test_a_quoted_value_is_withheld(self, message: str, value: object) -> None:
+        assert _entry_text(message, value) == (
+            f"1 validation error; cpf: {WITHHELD_VALIDATION_MESSAGE} [value_error]"
+        )
+
+    @pytest.mark.parametrize(
+        ("message", "value"),
+        [
+            ("invalid period", {"id": 77, "name": "Zuleide"}),
+            ("start must come before end", {"start": "2026-02", "end": "2026-01"}),
+            ("quantity must be at most 10", {"quantity": 1}),
+            ("resposta fora do prazo", {"uf": "SP"}),
+        ],
+    )
+    def test_a_field_name_or_a_short_value_inside_a_word_is_not_a_quote(
+        self, message: str, value: object
+    ) -> None:
+        assert _entry_text(message, value) == (
+            f"1 validation error; cpf: {message} [value_error]"
+        )
 
 
 class TestDescribeValidationErrors:

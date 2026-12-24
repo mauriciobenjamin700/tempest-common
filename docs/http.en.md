@@ -132,7 +132,8 @@ asyncio.run(main())
 ```
 
 - `is_public_address` refuses loopback, private networks, link-local, CGNAT,
-  multicast and the IPv6 forms that carry an internal IPv4.
+  multicast, the IPv6 forms that carry an internal IPv4 and every IPv6 outside
+  `2000::/3`.
 - `pin_public_address` resolves the name **once**, requires **every**
   address of the answer to be public and returns the IP to connect to — a
   DNS answer that changes after the check never reaches the connection.

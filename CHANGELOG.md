@@ -307,6 +307,13 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 - Web Push: o `repr` da inscrição não mostra mais o `endpoint` nem o `auth`,
   e a mensagem e o log do `WebPushDispatcher` deixam de trazer o
   `usuário:senha@` de um endpoint.
+- **`is_public_address` recusa todo IPv6 fora de `2000::/3`**, o único bloco
+  de onde saem endereços públicos. Até a 0.6.0 passavam a forma traduzida de
+  um IPv4 (`::ffff:0:127.0.0.1`) e o espaço que ninguém recebeu (`4000::1`),
+  porque o `ipaddress` responde que são globais. O 6to4 (`2002::/16`) também é
+  recusado em toda versão do Python. Só importa em rede com tradutor ou túnel
+  IPv6. `::ffff:x.x.x.x` e NAT64 (`64:ff9b::/96`) continuam julgados pelo IPv4
+  que carregam. Teste: `tests/http/test_egress.py`.
 
 ## [0.6.0] — 2026-12-22
 
