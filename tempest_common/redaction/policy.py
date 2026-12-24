@@ -61,19 +61,21 @@ compared by equality, instead.
 _EMAIL_LOCAL: str = r"[A-Za-z0-9._%+-]"
 """One character of the part of an e-mail address before the ``@``."""
 
-_EMAIL_DOMAIN: str = r"@[A-Za-z0-9-]++(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"
+_EMAIL_DOMAIN: str = r"@[A-Za-z0-9-]++(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}+"
 """The ``@`` of an e-mail address and what follows it."""
 
 EMAIL_PATTERN: re.Pattern[str] = re.compile(
     rf"(?<!{_EMAIL_LOCAL}){_EMAIL_LOCAL}++{_EMAIL_DOMAIN}"
-    rf"(?:{_EMAIL_LOCAL}*+{_EMAIL_DOMAIN})*"
+    rf"(?:{_EMAIL_LOCAL}*+{_EMAIL_DOMAIN})*+"
 )
 """An e-mail address anywhere in a string.
 
 It starts only where a run of address characters starts: trying every
 character of a run costs the square of its length, and this pattern reads
-every line that is logged. Addresses glued together (``a@b.co1@c.com``) are
-one match, because the second has no start of its own.
+every line that is logged. No repetition gives back what it took, so a
+``fullmatch`` that fails does not retry either. Addresses glued together
+(``a@b.co1@c.com``) are one match, because the second has no start of its
+own.
 """
 
 BEARER_PATTERN: re.Pattern[str] = re.compile(

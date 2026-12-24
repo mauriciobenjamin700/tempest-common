@@ -24,6 +24,14 @@ def test_a_long_run_is_read_in_linear_time(unit: str, prefix: str) -> None:
     assert time.perf_counter() - before < BUDGET_SECONDS
 
 
+@pytest.mark.parametrize("unit", ["a", "a@", "a@b.", "a@b.co", "a@b.co1"])
+def test_a_match_that_fails_does_not_retry(unit: str) -> None:
+    text = unit * (LENGTH // len(unit)) + "!"
+    before = time.perf_counter()
+    assert EMAIL_PATTERN.fullmatch(text) is None
+    assert time.perf_counter() - before < BUDGET_SECONDS
+
+
 def test_a_long_text_cut_by_sentry_is_read_in_linear_time() -> None:
     error = ValueError("unrelated")
     event = {"message": "z" * LENGTH + "..."}

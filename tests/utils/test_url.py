@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+
 import pytest
 
 from tempest_common.utils import mask_url_password
@@ -61,6 +63,16 @@ class TestMaskUrlPassword:
         )
         for secret in ("db-secret", "rabbit-secret"):
             assert secret not in masked
+
+    def test_url_glued_to_another_is_masked(self) -> None:
+        masked = mask_url_password("://a,http://user:s3cr3t@host")
+        assert masked == "://a,http://user:***@host"
+
+    def test_long_text_without_a_url_is_read_once(self) -> None:
+        before = time.perf_counter()
+        for unit in ("a", "a:", "http://", "u:p@", "http://u:p@,"):
+            mask_url_password(unit * (100_000 // len(unit)))
+        assert time.perf_counter() - before < 1.0
 
     def test_url_without_credentials_is_unchanged(self) -> None:
         for url in (
