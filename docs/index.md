@@ -31,7 +31,7 @@ que o `tempest-fastapi-sdk` e o `tempest-agents` importam.
 | [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry`, a proteção anti-SSRF e `form_encode` |
 | [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` e `AsyncResourceLifecycle`: modelos em memória e recursos assíncronos com `async with` |
 | [`tempest_common.text`](text.md) | normalização, distância de edição e busca tolerante a erro de digitação |
-| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password`, e as [datas no fuso local](dates.md): `local_date`, `local_day_start`, `month_key`, `format_local_datetime`, `timezone_for_uf`... |
+| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password`, e as [datas no fuso local](dates.md): `local_date`, `local_day_start`, `month_key`, `format_local_datetime`, `timezone_for_uf`...; e a [tipagem em runtime](runtime-types.md): `strict_types`, `typed`, `require_annotations` |
 | [`tempest_common.logging`](logging.md) | log JSON com request id, um arquivo por nível com rotação, `LogUtils` |
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, o `before_send` do Sentry, [máscara de exibição](masking.md) e [hash de IP](client-ip.md) |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada (extra `[image]`) |

@@ -96,6 +96,7 @@ plugins:
               - Pagination and search: pagination.md
               - Passwords: passwords.md
               - Redaction: redaction.md
+              - Runtime types: runtime-types.md
               - Schemas: schemas.md
               - Security: security.md
               - Sharing and QR codes: share.md
@@ -181,6 +182,7 @@ nav:
     - Slides e gabaritos: slides.md
     - Storage: storage.md
     - Texto: text.md
+    - Tipagem em runtime: runtime-types.md
     - Tipos de mídia: media.md
     - URLs assinadas: signed-urls.md
     - Utilitários: utils.md

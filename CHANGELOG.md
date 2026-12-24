@@ -93,6 +93,10 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `forgive_missed_days` e `calendar_days_between`. O perdão é um contador por
   `month_key`, cobrado do mês do dia que faltou, e a página traz a conversão
   de outros formatos.
+- `strict_types`, `typed` e `require_annotations` em `tempest_common.utils`, e
+  `to_snake_case` em `tempest_common.text`, vindos do `tempest-fastapi-sdk`
+  (`core/typed.py` e `utils/naming.py`) com os mesmos nomes e o mesmo
+  comportamento (#22). Página nova: Tipagem em runtime.
 
 ### Alterado
 
