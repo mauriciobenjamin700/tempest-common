@@ -198,6 +198,13 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		exec('try:\n MetricsUtils.cpu()\nexcept ImportError as e:\n assert \"tempest-common[metrics]\" in str(e), e\nelse:\n raise AssertionError(\"MetricsUtils without psutil\")'); \
 		exec('try:\n PrometheusSink(None)\nexcept ImportError as e:\n assert \"tempest-common[prometheus]\" in str(e), e\nelse:\n raise AssertionError(\"PrometheusSink without prometheus_client\")'); \
 		print('Smoke OK (base) · version =', m.__version__)"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import importlib.util; \
+		from $(PACKAGE).email import EmailAttachment, EmailUtils; \
+		assert importlib.util.find_spec('aiosmtplib') is None, 'aiosmtplib leaked into the base install'; \
+		assert EmailAttachment('a.pdf', b'x').resolved_content_type == 'application/pdf', 'attachment broken'; \
+		assert EmailUtils('h', 25, from_addr='a@example.com', enabled=False).enabled is False, 'disabled mailer broken'; \
+		exec('try:\n EmailUtils(\"h\", 25, from_addr=\"a@example.com\")\nexcept ImportError as e:\n assert \"tempest-common[email]\" in str(e), e\nelse:\n raise AssertionError(\"EmailUtils without aiosmtplib\")'); \
+		print('Smoke OK (email without the extra)')"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "import io; from PIL import Image; \
 		from $(PACKAGE).images import decode_image; \
@@ -216,6 +223,12 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert j.decode(j.encode({'sub': 'u'}))['sub'] == 'u', 'jwt broken'; \
 		assert JWTUtils('x' * 32, default_ttl=datetime.timedelta(seconds=-1)).decode_or_none(j.encode({'sub': 'u'}, ttl=datetime.timedelta(seconds=-1))) is None, 'expiry broken'; \
 		print('Smoke OK ([password,jwt])')"
+	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[email]"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import asyncio; \
+		from $(PACKAGE).testing import FakeEmailUtils; \
+		m = FakeEmailUtils(); asyncio.run(m.send('a@example.com', 's', 'b')); \
+		assert m.outbox[0].subject == 's', 'fake mailer broken'; \
+		print('Smoke OK ([email])')"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[metrics,prometheus]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "from prometheus_client import CollectorRegistry; \
 		from $(PACKAGE).metrics import MetricsUtils, PrometheusSink; \

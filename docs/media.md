@@ -68,6 +68,11 @@ HEIC; uma marca neutra (`HEIF_STRUCTURAL_BRANDS`, `mif1`/`msf1`) só é HEIC
 quando uma marca compatível da caixa está em `HEIC_BRANDS`. AVIF usa o mesmo
 contêiner e volta `None`. Leia pelo menos 32 bytes para cobrir as marcas.
 
+Quem recusa um arquivo pelo tipo levanta `InvalidFileTypeError` (`415`,
+`INVALID_FILE_TYPE`), daqui mesmo: é o que o `UploadStorage` de
+[storage](storage.md) e o `strip_image_metadata` de [imagens](images.md)
+usam.
+
 ## Recapitulando
 
 - Confie nos bytes (`sniff_mime`, `ImageMediaTypeEnum.matches`), não no

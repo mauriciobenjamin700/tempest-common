@@ -28,16 +28,16 @@ o lock de todo projeto que instala o pacote):
 
 ## O extra `[image]`
 
-`tempest_common.images.decode_image` usa o Pillow, e os renderizadores de
-[`tempest_common.share`](share.md) (card, QR Code com logo e moldura) usam o
-Pillow e o `segno`. Os dois ficam fora da base:
+`tempest_common.images` (`decode_image`, `strip_image_metadata`) usa o Pillow,
+e os renderizadores de [`tempest_common.share`](share.md) (card, QR Code com
+logo e moldura) usam o Pillow e o `segno`. Os dois ficam fora da base:
 
 ```bash
 uv add "tempest-common[image]"
 ```
 
 Sem o extra, `import tempest_common.images` funciona; o Pillow só é
-importado na primeira chamada de `decode_image`.
+importado na primeira chamada de uma das duas funções.
 
 ## O extra `[totp]`
 
@@ -93,6 +93,19 @@ uv add "tempest-common[spreadsheet]" # openpyxl
 O `weasyprint` exige também Pango e fontconfig do sistema operacional; o
 caminho CSV de Google Sheets (`read_google_sheet`, `read_google_sheet_as`)
 e todos os schemas/formatadores funcionam na base.
+
+## O extra `[email]`
+
+`tempest_common.email.EmailUtils` importa o `aiosmtplib` ao ser instanciado e
+o Jinja2 no primeiro `render_template`, com os mesmos pisos do extra `[email]`
+do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[email]"
+```
+
+Sem o extra, `import tempest_common.email` funciona; `EmailUtils(...)` levanta
+`ImportError` citando `tempest-common[email]`.
 
 ## Os extras `[slides]` e `[slides-mermaid]`
 
@@ -155,7 +168,9 @@ print(index.search("sao paolo")[0].value)  # 1
 ## Recapitulando
 
 - `uv add tempest-common` instala a base (`pydantic` + `httpx`).
-- `[image]` acrescenta o Pillow e o `segno` para `decode_image` e os renderizadores de `tempest_common.share`.
+- `[image]` acrescenta o Pillow e o `segno` para `tempest_common.images` e os
+  renderizadores de `tempest_common.share`.
+- `[email]` acrescenta o `aiosmtplib` e o Jinja2 para `tempest_common.email`.
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.

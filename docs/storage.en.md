@@ -13,6 +13,8 @@ depend on FastAPI, Starlette, or SQLAlchemy:
   signed via `sign_path`;
 - `LocalObjectCipher` and AES-256-GCM format constants (lazily importing
   `cryptography` in the `[storage-encryption]` extra);
+- `UploadStorage`, the protocol of an upload's destination, with
+  `LocalUploadStorage` (a directory) and `S3UploadStorage` (a bucket);
 - `PresignedPost`, `POST_FILE_FIELD`, and the `DownloadableStore`,
   `BucketCredentialLike`, and `TusObjectClient` protocols;
 - `tempest_common.storage.tus` with `TusUpload`, `TusStore`,
@@ -75,6 +77,58 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
+## Where an upload goes: `UploadStorage`
+
+An upload has to go somewhere, and that place changes: a directory on the
+laptop, a bucket in production. `UploadStorage` is the protocol of both:
+
+```python
+import asyncio
+import tempfile
+from collections.abc import AsyncIterator
+
+from tempest_common.errors import PayloadTooLargeError
+from tempest_common.media import InvalidFileTypeError, sniff_mime
+from tempest_common.storage import LocalUploadStorage, UploadStorage
+
+
+async def body(payload: bytes) -> AsyncIterator[bytes]:
+    for start in range(0, len(payload), 4):
+        yield payload[start : start + 4]
+
+
+def is_png(first_chunk: bytes) -> bool:
+    return sniff_mime(first_chunk) == "image/png"
+
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        storage: UploadStorage = LocalUploadStorage(tmp)
+        result = await storage.write_stream("docs/a.txt", body(b"hello world"))
+        print(result.key, result.size)  # docs/a.txt 11
+        try:
+            await storage.write_stream(
+                "docs/b.txt", body(b"hello world"), max_size_bytes=5
+            )
+        except PayloadTooLargeError as error:
+            print(error.status_code, await storage.exists("docs/b.txt"))  # 413 False
+        try:
+            await storage.write_stream("a.png", body(b"<html>"), validator=is_png)
+        except InvalidFileTypeError as error:
+            print(error.status_code, error.code)  # 415 INVALID_FILE_TYPE
+
+
+asyncio.run(main())
+```
+
+- `write_stream` counts the bytes as they pass and hands the first chunk to
+  `validator`; a refusal or an overflow leaves no file behind.
+- `LocalUploadStorage` refuses a key that leaves the base directory and has no
+  URL: `presigned_url` returns `None`.
+- `S3UploadStorage(client, bucket=...)` writes to a bucket and returns a
+  signed URL. It gathers the body in memory before sending; for a large file,
+  prefer `presigned_put_url`.
+
 ## Framework-free errors
 
 Modules always raise via `make_error`, keeping the SDK's `code` and HTTP
@@ -90,7 +144,9 @@ status semantics:
 | `TusInvalidHeaderError` | `InvalidInputError` | `400` | `TUS_HEADER_INVALID` |
 
 `write_stream` reuses `PayloadTooLargeError` (`413`, `FILE_TOO_LARGE`) from
-`tempest_common.errors`.
+`tempest_common.errors`, and the `write_stream` of an `UploadStorage` also
+raises `InvalidFileTypeError` (`415`, `INVALID_FILE_TYPE`) from
+[`tempest_common.media`](media.md).
 
 ## Migrating to encryption at rest
 

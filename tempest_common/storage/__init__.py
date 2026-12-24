@@ -7,6 +7,9 @@
   optional AES-256-GCM encryption at rest (:class:`LocalObjectCipher`, lazy
   ``cryptography`` import, ``[storage-encryption]`` extra) and signed links
   via :func:`tempest_common.security.sign_path`.
+* :class:`UploadStorage` is where an uploaded file goes:
+  :class:`LocalUploadStorage` (a directory) and :class:`S3UploadStorage` (a
+  bucket) implement it.
 * :class:`DownloadableStore`, :class:`BucketCredentialLike` and
   :class:`~tempest_common.storage.tus.TusObjectClient` are the protocols.
 * :mod:`tempest_common.storage.tus` provides :class:`TusUpload`,
@@ -121,6 +124,24 @@ if TYPE_CHECKING:
     from tempest_common.storage.tus import TusObjectClient as TusObjectClient
     from tempest_common.storage.tus import TusStore as TusStore
     from tempest_common.storage.tus import TusUpload as TusUpload
+    from tempest_common.storage.upload_storage import (
+        ContentValidator as ContentValidator,
+    )
+    from tempest_common.storage.upload_storage import (
+        LocalUploadStorage as LocalUploadStorage,
+    )
+    from tempest_common.storage.upload_storage import (
+        S3UploadStorage as S3UploadStorage,
+    )
+    from tempest_common.storage.upload_storage import (
+        SupportsWebViewLink as SupportsWebViewLink,
+    )
+    from tempest_common.storage.upload_storage import (
+        UploadResult as UploadResult,
+    )
+    from tempest_common.storage.upload_storage import (
+        UploadStorage as UploadStorage,
+    )
 
 _LAZY_EXPORTS: dict[str, str] = {
     "DEFAULT_LOCAL_MAX_UPLOAD_BYTES": "tempest_common.storage.local_client",
@@ -141,25 +162,31 @@ _LAZY_EXPORTS: dict[str, str] = {
     "AsyncS3Client": "tempest_common.storage.s3_client",
     "BucketCredentialLike": "tempest_common.storage.bucket_router",
     "BucketRoutedS3Client": "tempest_common.storage.bucket_router",
+    "ContentValidator": "tempest_common.storage.upload_storage",
     "DownloadableStore": "tempest_common.storage._download",
     "IntegrationDisabledError": "tempest_common.storage.errors",
     "LocalObjectCipher": "tempest_common.storage.local_crypto",
     "LocalObjectNotFoundError": "tempest_common.storage.local_client",
     "LocalObjectStorageClient": "tempest_common.storage.local_client",
     "LocalTusStore": "tempest_common.storage.tus",
+    "LocalUploadStorage": "tempest_common.storage.upload_storage",
     "ObjectDeleteError": "tempest_common.storage.s3_client",
     "ObjectStat": "tempest_common.storage.s3_client",
     "PresignedPost": "tempest_common.storage.presign",
     "PutObjectItem": "tempest_common.storage.s3_client",
     "S3TusStore": "tempest_common.storage.tus",
+    "S3UploadStorage": "tempest_common.storage.upload_storage",
     "StorageError": "tempest_common.storage.errors",
     "StorageIntegrityError": "tempest_common.storage.errors",
     "StorageObjectNotFoundError": "tempest_common.storage.errors",
     "StorageUnavailableError": "tempest_common.storage.errors",
+    "SupportsWebViewLink": "tempest_common.storage.upload_storage",
     "TusInvalidHeaderError": "tempest_common.storage.errors",
     "TusObjectClient": "tempest_common.storage.tus",
     "TusStore": "tempest_common.storage.tus",
     "TusUpload": "tempest_common.storage.tus",
+    "UploadResult": "tempest_common.storage.upload_storage",
+    "UploadStorage": "tempest_common.storage.upload_storage",
     "bound_purpose": "tempest_common.storage.local_client",
 }
 
@@ -182,25 +209,31 @@ __all__: list[str] = [
     "AsyncS3Client",
     "BucketCredentialLike",
     "BucketRoutedS3Client",
+    "ContentValidator",
     "DownloadableStore",
     "IntegrationDisabledError",
     "LocalObjectCipher",
     "LocalObjectNotFoundError",
     "LocalObjectStorageClient",
     "LocalTusStore",
+    "LocalUploadStorage",
     "ObjectDeleteError",
     "ObjectStat",
     "PresignedPost",
     "PutObjectItem",
     "S3TusStore",
+    "S3UploadStorage",
     "StorageError",
     "StorageIntegrityError",
     "StorageObjectNotFoundError",
     "StorageUnavailableError",
+    "SupportsWebViewLink",
     "TusInvalidHeaderError",
     "TusObjectClient",
     "TusStore",
     "TusUpload",
+    "UploadResult",
+    "UploadStorage",
     "bound_purpose",
 ]
 

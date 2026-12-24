@@ -33,7 +33,8 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
 | [`tempest_common.logging`](logging.md) | JSON logs with the request id, one rotating file per level, `LogUtils` |
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, the Sentry `before_send`, [display masks](masking.md) and [IP hashing](client-ip.md) |
-| [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
+| [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image, and `strip_image_metadata`, which drops GPS and EXIF (`[image]` extra) |
+| [`tempest_common.email`](email.md) | `EmailUtils`: SMTP with attachments, bulk sending and templates per language (`[email]` extra); `FakeEmailUtils` in `tempest_common.testing` |
 | [`tempest_common.security`](security.md) | `constant_time_equal`, opaque tokens and `TOTPHelper` (TOTP in the `[totp]` extra); [passwords](passwords.md) (`PasswordUtils` in the `[password]` extra), [JWT](jwt.md) (`JWTUtils` in the `[jwt]` extra), [signed URLs](signed-urls.md), the [webhook signature](webhooks.md) and the [attempt throttle](throttle.md) |
 | [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net`, `allocate_cents` |
 | [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
@@ -49,7 +50,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.schemas`](pagination.md) (pagination and search) | `BasePaginationFilterSchema`, `CursorPaginationFilterSchema`, `SyncFilterSchema`, `BaseSearchSchema`, the envelopes, `encode_cursor`/`decode_cursor` and `OrderByNotAllowedError` |
 | [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, the `EventStore` protocol, `Aggregate`/`AggregateRepository` and `WrongExpectedVersionError` |
 | [`tempest_common.cache`](cache.md) | `AsyncRedisManager` (over `AsyncResourceLifecycle`), `@cached` and `CacheInvalidator` (`[redis]` extra) |
-| [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (`[s3]` extra), `LocalObjectStorageClient` (encryption in `[storage-encryption]`), protocols and `tus` |
+| [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (`[s3]` extra), `LocalObjectStorageClient` (encryption in `[storage-encryption]`), `UploadStorage` (`LocalUploadStorage`, `S3UploadStorage`), protocols and `tus` |
 | [`tempest_common.pdf`](pdf.md) | PDF generation and reading (`PdfRenderer`, bundled templates, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) in `[pdf]`, `[pdf-read]` and `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | `.xlsx` writing and reading (`SheetWriter`, `read_xlsx*` in `[spreadsheet]`) and public Google Sheets (CSV in base) |
 | [`tempest_common.slides`](slides.md) | structured text turned into a deck or an answer key (HTML, PDF, PPTX, DOCX, Markdown), and Markdown turned into PDF, in `[slides]` and `[slides-mermaid]` |

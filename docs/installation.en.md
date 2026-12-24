@@ -28,16 +28,16 @@ would cap the lock of every project that installs the package):
 
 ## The `[image]` extra
 
-`tempest_common.images.decode_image` uses Pillow, and the renderers of
-[`tempest_common.share`](share.md) (card, QR code with a logo and frame) use
-Pillow and `segno`. Both stay out of the base:
+`tempest_common.images` (`decode_image`, `strip_image_metadata`) uses Pillow,
+and the renderers of [`tempest_common.share`](share.md) (card, QR code with a
+logo and frame) use Pillow and `segno`. Both stay out of the base:
 
 ```bash
 uv add "tempest-common[image]"
 ```
 
 Without the extra, `import tempest_common.images` works; Pillow is only
-imported on the first `decode_image` call.
+imported on the first call of either function.
 
 ## The `[totp]` extra
 
@@ -93,6 +93,19 @@ uv add "tempest-common[spreadsheet]" # openpyxl
 WeasyPrint also requires Pango and fontconfig from the operating system;
 the Google Sheets CSV path (`read_google_sheet`, `read_google_sheet_as`)
 and every schema/formatter work on the base install.
+
+## The `[email]` extra
+
+`tempest_common.email.EmailUtils` imports `aiosmtplib` when instantiated and
+Jinja2 on the first `render_template`, with the floors of
+`tempest-fastapi-sdk`'s `[email]` extra:
+
+```bash
+uv add "tempest-common[email]"
+```
+
+Without the extra, `import tempest_common.email` works; `EmailUtils(...)`
+raises `ImportError` naming `tempest-common[email]`.
 
 ## The `[slides]` and `[slides-mermaid]` extras
 
@@ -156,7 +169,9 @@ print(index.search("sao paolo")[0].value)  # 1
 ## Recap
 
 - `uv add tempest-common` installs the base (`pydantic` + `httpx`).
-- `[image]` adds Pillow and `segno` for `decode_image` and the `tempest_common.share` renderers.
+- `[image]` adds Pillow and `segno` for `tempest_common.images` and the
+  renderers of `tempest_common.share`.
+- `[email]` adds `aiosmtplib` and Jinja2 for `tempest_common.email`.
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
 - `[redis]` adds `redis` for `tempest_common.cache`.

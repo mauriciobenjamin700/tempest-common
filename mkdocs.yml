@@ -75,6 +75,7 @@ plugins:
               - Cache: cache.md
               - Context: context.md
               - Display masks: masking.md
+              - E-mail: email.md
               - Enums: enums.md
               - Errors: errors.md
               - Event loop lag: loop-lag.md
@@ -162,6 +163,7 @@ nav:
     - Compartilhamento e QR Code: share.md
     - Contexto: context.md
     - Dinheiro: money.md
+    - E-mail: email.md
     - Enums: enums.md
     - Erros: errors.md
     - Event sourcing: eventsourcing.md
