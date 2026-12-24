@@ -73,12 +73,14 @@ plugins:
               - Brazil: br.md
               - Cache: cache.md
               - Context: context.md
+              - Display masks: masking.md
               - Enums: enums.md
               - Errors: errors.md
               - Event sourcing: eventsourcing.md
               - Feature flags: flags.md
               - Fields: fields.md
               - HTTP: http.md
+              - IP anonymization: client-ip.md
               - Images: images.md
               - Introspection: introspection.md
               - JWT: jwt.md
@@ -139,6 +141,7 @@ nav:
   - Início: index.md
   - Instalação: installation.md
   - Módulos:
+    - Anonimização de IP: client-ip.md
     - Autorização: authz.md
     - Brasil: br.md
     - Cache: cache.md
@@ -156,6 +159,7 @@ nav:
     - JWT: jwt.md
     - Limite de tentativas: throttle.md
     - Logging: logging.md
+    - Mascaramento para exibição: masking.md
     - Mensagens (i18n): i18n.md
     - PDF: pdf.md
     - Paginação e busca: pagination.md

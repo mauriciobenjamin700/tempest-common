@@ -7,8 +7,8 @@ check digits live in :mod:`tempest_common.br.cnpj`.
 :mod:`tempest_common.br.plates` does the same for vehicle plates.
 :mod:`tempest_common.br.locations` answers the 27 states, their regions
 and every municipality from a dataset bundled in the wheel, offline.
-:class:`BrazilianRedactionPolicy` hides documents and phones inside free text,
-and :func:`mask_pix_key` shows the ends of one key.
+:class:`BrazilianRedactionPolicy` hides documents and phones inside free text;
+:func:`mask_cpf_cnpj` and :func:`mask_pix_key` show the ends of one value.
 Every validator raises :class:`tempest_common.errors.ValidationValueError`.
 """
 
@@ -33,6 +33,7 @@ from tempest_common.br.locations import normalize_uf as normalize_uf
 from tempest_common.br.locations import region_choices as region_choices
 from tempest_common.br.locations import states_by_region as states_by_region
 from tempest_common.br.locations import uf_choices as uf_choices
+from tempest_common.br.masking import mask_cpf_cnpj as mask_cpf_cnpj
 from tempest_common.br.masking import mask_pix_key as mask_pix_key
 from tempest_common.br.plates import CAR_PLATE_PATTERN as CAR_PLATE_PATTERN
 from tempest_common.br.plates import CarPlateField as CarPlateField
@@ -119,6 +120,7 @@ __all__: list[str] = [
     "is_valid_pix_key",
     "is_valid_uf",
     "list_states",
+    "mask_cpf_cnpj",
     "mask_pix_key",
     "normalize_car_plate",
     "normalize_cep",

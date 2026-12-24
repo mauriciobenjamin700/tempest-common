@@ -31,6 +31,9 @@ CPF, CNPJ e telefone precisam de dígito verificador, que um padrão de texto
 não confere: para eles use a
 [`BrazilianRedactionPolicy`](br.md#esconder-documento-e-telefone-em-texto-livre).
 
+Para mostrar um pedaço reconhecível de um valor, em vez de apagá-lo inteiro,
+use a [máscara de exibição](masking.md).
+
 `redact_value` devolve uma cópia e desce em dict, lista e tupla;
 `redact_in_place` reescreve o próprio objeto.
 

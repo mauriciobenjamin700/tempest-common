@@ -161,6 +161,8 @@ print(format_cpf_cnpj("11222333000181"))  # 11.222.333/0001-81
 print(format_cpf_cnpj("12ABC34501DE35"))  # 12.ABC.345/01DE-35
 ```
 
+To show only part of the document, use the [display mask](masking.md).
+
 ## PIX key with a declared type
 
 Eleven digits without `+55` can be a phone **and** a valid CPF at once: every
@@ -280,7 +282,7 @@ The JSON is read once, on the first call, and cached
 | `format_cpf_cnpj` | validates and returns the punctuated form |
 | `is_valid_car_plate`, `normalize_car_plate`, `CAR_PLATE_PATTERN` | old and Mercosul plates |
 | `cnpj_check_digits`, `generate_cnpj` | the two digits of a 12-position base, and a valid CNPJ for tests |
-| `mask_pix_key` | the first two and last two characters of a PIX key, for a log line |
+| `mask_cpf_cnpj`, `mask_pix_key` | [display mask](masking.md) of a document and of a PIX key |
 | `only_digits` and the `normalize_*` | strip the mask; the `normalize_*` raise `ValidationValueError` on an invalid value |
 | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `CarPlateField`, `UFField`, `CityNameField` | `Annotated` types for Pydantic fields |
 

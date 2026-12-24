@@ -33,12 +33,12 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.text`](text.md) | normalização, distância de edição e busca tolerante a erro de digitação |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
 | [`tempest_common.logging`](logging.md) | log JSON com request id, um arquivo por nível com rotação, `LogUtils` |
-| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter` e o `before_send` do Sentry |
+| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, o `before_send` do Sentry, [máscara de exibição](masking.md) e [hash de IP](client-ip.md) |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada (extra `[image]`) |
 | [`tempest_common.security`](security.md) | `constant_time_equal`, tokens opacos e `TOTPHelper` (TOTP no extra `[totp]`); [senhas](passwords.md) (`PasswordUtils` no extra `[password]`), [JWT](jwt.md) (`JWTUtils` no extra `[jwt]`), [URLs assinadas](signed-urls.md) e o [limite de tentativas](throttle.md) |
 | [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net` |
 | [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
-| [`tempest_common.br`](br.md) | CPF, CNPJ, CEP, telefone e PIX validados, e os estados e municípios do Brasil, offline |
+| [`tempest_common.br`](br.md) | CPF, CNPJ, CEP, telefone, placa e PIX validados, e os estados e municípios do Brasil, offline |
 | [`tempest_common.errors`](errors.md) | `TempestError` e as categorias 4xx sem framework, `make_error` com registro por processo, e o `ValidationValueError` |
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, o `__getattr__` da PEP 562 para reexportar sem importar antes da hora |
 | [`tempest_common.mypy`](mypy.md) | plugin do mypy: campo enum de model com `use_enum_values` lido como o valor |

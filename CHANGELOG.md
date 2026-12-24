@@ -35,6 +35,14 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `CarPlateField` e `CAR_PLATE_PATTERN`. A antiga sai `ABC-1234` e a Mercosul
   `ABC1D23`; o erro tem o código `INVALID_CAR_PLATE`, traduzido no catálogo
   PT-BR e EN-US (tempest-fastapi-sdk#1219).
+- Máscaras de exibição (tempest-fastapi-sdk#1199): `mask_email`,
+  `mask_person_name` e `mask_ip` em `tempest_common.redaction`, e
+  `mask_cpf_cnpj` em `tempest_common.br`. Valor vazio, `None` ou malformado
+  vira `***` (`DISPLAY_MASK`), sem exceção. A página Máscara de exibição diz
+  quando usar a máscara e quando usar a `RedactionPolicy`.
+- `normalize_client_ip` e `hash_client_ip` em `tempest_common.redaction`
+  (tempest-fastapi-sdk#1216): contar visitante sem guardar o IP. O IPv6 é
+  cortado em `/64`, e a chave do HMAC é derivada do segredo e da finalidade.
 
 ### Corrigido
 
