@@ -70,9 +70,100 @@ classes gets those (see [Errors](errors.md)).
     PyJWT warns (`InsecureKeyLengthWarning`) when the `HS256` HMAC key is
     shorter than 32 bytes.
 
+## What the token is for: `typ`
+
+One secret signs the access token, the refresh token and the intermediate MFA
+token. All three verify alike, so the token has to say what it is. Stamp
+`typ` when you issue it and check it with `token_type_allowed` before
+trusting it:
+
+```python
+from typing import Any
+
+from tempest_common.security import (
+    ACCESS_TOKEN_TYPE,
+    REFRESH_TOKEN_TYPE,
+    JWTUtils,
+    token_type_allowed,
+)
+
+tokens: JWTUtils = JWTUtils("a-key-with-at-least-32-bytes!!!!!")
+refresh: str = tokens.encode({"sub": "user-42", "typ": REFRESH_TOKEN_TYPE})
+claims: dict[str, Any] = tokens.decode(refresh)
+
+print(token_type_allowed(claims, [ACCESS_TOKEN_TYPE]))  # False
+print(token_type_allowed(claims, [REFRESH_TOKEN_TYPE]))  # True
+print(token_type_allowed({"sub": "user-42"}, [ACCESS_TOKEN_TYPE]))  # True
+print(token_type_allowed({"sub": "user-42"}, [ACCESS_TOKEN_TYPE], strict=True))  # False
+```
+
+!!! warning "Without `typ`, the default accepts"
+    A token issued before `typ` existed passes, so an upgrade does not drop
+    every open session. In a new service, or once the migration window is
+    over, pass `strict=True`.
+
+Without `typ`, the type is also read from the `type` and `token_type` claims
+(`legacy_claims=` replaces the list) and from `purpose`: a
+`{"purpose": "password_reset"}` token passes only where `"password_reset"`
+is listed.
+
+## How and by whom: `amr` and `act`
+
+```python
+from tempest_common.security import MFA_AMR, token_actor, token_amr
+
+session: dict[str, object] = {"sub": "user-42", "amr": list(MFA_AMR)}
+print(token_amr(session))  # ('pwd', 'otp')
+print(token_amr({"sub": "user-42"}))  # None
+
+impersonated: dict[str, object] = {"sub": "user-42", "act": {"sub": "operator-7"}}
+print(token_actor(impersonated))  # operator-7
+print(token_actor(session))  # None
+```
+
+- `token_amr` returns how the session was authenticated (RFC 8176). `None`
+  is "no second factor proven".
+- `token_actor` returns who acts behind the token (RFC 8693). A malformed
+  `act` becomes `"unknown"`, never `None`: a broken delegation does not pass
+  for the user's own session.
+
+## Closing the connection at `exp`
+
+A WebSocket authenticates only in the handshake. `token_deadline` reads the
+`exp` of the token you **already accepted** and returns the instant on the
+event loop's clock:
+
+```python
+import asyncio
+from datetime import timedelta
+
+from tempest_common.security import JWTUtils, token_deadline
+
+
+async def serve(token: str) -> str:
+    try:
+        async with asyncio.timeout_at(token_deadline(token)):
+            await asyncio.sleep(3600)
+    except TimeoutError:
+        return "close with 4401"
+    return "the client left"
+
+
+tokens: JWTUtils = JWTUtils("a-key-with-at-least-32-bytes!!!!!")
+print(asyncio.run(serve(tokens.encode({"sub": "u"}, ttl=timedelta(seconds=0)))))  # close with 4401
+```
+
+!!! danger "This is not verification"
+    `token_deadline` and `unverified_jwt_expiry` read `exp` **without
+    checking the signature**. Call them only after `decode` accepted the
+    token. An opaque token and a guest (`None`) return `None`: no deadline.
+
 ## Recap
 
 - `JWTUtils(secret, issuer=...)` in the `[jwt]` extra.
 - `encode(payload, ttl=...)` adds `iat`/`exp` (and `iss`).
 - `decode` raises `ExpiredTokenError` or `InvalidTokenError`;
   `decode_or_none` returns `None`.
+- `token_type_allowed` says what the token is for; `token_amr` and
+  `token_actor`, how and by whom.
+- `token_deadline` closes the connection at the accepted token's `exp`.

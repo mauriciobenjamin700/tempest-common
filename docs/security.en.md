@@ -92,6 +92,27 @@ A database leak hands out no usable token: only the digests.
     Whoever photographs the QR code can generate every future code. Show it
     once, never log it and never store the image.
 
+## VAPID subject
+
+Web Push signs a JWT whose `sub` must be `mailto:<email>` or
+`https://<host>`. `py_vapid` refuses anything else only on the first send,
+with the message of a missing claim. `check_vapid_subject` applies the same
+rule where the configuration is read:
+
+```python
+from tempest_common.security import check_vapid_subject, is_valid_vapid_subject
+
+print(is_valid_vapid_subject("mailto:ops@example.com"))  # True
+
+try:
+    check_vapid_subject("ops@example.com")
+except ValueError as error:
+    print(error)  # VAPID_SUBJECT must be 'mailto:<email>' or 'https://<host>' (got a bare e-mail; prefix it with 'mailto:')
+```
+
+Standard library only; the pattern is the one of `py_vapid` 1.9.4, checked by
+a test.
+
 ## Recap
 
 - `constant_time_equal` for every secret that comes from the client.

@@ -92,6 +92,26 @@ Um vazamento do banco não entrega token nenhum utilizável: só os digests.
     Quem fotografa o QR code gera todos os códigos futuros. Mostre uma vez,
     não grave em log e não guarde a imagem.
 
+## Sujeito VAPID
+
+O Web Push assina um JWT cujo `sub` precisa ser `mailto:<e-mail>` ou
+`https://<host>`. O `py_vapid` recusa qualquer outra coisa só no primeiro
+envio, com a mensagem de claim ausente. `check_vapid_subject` aplica a mesma
+regra onde a configuração é lida:
+
+```python
+from tempest_common.security import check_vapid_subject, is_valid_vapid_subject
+
+print(is_valid_vapid_subject("mailto:ops@example.com"))  # True
+
+try:
+    check_vapid_subject("ops@example.com")
+except ValueError as error:
+    print(error)  # VAPID_SUBJECT must be 'mailto:<email>' or 'https://<host>' (got a bare e-mail; prefix it with 'mailto:')
+```
+
+Só biblioteca padrão; o padrão é o do `py_vapid` 1.9.4, conferido por teste.
+
 ## Recapitulando
 
 - `constant_time_equal` para todo segredo que vem do cliente.

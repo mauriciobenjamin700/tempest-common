@@ -18,6 +18,18 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   cru, sem framework. Copiados do `tempest-fastapi-sdk` 1.9.0 com as mesmas
   assinaturas; o `.dependency()` do FastAPI fica no SDK. Página nova
   Webhooks.
+- Peças pequenas do `tempest-fastapi-sdk` 1.9.0 (#22), com os mesmos nomes:
+  - `tempest_common.security`: o vocabulário `typ`/`amr`/`act`
+    (`token_type_allowed`, `token_amr`, `token_actor`, `ACCESS_TOKEN_TYPE`,
+    `MFA_AMR`...); `token_deadline` e `unverified_jwt_expiry`, que leem o
+    `exp` de um token já aceito; e a regra do `sub` VAPID
+    (`check_vapid_subject`, `is_valid_vapid_subject`,
+    `VAPID_SUBJECT_PATTERN`).
+  - `tempest_common.http`: requisição condicional e intervalo de bytes da
+    RFC 9110 (`is_not_modified`, `if_range_allows`, `etag_matches`,
+    `resolve_byte_range`, `ByteRange`, `RangeNotSatisfiableError`,
+    `format_http_date`, `parse_http_date`, `to_http_datetime`), que no SDK
+    eram um módulo privado.
 
 ## [0.6.0] — 2026-12-22
 
