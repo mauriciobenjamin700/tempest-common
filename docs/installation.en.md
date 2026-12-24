@@ -1,5 +1,5 @@
 ---
-description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [email], [pdf*] and [spreadsheet] extras add."
+description: "How to install tempest-common with uv or pip, what the base brings and what each extra adds."
 ---
 
 # Installation
@@ -28,8 +28,9 @@ would cap the lock of every project that installs the package):
 
 ## The `[image]` extra
 
-`tempest_common.images` (`decode_image`, `strip_image_metadata`) uses
-Pillow. It stays out of the base:
+`tempest_common.images` (`decode_image`, `strip_image_metadata`) uses Pillow,
+and the renderers of [`tempest_common.share`](share.md) (card, QR code with a
+logo and frame) use Pillow and `segno`. Both stay out of the base:
 
 ```bash
 uv add "tempest-common[image]"
@@ -106,6 +107,21 @@ uv add "tempest-common[email]"
 Without the extra, `import tempest_common.email` works; `EmailUtils(...)`
 raises `ImportError` naming `tempest-common[email]`.
 
+## The `[slides]` and `[slides-mermaid]` extras
+
+`tempest_common.slides` imports each engine on the first render, with
+`tempest-fastapi-sdk`'s floors:
+
+```bash
+uv add "tempest-common[slides]"          # weasyprint, jinja2, python-pptx, python-docx, markdown
+uv add "tempest-common[slides-mermaid]"  # playwright
+uv run playwright install chromium       # the browser [slides-mermaid] drives
+```
+
+The parsers (`parse_slides`, `parse_answer_key`) and the schemas work on the
+base install. `[slides-mermaid]` stays out of `[all]`, because it needs a
+browser download.
+
 ## The `[s3]` and `[storage-encryption]` extras
 
 `tempest_common.storage` imports `minio` when `AsyncS3Client` is
@@ -119,6 +135,24 @@ uv add "tempest-common[storage-encryption]"  # cryptography
 
 Without the extra, `import tempest_common.storage` works; `AsyncS3Client(...)`
 raises `ImportError` naming `tempest-common[s3]`.
+
+## The `[metrics]` and `[prometheus]` extras
+
+`tempest_common.metrics` works with the base install. `[metrics]` brings
+`psutil` and `nvidia-ml-py` for `MetricsUtils` and the machine and process
+probes; `[prometheus]`, `prometheus-client` for `PrometheusSink`. The floors
+are the ones of the extras with the same name in `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[metrics]"     # psutil, nvidia-ml-py
+uv add "tempest-common[prometheus]"  # prometheus-client
+```
+
+Without the extra, `import tempest_common.metrics` works;
+`MetricsUtils.cpu()` and `PrometheusSink(...)` raise `ImportError` naming the
+extra.
+`[storage-encryption]` also serves `RSAWebhookSignatureVerifier`
+([webhooks](webhooks.md)).
 
 ## Checking
 
@@ -134,10 +168,13 @@ print(index.search("sao paolo")[0].value)  # 1
 ## Recap
 
 - `uv add tempest-common` installs the base (`pydantic` + `httpx`).
-- `[image]` adds Pillow for `tempest_common.images`.
+- `[image]` adds Pillow and `segno` for `tempest_common.images` and the
+  renderers of `tempest_common.share`.
 - `[email]` adds `aiosmtplib` and Jinja2 for `tempest_common.email`.
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
 - `[redis]` adds `redis` for `tempest_common.cache`.
 - `[s3]` and `[storage-encryption]` add `minio` and `cryptography` for `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` and `[pdf-layout]` add WeasyPrint/Jinja2/segno, `pypdf` and `pdfplumber` for `tempest_common.pdf`; `[spreadsheet]` adds `openpyxl`.
+- `[slides]` adds WeasyPrint/Jinja2, `python-pptx`, `python-docx` and `markdown` for `tempest_common.slides`; `[slides-mermaid]` adds Playwright (out of `[all]`).
+- `[metrics]` adds `psutil` and `nvidia-ml-py`, and `[prometheus]` adds `prometheus-client`, for `tempest_common.metrics`.

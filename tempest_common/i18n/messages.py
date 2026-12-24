@@ -227,6 +227,7 @@ Portuguese here says ``caractere(s)`` instead.
 
 _VALUE_ERROR_MESSAGES: dict[str, dict[str, str]] = {
     "pt-BR": {
+        "INVALID_CAR_PLATE": "Placa de veículo inválida",
         "INVALID_CEP": "CEP inválido",
         "INVALID_CNPJ": "CNPJ inválido",
         "INVALID_CPF": "CPF inválido",
@@ -239,6 +240,7 @@ _VALUE_ERROR_MESSAGES: dict[str, dict[str, str]] = {
         "UNKNOWN_CITY": "Cidade {city} não encontrada na UF {uf}",
     },
     "en-US": {
+        "INVALID_CAR_PLATE": "Invalid vehicle plate",
         "INVALID_CEP": "Invalid postal code (CEP)",
         "INVALID_CNPJ": "Invalid CNPJ",
         "INVALID_CPF": "Invalid CPF",
