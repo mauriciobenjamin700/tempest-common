@@ -1,5 +1,5 @@
 ---
-description: "RedactionPolicy, RedactionFilter and make_sentry_before_send: hide passwords, tokens, e-mails and capability URLs before they reach the log or Sentry."
+description: "RedactionPolicy, RedactionFilter, make_sentry_before_send, describe_exception and safe_exc_info: hide passwords, tokens, e-mails and the refused value before they reach the log or Sentry."
 ---
 
 # Credential redaction
@@ -108,10 +108,133 @@ print(redact_capability_url("/auth/activate/abc123?next=/home"))  # /auth/activa
 print(redact_capability_url("/files/a.pdf?signature=f00&expires=1"))  # /files/a.pdf?signature=[REDACTED]&expires=1
 ```
 
+## An exception without the refused value
+
+The text of a `ValidationError` prints `input_value=...`. In an invalid
+sign-up that is the password in plain text, and it reaches the log **twice**:
+in the message and on the last line of the traceback.
+
+`describe_exception` gives the text for the message, and `safe_exc_info` the
+exception for `exc_info=`:
+
+```python
+import traceback
+
+from pydantic import Field, ValidationError
+
+from tempest_common.redaction import describe_exception, safe_exc_info
+from tempest_common.schemas import BaseSchema
+
+
+class SignupSchema(BaseSchema):
+    email: str
+    password: str = Field(min_length=8)
+
+
+try:
+    SignupSchema.model_validate({"email": "ana@example.com", "password": "hunter2"})
+except ValidationError as error:
+    print("hunter2" in str(error))  # True
+    print(describe_exception(error))  # pydantic_core._pydantic_core.ValidationError: SignupSchema: 1 validation error; password: String should have at least 8 characters [string_too_short]
+    safe: str = "".join(traceback.format_exception(safe_exc_info(error)))
+    print("hunter2" in safe)  # False
+    print("model_validate" in safe)  # True
+```
+
+- The summary has the model, the field, the message and the error type.
+  `input` and `ctx` are left out.
+- `safe_exc_info` keeps **the frames** and replaces only the text. It also
+  holds when the `ValidationError` is in `__cause__`, in `__context__` or in an
+  `ExceptionGroup`, and when the outer exception copied its text
+  (`f"failed: {exc}"`).
+- An exception that carries no data comes back **itself**, with its full
+  message and traceback.
+
+In [`LogUtils`](logging.md), the two go in like this:
+
+```python
+import json
+import tempfile
+from pathlib import Path
+
+from pydantic import Field, ValidationError
+
+from tempest_common.logging import LogUtils
+from tempest_common.redaction import describe_exception, safe_exc_info
+from tempest_common.schemas import BaseSchema
+
+
+class SignupSchema(BaseSchema):
+    password: str = Field(min_length=8)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    log = LogUtils("signup", log_dir=tmp, stdout=False, scope="logger")
+    try:
+        SignupSchema.model_validate({"password": "hunter2"})
+    except ValidationError as error:
+        log.error(
+            "sign-up refused: %s",
+            describe_exception(error),
+            exc_info=safe_exc_info(error),
+        )
+
+    line = json.loads((Path(tmp) / "error.log").read_text().splitlines()[0])
+    print("hunter2" in line["message"] + line["exception"])  # False
+
+    for handler in list(log.logger.handlers):
+        log.logger.removeHandler(handler)
+        handler.close()
+```
+
+!!! note "Your validator's message"
+    `raise ValueError(f"{value} is weak")` returns the password inside the
+    message. When a validator's message repeats a value of the input, it is
+    written as `message withheld: it repeats the input`. With a very short
+    input (`"a"`), this may hide a message that merely had that letter. A
+    message that shows **a piece** of the value is not recognised: do not put
+    the value in the message.
+
+### Declaring other types
+
+Only Pydantic's `ValidationError` is registered. If another library of yours
+quotes the data it refused (a database driver, for example), register the type
+once, at import:
+
+```python
+from tempest_common.redaction import (
+    describe_exception,
+    register_exception_describer,
+    safe_exc_info,
+)
+
+
+class DriverError(Exception):
+    """Quotes the row it refused."""
+
+
+def describe_driver_error(error: DriverError) -> str:
+    return "unique violation; row withheld"
+
+
+print(describe_exception(DriverError("Key (cpf)=(123) already exists")))  # DriverError: Key (cpf)=(123) already exists
+
+register_exception_describer(DriverError, describe_driver_error)
+error: DriverError = DriverError("Key (cpf)=(123) already exists")
+print(describe_exception(error))  # DriverError: unique violation; row withheld
+print(safe_exc_info(error))  # DriverError: unique violation; row withheld
+```
+
+The registration applies to the whole process and to subclasses. In the chain,
+what is **below** a registered type is dropped, because it repeats the same
+data.
+
 ## Recap
 
 - `RedactionPolicy`: sensitive key by name, sensitive value by shape.
 - `RedactionFilter` goes on the **handler**.
 - `make_sentry_before_send()` covers what `EventScrubber` cannot see.
+- `describe_exception` and `safe_exc_info`: the exception in the log without
+  the refused value; `register_exception_describer` teaches other types.
 - `tempest-fastapi-sdk` re-exports these same objects from
   `tempest_fastapi_sdk.core`.

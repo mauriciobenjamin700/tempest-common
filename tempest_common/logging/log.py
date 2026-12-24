@@ -260,7 +260,7 @@ class LogUtils:
         fields: dict[str, Any],
         *,
         stacklevel: int,
-        exc_info: bool | Literal["auto"] = False,
+        exc_info: bool | BaseException | Literal["auto"] = False,
     ) -> None:
         """Validate the fields and write one record at ``level``.
 
@@ -278,9 +278,10 @@ class LogUtils:
             stacklevel (int): Frames to walk back **from the caller of
                 the public method**. One is added here to account for
                 this funnel, so ``2`` still means the call site.
-            exc_info (bool | Literal["auto"]): Whether to attach the
-                current traceback. ``"auto"`` resolves to whether an
-                exception is being handled.
+            exc_info (bool | BaseException | Literal["auto"]): Whether to
+                attach the current traceback, or the exception to attach.
+                ``"auto"`` resolves to whether an exception is being
+                handled.
 
         Raises:
             TypeError: When a field name is reserved by ``LogRecord``.
@@ -300,7 +301,7 @@ class LogUtils:
         message: str,
         *args: Any,
         stacklevel: int = 2,
-        exc_info: bool | Literal["auto"] = False,
+        exc_info: bool | BaseException | Literal["auto"] = False,
         **fields: Any,
     ) -> None:
         """Emit an INFO record.
@@ -316,8 +317,11 @@ class LogUtils:
             stacklevel (int): How many frames to walk back when resolving
                 ``funcName``/``lineno``. The default of ``2`` points the
                 record at **your** call site instead of at this facade.
-            exc_info (bool | Literal["auto"]): Whether to attach the
-                current traceback. ``"auto"`` attaches it only when an
+            exc_info (bool | BaseException | Literal["auto"]): Whether to
+                attach the current traceback, or the exception whose
+                traceback to attach — the way to log
+                :func:`~tempest_common.redaction.safe_exc_info`.
+                ``"auto"`` attaches the current one only when an
                 exception is being handled, which is what lets one
                 helper serve a call site that is sometimes inside an
                 ``except`` and sometimes not — ``True`` outside an
@@ -344,7 +348,7 @@ class LogUtils:
         message: str,
         *args: Any,
         stacklevel: int = 2,
-        exc_info: bool | Literal["auto"] = False,
+        exc_info: bool | BaseException | Literal["auto"] = False,
         **fields: Any,
     ) -> None:
         """Emit a DEBUG record.
@@ -360,8 +364,11 @@ class LogUtils:
             stacklevel (int): How many frames to walk back when resolving
                 ``funcName``/``lineno``. The default of ``2`` points the
                 record at **your** call site instead of at this facade.
-            exc_info (bool | Literal["auto"]): Whether to attach the
-                current traceback. ``"auto"`` attaches it only when an
+            exc_info (bool | BaseException | Literal["auto"]): Whether to
+                attach the current traceback, or the exception whose
+                traceback to attach — the way to log
+                :func:`~tempest_common.redaction.safe_exc_info`.
+                ``"auto"`` attaches the current one only when an
                 exception is being handled, which is what lets one
                 helper serve a call site that is sometimes inside an
                 ``except`` and sometimes not — ``True`` outside an
@@ -388,7 +395,7 @@ class LogUtils:
         message: str,
         *args: Any,
         stacklevel: int = 2,
-        exc_info: bool | Literal["auto"] = False,
+        exc_info: bool | BaseException | Literal["auto"] = False,
         **fields: Any,
     ) -> None:
         """Emit a WARNING record.
@@ -404,8 +411,11 @@ class LogUtils:
             stacklevel (int): How many frames to walk back when resolving
                 ``funcName``/``lineno``. The default of ``2`` points the
                 record at **your** call site instead of at this facade.
-            exc_info (bool | Literal["auto"]): Whether to attach the
-                current traceback. ``"auto"`` attaches it only when an
+            exc_info (bool | BaseException | Literal["auto"]): Whether to
+                attach the current traceback, or the exception whose
+                traceback to attach — the way to log
+                :func:`~tempest_common.redaction.safe_exc_info`.
+                ``"auto"`` attaches the current one only when an
                 exception is being handled, which is what lets one
                 helper serve a call site that is sometimes inside an
                 ``except`` and sometimes not — ``True`` outside an
@@ -432,7 +442,7 @@ class LogUtils:
         message: str,
         *args: Any,
         stacklevel: int = 2,
-        exc_info: bool | Literal["auto"] = False,
+        exc_info: bool | BaseException | Literal["auto"] = False,
         **fields: Any,
     ) -> None:
         """Emit an ERROR record.
@@ -448,8 +458,11 @@ class LogUtils:
             stacklevel (int): How many frames to walk back when resolving
                 ``funcName``/``lineno``. The default of ``2`` points the
                 record at **your** call site instead of at this facade.
-            exc_info (bool | Literal["auto"]): Whether to attach the
-                current traceback. ``"auto"`` attaches it only when an
+            exc_info (bool | BaseException | Literal["auto"]): Whether to
+                attach the current traceback, or the exception whose
+                traceback to attach — the way to log
+                :func:`~tempest_common.redaction.safe_exc_info`.
+                ``"auto"`` attaches the current one only when an
                 exception is being handled, which is what lets one
                 helper serve a call site that is sometimes inside an
                 ``except`` and sometimes not — ``True`` outside an
@@ -476,6 +489,7 @@ class LogUtils:
         message: str,
         *args: Any,
         stacklevel: int = 2,
+        exc_info: bool | BaseException | Literal["auto"] = "auto",
         **fields: Any,
     ) -> None:
         """Emit an ERROR record routed to the dedicated ``500.log``.
@@ -502,6 +516,10 @@ class LogUtils:
             stacklevel (int): How many frames to walk back when resolving
                 ``funcName``/``lineno``. The default of ``2`` points the
                 record at **your** call site instead of at this facade.
+            exc_info (bool | BaseException | Literal["auto"]): Whether to
+                attach the current traceback, or the exception to attach,
+                such as :func:`~tempest_common.redaction.safe_exc_info`.
+                The default attaches the current one when there is one.
             **fields (Any): Extra structured fields. A ``http_500`` key
                 here is overridden by the marker.
 
@@ -514,7 +532,7 @@ class LogUtils:
             args,
             {**fields, HTTP_500_MARKER: True},
             stacklevel=stacklevel,
-            exc_info="auto",
+            exc_info=exc_info,
         )
 
     def critical(
@@ -522,7 +540,7 @@ class LogUtils:
         message: str,
         *args: Any,
         stacklevel: int = 2,
-        exc_info: bool | Literal["auto"] = False,
+        exc_info: bool | BaseException | Literal["auto"] = False,
         **fields: Any,
     ) -> None:
         """Emit a CRITICAL record.
@@ -538,8 +556,11 @@ class LogUtils:
             stacklevel (int): How many frames to walk back when resolving
                 ``funcName``/``lineno``. The default of ``2`` points the
                 record at **your** call site instead of at this facade.
-            exc_info (bool | Literal["auto"]): Whether to attach the
-                current traceback. ``"auto"`` attaches it only when an
+            exc_info (bool | BaseException | Literal["auto"]): Whether to
+                attach the current traceback, or the exception whose
+                traceback to attach — the way to log
+                :func:`~tempest_common.redaction.safe_exc_info`.
+                ``"auto"`` attaches the current one only when an
                 exception is being handled, which is what lets one
                 helper serve a call site that is sometimes inside an
                 ``except`` and sometimes not — ``True`` outside an
@@ -566,12 +587,13 @@ class LogUtils:
         message: str,
         *args: Any,
         stacklevel: int = 2,
+        exc_info: bool | BaseException | Literal["auto"] = True,
         **fields: Any,
     ) -> None:
         """Emit an ERROR record with the current exception traceback.
 
         Must be called from inside an ``except`` block — the traceback
-        is attached unconditionally, and ``True`` outside an ``except``
+        is attached by default, and ``True`` outside an ``except``
         writes ``NoneType: None``. Use ``error(..., exc_info="auto")``
         for a call site that is sometimes inside one.
 
@@ -586,6 +608,9 @@ class LogUtils:
             stacklevel (int): How many frames to walk back when resolving
                 ``funcName``/``lineno``. The default of ``2`` points the
                 record at **your** call site instead of at this facade.
+            exc_info (bool | BaseException | Literal["auto"]): The exception
+                to attach in place of the current one, such as
+                :func:`~tempest_common.redaction.safe_exc_info`.
             **fields (Any): Extra structured fields merged into the JSON
                 payload. A key that shadows a ``LogRecord`` attribute
                 raises ``TypeError`` here rather than ``KeyError`` at
@@ -600,7 +625,7 @@ class LogUtils:
             args,
             fields,
             stacklevel=stacklevel,
-            exc_info=True,
+            exc_info=exc_info,
         )
 
 

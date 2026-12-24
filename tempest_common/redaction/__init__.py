@@ -9,6 +9,8 @@
 * :func:`mask_email`, :func:`mask_person_name` and :func:`mask_ip` show just
   enough of one value for a person to recognize it.
 * :func:`hash_client_ip` counts a client without storing its address.
+* :func:`describe_exception` and :func:`safe_exc_info` describe and log an
+  exception without the value that caused it.
 """
 
 from tempest_common.redaction.client_ip import CLIENT_HASH_LENGTH as CLIENT_HASH_LENGTH
@@ -17,6 +19,26 @@ from tempest_common.redaction.client_ip import hash_client_ip as hash_client_ip
 from tempest_common.redaction.client_ip import (
     normalize_client_ip as normalize_client_ip,
 )
+from tempest_common.redaction.exceptions import (
+    MAX_DESCRIBED_ERRORS as MAX_DESCRIBED_ERRORS,
+)
+from tempest_common.redaction.exceptions import (
+    WITHHELD_VALIDATION_MESSAGE as WITHHELD_VALIDATION_MESSAGE,
+)
+from tempest_common.redaction.exceptions import ExceptionRedactor as ExceptionRedactor
+from tempest_common.redaction.exceptions import RedactedError as RedactedError
+from tempest_common.redaction.exceptions import describe_exception as describe_exception
+from tempest_common.redaction.exceptions import (
+    describe_validation_error as describe_validation_error,
+)
+from tempest_common.redaction.exceptions import (
+    describe_validation_errors as describe_validation_errors,
+)
+from tempest_common.redaction.exceptions import dotted_type_name as dotted_type_name
+from tempest_common.redaction.exceptions import (
+    register_exception_describer as register_exception_describer,
+)
+from tempest_common.redaction.exceptions import safe_exc_info as safe_exc_info
 from tempest_common.redaction.masking import DISPLAY_MASK as DISPLAY_MASK
 from tempest_common.redaction.masking import NAME_PARTICLES as NAME_PARTICLES
 from tempest_common.redaction.masking import mask_email as mask_email
@@ -65,15 +87,23 @@ __all__: list[str] = [
     "EMAIL_PATTERN",
     "IPV6_CLIENT_PREFIX",
     "JWT_PATTERN",
+    "MAX_DESCRIBED_ERRORS",
     "NAME_PARTICLES",
     "REDACTED",
     "SECRET_KEY_PATTERN",
     "SENTRY_FILTERED",
     "SENTRY_META_KEY",
+    "WITHHELD_VALIDATION_MESSAGE",
+    "ExceptionRedactor",
+    "RedactedError",
     "RedactedValue",
     "RedactionFilter",
     "RedactionPolicy",
     "SentryBeforeSend",
+    "describe_exception",
+    "describe_validation_error",
+    "describe_validation_errors",
+    "dotted_type_name",
     "hash_client_ip",
     "make_sentry_before_send",
     "mask_email",
@@ -81,4 +111,6 @@ __all__: list[str] = [
     "mask_person_name",
     "normalize_client_ip",
     "redact_capability_url",
+    "register_exception_describer",
+    "safe_exc_info",
 ]

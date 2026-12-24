@@ -97,9 +97,18 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `to_snake_case` em `tempest_common.text`, vindos do `tempest-fastapi-sdk`
   (`core/typed.py` e `utils/naming.py`) com os mesmos nomes e o mesmo
   comportamento (#22). Página nova: Tipagem em runtime.
+- `describe_exception` e `safe_exc_info` em `tempest_common.redaction`
+  (tempest-fastapi-sdk#1207): a mensagem e o traceback de uma exceção sem o
+  valor que a causou, também em `__cause__`, `__context__` e `ExceptionGroup`.
+  O `ValidationError` do Pydantic já vem registrado;
+  `register_exception_describer` declara outros tipos. `RedactedError`,
+  `ExceptionRedactor` e `dotted_type_name` vêm do SDK, e
+  `describe_validation_errors` resume qualquer lista de `errors()`.
 
 ### Alterado
 
+- Todo método de nível do `LogUtils`, com `error_500` e `exception`, aceita
+  uma exceção em `exc_info`.
 - `tzdata>=2025.2` entra na base, sem teto. O `zoneinfo` usa a base de fusos
   do sistema e, sem ela, este pacote. Teste em
   `tests/utils/test_local_time.py`.

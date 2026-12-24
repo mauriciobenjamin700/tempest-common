@@ -104,6 +104,11 @@ with tempfile.TemporaryDirectory() as tmp:
 `log.error_500(...)` writes an `ERROR` that also lands in `500.log`, the
 file for grave failures.
 
+Every level method takes `exc_info`: `True`, `"auto"` (only when an exception is
+being handled) or **the exception**. That is how to write the traceback without
+the data that caused it: see
+[An exception without the refused value](redaction.md#an-exception-without-the-refused-value).
+
 ## Shared state
 
 The `configure_root_once` latch is the module global `_root_configured` of
