@@ -129,3 +129,7 @@ Generated from the docstrings, one subpackage per section.
 ## `tempest_common.metrics`
 
 ::: tempest_common.metrics
+
+## `tempest_common.alerts`
+
+::: tempest_common.alerts
