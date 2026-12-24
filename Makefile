@@ -83,7 +83,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).schemas import BaseSchema; \
 		from $(PACKAGE).enums import BaseStrEnum, LocaleEnum; \
 		from $(PACKAGE).context import request_id_ctx, get_request_id; \
-		from $(PACKAGE).http import HTTPClient, RetryPolicy, async_retry, pin_public_address; \
+		from $(PACKAGE).http import HTTPClient, RetryPolicy, async_retry, form_encode, pin_public_address; \
 		from $(PACKAGE).lifecycle import ModelLifecycle; \
 		from $(PACKAGE).text import FuzzyIndex; \
 		from $(PACKAGE).utils import utcnow, modify_dict; \
@@ -102,6 +102,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).schemas import BasePaginationFilterSchema, CursorPaginationFilterSchema, BaseSearchSchema, OrderByNotAllowedError, decode_cursor, encode_cursor; \
 		from $(PACKAGE).errors import ErrorKindEnum, NotFoundError, TempestError, make_error, register_error_class; \
 		from $(PACKAGE).i18n import MessageCatalog, default_message_catalog, parse_accept_language; \
+		from $(PACKAGE).security import RSAWebhookSignatureVerifier, WebhookSignatureVerifier; \
 		from $(PACKAGE).security import PasswordUtils, JWTUtils, PasswordTooLongError, InvalidSignedURLError, sign_path, verify_path, AttemptThrottle, InMemoryThrottleBackend, check_password_policy, generate_password; \
 		from $(PACKAGE).authz import PermissionRegistry, requires, register_user_type, register_denial_type; \
 		from $(PACKAGE).flags import FeatureFlags, MemoryFeatureFlagBackend, EnvFeatureFlagBackend; \
@@ -128,6 +129,10 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert importlib.util.find_spec('jwt') is None, 'PyJWT leaked into the base install'; \
 		exec('try:\n PasswordUtils()\nexcept ImportError as e:\n assert \"tempest-common[password]\" in str(e), e\nelse:\n raise AssertionError(\"PasswordUtils without bcrypt\")'); \
 		exec('try:\n JWTUtils(\"s\")\nexcept ImportError as e:\n assert \"tempest-common[jwt]\" in str(e), e\nelse:\n raise AssertionError(\"JWTUtils without PyJWT\")'); \
+		assert form_encode({'items': [{'price': 'p'}], 'note': None}) == {'items[0][price]': 'p'}, 'form_encode broken'; \
+		hook = WebhookSignatureVerifier('s', prefix='sha256='); \
+		assert hook.verify(b'b', 'sha256=' + hook.expected(b'b')) and not hook.verify(b'c', hook.expected(b'b')), 'webhook hmac broken'; \
+		exec('try:\n RSAWebhookSignatureVerifier(\"k\").verify(b\"b\", \"AA==\")\nexcept ImportError as e:\n assert \"tempest-common[storage-encryption]\" in str(e), e\nelse:\n raise AssertionError(\"RSA verify without cryptography\")'); \
 		assert check_password_policy(generate_password()) is None, 'password policy broken'; \
 		url = sign_path('/f/a', secret='s', purpose='p', expires_in=__import__('datetime').timedelta(minutes=1)); \
 		q = dict(kv.split('=') for kv in url.split('?')[1].split('&')); \

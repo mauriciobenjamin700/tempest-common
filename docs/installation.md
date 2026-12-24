@@ -137,6 +137,8 @@ uv add "tempest-common[prometheus]"  # prometheus-client
 
 Sem o extra, `import tempest_common.metrics` funciona; `MetricsUtils.cpu()` e
 `PrometheusSink(...)` levantam `ImportError` com o nome do extra.
+O `[storage-encryption]` também serve o `RSAWebhookSignatureVerifier`
+([webhooks](webhooks.md)).
 
 ## Conferindo
 

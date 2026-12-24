@@ -8,26 +8,6 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
-- `tempest_common.metrics` (#19), copiado do `tempest-fastapi-sdk` 1.9.0 com os
-  mesmos nomes públicos e assinaturas: `MetricSink`, `FanOutSink`,
-  `RecordingSink`, `PrometheusSink`, `DependencyMetrics`, `RedisLatencyStore`,
-  `LatencySummary`, `summarize_windows`, `estimate_percentile`,
-  `PerformanceMetrics`, `HostResourceProbe`, `ProcessResourceProbe`,
-  `RedisInfoProbe`; `timed`, `instrument_layer`, `start_layer_timings` e o resto
-  de `core.timing`; `LoopLagMonitor` (`core.loop_lag`); e `MetricsUtils` com as
-  dataclasses de `utils.metrics`. Extras novos `[metrics]` (`psutil`,
-  `nvidia-ml-py`) e `[prometheus]` (`prometheus-client`), com os pisos do SDK.
-  `import tempest_common.metrics` não importa nenhum deles, nem `redis`, `httpx`
-  ou `opentelemetry` (`tests/metrics/test_import_surface.py`). Os loggers que
-  levavam o caminho do módulo passam a `tempest_common.metrics.probes` e
-  `tempest_common.metrics.system`; `tempest.metrics`, `tempest.timing` e
-  `tempest.loop_lag` não mudam. Ficam no SDK os middlewares, as rotas,
-  `PoolMetrics` e o `LatencyRollup`. Páginas bilíngues Métricas, Tempo por
-  camada, Latência no Redis, Métricas do host e Atraso do event loop.
-- `summarize_steps(windows, step_seconds)` agrupa janelas por passo alinhado à
-  época (era um laço no `RedisLatencyStore.series` e outro igual no
-  `LatencyRollup` do SDK), e `canonical_labels_hash` vem de
-  `tempest_fastapi_sdk.metrics.rollup` com o mesmo digest.
 - CNPJ alfanumérico (#30), o formato que a Receita Federal emite desde julho
   de 2026: `CNPJ_PATTERN`, `CPF_CNPJ_PATTERN`, `is_valid_cnpj`,
   `is_valid_cpf_cnpj`, `normalize_cnpj`, `normalize_cpf_cnpj`,
@@ -84,6 +64,36 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   aos do SDK 1.9.0; `card_etag` e `require_absolute_http_url` também saem do
   `__all__`, porque o router (`make_share_router`), que fica no SDK, precisa
   deles. O extra `[image]` passa a trazer o `segno`, como o do SDK.
+- `form_encode` em `tempest_common.http` (#28): achata um corpo aninhado em
+  campos com colchete (`items[0][price]=...`), o formato que a Stripe lê em
+  `data=`. Copiado do `tempest-fastapi-sdk` 1.9.0 com a mesma assinatura;
+  `None` some em vez de virar `""`.
+- `WebhookSignatureVerifier` (HMAC) e `RSAWebhookSignatureVerifier` (RSA
+  `PKCS1v15`, `cryptography` do extra `[storage-encryption]`) em
+  `tempest_common.security` (#27): `verify(body, signature)` sobre o corpo
+  cru, sem framework. Copiados do `tempest-fastapi-sdk` 1.9.0 com as mesmas
+  assinaturas; o `.dependency()` do FastAPI fica no SDK. Página nova
+  Webhooks.
+- `tempest_common.metrics` (#19), copiado do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes públicos e assinaturas: `MetricSink`, `FanOutSink`,
+  `RecordingSink`, `PrometheusSink`, `DependencyMetrics`, `RedisLatencyStore`,
+  `LatencySummary`, `summarize_windows`, `estimate_percentile`,
+  `PerformanceMetrics`, `HostResourceProbe`, `ProcessResourceProbe`,
+  `RedisInfoProbe`; `timed`, `instrument_layer`, `start_layer_timings` e o resto
+  de `core.timing`; `LoopLagMonitor` (`core.loop_lag`); e `MetricsUtils` com as
+  dataclasses de `utils.metrics`. Extras novos `[metrics]` (`psutil`,
+  `nvidia-ml-py`) e `[prometheus]` (`prometheus-client`), com os pisos do SDK.
+  `import tempest_common.metrics` não importa nenhum deles, nem `redis`, `httpx`
+  ou `opentelemetry` (`tests/metrics/test_import_surface.py`). Os loggers que
+  levavam o caminho do módulo passam a `tempest_common.metrics.probes` e
+  `tempest_common.metrics.system`; `tempest.metrics`, `tempest.timing` e
+  `tempest.loop_lag` não mudam. Ficam no SDK os middlewares, as rotas,
+  `PoolMetrics` e o `LatencyRollup`. Páginas bilíngues Métricas, Tempo por
+  camada, Latência no Redis, Métricas do host e Atraso do event loop.
+- `summarize_steps(windows, step_seconds)` agrupa janelas por passo alinhado à
+  época (era um laço no `RedisLatencyStore.series` e outro igual no
+  `LatencyRollup` do SDK), e `canonical_labels_hash` vem de
+  `tempest_fastapi_sdk.metrics.rollup` com o mesmo digest.
 
 ### Corrigido
 
