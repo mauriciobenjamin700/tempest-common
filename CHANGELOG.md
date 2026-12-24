@@ -220,26 +220,6 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   de um enum (`ensure`, `allows`, `allowed_from`, `is_terminal`) e levanta a
   exceção do domínio, ou `InvalidStatusTransitionError` (`409`,
   `INVALID_STATUS_TRANSITION`). Página nova: Transições de status.
-
-### Alterado
-
-- Todo método de nível do `LogUtils`, com `error_500` e `exception`, aceita
-  uma exceção em `exc_info`.
-- `tzdata>=2025.2` entra na base, sem teto. O `zoneinfo` usa a base de fusos
-  do sistema e, sem ela, este pacote. Teste em
-  `tests/utils/test_local_time.py`.
-
-### Corrigido
-
-- Chave PIX que era um CNPJ alfanumérico com três letras podia ser lida como
-  CPF: as letras eram descartadas, e os 11 dígitos restantes às vezes formam
-  um CPF válido de outra pessoa (`66ABC950584660` virava `66950584660`).
-- `format_document` descartava as letras do documento: `12ABC345000188`, um
-  CNPJ alfanumérico, saía `123.450.001-88`, com cara de CPF. Agora sai
-  `12.ABC.345/0001-88`, e um valor com letras que não é CNPJ válido volta como
-  entrou.
-- `is_valid_cnpj` recusa dígito fora do ASCII. Antes aceitava algarismo
-  arábico-índico e `normalize_cnpj` o devolvia sem converter.
 - `tempest_common.email` (extra novo `[email]`: `aiosmtplib>=5.1.2`,
   `jinja2>=3.1.6`), copiado do `tempest-fastapi-sdk` 1.9.0: `EmailUtils`
   (`send`, `send_many`, `render_template`, `require_enabled`),
@@ -280,6 +260,26 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   bucket (ou uma pasta comum) para outro storage, confere cada objeto por
   SHA-256 e, rodado de novo, pula o que já está lá com o mesmo tamanho
   (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+
+### Alterado
+
+- Todo método de nível do `LogUtils`, com `error_500` e `exception`, aceita
+  uma exceção em `exc_info`.
+- `tzdata>=2025.2` entra na base, sem teto. O `zoneinfo` usa a base de fusos
+  do sistema e, sem ela, este pacote. Teste em
+  `tests/utils/test_local_time.py`.
+
+### Corrigido
+
+- Chave PIX que era um CNPJ alfanumérico com três letras podia ser lida como
+  CPF: as letras eram descartadas, e os 11 dígitos restantes às vezes formam
+  um CPF válido de outra pessoa (`66ABC950584660` virava `66950584660`).
+- `format_document` descartava as letras do documento: `12ABC345000188`, um
+  CNPJ alfanumérico, saía `123.450.001-88`, com cara de CPF. Agora sai
+  `12.ABC.345/0001-88`, e um valor com letras que não é CNPJ válido volta como
+  entrou.
+- `is_valid_cnpj` recusa dígito fora do ASCII. Antes aceitava algarismo
+  arábico-índico e `normalize_cnpj` o devolvia sem converter.
 - `resolve_byte_range` e `parse_http_date` ignoram um header que o `int` ou o
   `datetime` não leem: `Range: bytes=` com mais de 4300 dígitos levantava
   `ValueError`, e `If-Modified-Since`/`If-Range` com ano ou fuso fora de
