@@ -181,6 +181,12 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   (espaços repetidos viram um) em `tempest_common.fields`, com as funções
   `blank_text_as_none` e `collapse_whitespace` (#18). `min_length` e
   `max_length` declarados em `= Field(...)` medem o texto já normalizado.
+- Subpacote `tempest_common.streak` (tempest-fastapi-sdk#1195): sequência de
+  dias com perdão mensal em funções puras. `StreakState` (schema congelado),
+  `advance_streak`, `replay_streak`, `effective_streak`,
+  `forgive_missed_days` e `calendar_days_between`. O perdão é um contador por
+  `month_key`, cobrado do mês do dia que faltou, e a página traz a conversão
+  de outros formatos.
 
 ### Alterado
 

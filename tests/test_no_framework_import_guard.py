@@ -123,6 +123,7 @@ def test_the_walk_finds_every_subpackage() -> None:
         "images",
         "testing",
         "share",
+        "streak",
         "metrics",
         "alerts",
     ):

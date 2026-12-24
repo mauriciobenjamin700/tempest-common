@@ -56,6 +56,7 @@ it is the base that `tempest-fastapi-sdk` and `tempest-agents` import.
 | [`tempest_common.spreadsheet`](spreadsheet.md) | `.xlsx` writing and reading (`SheetWriter`, `read_xlsx*` in `[spreadsheet]`) and public Google Sheets (CSV in base) |
 | [`tempest_common.slides`](slides.md) | structured text turned into a deck or an answer key (HTML, PDF, PPTX, DOCX, Markdown), and Markdown turned into PDF, in `[slides]` and `[slides-mermaid]` |
 | [`tempest_common.share`](share.md) | link previews: the Open Graph page (`render_share_page`, in base), the PNG card, QR codes with a logo and a frame to post (`[image]` extra) |
+| [`tempest_common.streak`](streak.md) | streak of active days with monthly forgiveness, in pure functions: `StreakState`, `advance_streak`, `replay_streak`, `effective_streak` |
 | [`tempest_common.metrics`](metrics.md) | `MetricSink` and the sinks ([Prometheus](metrics.md#prometheus) in the `[prometheus]` extra), [`timed`](timing.md), `DependencyMetrics`, [`RedisLatencyStore`](latency-store.md), [`LoopLagMonitor`](loop-lag.md), [`ProductMetrics`](product-metrics.md) and [the host readings](host-metrics.md) (`[metrics]` extra) |
 | [`tempest_common.webpush`](webpush.md) | `WebPushDispatcher` (`[webpush]` extra), which notifies the browser and says which subscriptions to delete, and the subscription and notification schemas |
 | [`tempest_common.alerts`](alerts.md) | `AlertNotifier`, `EmailAlertChannel`, `AlertSchema` and the channel, mailer and recipients Protocols: one alert per defect per window |

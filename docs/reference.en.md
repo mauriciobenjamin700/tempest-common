@@ -134,6 +134,10 @@ Generated from the docstrings, one subpackage per section.
 
 ::: tempest_common.share
 
+## `tempest_common.streak`
+
+::: tempest_common.streak
+
 ## `tempest_common.metrics`
 
 ::: tempest_common.metrics
