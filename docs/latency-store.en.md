@@ -207,7 +207,9 @@ asyncio.run(main())
   `mark_rolled`. The window stays readable and the next read returns only what
   arrived after the mark.
 * `summarize_windows(windows)` does the same merge over windows you kept
-  somewhere else.
+  somewhere else, and `summarize_steps(windows, 3600)` returns one
+  `LatencyPoint` per hour. `canonical_labels_hash(labels)` is the series' stable
+  key in a table.
 
 ## When Redis fails
 

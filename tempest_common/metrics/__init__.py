@@ -47,9 +47,13 @@ from tempest_common.metrics.latency import LatencySummary as LatencySummary
 from tempest_common.metrics.latency import LatencyWindow as LatencyWindow
 from tempest_common.metrics.latency import UnrolledWindow as UnrolledWindow
 from tempest_common.metrics.latency import bucket_label as bucket_label
+from tempest_common.metrics.latency import (
+    canonical_labels_hash as canonical_labels_hash,
+)
 from tempest_common.metrics.latency import estimate_percentile as estimate_percentile
 from tempest_common.metrics.latency import labels_match as labels_match
 from tempest_common.metrics.latency import parse_bucket_label as parse_bucket_label
+from tempest_common.metrics.latency import summarize_steps as summarize_steps
 from tempest_common.metrics.latency import summarize_windows as summarize_windows
 from tempest_common.metrics.loop_lag import DEFAULT_LOOP_LAG_KEY as DEFAULT_LOOP_LAG_KEY
 from tempest_common.metrics.loop_lag import (
@@ -224,6 +228,7 @@ __all__: list[str] = [
     "TimedOperation",
     "UnrolledWindow",
     "bucket_label",
+    "canonical_labels_hash",
     "clear_layer_timings",
     "estimate_percentile",
     "get_layer_timings",
@@ -236,6 +241,7 @@ __all__: list[str] = [
     "record_layer_timing",
     "report_sink_failure",
     "start_layer_timings",
+    "summarize_steps",
     "summarize_windows",
     "timed",
 ]

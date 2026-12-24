@@ -24,6 +24,10 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `tempest.loop_lag` não mudam. Ficam no SDK os middlewares, as rotas,
   `PoolMetrics` e o `LatencyRollup`. Páginas bilíngues Métricas, Tempo por
   camada, Latência no Redis, Métricas do host e Atraso do event loop.
+- `summarize_steps(windows, step_seconds)` agrupa janelas por passo alinhado à
+  época (era um laço no `RedisLatencyStore.series` e outro igual no
+  `LatencyRollup` do SDK), e `canonical_labels_hash` vem de
+  `tempest_fastapi_sdk.metrics.rollup` com o mesmo digest.
 
 ## [0.6.0] — 2026-12-22
 

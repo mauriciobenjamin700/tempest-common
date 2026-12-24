@@ -21,10 +21,13 @@ from tempest_common.metrics._redis_latency_scripts import (
     as_fields,
     as_list,
     epoch,
-    labels_json,
     text,
 )
-from tempest_common.metrics.latency import GaugeReading, GaugeSample
+from tempest_common.metrics.latency import (
+    GaugeReading,
+    GaugeSample,
+    labels_json,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

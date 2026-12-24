@@ -48,7 +48,7 @@ import threading
 import time
 from collections import OrderedDict
 from collections.abc import Awaitable, Callable, Iterable, Mapping, Sequence
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any, Final, Protocol, runtime_checkable
 
 from pydantic import JsonValue
@@ -69,7 +69,6 @@ from tempest_common.metrics._redis_latency_scripts import (
     as_list,
     band_pairs,
     epoch,
-    labels_json,
     member_of,
     parse_window,
     text,
@@ -80,7 +79,9 @@ from tempest_common.metrics.latency import (
     LatencySummary,
     LatencyWindow,
     UnrolledWindow,
+    labels_json,
     labels_match,
+    summarize_steps,
     summarize_windows,
 )
 from tempest_common.metrics.sink import SINK_LOGGER_NAME, MetricOutcomeEnum
@@ -664,17 +665,9 @@ class RedisLatencyStore(GaugeReadsMixin):
         step = self.window_seconds if step_seconds is None else int(step_seconds)
         if step <= 0:
             raise ValueError("step_seconds must be > 0")
-        grouped: dict[int, list[LatencyWindow]] = {}
-        for window in await self.windows(key, start=start, end=end, labels=labels):
-            bucket = int(window.start.timestamp() // step) * step
-            grouped.setdefault(bucket, []).append(window)
-        return [
-            LatencyPoint(
-                start=datetime.fromtimestamp(bucket, tz=UTC),
-                summary=summarize_windows(grouped[bucket]),
-            )
-            for bucket in sorted(grouped)
-        ]
+        return summarize_steps(
+            await self.windows(key, start=start, end=end, labels=labels), step
+        )
 
     async def keys(self, prefix: str = "") -> list[str]:
         """List the keys that have flushed windows, by prefix.

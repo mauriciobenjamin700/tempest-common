@@ -16,7 +16,7 @@ from typing import Final
 
 from pydantic import JsonValue
 
-from tempest_common.metrics.latency import LatencyWindow, bucket_label
+from tempest_common.metrics.latency import LatencyWindow, bucket_label, labels_json
 
 BUCKET_FIELD_PREFIX: Final[str] = "le:"
 """Prefix of the per-band fields of a window hash."""
@@ -317,22 +317,6 @@ class Accumulator:
 
 SeriesKey = tuple[str, str, int]
 """``(key, labels_json, window_start)``: one buffered window."""
-
-
-def labels_json(labels: Mapping[str, str] | None) -> str:
-    """Render labels canonically (sorted keys, compact) for a Redis member.
-
-    Args:
-        labels (Mapping[str, str] | None): The labels.
-
-    Returns:
-        str: The JSON object, ``"{}"`` when there is none.
-    """
-    return json.dumps(
-        {str(name): str(value) for name, value in sorted((labels or {}).items())},
-        separators=(",", ":"),
-        ensure_ascii=False,
-    )
 
 
 def text(value: object) -> str:

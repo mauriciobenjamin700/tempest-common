@@ -17,10 +17,12 @@ as it is and keeps its bounds even when the configuration changes later.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Final
 
 from pydantic import JsonValue
@@ -389,6 +391,75 @@ def summarize_windows(windows: Iterable[LatencyWindow]) -> LatencySummary:
     )
 
 
+def summarize_steps(
+    windows: Iterable[LatencyWindow], step_seconds: int
+) -> list[LatencyPoint]:
+    """Group windows by epoch-aligned step and summarize each step.
+
+    What :meth:`~tempest_common.metrics.RedisLatencyStore.series` returns, for
+    windows kept somewhere else (a table that consolidates them). It is pure
+    CPU work, so a caller with many windows can run it in a thread.
+
+    Args:
+        windows (Iterable[LatencyWindow]): The windows, in any order.
+        step_seconds (int): Step length in seconds.
+
+    Returns:
+        list[LatencyPoint]: One point per step that has a window, oldest
+        first.
+
+    Raises:
+        ValueError: When ``step_seconds`` is not positive.
+    """
+    if step_seconds <= 0:
+        raise ValueError("step_seconds must be > 0")
+    grouped: dict[int, list[LatencyWindow]] = {}
+    for window in windows:
+        start = int(window.start.timestamp() // step_seconds) * step_seconds
+        grouped.setdefault(start, []).append(window)
+    return [
+        LatencyPoint(
+            start=datetime.fromtimestamp(start, tz=UTC),
+            summary=summarize_windows(grouped[start]),
+        )
+        for start in sorted(grouped)
+    ]
+
+
+def labels_json(labels: Mapping[str, str] | None) -> str:
+    """Render labels canonically: JSON with sorted keys and no spaces.
+
+    The form of a Redis index member and the input of
+    :func:`canonical_labels_hash`.
+
+    Args:
+        labels (Mapping[str, str] | None): The labels.
+
+    Returns:
+        str: The JSON object, ``"{}"`` when there is none.
+    """
+    return json.dumps(
+        {str(name): str(value) for name, value in sorted((labels or {}).items())},
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+
+
+def canonical_labels_hash(labels: Mapping[str, str] | None) -> str:
+    """Hash a label set, for the unique key of a stored summary row.
+
+    SHA-256 of :func:`labels_json`, so ``{"b": "2", "a": "1"}`` and
+    ``{"a": "1", "b": "2"}`` give the same digest.
+
+    Args:
+        labels (Mapping[str, str] | None): The labels; ``None`` is empty.
+
+    Returns:
+        str: 64 lowercase hex characters.
+    """
+    return hashlib.sha256(labels_json(labels).encode("utf-8")).hexdigest()
+
+
 def labels_match(labels: Mapping[str, str], wanted: Mapping[str, str] | None) -> bool:
     """Report whether a series' labels contain every wanted pair.
 
@@ -415,8 +486,10 @@ __all__: list[str] = [
     "LatencyWindow",
     "UnrolledWindow",
     "bucket_label",
+    "canonical_labels_hash",
     "estimate_percentile",
     "labels_match",
     "parse_bucket_label",
+    "summarize_steps",
     "summarize_windows",
 ]

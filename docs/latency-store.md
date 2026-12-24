@@ -205,7 +205,8 @@ asyncio.run(main())
   `mark_rolled`. A janela continua legível e a próxima leitura devolve só o que
   chegou depois da marca.
 * `summarize_windows(windows)` faz a mesma fusão sobre janelas que você guardou
-  noutro lugar.
+  noutro lugar, e `summarize_steps(windows, 3600)` devolve um `LatencyPoint` por
+  hora. `canonical_labels_hash(labels)` é a chave estável da série numa tabela.
 
 ## Quando o Redis falha
 

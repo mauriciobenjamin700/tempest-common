@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -12,9 +12,11 @@ from tempest_common.metrics import (
     LatencySummary,
     LatencyWindow,
     bucket_label,
+    canonical_labels_hash,
     estimate_percentile,
     labels_match,
     parse_bucket_label,
+    summarize_steps,
     summarize_windows,
 )
 
@@ -140,6 +142,46 @@ class TestSummarizeWindows:
         """A window with no observation changes nothing."""
         empty = _window(count=0, min_ms=0.0, max_ms=0.0, buckets={})
         assert summarize_windows([empty, _window()]) == summarize_windows([_window()])
+
+
+class TestSummarizeSteps:
+    """Epoch-aligned grouping, for a chart."""
+
+    def test_groups_by_step_oldest_first(self) -> None:
+        """Windows of one step merge; an empty step is left out."""
+        later = _window(start=_START + timedelta(minutes=11), count=3)
+        second = _window(start=_START + timedelta(minutes=4), count=2)
+        points = summarize_steps([later, second, _window(count=1)], 300)
+        assert [(point.start, point.summary.count) for point in points] == [
+            (_START, 3),
+            (_START + timedelta(minutes=10), 3),
+        ]
+
+    def test_no_window_is_an_empty_list(self) -> None:
+        """Nothing in, nothing out."""
+        assert summarize_steps([], 60) == []
+
+    def test_a_step_must_be_positive(self) -> None:
+        """Zero and negative steps are refused."""
+        with pytest.raises(ValueError, match="step_seconds"):
+            summarize_steps([_window()], 0)
+
+
+class TestCanonicalLabelsHash:
+    """The unique key of a stored series."""
+
+    def test_order_does_not_matter(self) -> None:
+        """The same pairs in any order give the same digest."""
+        assert canonical_labels_hash({"a": "1", "b": "2"}) == canonical_labels_hash(
+            {"b": "2", "a": "1"}
+        )
+        assert canonical_labels_hash(None) == canonical_labels_hash({})
+
+    def test_digest_is_the_one_already_stored(self) -> None:
+        """The digest existing rows were written with does not change."""
+        assert canonical_labels_hash({"route": "/itens/ção", "method": "GET"}) == (
+            "731fbc1a02af38e0c1f6f1c94d479865904a88de237197407790a2888cd6c03e"
+        )
 
 
 class TestLabelsMatch:
