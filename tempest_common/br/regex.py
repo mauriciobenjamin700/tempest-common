@@ -547,6 +547,41 @@ def normalize_pix_key(value: str) -> str:
     return read[1]
 
 
+def validate_pix_key(key: str, declared_type: PixKeyType | None = None) -> str:
+    """Validate a PIX key against the type its owner declared.
+
+    Eleven digits without ``+55`` can be a phone and a valid CPF at once: any
+    CPF whose third digit is ``9`` has the shape of a mobile number. The
+    declared type settles it. Without one, such a value is a CPF, as in
+    :func:`normalize_pix_key`.
+
+    Args:
+        key (str): The raw PIX key.
+        declared_type (PixKeyType | None): What the user said the key is.
+
+    Returns:
+        str: The canonical key. A declared phone comes back in E.164
+        (``+55…``), whether or not the country code was typed.
+
+    Raises:
+        ValueError: When ``key`` is not valid for the declared type or, with
+            no type, for any type.
+    """
+    if declared_type is None:
+        return normalize_pix_key(key)
+    read = _read_pix_key(key)
+    if read is not None and read[0] == declared_type:
+        return read[1]
+    if declared_type == PixKeyType.PHONE and len(key) <= _PIX_KEY_MAX_LENGTH:
+        phone = parse_phone_br(key.strip())
+        if phone is not None:
+            return phone.e164
+    raise ValidationValueError(
+        "INVALID_PIX_KEY",
+        f"invalid PIX key of type {declared_type}",
+    )
+
+
 CPFField = Annotated[str, AfterValidator(normalize_cpf)]
 """Pydantic field type that validates and normalizes a CPF to 11 digits."""
 
@@ -578,7 +613,8 @@ PixKeyField = Annotated[str, AfterValidator(normalize_pix_key)]
 
 Accepts a CPF, CNPJ, e-mail, E.164 phone (``+55…``) or random UUID key;
 raises ``ValidationError`` (HTTP 422) on anything else. Use
-:func:`detect_pix_key_type` when you also need to know *which* type.
+:func:`detect_pix_key_type` when you also need to know *which* type, and
+:func:`validate_pix_key` when the user declares it.
 """
 
 __all__: list[str] = [
@@ -613,4 +649,5 @@ __all__: list[str] = [
     "normalize_pix_key",
     "only_digits",
     "parse_phone_br",
+    "validate_pix_key",
 ]

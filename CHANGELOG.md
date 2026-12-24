@@ -25,6 +25,16 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `wallet/manual_payout.py`) com os mesmos nomes. A política passa a esconder
   também o CNPJ alfanumérico digitado em minúsculas, quando o dígito
   verificador confere (#30).
+- `format_cpf_cnpj` valida e devolve `529.982.247-25`, `11.222.333/0001-81` ou
+  `12.ABC.345/01DE-35` (tempest-fastapi-sdk#1219).
+- `validate_pix_key(key, declared_type)`: com o tipo declarado, ele vence
+  quando o valor é válido para ele. `52998224725` declarado como telefone vira
+  `+5552998224725`; declarado como CPF, ou sem tipo, continua CPF
+  (tempest-fastapi-sdk#1219).
+- Placa de veículo: `is_valid_car_plate`, `normalize_car_plate`,
+  `CarPlateField` e `CAR_PLATE_PATTERN`. A antiga sai `ABC-1234` e a Mercosul
+  `ABC1D23`; o erro tem o código `INVALID_CAR_PLATE`, traduzido no catálogo
+  PT-BR e EN-US (tempest-fastapi-sdk#1219).
 
 ### Corrigido
 

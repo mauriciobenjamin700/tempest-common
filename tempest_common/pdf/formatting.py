@@ -324,19 +324,14 @@ def format_document(value: str) -> str:
         valid; any other value with letters is returned as it came.
     """
     from tempest_common.br import is_valid_cnpj, normalize_cnpj, only_digits
+    from tempest_common.br.formatting import punctuate_document
 
     if is_valid_cnpj(value):
-        document = normalize_cnpj(value)
-    elif any(character.isalpha() for character in value):
+        return punctuate_document(normalize_cnpj(value))
+    digits = only_digits(value)
+    if len(digits) not in (11, 14) or any(char.isalpha() for char in value):
         return value
-    else:
-        document = only_digits(value)
-    if len(document) == 11:
-        return f"{document[:3]}.{document[3:6]}.{document[6:9]}-{document[9:]}"
-    if len(document) == 14:
-        root = f"{document[:2]}.{document[2:5]}.{document[5:8]}"
-        return f"{root}/{document[8:12]}-{document[12:]}"
-    return value
+    return punctuate_document(digits)
 
 
 __all__: list[str] = [
