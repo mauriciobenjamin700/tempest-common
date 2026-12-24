@@ -98,6 +98,18 @@ Nada aqui importa `sentry_sdk`; o callback só precisa do formato do evento.
     fragmento `session` às chaves, então `tempest_session=...` citado em
     texto também some.
 
+O valor que uma validação recusou também some. O callback lê a exceção no
+`hint` do Sentry e troca o texto dela pelo resumo do
+[`describe_exception`](#excecao-sem-o-valor-recusado), em toda a cadeia e nas
+variáveis dos frames. Num log sem exceção (`logger.error(f"recusado: {error}")`),
+ele esconde o `input_value`.
+
+!!! warning "A variável local com nome inocente continua indo"
+    O Sentry manda as variáveis de cada frame. Um valor em `apelido` ou em
+    `payload["obs"]` não tem nome sensível nem formato conhecido, e passa. Se o
+    seu serviço lida com dado assim, passe `include_local_variables=False` ao
+    `sentry_sdk.init`.
+
 ## URLs de capacidade
 
 `redact_capability_url` esconde o token de rota como `/activate/{token}` e o
