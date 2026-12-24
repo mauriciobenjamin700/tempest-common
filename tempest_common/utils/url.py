@@ -17,14 +17,17 @@ from __future__ import annotations
 
 import re
 
-_URL_PATTERN: re.Pattern[str] = re.compile(
-    r"(?P<scheme>[A-Za-z][A-Za-z0-9+.\-]*://)(?P<authority>[^/?#\s]*)"
-)
-"""Finds a ``scheme://authority`` anywhere in a string.
+_URL_PATTERN: re.Pattern[str] = re.compile(r"://(?P<authority>(?:[^/?#\s:]|:(?!//))*+)")
+"""Finds the ``://authority`` of a URL anywhere in a string.
 
 Unanchored on purpose: the diagnostics that print a URL often embed it in
 a sentence (``cannot reach redis://...``), so the mask has to find it in
 the middle of the text, not only at the start.
+
+The scheme is left out: looking for it from every letter of a long run
+costs the square of its length, and the text it reads can come from a peer.
+The authority ends before another ``://``, so a second URL glued to the
+first one is masked too.
 """
 
 _QUERY_SECRET_PATTERN: re.Pattern[str] = re.compile(
@@ -62,7 +65,7 @@ def _mask_host_segment(segment: str) -> str:
 def _mask_credentials(url: str) -> str:
     """Mask every ``user:password@`` pair in the authority of ``url``.
 
-    Every ``scheme://authority`` in the string is matched — the URL may sit
+    Every ``://authority`` in the string is matched — the URL may sit
     inside a sentence — and the authority is split on ``,`` so each host of
     a host list is masked separately.
 
@@ -78,7 +81,7 @@ def _mask_credentials(url: str) -> str:
         masked = ",".join(
             _mask_host_segment(segment) for segment in authority.split(",")
         )
-        return match["scheme"] + masked
+        return "://" + masked
 
     return _URL_PATTERN.sub(_replace, url)
 

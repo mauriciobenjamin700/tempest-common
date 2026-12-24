@@ -294,6 +294,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Segurança
 
+- `mask_url_password` procurava o esquema da URL a partir de cada letra do texto: 20 mil letras sem `://` levavam 0,55 s, e o custo cresce com o quadrado do tamanho. Agora acha o `://` e lê a autoridade uma vez. Uma segunda URL colada na primeira (`http://a,http://user:senha@host`) também passa a ser mascarada. Teste: `tests/utils/test_url.py`.
+- `EMAIL_PATTERN` não devolve mais o que leu: um `fullmatch` sobre endereços colados que falha termina logo. Teste: `tests/redaction/test_redaction_cost.py`.
 - `GoogleOAuthClient.verify_token_audience` manda o token no corpo de um
   `POST`, não mais na URL de um `GET`: o `httpx` registra toda URL em `INFO`,
   e o token de quem fazia login ia para o log do serviço. O
