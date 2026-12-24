@@ -35,6 +35,12 @@ IPV4_COMPATIBLE_PREFIX: ipaddress.IPv6Network = ipaddress.IPv6Network("::/96")
 SITE_LOCAL_PREFIX: ipaddress.IPv6Network = ipaddress.IPv6Network("fec0::/10")
 """Deprecated IPv6 site-local block (RFC 3879), still routed inside some networks."""
 
+_GLOBAL_UNICAST_PREFIX: ipaddress.IPv6Network = ipaddress.IPv6Network("2000::/3")
+"""The only IPv6 block IANA allocates public addresses from (RFC 4291 section 2.4)."""
+
+_SIX_TO_FOUR_PREFIX: ipaddress.IPv6Network = ipaddress.IPv6Network("2002::/16")
+"""6to4 block (RFC 3056): the address carries the IPv4 a relay delivers to."""
+
 
 class NonPublicAddressError(ValueError):
     """Raised when a destination resolves to an address that is not public.
@@ -81,9 +87,11 @@ def is_public_address(address: str) -> bool:
     carry an IPv4 address are judged by the IPv4 they reach: IPv4-mapped
     (``::ffff:127.0.0.1``) and the NAT64 well-known prefix
     (``64:ff9b::a9fe:a9fe`` is ``169.254.169.254`` through the gateway).
-    The deprecated IPv4-compatible block (``::127.0.0.1``) and site-local
-    block (``fec0::/10``) are refused outright: neither has a legitimate
-    public use, and :mod:`ipaddress` reports both as global.
+    Any other IPv6 address has to be inside ``2000::/3`` and outside 6to4
+    (``2002::/16``). :mod:`ipaddress` alone is not enough: it reports as
+    global the IPv4-compatible (``::127.0.0.1``), IPv4-translated
+    (``::ffff:0:127.0.0.1``) and site-local (``fec0::/10``) blocks and the
+    space nobody was assigned (``4000::1``), and Python 3.12.0 also 6to4.
 
     Args:
         address (str): The textual IP address (an IPv6 zone id is ignored).
@@ -102,7 +110,7 @@ def is_public_address(address: str) -> bool:
             ip = ip.ipv4_mapped
         elif ip in NAT64_WELL_KNOWN_PREFIX:
             ip = ipaddress.IPv4Address(int(ip) & 0xFFFFFFFF)
-        elif ip in IPV4_COMPATIBLE_PREFIX or ip in SITE_LOCAL_PREFIX:
+        elif ip not in _GLOBAL_UNICAST_PREFIX or ip in _SIX_TO_FOUR_PREFIX:
             return False
     return ip.is_global and not ip.is_multicast
 
