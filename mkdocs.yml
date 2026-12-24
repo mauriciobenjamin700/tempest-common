@@ -97,6 +97,7 @@ plugins:
               - Model lifecycle: lifecycle.md
               - Money: money.md
               - Mypy plugin: mypy.md
+              - OAuth and OIDC: oauth.md
               - PDF: pdf.md
               - Pagination and search: pagination.md
               - Passwords: passwords.md
@@ -182,6 +183,7 @@ nav:
     - Métricas: metrics.md
     - Métricas de produto: product-metrics.md
     - Métricas do host: host-metrics.md
+    - OAuth e OIDC: oauth.md
     - PDF: pdf.md
     - Paginação e busca: pagination.md
     - Planilhas: spreadsheet.md

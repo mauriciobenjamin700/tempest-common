@@ -152,6 +152,16 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   no boot, do banco ou de um cofre. Antes do `bind`, `encode` e `decode`
   levantam `RuntimeError` e `decode_or_none` devolve `None`; chave vazia é
   recusada.
+- `tempest_common.security.oauth` (#20): `GoogleOAuthClient`,
+  `GitHubOAuthClient`, `OIDCProvider`, `OIDCTokenVerifier` e os tipos em
+  volta (`OAuthUser`, `OAuthTokens`, `OAuthClient`, `OAuthAudienceVerifier`,
+  `generate_oauth_state`), copiados do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes e assinaturas. Os erros são `OAuthError`,
+  `OAuthProviderUnavailableError`, `OAuthTokenRejectedError`,
+  `OAuthTokenAudienceMismatchError` e `OAuthAudienceUnverifiableError`, com
+  o status, o `code` e a mensagem das exceções do SDK, e saem por
+  `make_error`. Extra novo `[oauth]` (PyJWT e `cryptography`), só para o
+  `OIDCTokenVerifier`. Página nova OAuth e OIDC.
 
 ### Corrigido
 
@@ -210,6 +220,24 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   faixa, `OverflowError`. No `tempest-fastapi-sdk` até a 1.9.0, que tem o
   mesmo código, o cliente derruba a rota de arquivo com um `500`; a correção
   chega lá quando ele passar a usar estas funções.
+- Os clientes OAuth levantam `OAuthError` (`502`) quando o provedor responde
+  `2xx` sem o que foi pedido: a troca do `code` sem `access_token` (por
+  exemplo `{"error": "bad_verification_code"}`) ou um corpo que não é um
+  objeto JSON. No SDK até a 1.9.0 era `KeyError`, `TypeError` ou
+  `JSONDecodeError`.
+
+### Segurança
+
+- `GoogleOAuthClient.verify_token_audience` manda o token no corpo de um
+  `POST`, não mais na URL de um `GET`: o `httpx` registra toda URL em `INFO`,
+  e o token de quem fazia login ia para o log do serviço. O
+  `OIDCProvider(tokeninfo_url=...)` continua com `GET ?access_token=`, o
+  único formato que um tokeninfo genérico garante.
+- O `repr` de `OAuthTokens` não mostra mais `access_token`, `refresh_token`,
+  `id_token` nem `raw`.
+- Um perfil com o id nulo (`{"sub": null}`) é recusado com `OAuthError`. No
+  SDK até a 1.9.0 ele virava o usuário de id `"None"` no cliente do Google e
+  no do GitHub, a mesma conta para toda resposta assim.
 
 ## [0.6.0] — 2026-12-22
 

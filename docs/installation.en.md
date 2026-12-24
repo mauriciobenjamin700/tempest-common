@@ -64,6 +64,18 @@ uv add "tempest-common[password,jwt]"
 Without them, `import tempest_common.security` works; instantiating the
 class raises `ImportError` naming the extra.
 
+## The `[oauth]` extra
+
+`tempest_common.security.oauth.OIDCTokenVerifier` uses PyJWT with
+`cryptography`, which checks the realm's RS256 signature, with the floors of
+`tempest-fastapi-sdk`'s `[oidc]` extra:
+
+```bash
+uv add "tempest-common[oauth]"
+```
+
+The Google and GitHub clients and `OIDCProvider` need no extra.
+
 ## The `[redis]` extra
 
 `tempest_common.cache.AsyncRedisManager` uses `redis` (`redis.asyncio`),
@@ -186,6 +198,7 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[email]` adds `aiosmtplib` and Jinja2 for `tempest_common.email`.
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
+- `[oauth]` adds PyJWT and `cryptography` for `OIDCTokenVerifier`.
 - `[redis]` adds `redis` for `tempest_common.cache`.
 - `[kurrentdb]` adds `kurrentdbclient` for `KurrentDBEventStore`.
 - `[s3]` and `[storage-encryption]` add `minio` and `cryptography` for `tempest_common.storage`.

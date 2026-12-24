@@ -47,6 +47,14 @@ totp = ["pyotp>=2.10.0", "segno>=1.6.6"]
 # [auth] extra declares.
 password = ["bcrypt>=5.0.0"]
 jwt = ["pyjwt>=2.13.0"]
+# OIDCTokenVerifier (tempest_common.security.oauth) imports PyJWT and needs
+# cryptography for RS256 and EC keys; the floors match the ones
+# tempest-fastapi-sdk's [oidc] extra declares. The provider clients need
+# nothing beyond the base install.
+oauth = [
+    "pyjwt>=2.13.0",
+    "cryptography>=50.0.1",
+]
 # EmailUtils (tempest_common.email) imports aiosmtplib on instantiation and
 # Jinja2 on the first render; the floors match the ones tempest-fastapi-sdk's
 # [email] extra declares.

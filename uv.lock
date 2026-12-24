@@ -2717,6 +2717,10 @@ metrics = [
     { name = "nvidia-ml-py" },
     { name = "psutil" },
 ]
+oauth = [
+    { name = "cryptography" },
+    { name = "pyjwt" },
+]
 password = [
     { name = "bcrypt" },
 ]
@@ -2817,6 +2821,7 @@ requires-dist = [
     { name = "bcrypt", marker = "extra == 'all'", specifier = ">=5.0.0" },
     { name = "bcrypt", marker = "extra == 'password'", specifier = ">=5.0.0" },
     { name = "cryptography", marker = "extra == 'all'", specifier = ">=50.0.1" },
+    { name = "cryptography", marker = "extra == 'oauth'", specifier = ">=50.0.1" },
     { name = "cryptography", marker = "extra == 'storage-encryption'", specifier = ">=50.0.1" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "jinja2", marker = "extra == 'all'", specifier = ">=3.1.6" },
@@ -2845,6 +2850,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.13.5" },
     { name = "pyjwt", marker = "extra == 'all'", specifier = ">=2.13.0" },
     { name = "pyjwt", marker = "extra == 'jwt'", specifier = ">=2.13.0" },
+    { name = "pyjwt", marker = "extra == 'oauth'", specifier = ">=2.13.0" },
     { name = "pyotp", marker = "extra == 'all'", specifier = ">=2.10.0" },
     { name = "pyotp", marker = "extra == 'totp'", specifier = ">=2.10.0" },
     { name = "pypdf", marker = "extra == 'all'", specifier = ">=6.21.4" },
@@ -2864,7 +2870,7 @@ requires-dist = [
     { name = "weasyprint", marker = "extra == 'pdf'", specifier = ">=69.0" },
     { name = "weasyprint", marker = "extra == 'slides'", specifier = ">=69.0" },
 ]
-provides-extras = ["image", "totp", "password", "jwt", "email", "redis", "s3", "storage-encryption", "kurrentdb", "pdf", "pdf-read", "pdf-layout", "spreadsheet", "slides", "slides-mermaid", "metrics", "prometheus", "all"]
+provides-extras = ["image", "totp", "password", "jwt", "oauth", "email", "redis", "s3", "storage-encryption", "kurrentdb", "pdf", "pdf-read", "pdf-layout", "spreadsheet", "slides", "slides-mermaid", "metrics", "prometheus", "all"]
 
 [package.metadata.requires-dev]
 dev = [
