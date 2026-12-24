@@ -104,6 +104,12 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `register_exception_describer` declara outros tipos. `RedactedError`,
   `ExceptionRedactor` e `dotted_type_name` vêm do SDK, e
   `describe_validation_errors` resume qualquer lista de `errors()`.
+- `spawn_background` (tempest-fastapi-sdk#1227) e `run_periodically`
+  (tempest-fastapi-sdk#1229) em `tempest_common.lifecycle`. O primeiro guarda
+  a referência da task e loga a exceção com o rótulo; o segundo repete um
+  trabalho enquanto o contexto está aberto, sem sobrepor rodadas, segue depois
+  de uma que falhou e, ao sair, cancela e espera. Página nova: Tarefas em
+  segundo plano.
 
 ### Alterado
 

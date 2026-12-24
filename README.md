@@ -37,7 +37,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.enums` | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum`, `normalize_locale_tag` |
 | `tempest_common.context` | `request_id_ctx`, `get_request_id`, `set_request_id`, `clear_request_id` |
 | `tempest_common.http` | `HTTPClient`, `CircuitOpenError`, `RetryPolicy`, `async_retry`, `RetryLogger`, `pin_public_address`, `is_public_address`, `NonPublicAddressError`, `system_resolver`, `tls_name_matches`, `form_encode`, ... |
-| `tempest_common.lifecycle` | `ModelLifecycle`, `AsyncResourceLifecycle` |
+| `tempest_common.lifecycle` | `ModelLifecycle`, `AsyncResourceLifecycle`, `spawn_background`, `run_periodically` |
 | `tempest_common.text` | `FuzzyIndex`, `FuzzyMatch`, `normalize_text`, `tokenize`, `levenshtein`, `similarity`, `trigrams`, `to_snake_case`, ... |
 | `tempest_common.utils` | `modify_dict`, `utcnow`, `to_utc`, `to_local`, `local_date`, `local_day_start`, `local_day_end`, `month_key`, `iso_week_key`, `format_local_date`, `format_local_time`, `format_local_datetime`, `timezone_for_uf`, `strict_types`, `typed`, `require_annotations`, `mask_url_password` |
 | `tempest_common.logging` | `configure_logging`, `configure_root_once`, `reinitialize_logging`, `JSONFormatter`, `LogUtils`, ... |

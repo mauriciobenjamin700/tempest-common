@@ -133,8 +133,9 @@ class SignupSchema(BaseSchema):
     password: str = Field(min_length=8)
 
 
+payload: dict[str, str] = {"email": "ana@example.com", "password": "hunter2"}
 try:
-    SignupSchema.model_validate({"email": "ana@example.com", "password": "hunter2"})
+    SignupSchema.model_validate(payload)
 except ValidationError as error:
     print("hunter2" in str(error))  # True
     print(describe_exception(error))  # pydantic_core._pydantic_core.ValidationError: SignupSchema: 1 validation error; password: String should have at least 8 characters [string_too_short]
@@ -170,10 +171,11 @@ class SignupSchema(BaseSchema):
     password: str = Field(min_length=8)
 
 
+payload: dict[str, str] = {"password": "hunter2"}
 with tempfile.TemporaryDirectory() as tmp:
     log = LogUtils("signup", log_dir=tmp, stdout=False, scope="logger")
     try:
-        SignupSchema.model_validate({"password": "hunter2"})
+        SignupSchema.model_validate(payload)
     except ValidationError as error:
         log.error(
             "cadastro recusado: %s",
