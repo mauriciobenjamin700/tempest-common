@@ -133,6 +133,10 @@ asyncio.run(main())
   por instância e por `asyncio.Task`, então entradas aninhadas e
   concorrentes fecham o contexto certo sem estado global.
 
+!!! tip "Tarefa avulsa ou periódica"
+    `spawn_background` e `run_periodically`, do mesmo subpacote, têm página
+    própria: [Tarefas em segundo plano](background.md).
+
 ## Recapitulando
 
 - Envolva cada uso do modelo em `with lifecycle.use():`.

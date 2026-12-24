@@ -104,6 +104,11 @@ with tempfile.TemporaryDirectory() as tmp:
 `log.error_500(...)` grava um `ERROR` que também vai para o `500.log`, o
 arquivo das falhas graves.
 
+Todo método de nível aceita `exc_info`: `True`, `"auto"` (só quando há exceção
+em andamento) ou **a exceção**. Com ela dá para gravar o traceback sem o dado
+que a causou: veja
+[Exceção sem o valor recusado](redaction.md#excecao-sem-o-valor-recusado).
+
 ## Estado compartilhado
 
 A trava de `configure_root_once` é a global `_root_configured` do módulo

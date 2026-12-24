@@ -13,6 +13,7 @@ over free-form passages lives in ``tempest_fastapi_sdk.genai`` and ``tempest-age
   distance with adjacent swaps, the ``0..1`` ratio, the trigram set.
 * :class:`FuzzyIndex` — names to values, exact and typo-tolerant search
   through a trigram index.
+* :func:`to_snake_case` — a class name as a stable identifier.
 
 No dependency beyond the standard library.
 """
@@ -20,6 +21,7 @@ No dependency beyond the standard library.
 from tempest_common.text.fuzzy import FuzzyIndex as FuzzyIndex
 from tempest_common.text.fuzzy import FuzzyMatch as FuzzyMatch
 from tempest_common.text.fuzzy import max_edits as max_edits
+from tempest_common.text.naming import to_snake_case as to_snake_case
 from tempest_common.text.normalize import Token as Token
 from tempest_common.text.normalize import normalize_text as normalize_text
 from tempest_common.text.normalize import strip_accents as strip_accents
@@ -37,6 +39,7 @@ __all__: list[str] = [
     "normalize_text",
     "similarity",
     "strip_accents",
+    "to_snake_case",
     "tokenize",
     "trigrams",
 ]

@@ -34,6 +34,7 @@ print(best.key, best.value, round(best.score, 3))  # sao paulo 3550308 0.889
 | `levenshtein` | número de edições (inserir, apagar, trocar, inverter vizinhas) |
 | `similarity` | `1 - edições / tamanho do maior`, de `0.0` a `1.0` |
 | `FuzzyIndex` | nomes para valores, busca exata e com erro |
+| `to_snake_case` | nome de classe para identificador: `OrderItem` vira `order_item`; cada maiúscula abre uma palavra, então `HTTPLog` vira `h_t_t_p_log` |
 
 `FuzzyIndex.search` usa um índice de trigramas para não comparar a consulta
 com todo nome, e o filtro não perde nenhum nome que a distância de edição

@@ -3238,6 +3238,7 @@ all = [
     { name = "pywebpush" },
     { name = "redis" },
     { name = "segno" },
+    { name = "sentry-sdk" },
     { name = "weasyprint" },
 ]
 email = [
@@ -3284,6 +3285,9 @@ redis = [
 ]
 s3 = [
     { name = "minio" },
+]
+sentry = [
+    { name = "sentry-sdk" },
 ]
 slides = [
     { name = "jinja2" },
@@ -3414,13 +3418,15 @@ requires-dist = [
     { name = "segno", marker = "extra == 'image'", specifier = ">=1.6.6" },
     { name = "segno", marker = "extra == 'pdf'", specifier = ">=1.6.6" },
     { name = "segno", marker = "extra == 'totp'", specifier = ">=1.6.6" },
+    { name = "sentry-sdk", marker = "extra == 'all'", specifier = ">=2.56.0" },
+    { name = "sentry-sdk", marker = "extra == 'sentry'", specifier = ">=2.56.0" },
     { name = "typing-extensions", specifier = ">=4.16.0" },
     { name = "tzdata", specifier = ">=2025.2" },
     { name = "weasyprint", marker = "extra == 'all'", specifier = ">=69.0" },
     { name = "weasyprint", marker = "extra == 'pdf'", specifier = ">=69.0" },
     { name = "weasyprint", marker = "extra == 'slides'", specifier = ">=69.0" },
 ]
-provides-extras = ["image", "totp", "password", "jwt", "oauth", "email", "redis", "s3", "storage-encryption", "kurrentdb", "pdf", "pdf-read", "pdf-layout", "spreadsheet", "slides", "slides-mermaid", "metrics", "prometheus", "webpush", "all"]
+provides-extras = ["image", "totp", "password", "jwt", "oauth", "email", "redis", "s3", "storage-encryption", "kurrentdb", "pdf", "pdf-read", "pdf-layout", "spreadsheet", "slides", "slides-mermaid", "sentry", "metrics", "prometheus", "webpush", "all"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -3458,7 +3464,7 @@ dev = [
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "ruff", specifier = ">=0.16.5" },
     { name = "segno", specifier = ">=1.6.6" },
-    { name = "sentry-sdk", specifier = ">=2.0.0" },
+    { name = "sentry-sdk", specifier = ">=2.56.0" },
     { name = "types-markdown", specifier = ">=3.11.2.20261029" },
     { name = "types-pyyaml", specifier = ">=6.0.12" },
     { name = "weasyprint", specifier = ">=69.0" },

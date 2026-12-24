@@ -71,6 +71,7 @@ plugins:
               - Alerts: alerts.md
               - Attempt throttle: throttle.md
               - Authorization: authz.md
+              - Background tasks: background.md
               - Brazil: br.md
               - Cache: cache.md
               - Context: context.md
@@ -104,6 +105,7 @@ plugins:
               - Passwords: passwords.md
               - Product metrics: product-metrics.md
               - Redaction: redaction.md
+              - Runtime types: runtime-types.md
               - Schemas: schemas.md
               - Security: security.md
               - Sharing and QR codes: share.md
@@ -111,6 +113,7 @@ plugins:
               - Signed ids: signed-ids.md
               - Slides and answer keys: slides.md
               - Spreadsheets: spreadsheet.md
+              - Status transitions: status.md
               - Storage: storage.md
               - Streaks: streak.md
               - Text: text.md
@@ -200,9 +203,12 @@ nav:
     - Sequência de dias: streak.md
     - Slides e gabaritos: slides.md
     - Storage: storage.md
+    - Tarefas em segundo plano: background.md
     - Tempo por camada: timing.md
     - Texto: text.md
+    - Tipagem em runtime: runtime-types.md
     - Tipos de mídia: media.md
+    - Transições de status: status.md
     - URLs assinadas: signed-urls.md
     - Utilitários: utils.md
     - Web Push: webpush.md

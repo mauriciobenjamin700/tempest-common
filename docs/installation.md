@@ -165,6 +165,17 @@ levanta `ImportError` citando `tempest-common[s3]`.
 O `[storage-encryption]` também serve o `RSAWebhookSignatureVerifier`
 ([webhooks](webhooks.md)).
 
+## O extra `[sentry]`
+
+`tempest_common.redaction.init_sentry` importa o `sentry-sdk` quando há DSN,
+com o mesmo piso do extra `[sentry]` do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[sentry]"
+```
+
+Sem o extra, `init_sentry` com DSN levanta `ImportError` citando
+`tempest-common[sentry]`; sem DSN, não precisa dele.
 ## Os extras `[metrics]` e `[prometheus]`
 
 `tempest_common.metrics` funciona na base. O `[metrics]` traz `psutil` e
@@ -204,8 +215,6 @@ uv add "tempest-common[webpush]"
 ## Recapitulando
 
 - `uv add tempest-common` instala a base (`pydantic`, `httpx`, `typing-extensions` e `tzdata`).
-- `[image]` acrescenta o Pillow e o `segno` para `decode_image` e os renderizadores de `tempest_common.share`.
-- `uv add tempest-common` instala a base (`pydantic` + `httpx`).
 - `[image]` acrescenta o Pillow e o `segno` para `tempest_common.images` e os
   renderizadores de `tempest_common.share`.
 - `[email]` acrescenta o `aiosmtplib` e o Jinja2 para `tempest_common.email`.
@@ -218,4 +227,5 @@ uv add "tempest-common[webpush]"
 - `[s3]` e `[storage-encryption]` acrescentam o `minio` e o `cryptography` para `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` e `[pdf-layout]` acrescentam WeasyPrint/Jinja2/segno, `pypdf` e `pdfplumber` para `tempest_common.pdf`; `[spreadsheet]`, o `openpyxl`.
 - `[slides]` acrescenta WeasyPrint/Jinja2, `python-pptx`, `python-docx` e `markdown` para `tempest_common.slides`; `[slides-mermaid]`, o Playwright (fora do `[all]`).
+- `[sentry]` acrescenta o `sentry-sdk` para `init_sentry`.
 - `[metrics]` acrescenta `psutil` e `nvidia-ml-py`, e `[prometheus]` o `prometheus-client`, para `tempest_common.metrics`.

@@ -1,7 +1,8 @@
-"""Small helpers: dict shaping, UTC and local dates, and URL password masking.
+"""Small helpers: dicts, UTC and local dates, URL passwords, runtime type checks.
 
-``timezone_for_uf`` loads on first access, because it needs
-:mod:`tempest_common.br` and the rest of the package does not.
+``timezone_for_uf`` and the type-enforcement decorators load on first access:
+the first needs :mod:`tempest_common.br` and the others pydantic, and the rest
+of the package needs neither.
 """
 
 from __future__ import annotations
@@ -26,10 +27,18 @@ from tempest_common.utils.local_time import to_local as to_local
 from tempest_common.utils.url import mask_url_password as mask_url_password
 
 if TYPE_CHECKING:
+    from tempest_common.utils.runtime_types import (
+        require_annotations as require_annotations,
+    )
+    from tempest_common.utils.runtime_types import strict_types as strict_types
+    from tempest_common.utils.runtime_types import typed as typed
     from tempest_common.utils.uf_timezone import timezone_for_uf as timezone_for_uf
 
 _LAZY_ATTRIBUTES: dict[str, str] = {
+    "require_annotations": "tempest_common.utils.runtime_types",
+    "strict_types": "tempest_common.utils.runtime_types",
     "timezone_for_uf": "tempest_common.utils.uf_timezone",
+    "typed": "tempest_common.utils.runtime_types",
 }
 """Exported name to the module that defines it, for the names loaded on access."""
 
@@ -71,8 +80,11 @@ __all__: list[str] = [
     "mask_url_password",
     "modify_dict",
     "month_key",
+    "require_annotations",
+    "strict_types",
     "timezone_for_uf",
     "to_local",
     "to_utc",
+    "typed",
     "utcnow",
 ]

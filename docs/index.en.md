@@ -28,11 +28,11 @@ it is the base that `tempest-fastapi-sdk` and `tempest-agents` import.
 | [`tempest_common.enums`](enums.md) | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum` |
 | [`tempest_common.context`](context.md) | the request-id `ContextVar` |
 | [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry`, the SSRF guard and `form_encode` |
-| [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` and `AsyncResourceLifecycle`: in-memory models and async resources with `async with` |
+| [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` and `AsyncResourceLifecycle`: in-memory models and async resources with `async with`; and the [background tasks](background.md): `spawn_background` and `run_periodically` |
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
-| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password`, and the [local dates](dates.md): `local_date`, `local_day_start`, `month_key`, `format_local_datetime`, `timezone_for_uf`... |
+| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password`, and the [local dates](dates.md): `local_date`, `local_day_start`, `month_key`, `format_local_datetime`, `timezone_for_uf`...; and the [runtime types](runtime-types.md): `strict_types`, `typed`, `require_annotations` |
 | [`tempest_common.logging`](logging.md) | JSON logs with the request id, one rotating file per level, `LogUtils` |
-| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, the Sentry `before_send`, [display masks](masking.md) and [IP hashing](client-ip.md) |
+| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, `redact_request_url`, the Sentry `before_send` and `init_sentry` (`[sentry]` extra), [display masks](masking.md), [IP hashing](client-ip.md) and `describe_exception` / `safe_exc_info` to log an exception without the data that caused it |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image, and `strip_image_metadata`, which drops GPS and EXIF (`[image]` extra) |
 | [`tempest_common.security`](security.md) | `constant_time_equal`, opaque tokens and `TOTPHelper` (TOTP in the `[totp]` extra); [passwords](passwords.md) (`PasswordUtils` in the `[password]` extra), [JWT](jwt.md) (`JWTUtils` in the `[jwt]` extra), [signed URLs](signed-urls.md), [signed ids](signed-ids.md), the [webhook signature](webhooks.md) and the [attempt throttle](throttle.md) |
 | [`tempest_common.email`](email.md) | `EmailUtils`: SMTP with attachments, bulk sending and templates per language (`[email]` extra); `FakeEmailUtils` in `tempest_common.testing` |
@@ -56,6 +56,7 @@ it is the base that `tempest-fastapi-sdk` and `tempest-agents` import.
 | [`tempest_common.spreadsheet`](spreadsheet.md) | `.xlsx` writing and reading (`SheetWriter`, `read_xlsx*` in `[spreadsheet]`) and public Google Sheets (CSV in base) |
 | [`tempest_common.slides`](slides.md) | structured text turned into a deck or an answer key (HTML, PDF, PPTX, DOCX, Markdown), and Markdown turned into PDF, in `[slides]` and `[slides-mermaid]` |
 | [`tempest_common.share`](share.md) | link previews: the Open Graph page (`render_share_page`, in base), the PNG card, QR codes with a logo and a frame to post (`[image]` extra) |
+| [`tempest_common.status`](status.md) | `StatusTransitions`: the table of allowed status changes, with the check and the next options |
 | [`tempest_common.streak`](streak.md) | streak of active days with monthly forgiveness, in pure functions: `StreakState`, `advance_streak`, `replay_streak`, `effective_streak` |
 | [`tempest_common.metrics`](metrics.md) | `MetricSink` and the sinks ([Prometheus](metrics.md#prometheus) in the `[prometheus]` extra), [`timed`](timing.md), `DependencyMetrics`, [`RedisLatencyStore`](latency-store.md), [`LoopLagMonitor`](loop-lag.md), [`ProductMetrics`](product-metrics.md) and [the host readings](host-metrics.md) (`[metrics]` extra) |
 | [`tempest_common.webpush`](webpush.md) | `WebPushDispatcher` (`[webpush]` extra), which notifies the browser and says which subscriptions to delete, and the subscription and notification schemas |

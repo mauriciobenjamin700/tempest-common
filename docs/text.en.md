@@ -33,6 +33,7 @@ print(best.key, best.value, round(best.score, 3))  # sao paulo 3550308 0.889
 | `levenshtein` | number of edits (insert, delete, substitute, swap neighbours) |
 | `similarity` | `1 - edits / longer length`, from `0.0` to `1.0` |
 | `FuzzyIndex` | names to values, exact and typo-tolerant search |
+| `to_snake_case` | class name to identifier: `OrderItem` becomes `order_item`; every capital starts a word, so `HTTPLog` becomes `h_t_t_p_log` |
 
 `FuzzyIndex.search` uses a trigram index so it does not compare the query
 with every name, and the filter loses no name the edit distance would accept

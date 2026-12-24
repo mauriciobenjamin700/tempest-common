@@ -187,9 +187,44 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `forgive_missed_days` e `calendar_days_between`. O perdão é um contador por
   `month_key`, cobrado do mês do dia que faltou, e a página traz a conversão
   de outros formatos.
+- `strict_types`, `typed` e `require_annotations` em `tempest_common.utils`, e
+  `to_snake_case` em `tempest_common.text`, vindos do `tempest-fastapi-sdk`
+  (`core/typed.py` e `utils/naming.py`) com os mesmos nomes e o mesmo
+  comportamento (#22). Página nova: Tipagem em runtime.
+- `redact_request_url`, `CREDENTIAL_QUERY_KEYS`, `CREDENTIAL_QUERY_PATTERN`,
+  `credential_query_keys`, `credential_query_pattern` e
+  `register_credential_query_keys` em `tempest_common.redaction`, vindos do
+  `tempest-fastapi-sdk` (`core/url_redaction.py`, com as chaves e o registro da
+  tempest-fastapi-sdk#1244).
+- `init_sentry`, `SentryComponentEnum`, `SENTRY_COMPONENT_TAG` e
+  `SENTRY_INSTALL_HINT` em `tempest_common.redaction`, vindos do
+  `tempest-fastapi-sdk` (`core/sentry_init.py`), com o extra `[sentry]`
+  (`sentry-sdk>=2.56.0`). As settings entram pelo protocolo
+  `SentrySettingsLike`, e a mensagem do `ImportError` cita
+  `tempest-common[sentry]` (#22).
+- `describe_exception` e `safe_exc_info` em `tempest_common.redaction`
+  (tempest-fastapi-sdk#1207): a mensagem e o traceback de uma exceção sem o
+  valor que a causou, também em `__cause__`, `__context__` e `ExceptionGroup`.
+  O `ValidationError` do Pydantic já vem registrado;
+  `register_exception_describer` declara outros tipos. `RedactedError`,
+  `ExceptionRedactor` e `dotted_type_name` vêm do SDK, e
+  `describe_validation_errors` resume qualquer lista de `errors()`.
+- `spawn_background` (tempest-fastapi-sdk#1227) e `run_periodically`
+  (tempest-fastapi-sdk#1229) em `tempest_common.lifecycle`. O primeiro guarda
+  a referência da task e loga a exceção com o rótulo; o segundo repete um
+  trabalho enquanto o contexto está aberto, sem sobrepor rodadas, segue depois
+  de uma que falhou e, ao sair, cancela e espera. Página nova: Tarefas em
+  segundo plano.
+- Subpacote `tempest_common.status` (tempest-fastapi-sdk#1250):
+  `StatusTransitions` confere uma mudança de status contra uma tabela tirada
+  de um enum (`ensure`, `allows`, `allowed_from`, `is_terminal`) e levanta a
+  exceção do domínio, ou `InvalidStatusTransitionError` (`409`,
+  `INVALID_STATUS_TRANSITION`). Página nova: Transições de status.
 
 ### Alterado
 
+- Todo método de nível do `LogUtils`, com `error_500` e `exception`, aceita
+  uma exceção em `exc_info`.
 - `tzdata>=2025.2` entra na base, sem teto. O `zoneinfo` usa a base de fusos
   do sistema e, sem ela, este pacote. Teste em
   `tests/utils/test_local_time.py`.

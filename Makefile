@@ -91,12 +91,13 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).text import FuzzyIndex; \
 		from $(PACKAGE).utils import utcnow, modify_dict, local_date, timezone_for_uf; \
 		from $(PACKAGE).streak import StreakState, advance_streak; \
+		from $(PACKAGE).status import StatusTransitions; \
 		from $(PACKAGE).images import decode_image; \
 		from $(PACKAGE).errors import ValidationValueError; \
 		from $(PACKAGE).br import list_states, normalize_cpf, normalize_city; \
 		from $(PACKAGE).lazy import load_lazy_attribute; \
 		from $(PACKAGE).logging import configure_logging, JSONFormatter, LogUtils; \
-		from $(PACKAGE).redaction import RedactionPolicy, make_sentry_before_send; \
+		from $(PACKAGE).redaction import RedactionPolicy, make_sentry_before_send, init_sentry; \
 		from $(PACKAGE).security import constant_time_equal, generate_opaque_token, TOTPHelper; \
 		from $(PACKAGE).money import format_currency_br, split_net; \
 		from $(PACKAGE).introspection import accepts_keyword; \

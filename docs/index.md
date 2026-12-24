@@ -29,11 +29,11 @@ que o `tempest-fastapi-sdk` e o `tempest-agents` importam.
 | [`tempest_common.enums`](enums.md) | `BaseStrEnum`, `BaseIntEnum`, `LocaleEnum` |
 | [`tempest_common.context`](context.md) | o `ContextVar` do request id |
 | [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry`, a proteção anti-SSRF e `form_encode` |
-| [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` e `AsyncResourceLifecycle`: modelos em memória e recursos assíncronos com `async with` |
+| [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` e `AsyncResourceLifecycle`: modelos em memória e recursos assíncronos com `async with`; e as [tarefas em segundo plano](background.md): `spawn_background` e `run_periodically` |
 | [`tempest_common.text`](text.md) | normalização, distância de edição e busca tolerante a erro de digitação |
-| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password`, e as [datas no fuso local](dates.md): `local_date`, `local_day_start`, `month_key`, `format_local_datetime`, `timezone_for_uf`... |
+| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password`, e as [datas no fuso local](dates.md): `local_date`, `local_day_start`, `month_key`, `format_local_datetime`, `timezone_for_uf`...; e a [tipagem em runtime](runtime-types.md): `strict_types`, `typed`, `require_annotations` |
 | [`tempest_common.logging`](logging.md) | log JSON com request id, um arquivo por nível com rotação, `LogUtils` |
-| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, o `before_send` do Sentry, [máscara de exibição](masking.md) e [hash de IP](client-ip.md) |
+| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, `redact_request_url`, o `before_send` e o `init_sentry` do Sentry (extra `[sentry]`), [máscara de exibição](masking.md), [hash de IP](client-ip.md) e `describe_exception` / `safe_exc_info` para logar uma exceção sem o dado que a causou |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada, e `strip_image_metadata`, que tira GPS e EXIF (extra `[image]`) |
 | [`tempest_common.security`](security.md) | `constant_time_equal`, tokens opacos e `TOTPHelper` (TOTP no extra `[totp]`); [senhas](passwords.md) (`PasswordUtils` no extra `[password]`), [JWT](jwt.md) (`JWTUtils` no extra `[jwt]`), [URLs assinadas](signed-urls.md), [ids assinados](signed-ids.md), a [assinatura de webhook](webhooks.md) e o [limite de tentativas](throttle.md) |
 | [`tempest_common.email`](email.md) | `EmailUtils`: SMTP com anexos, envio em lote e templates por idioma (extra `[email]`); `FakeEmailUtils` em `tempest_common.testing` |
@@ -57,6 +57,7 @@ que o `tempest-fastapi-sdk` e o `tempest-agents` importam.
 | [`tempest_common.spreadsheet`](spreadsheet.md) | escrita e leitura de `.xlsx` (`SheetWriter`, `read_xlsx*` no extra `[spreadsheet]`) e Google Sheets públicos (CSV na base) |
 | [`tempest_common.slides`](slides.md) | texto estruturado vira apresentação ou gabarito (HTML, PDF, PPTX, DOCX, Markdown), e Markdown vira PDF, nos extras `[slides]` e `[slides-mermaid]` |
 | [`tempest_common.share`](share.md) | prévia de link: página Open Graph (`render_share_page`, na base), card PNG, QR Code com logo e moldura para postar (extra `[image]`) |
+| [`tempest_common.status`](status.md) | `StatusTransitions`: a tabela de mudanças de status permitidas, com a conferência e as próximas opções |
 | [`tempest_common.streak`](streak.md) | sequência de dias com perdão mensal, em funções puras: `StreakState`, `advance_streak`, `replay_streak`, `effective_streak` |
 | [`tempest_common.metrics`](metrics.md) | `MetricSink` e os sinks ([Prometheus](metrics.md#prometheus) no extra `[prometheus]`), [`timed`](timing.md), `DependencyMetrics`, [`RedisLatencyStore`](latency-store.md), [`LoopLagMonitor`](loop-lag.md), [`ProductMetrics`](product-metrics.md) e [as leituras do host](host-metrics.md) (extra `[metrics]`) |
 | [`tempest_common.webpush`](webpush.md) | `WebPushDispatcher` (extra `[webpush]`), que envia notificação ao navegador e diz quais inscrições apagar, e os schemas da inscrição e da notificação |

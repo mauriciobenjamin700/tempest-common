@@ -132,6 +132,10 @@ asyncio.run(main())
   instance and per `asyncio.Task`, so nested and concurrent entries exit
   the matching context without global state.
 
+!!! tip "One-off or periodic task"
+    `spawn_background` and `run_periodically`, from the same subpackage, have
+    their own page: [Background tasks](background.md).
+
 ## Recap
 
 - Wrap every use of the model in `with lifecycle.use():`.
