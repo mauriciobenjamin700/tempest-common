@@ -14,7 +14,7 @@
   that runs over a directory and over S3 names it. :class:`ReadableObjectStore`
   and :class:`DownloadableStore` are its read-only parts.
 * :class:`ObjectUploadStorage` is an :class:`UploadStorage` over such a
-  client.
+  client, and :func:`copy_storage` copies one store into another.
 * :class:`BucketCredentialLike` and
   :class:`~tempest_common.storage.tus.TusObjectClient` are the other
   protocols.
@@ -47,6 +47,11 @@ if TYPE_CHECKING:
     )
     from tempest_common.storage.client import ObjectStorageClient as ObjectStorageClient
     from tempest_common.storage.client import ReadableObjectStore as ReadableObjectStore
+    from tempest_common.storage.copying import (
+        DirectoryObjectSource as DirectoryObjectSource,
+    )
+    from tempest_common.storage.copying import StorageCopyReport as StorageCopyReport
+    from tempest_common.storage.copying import copy_storage as copy_storage
     from tempest_common.storage.errors import (
         IntegrationDisabledError as IntegrationDisabledError,
     )
@@ -174,6 +179,7 @@ _LAZY_EXPORTS: dict[str, str] = {
     "BucketCredentialLike": "tempest_common.storage.bucket_router",
     "BucketRoutedS3Client": "tempest_common.storage.bucket_router",
     "ContentValidator": "tempest_common.storage.upload_storage",
+    "DirectoryObjectSource": "tempest_common.storage.copying",
     "DownloadableStore": "tempest_common.storage._download",
     "IntegrationDisabledError": "tempest_common.storage.errors",
     "LocalObjectCipher": "tempest_common.storage.local_crypto",
@@ -190,6 +196,7 @@ _LAZY_EXPORTS: dict[str, str] = {
     "ReadableObjectStore": "tempest_common.storage.client",
     "S3TusStore": "tempest_common.storage.tus",
     "S3UploadStorage": "tempest_common.storage.upload_storage",
+    "StorageCopyReport": "tempest_common.storage.copying",
     "StorageError": "tempest_common.storage.errors",
     "StorageIntegrityError": "tempest_common.storage.errors",
     "StorageObjectNotFoundError": "tempest_common.storage.errors",
@@ -202,6 +209,7 @@ _LAZY_EXPORTS: dict[str, str] = {
     "UploadResult": "tempest_common.storage.upload_storage",
     "UploadStorage": "tempest_common.storage.upload_storage",
     "bound_purpose": "tempest_common.storage.local_client",
+    "copy_storage": "tempest_common.storage.copying",
 }
 
 __all__: list[str] = [
@@ -224,6 +232,7 @@ __all__: list[str] = [
     "BucketCredentialLike",
     "BucketRoutedS3Client",
     "ContentValidator",
+    "DirectoryObjectSource",
     "DownloadableStore",
     "IntegrationDisabledError",
     "LocalObjectCipher",
@@ -240,6 +249,7 @@ __all__: list[str] = [
     "ReadableObjectStore",
     "S3TusStore",
     "S3UploadStorage",
+    "StorageCopyReport",
     "StorageError",
     "StorageIntegrityError",
     "StorageObjectNotFoundError",
@@ -252,6 +262,7 @@ __all__: list[str] = [
     "UploadResult",
     "UploadStorage",
     "bound_purpose",
+    "copy_storage",
 ]
 
 
