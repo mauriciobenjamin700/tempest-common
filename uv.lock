@@ -2509,6 +2509,7 @@ all = [
 ]
 image = [
     { name = "pillow" },
+    { name = "segno" },
 ]
 jwt = [
     { name = "pyjwt" },
@@ -2632,6 +2633,7 @@ requires-dist = [
     { name = "redis", marker = "extra == 'all'", specifier = ">=8.1.0" },
     { name = "redis", marker = "extra == 'redis'", specifier = ">=8.1.0" },
     { name = "segno", marker = "extra == 'all'", specifier = ">=1.6.6" },
+    { name = "segno", marker = "extra == 'image'", specifier = ">=1.6.6" },
     { name = "segno", marker = "extra == 'pdf'", specifier = ">=1.6.6" },
     { name = "segno", marker = "extra == 'totp'", specifier = ">=1.6.6" },
     { name = "typing-extensions", specifier = ">=4.16.0" },
