@@ -1,5 +1,5 @@
 ---
-description: "Money without float: reading and writing Brazilian real amounts as exact Decimal, and fees and splits in integer cents with basis points."
+description: "Money without float: reading and writing Brazilian real amounts as exact Decimal, and fees, splits and allocation in integer cents."
 ---
 
 # Money
@@ -78,6 +78,26 @@ the container, and is not thread-safe.
   gateway fee, and divides the net among `shares_bps`. The
   `residual_recipient` takes the rest, so every share's rounding lands on one
   known payee and the parts always add up to the total.
+
+### Allocation by weight
+
+One payment that covers three tickets has to be divided among them, and
+R$ 1.00 over three does not come out even. `allocate_cents` divides a total by
+weight with no cent left over or missing:
+
+```python
+from tempest_common.money import allocate_cents
+
+print(allocate_cents(100, [1, 1, 1]))  # [34, 33, 33]
+print(allocate_cents(180, [5_000, 2_500, 0]))  # [120, 60, 0]
+print(sum(allocate_cents(9_999, [3_350, 4_120, 2_530])))  # 9999
+```
+
+Each item takes its part rounded down, and the cents left over go to the
+largest remainder; on a tie, to the item that comes first. The result depends
+only on the input, so the same allocation redone tomorrow gives the same
+values. A weight of zero gets zero. A negative total, a negative weight or no
+positive weight raises `ValueError`.
 
 A basis point is 0.01 %: `10_000` bp (`BASIS_POINTS_PER_UNIT`) is 100 %.
 

@@ -32,12 +32,12 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
 | [`tempest_common.logging`](logging.md) | JSON logs with the request id, one rotating file per level, `LogUtils` |
-| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter` and the Sentry `before_send` |
+| [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, the Sentry `before_send`, [display masks](masking.md) and [IP hashing](client-ip.md) |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
 | [`tempest_common.security`](security.md) | `constant_time_equal`, opaque tokens and `TOTPHelper` (TOTP in the `[totp]` extra); [passwords](passwords.md) (`PasswordUtils` in the `[password]` extra), [JWT](jwt.md) (`JWTUtils` in the `[jwt]` extra), [signed URLs](signed-urls.md), [signed ids](signed-ids.md), the [webhook signature](webhooks.md) and the [attempt throttle](throttle.md) |
-| [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net` |
+| [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net`, `allocate_cents` |
 | [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
-| [`tempest_common.br`](br.md) | validated CPF, CNPJ, CEP, phone and PIX, plus Brazil's states and municipalities, offline |
+| [`tempest_common.br`](br.md) | validated CPF, CNPJ, CEP, phone, vehicle plate and PIX, plus Brazil's states and municipalities, offline |
 | [`tempest_common.errors`](errors.md) | `TempestError` and the framework-free 4xx categories, `make_error` with a process-wide registry, and `ValidationValueError` |
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, the PEP 562 `__getattr__` for re-exporting without importing too early |
 | [`tempest_common.mypy`](mypy.md) | mypy plugin: an enum field of a `use_enum_values` model reads as its value |
@@ -52,6 +52,8 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (`[s3]` extra), `LocalObjectStorageClient` (encryption in `[storage-encryption]`), protocols and `tus` |
 | [`tempest_common.pdf`](pdf.md) | PDF generation and reading (`PdfRenderer`, bundled templates, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) in `[pdf]`, `[pdf-read]` and `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | `.xlsx` writing and reading (`SheetWriter`, `read_xlsx*` in `[spreadsheet]`) and public Google Sheets (CSV in base) |
+| [`tempest_common.slides`](slides.md) | structured text turned into a deck or an answer key (HTML, PDF, PPTX, DOCX, Markdown), and Markdown turned into PDF, in `[slides]` and `[slides-mermaid]` |
+| [`tempest_common.share`](share.md) | link previews: the Open Graph page (`render_share_page`, in base), the PNG card, QR codes with a logo and a frame to post (`[image]` extra) |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.
@@ -59,5 +61,5 @@ its subpackage.
 ## Recap
 
 - `tempest-common` = the part without FastAPI and without SQLAlchemy.
-- Minimal base: `pydantic` + `httpx`. Pillow only in the `[image]` extra.
+- Minimal base: `pydantic` + `httpx`. Pillow and segno only in the `[image]` extra.
 - Next step: [Installation](installation.md).

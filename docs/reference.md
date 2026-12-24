@@ -117,3 +117,11 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 ## `tempest_common.spreadsheet`
 
 ::: tempest_common.spreadsheet
+
+## `tempest_common.slides`
+
+::: tempest_common.slides
+
+## `tempest_common.share`
+
+::: tempest_common.share
