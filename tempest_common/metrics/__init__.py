@@ -67,6 +67,16 @@ from tempest_common.metrics.performance import (
     BackgroundCollector as BackgroundCollector,
 )
 from tempest_common.metrics.performance import PerformanceMetrics as PerformanceMetrics
+from tempest_common.metrics.product import (
+    DEFAULT_PRODUCT_RETENTION_DAYS as DEFAULT_PRODUCT_RETENTION_DAYS,
+)
+from tempest_common.metrics.product import (
+    MAX_PRODUCT_RETENTION_DAYS as MAX_PRODUCT_RETENTION_DAYS,
+)
+from tempest_common.metrics.product import DailyCount as DailyCount
+from tempest_common.metrics.product import DailySeries as DailySeries
+from tempest_common.metrics.product import FunnelStep as FunnelStep
+from tempest_common.metrics.product import ProductMetrics as ProductMetrics
 from tempest_common.metrics.prometheus import EXEMPLAR_MAX_CHARS as EXEMPLAR_MAX_CHARS
 from tempest_common.metrics.prometheus import OUTCOME_LABEL as OUTCOME_LABEL
 from tempest_common.metrics.prometheus import PrometheusSink as PrometheusSink
@@ -174,6 +184,7 @@ __all__: list[str] = [
     "DEFAULT_LOOP_LAG_KEY",
     "DEFAULT_LOOP_LAG_LOGGER",
     "DEFAULT_PROCESS_INTERVAL_SECONDS",
+    "DEFAULT_PRODUCT_RETENTION_DAYS",
     "DEFAULT_REDIS_INFO_FIELDS",
     "DEFAULT_REDIS_INFO_INTERVAL_SECONDS",
     "DEFAULT_TIMING_LOGGER",
@@ -183,6 +194,7 @@ __all__: list[str] = [
     "HOST_DISK_KEY",
     "HOST_MEMORY_KEY",
     "INF_BUCKET_LABEL",
+    "MAX_PRODUCT_RETENTION_DAYS",
     "NO_STATUS_CLASS",
     "OUTCOME_LABEL",
     "PROCESS_CPU_KEY",
@@ -192,10 +204,13 @@ __all__: list[str] = [
     "BackgroundCollector",
     "CPUMetrics",
     "CPUMetricsDict",
+    "DailyCount",
+    "DailySeries",
     "DependencyMetrics",
     "DiskMetrics",
     "DiskMetricsDict",
     "FanOutSink",
+    "FunnelStep",
     "GPUMetrics",
     "GPUMetricsDict",
     "GaugeReading",
@@ -217,6 +232,7 @@ __all__: list[str] = [
     "ProcessMetrics",
     "ProcessMetricsDict",
     "ProcessResourceProbe",
+    "ProductMetrics",
     "PrometheusSink",
     "RecordingSink",
     "RedisInfoClient",

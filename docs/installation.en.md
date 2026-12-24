@@ -136,6 +136,9 @@ uv add "tempest-common[storage-encryption]"  # cryptography
 Without the extra, `import tempest_common.storage` works; `AsyncS3Client(...)`
 raises `ImportError` naming `tempest-common[s3]`.
 
+`[storage-encryption]` also serves `RSAWebhookSignatureVerifier`
+([webhooks](webhooks.md)).
+
 ## The `[metrics]` and `[prometheus]` extras
 
 `tempest_common.metrics` works with the base install. `[metrics]` brings
@@ -151,8 +154,6 @@ uv add "tempest-common[prometheus]"  # prometheus-client
 Without the extra, `import tempest_common.metrics` works;
 `MetricsUtils.cpu()` and `PrometheusSink(...)` raise `ImportError` naming the
 extra.
-`[storage-encryption]` also serves `RSAWebhookSignatureVerifier`
-([webhooks](webhooks.md)).
 
 ## Checking
 

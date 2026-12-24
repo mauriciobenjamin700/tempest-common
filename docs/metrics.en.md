@@ -324,4 +324,4 @@ like; the optional ones are keyword-only and part of the contract by name.
 - `DependencyMetrics` measures dependencies by logical name: `transport(...)`
   for `httpx`, `track(...)` for the rest.
 - Next: [Latency in Redis](latency-store.md), [Time per layer](timing.md),
-  [Host metrics](host-metrics.md) and [Event loop lag](loop-lag.md).
+  [Host metrics](host-metrics.md), [Product metrics](product-metrics.md) and [Event loop lag](loop-lag.md).
