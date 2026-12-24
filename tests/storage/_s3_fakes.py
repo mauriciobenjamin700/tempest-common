@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import datetime, timedelta
 from io import BytesIO
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
+
+from minio.error import S3Error
+
+from tempest_common.storage import AsyncS3Client, LocalObjectStorageClient
 
 
 class _FakeObject:
@@ -117,11 +123,25 @@ class _FakeMinio:
         )
         return type("R", (), {"etag": f'"etag-{key}"'})()
 
+    def _find(self, bucket: str, key: str) -> _FakeObject:
+        """Return an object, or raise what ``minio`` raises for a missing one."""
+        found = self.buckets.get(bucket, {}).get(key)
+        if found is None:
+            raise S3Error(
+                response=None,  # type: ignore[arg-type]
+                code="NoSuchKey",
+                message="Object does not exist",
+                resource=f"/{bucket}/{key}",
+                request_id="",
+                host_id="",
+            )
+        return found
+
     def get_object(
         self, bucket: str, key: str, offset: int = 0, length: int = 0
     ) -> _FakeResponse:
         self.get_calls.append((key, offset, length))
-        data = self.buckets[bucket][key]._data
+        data = self._find(bucket, key)._data
         end = offset + length if length else len(data)
         return _FakeResponse(data[offset:end])
 
@@ -129,7 +149,7 @@ class _FakeMinio:
         Path(file_path).write_bytes(self.buckets[bucket][key]._data)
 
     def stat_object(self, bucket: str, key: str) -> _FakeObject:
-        return self.buckets[bucket][key]
+        return self._find(bucket, key)
 
     def list_objects(
         self,
@@ -207,3 +227,44 @@ class _FakeMinio:
             f"https://fake.minio/{bucket}/{key}"
             f"?op=PUT&exp={int(expires.total_seconds())}"
         )
+
+
+def fake_s3_client(bucket: str = "uploads") -> tuple[AsyncS3Client, _FakeMinio]:
+    """Build a client whose ``minio`` is the in-memory fake.
+
+    Args:
+        bucket (str): The client's default bucket.
+
+    Returns:
+        tuple[AsyncS3Client, _FakeMinio]: The client and its fake.
+    """
+    fake = _FakeMinio()
+    with patch("minio.Minio", lambda *_, **__: fake):
+        client = AsyncS3Client(
+            endpoint="h:9000", access_key="a", secret_key="s", default_bucket=bucket
+        )
+    return client, fake
+
+
+def local_client(
+    base_dir: Path,
+    bucket: str = "uploads",
+    encryption_keys: Mapping[str, bytes] | None = None,
+) -> LocalObjectStorageClient:
+    """Build a local client over a directory.
+
+    Args:
+        base_dir (Path): The store's root.
+        bucket (str): The client's default bucket.
+        encryption_keys (Mapping[str, bytes] | None): Encryption at rest.
+
+    Returns:
+        LocalObjectStorageClient: The client.
+    """
+    return LocalObjectStorageClient(
+        base_dir,
+        public_url="https://api.example.com",
+        signing_secret="s" * 32,
+        default_bucket=bucket,
+        encryption_keys=encryption_keys,
+    )

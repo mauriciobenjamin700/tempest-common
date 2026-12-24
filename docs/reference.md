@@ -14,6 +14,10 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 
 ::: tempest_common.context
 
+## `tempest_common.email`
+
+::: tempest_common.email
+
 ## `tempest_common.enums`
 
 ::: tempest_common.enums
@@ -74,6 +78,10 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 
 ::: tempest_common.security
 
+## `tempest_common.testing`
+
+::: tempest_common.testing
+
 ## `tempest_common.text`
 
 ::: tempest_common.text
@@ -125,3 +133,11 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 ## `tempest_common.share`
 
 ::: tempest_common.share
+
+## `tempest_common.metrics`
+
+::: tempest_common.metrics
+
+## `tempest_common.alerts`
+
+::: tempest_common.alerts

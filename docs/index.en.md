@@ -33,27 +33,32 @@ it is the base that `tempest-fastapi-sdk` and `tempest-agents` import.
 | [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password`, and the [local dates](dates.md): `local_date`, `local_day_start`, `month_key`, `format_local_datetime`, `timezone_for_uf`... |
 | [`tempest_common.logging`](logging.md) | JSON logs with the request id, one rotating file per level, `LogUtils` |
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, the Sentry `before_send`, [display masks](masking.md) and [IP hashing](client-ip.md) |
-| [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
-| [`tempest_common.security`](security.md) | `constant_time_equal`, opaque tokens and `TOTPHelper` (TOTP in the `[totp]` extra); [passwords](passwords.md) (`PasswordUtils` in the `[password]` extra), [JWT](jwt.md) (`JWTUtils` in the `[jwt]` extra), [signed URLs](signed-urls.md), the [webhook signature](webhooks.md) and the [attempt throttle](throttle.md) |
+| [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image, and `strip_image_metadata`, which drops GPS and EXIF (`[image]` extra) |
+| [`tempest_common.security`](security.md) | `constant_time_equal`, opaque tokens and `TOTPHelper` (TOTP in the `[totp]` extra); [passwords](passwords.md) (`PasswordUtils` in the `[password]` extra), [JWT](jwt.md) (`JWTUtils` in the `[jwt]` extra), [signed URLs](signed-urls.md), [signed ids](signed-ids.md), the [webhook signature](webhooks.md) and the [attempt throttle](throttle.md) |
+| [`tempest_common.email`](email.md) | `EmailUtils`: SMTP with attachments, bulk sending and templates per language (`[email]` extra); `FakeEmailUtils` in `tempest_common.testing` |
 | [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net`, `allocate_cents` |
 | [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
 | [`tempest_common.br`](br.md) | validated CPF, CNPJ, CEP, phone, vehicle plate and PIX, plus Brazil's states and municipalities, offline |
 | [`tempest_common.errors`](errors.md) | `TempestError` and the framework-free 4xx categories, `make_error` with a process-wide registry, and `ValidationValueError` |
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, the PEP 562 `__getattr__` for re-exporting without importing too early |
 | [`tempest_common.mypy`](mypy.md) | mypy plugin: an enum field of a `use_enum_values` model reads as its value |
-| [`tempest_common.media`](media.md) | `sniff_mime`, `guess_media_type` and `ImageMediaTypeEnum`: a file's type from its bytes and its name |
+| [`tempest_common.media`](media.md) | `sniff_mime`, `sniff_audio`, `guess_media_type` and `ImageMediaTypeEnum`: a file's type from its bytes and its name |
 | [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `OptionalTextField`, `CollapsedStrField`, `LocaleField`, `image_media_type_field`... |
 | [`tempest_common.i18n`](i18n.md) | `MessageCatalog`, `default_message_catalog` (PT-BR + EN-US) and `parse_accept_language` |
 | [`tempest_common.authz`](authz.md) | `PermissionRegistry`, `has_perm`, `check_permission` and the `@requires` guard decorator, at any layer |
 | [`tempest_common.flags`](flags.md) | `FeatureFlags` over layered memory, environment-variable and Redis backends |
 | [`tempest_common.schemas`](pagination.md) (pagination and search) | `BasePaginationFilterSchema`, `CursorPaginationFilterSchema`, `SyncFilterSchema`, `BaseSearchSchema`, the envelopes, `encode_cursor`/`decode_cursor` and `OrderByNotAllowedError` |
-| [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, the `EventStore` protocol, `Aggregate`/`AggregateRepository` and `WrongExpectedVersionError` |
+| [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, the `EventStore` protocol, `Aggregate`/`AggregateRepository`, `WrongExpectedVersionError` and `KurrentDBEventStore` (`[kurrentdb]` extra) |
 | [`tempest_common.cache`](cache.md) | `AsyncRedisManager` (over `AsyncResourceLifecycle`), `@cached` and `CacheInvalidator` (`[redis]` extra) |
-| [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (`[s3]` extra), `LocalObjectStorageClient` (encryption in `[storage-encryption]`), protocols and `tus` |
+| [`tempest_common.security.oauth`](oauth.md) | `GoogleOAuthClient`, `GitHubOAuthClient`, `OIDCProvider` and offline verification of a realm's token with `OIDCTokenVerifier` (`[oauth]` extra) |
+| [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (`[s3]` extra), `LocalObjectStorageClient` (encryption in `[storage-encryption]`), `ObjectStorageClient` (the protocol of both), `UploadStorage` (`LocalUploadStorage`, `S3UploadStorage`, `ObjectUploadStorage`), `StoredPathLayout`, `copy_storage`, `SubjectObjectStorage`, `file_digest`/`object_digest` and `tus` |
 | [`tempest_common.pdf`](pdf.md) | PDF generation and reading (`PdfRenderer`, bundled templates, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) in `[pdf]`, `[pdf-read]` and `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | `.xlsx` writing and reading (`SheetWriter`, `read_xlsx*` in `[spreadsheet]`) and public Google Sheets (CSV in base) |
 | [`tempest_common.slides`](slides.md) | structured text turned into a deck or an answer key (HTML, PDF, PPTX, DOCX, Markdown), and Markdown turned into PDF, in `[slides]` and `[slides-mermaid]` |
 | [`tempest_common.share`](share.md) | link previews: the Open Graph page (`render_share_page`, in base), the PNG card, QR codes with a logo and a frame to post (`[image]` extra) |
+| [`tempest_common.metrics`](metrics.md) | `MetricSink` and the sinks ([Prometheus](metrics.md#prometheus) in the `[prometheus]` extra), [`timed`](timing.md), `DependencyMetrics`, [`RedisLatencyStore`](latency-store.md), [`LoopLagMonitor`](loop-lag.md), [`ProductMetrics`](product-metrics.md) and [the host readings](host-metrics.md) (`[metrics]` extra) |
+| [`tempest_common.webpush`](webpush.md) | `WebPushDispatcher` (`[webpush]` extra), which notifies the browser and says which subscriptions to delete, and the subscription and notification schemas |
+| [`tempest_common.alerts`](alerts.md) | `AlertNotifier`, `EmailAlertChannel`, `AlertSchema` and the channel, mailer and recipients Protocols: one alert per defect per window |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.

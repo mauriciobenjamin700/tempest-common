@@ -7,6 +7,9 @@
   inside the server's own network (the SSRF guard).
 * :func:`form_encode` flattens a nested payload into the bracket-notation
   fields form-encoded APIs (Stripe) read.
+* :func:`is_not_modified`, :func:`if_range_allows` and
+  :func:`resolve_byte_range` decide between ``200``, ``206``, ``304`` and
+  ``416`` from the request headers.
 """
 
 from tempest_common.http.client import REQUEST_ID_HEADER as REQUEST_ID_HEADER
@@ -32,12 +35,24 @@ from tempest_common.http.forms import form_encode as form_encode
 from tempest_common.http.retry import RetryLogger as RetryLogger
 from tempest_common.http.retry import RetryPolicy as RetryPolicy
 from tempest_common.http.retry import async_retry as async_retry
+from tempest_common.http.validators import ByteRange as ByteRange
+from tempest_common.http.validators import (
+    RangeNotSatisfiableError as RangeNotSatisfiableError,
+)
+from tempest_common.http.validators import etag_matches as etag_matches
+from tempest_common.http.validators import format_http_date as format_http_date
+from tempest_common.http.validators import if_range_allows as if_range_allows
+from tempest_common.http.validators import is_not_modified as is_not_modified
+from tempest_common.http.validators import parse_http_date as parse_http_date
+from tempest_common.http.validators import resolve_byte_range as resolve_byte_range
+from tempest_common.http.validators import to_http_datetime as to_http_datetime
 
 __all__: list[str] = [
     "IPV4_COMPATIBLE_PREFIX",
     "NAT64_WELL_KNOWN_PREFIX",
     "REQUEST_ID_HEADER",
     "SITE_LOCAL_PREFIX",
+    "ByteRange",
     "CircuitOpenError",
     "HTTPClient",
     "HTTPFileContent",
@@ -46,13 +61,21 @@ __all__: list[str] = [
     "HTTPRequestData",
     "HTTPRequestFiles",
     "NonPublicAddressError",
+    "RangeNotSatisfiableError",
     "Resolver",
     "RetryLogger",
     "RetryPolicy",
     "async_retry",
+    "etag_matches",
     "form_encode",
+    "format_http_date",
+    "if_range_allows",
+    "is_not_modified",
     "is_public_address",
+    "parse_http_date",
     "pin_public_address",
+    "resolve_byte_range",
     "system_resolver",
     "tls_name_matches",
+    "to_http_datetime",
 ]

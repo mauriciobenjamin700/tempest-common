@@ -20,9 +20,11 @@ global. Aqui fica só o que difere.
   escreve, o `HTTPClient` lê), o `threading.local` de
   `lifecycle/model.py` e a trava `_root_configured` de `logging/config.py`
   (o `configure_root_once` lê; a suíte do SDK escreve nela pelo módulo do
-  common), e os dois registros de `tempest_common/errors/factories.py`
+  common), os dois registros de `tempest_common/errors/factories.py`
   (`_FACTORIES` por kind e `_CLASS_FACTORIES` por classe), que o SDK e o
-  `tempest-agents` preenchem. Nunca duplique esses objetos no SDK.
+  `tempest-agents` preenchem, e o `layer_timings_ctx` de
+  `metrics/timing.py` (o `AccessLogMiddleware` do SDK abre o escopo, o
+  `timed` soma nele). Nunca duplique esses objetos no SDK.
 - **Raiz exporta só `__version__`.** Nome público sai do subpacote
   (`tempest_common.http`, `.schemas`...), com `from x import Y as Y` +
   `__all__`.

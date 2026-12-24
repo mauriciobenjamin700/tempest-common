@@ -4,7 +4,7 @@ description: "HTTPClient with retries, circuit breaker and X-Request-ID; RetryPo
 
 # HTTP
 
-Four pieces for talking to the outside world:
+Four pieces for talking to the outside world, and one for answering it:
 
 1. `HTTPClient` — `httpx.AsyncClient` with retries, a circuit breaker and
    `X-Request-ID`.
@@ -12,6 +12,8 @@ Four pieces for talking to the outside world:
 3. `pin_public_address` / `is_public_address` — refuse destinations inside
    the server's own network (SSRF).
 4. `form_encode` — a nested body for an API that only takes forms.
+5. `is_not_modified`, `if_range_allows` and `resolve_byte_range` — decide
+   between `200`, `206`, `304` and `416` when serving a file.
 
 ## `HTTPClient`
 
@@ -174,9 +176,63 @@ paid true
 - A boolean becomes `true`/`false`, an `Enum` its value, a date ISO 8601,
   and `Decimal` keeps its exact text.
 
+## Serving a file: `304`, `206` and `416`
+
+A route that delivers a file gets `If-None-Match`, `If-Modified-Since`,
+`Range` and `If-Range` from the browser. These functions decide the answer
+from the header values, with no request object:
+
+```python
+from datetime import UTC, datetime
+
+from tempest_common.http import (
+    RangeNotSatisfiableError,
+    format_http_date,
+    if_range_allows,
+    is_not_modified,
+    resolve_byte_range,
+)
+
+SIZE: int = 1000
+ETAG: str = '"v7"'
+MODIFIED: datetime = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
+
+
+def answer(headers: dict[str, str]) -> str:
+    if is_not_modified(
+        if_none_match=headers.get("if-none-match"),
+        if_modified_since=headers.get("if-modified-since"),
+        etag=ETAG,
+        last_modified=MODIFIED,
+    ):
+        return "304"
+    if not if_range_allows(headers.get("if-range"), etag=ETAG, last_modified=MODIFIED):
+        return "200"
+    try:
+        part = resolve_byte_range(headers.get("range"), SIZE)
+    except RangeNotSatisfiableError as error:
+        return f"416 {error.content_range()}"
+    return "200" if part is None else f"206 {part.content_range()}"
+
+
+print(format_http_date(MODIFIED))  # Thu, 01 Jan 2026 12:00:00 GMT
+print(answer({"if-none-match": '"v7"'}))  # 304
+print(answer({"range": "bytes=900-"}))  # 206 bytes 900-999/1000
+print(answer({"range": "bytes=900-", "if-range": '"v6"'}))  # 200
+print(answer({"range": "bytes=5000-"}))  # 416 bytes */1000
+print(answer({"range": "bytes=0-9,20-29"}))  # 200
+```
+
+- `If-None-Match`, when sent, decides alone; the date only counts without it.
+- An `If-Range` that does not match returns the whole file: a resumed
+  download never mixes bytes of two versions.
+- Several ranges in one `Range` return the whole file, which RFC 9110
+  allows.
+
 ## Recap
 
 - `HTTPClient` for HTTP calls with retries and the request id.
 - `async_retry` to retry any coroutine.
 - `pin_public_address` before connecting to a URL you did not choose.
 - `form_encode` in `data=` when the API only takes forms.
+- `is_not_modified` and `resolve_byte_range` when serving a file.
