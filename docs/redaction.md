@@ -261,9 +261,11 @@ with tempfile.TemporaryDirectory() as tmp:
 !!! note "A mensagem do seu validador"
     `raise ValueError(f"{value} é fraca")` devolve a senha dentro da mensagem.
     Quando a mensagem de um validador repete um valor da entrada, ela sai como
-    `message withheld: it repeats the input`. Com entrada muito curta (`"a"`),
-    isso pode esconder uma mensagem que só tinha a letra. Mensagem que mostra
-    **um pedaço** do valor não é reconhecida: não ponha o valor na mensagem.
+    `message withheld: it repeats the input`. Valor com menos de
+    quatro letras ou números só conta quando aparece sozinho: `1` não é
+    achado dentro de `10`. Nome de campo (`start`) não conta como valor.
+    Mensagem que mostra **um pedaço** do valor não é reconhecida: não ponha o
+    valor na mensagem.
 
 ### Declarar outros tipos
 
