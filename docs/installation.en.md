@@ -92,6 +92,21 @@ WeasyPrint also requires Pango and fontconfig from the operating system;
 the Google Sheets CSV path (`read_google_sheet`, `read_google_sheet_as`)
 and every schema/formatter work on the base install.
 
+## The `[slides]` and `[slides-mermaid]` extras
+
+`tempest_common.slides` imports each engine on the first render, with
+`tempest-fastapi-sdk`'s floors:
+
+```bash
+uv add "tempest-common[slides]"          # weasyprint, jinja2, python-pptx, python-docx, markdown
+uv add "tempest-common[slides-mermaid]"  # playwright
+uv run playwright install chromium       # the browser [slides-mermaid] drives
+```
+
+The parsers (`parse_slides`, `parse_answer_key`) and the schemas work on the
+base install. `[slides-mermaid]` stays out of `[all]`, because it needs a
+browser download.
+
 ## The `[s3]` and `[storage-encryption]` extras
 
 `tempest_common.storage` imports `minio` when `AsyncS3Client` is
@@ -142,4 +157,5 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[redis]` adds `redis` for `tempest_common.cache`.
 - `[s3]` and `[storage-encryption]` add `minio` and `cryptography` for `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` and `[pdf-layout]` add WeasyPrint/Jinja2/segno, `pypdf` and `pdfplumber` for `tempest_common.pdf`; `[spreadsheet]` adds `openpyxl`.
+- `[slides]` adds WeasyPrint/Jinja2, `python-pptx`, `python-docx` and `markdown` for `tempest_common.slides`; `[slides-mermaid]` adds Playwright (out of `[all]`).
 - `[metrics]` adds `psutil` and `nvidia-ml-py`, and `[prometheus]` adds `prometheus-client`, for `tempest_common.metrics`.

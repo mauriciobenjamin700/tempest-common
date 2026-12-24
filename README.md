@@ -22,6 +22,8 @@ uv add "tempest-common[pdf]"       # + weasyprint, jinja2, segno, for PdfRendere
 uv add "tempest-common[pdf-read]"  # + pypdf, for extract_pdf_text / read_pdf_pages
 uv add "tempest-common[pdf-layout]" # + pdfplumber, for PdfExtractorEnum.LAYOUT
 uv add "tempest-common[spreadsheet]" # + openpyxl, for SheetWriter / read_xlsx*
+uv add "tempest-common[slides]"    # + weasyprint, jinja2, python-pptx, python-docx, markdown
+uv add "tempest-common[slides-mermaid]" # + playwright, for render_mermaid=True (not in [all])
 uv add "tempest-common[metrics]"   # + psutil and nvidia-ml-py, for MetricsUtils and the host probes
 uv add "tempest-common[prometheus]" # + prometheus-client, for PrometheusSink
 ```
@@ -61,6 +63,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.storage` | `AsyncS3Client`, `BucketRoutedS3Client`, `BucketCredentialLike`, `DownloadableStore`, `ObjectStat`, `PutObjectItem`, `ObjectDeleteError`, `PresignedPost`, `LocalObjectStorageClient`, `LocalObjectCipher`, `LocalObjectNotFoundError`, `StorageError`, `StorageUnavailableError`, `StorageObjectNotFoundError`, `StorageIntegrityError`, `IntegrationDisabledError`, `TusInvalidHeaderError`, `TusUpload`, `TusStore`, `LocalTusStore`, `S3TusStore`, `TusObjectClient` (`[s3]` and `[storage-encryption]` extras) |
 | `tempest_common.pdf` | `PdfRenderer`, `AssetPolicy`, `AssetRefused`, `TemplateNotFound`, `PdfDecryptError`, `PdfExtractError`, `ReceiptDocument`, `QuoteDocument`, `ReportDocument`, `ContractDocument`, `VoucherDocument`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`, `format_cents`, `valor_por_extenso`, ... (lazy; `[pdf]`, `[pdf-read]`, `[pdf-layout]`) |
 | `tempest_common.spreadsheet` | `SheetWriter`, `Column`, `Formula`, `SheetStyle`, `BR_CURRENCY_FORMAT`, `new_workbook`, `workbook_to_bytes`, `read_xlsx*`, `read_google_sheet*`, `InvalidSpreadsheetError`, `SheetNotFoundError`, `SpreadsheetRowError`, `SpreadsheetTooLargeError`, `GoogleSheetAccessError`, `GoogleSheetRowError`, ... (lazy; `.xlsx` in `[spreadsheet]`, CSV in base) |
+| `tempest_common.slides` | `parse_slides`, `SlideDeck`, `SlideRenderer` (HTML, PDF, PPTX, DOCX, Markdown), `parse_answer_key`, `AnswerKey`, `AnswerKeyRenderer`, `SlideVocabulary`, `AnswerKeyVocabulary`, `MarkdownPdfRenderer`, `DEFAULT_MARKDOWN_CSS`, `ABNT_MARKDOWN_CSS`, `SlideSourceEmptyError`, `SlideSourceTooLargeError`, `MarkdownArchiveError`, ... (`[slides]`, `[slides-mermaid]`; the parsers and schemas in base) |
 | `tempest_common.metrics` | `MetricSink`, `FanOutSink`, `RecordingSink`, `PrometheusSink` (`[prometheus]` extra), `timed`, `instrument_layer`, `start_layer_timings`, `DependencyMetrics`, `RedisLatencyStore`, `LatencySummary`, `summarize_windows`, `estimate_percentile`, `LoopLagMonitor`, `ProductMetrics`, `PerformanceMetrics`, `RedisInfoProbe`, `MetricsUtils`, `HostResourceProbe`, `ProcessResourceProbe` (`[metrics]` extra), ... |
 
 The package root only exports `__version__`.
