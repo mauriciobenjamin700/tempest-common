@@ -28,7 +28,9 @@ would cap the lock of every project that installs the package):
 
 ## The `[image]` extra
 
-`tempest_common.images.decode_image` uses Pillow. It stays out of the base:
+`tempest_common.images.decode_image` uses Pillow, and the renderers of
+[`tempest_common.share`](share.md) (card, QR code with a logo and frame) use
+Pillow and `segno`. Both stay out of the base:
 
 ```bash
 uv add "tempest-common[image]"
@@ -151,7 +153,7 @@ print(index.search("sao paolo")[0].value)  # 1
 ## Recap
 
 - `uv add tempest-common` installs the base (`pydantic` + `httpx`).
-- `[image]` adds Pillow for `decode_image`.
+- `[image]` adds Pillow and `segno` for `decode_image` and the `tempest_common.share` renderers.
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
 - `[redis]` adds `redis` for `tempest_common.cache`.

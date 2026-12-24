@@ -102,6 +102,7 @@ plugins:
               - Redaction: redaction.md
               - Schemas: schemas.md
               - Security: security.md
+              - Sharing and QR codes: share.md
               - Signed URLs: signed-urls.md
               - Slides and answer keys: slides.md
               - Spreadsheets: spreadsheet.md
@@ -155,6 +156,7 @@ nav:
     - Cache: cache.md
     - Campos: fields.md
     - Ciclo de vida de modelo: lifecycle.md
+    - Compartilhamento e QR Code: share.md
     - Contexto: context.md
     - Dinheiro: money.md
     - Enums: enums.md
