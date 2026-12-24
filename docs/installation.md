@@ -1,5 +1,4 @@
 ---
-description: "Instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [kurrentdb], [pdf*] e [spreadsheet] acrescentam."
 description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que cada extra acrescenta."
 ---
 

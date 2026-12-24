@@ -83,11 +83,6 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-## Files per data subject: `SubjectObjectStorage`
-
-Erasing a person's data includes their files. Finding "everything that
-belongs to user 7" in a bucket only works when the key says so, and that is
-why `SubjectObjectStorage` writes everything to `<prefix>/<subject>/<name>`:
 ## One type for disk and S3: `ObjectStorageClient`
 
 The service uses the disk on a laptop and S3 in production.
@@ -99,7 +94,6 @@ type and serves all three:
 import asyncio
 import tempfile
 
-from tempest_common.storage import LocalObjectStorageClient, SubjectObjectStorage
 from tempest_common.storage import LocalObjectStorageClient, ObjectStorageClient
 
 
@@ -114,12 +108,6 @@ async def main() -> None:
         client = LocalObjectStorageClient(
             tmp, public_url="https://api.example.com", signing_secret="example-secret"
         )
-        storage = SubjectObjectStorage(client, prefix="users")
-        print(await storage.put(7, "docs/rg.pdf", b"%PDF-"))  # users/7/docs/rg.pdf
-        await storage.put(77, "avatar.png", b"png")
-        print(await storage.names(7))  # ['docs/rg.pdf']
-        print(await storage.delete_all(7))  # 1
-        print(await storage.names(77))  # ['avatar.png']
         print(await save_report(client, b"%PDF"))  # True
         print(await save_report(client, b"%PDF"))  # False
 
@@ -127,38 +115,6 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-- The prefix ends in `/`: erasing subject `7` does not touch `77`.
-- `delete_all` lists the prefix and deletes in batch. When the store refuses
-  some key, it raises `SubjectErasureError` with the keys in `errors`; the
-  others are already gone.
-- `read(subject, name, max_bytes=limit + 1)` checks a direct upload without
-  bringing the whole file: more than `limit` bytes back means it is too big.
-- `presign`, `presign_put` and `presign_post` always sign under the subject's
-  prefix. A name with `..` or a leading `/` is a `ValueError`.
-
-## Digests: `read_file_digest`, `file_digest`, `object_digest`
-
-All three return `(sha256, size)`, reading in 1 MiB chunks:
-
-```python
-import hashlib
-import tempfile
-from pathlib import Path
-
-from tempest_common.storage import read_file_digest
-
-with tempfile.TemporaryDirectory() as tmp:
-    model = Path(tmp) / "model.onnx"
-    model.write_bytes(b"weights")
-    sha256, size = read_file_digest(model)
-    print(sha256 == hashlib.sha256(b"weights").hexdigest(), size)  # True 7
-```
-
-- `read_file_digest` is synchronous and reads the file on every call. From
-  async code, call it through `asyncio.to_thread`.
-- `file_digest(path)` and `object_digest(client, bucket, key)` are async and
-  keep the first result in the process. Use them only for **immutable**
-  content: a file rewritten at the same path keeps answering the old digest.
 The protocol has `bucket_exists`, `ensure_bucket`, `put_object`,
 `write_stream`, `stat_object`, `stream_object`, `list_objects`,
 `remove_object`, `remove_objects`, `presigned_get_url`, `presigned_put_url` and
@@ -401,6 +357,68 @@ For a plain folder, written without `LocalObjectStorageClient`, the source is
 ```py
 await copy_storage(DirectoryObjectSource("static/images"), s3, target_bucket="images")
 ```
+
+## Files per data subject: `SubjectObjectStorage`
+
+Erasing a person's data includes their files. Finding "everything that
+belongs to user 7" in a bucket only works when the key says so, and that is
+why `SubjectObjectStorage` writes everything to `<prefix>/<subject>/<name>`:
+
+```python
+import asyncio
+import tempfile
+
+from tempest_common.storage import LocalObjectStorageClient, SubjectObjectStorage
+
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        client = LocalObjectStorageClient(
+            tmp, public_url="https://api.example.com", signing_secret="example-secret"
+        )
+        storage = SubjectObjectStorage(client, prefix="users")
+        print(await storage.put(7, "docs/rg.pdf", b"%PDF-"))  # users/7/docs/rg.pdf
+        await storage.put(77, "avatar.png", b"png")
+        print(await storage.names(7))  # ['docs/rg.pdf']
+        print(await storage.delete_all(7))  # 1
+        print(await storage.names(77))  # ['avatar.png']
+
+
+asyncio.run(main())
+```
+
+- The prefix ends in `/`: erasing subject `7` does not touch `77`.
+- `delete_all` lists the prefix and deletes in batch. When the store refuses
+  some key, it raises `SubjectErasureError` with the keys in `errors`; the
+  others are already gone.
+- `read(subject, name, max_bytes=limit + 1)` checks a direct upload without
+  bringing the whole file: more than `limit` bytes back means it is too big.
+- `presign`, `presign_put` and `presign_post` always sign under the subject's
+  prefix. A name with `..` or a leading `/` is a `ValueError`.
+
+## Digests: `read_file_digest`, `file_digest`, `object_digest`
+
+All three return `(sha256, size)`, reading in 1 MiB chunks:
+
+```python
+import hashlib
+import tempfile
+from pathlib import Path
+
+from tempest_common.storage import read_file_digest
+
+with tempfile.TemporaryDirectory() as tmp:
+    model = Path(tmp) / "model.onnx"
+    model.write_bytes(b"weights")
+    sha256, size = read_file_digest(model)
+    print(sha256 == hashlib.sha256(b"weights").hexdigest(), size)  # True 7
+```
+
+- `read_file_digest` is synchronous and reads the file on every call. From
+  async code, call it through `asyncio.to_thread`.
+- `file_digest(path)` and `object_digest(client, bucket, key)` are async and
+  keep the first result in the process. Use them only for **immutable**
+  content: a file rewritten at the same path keeps answering the old digest.
 
 ## Framework-free errors
 

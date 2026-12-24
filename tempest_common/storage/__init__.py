@@ -11,8 +11,6 @@
   one prefix, so export lists it and erasure deletes it in batch.
 * :func:`file_digest`, :func:`object_digest` and :func:`read_file_digest`
   compute a streamed SHA-256.
-* :class:`DownloadableStore`, :class:`BucketCredentialLike` and
-  :class:`~tempest_common.storage.tus.TusObjectClient` are the protocols.
 * :class:`UploadStorage` is where an uploaded file goes:
   :class:`LocalUploadStorage` (a directory) and :class:`S3UploadStorage` (a
   bucket) implement it.
@@ -52,11 +50,6 @@ if TYPE_CHECKING:
     from tempest_common.storage.bucket_router import (
         BucketRoutedS3Client as BucketRoutedS3Client,
     )
-    from tempest_common.storage.digest import file_digest as file_digest
-    from tempest_common.storage.digest import object_digest as object_digest
-    from tempest_common.storage.digest import (
-        read_file_digest as read_file_digest,
-    )
     from tempest_common.storage.client import ObjectStorageClient as ObjectStorageClient
     from tempest_common.storage.client import ReadableObjectStore as ReadableObjectStore
     from tempest_common.storage.copying import (
@@ -64,6 +57,11 @@ if TYPE_CHECKING:
     )
     from tempest_common.storage.copying import StorageCopyReport as StorageCopyReport
     from tempest_common.storage.copying import copy_storage as copy_storage
+    from tempest_common.storage.digest import file_digest as file_digest
+    from tempest_common.storage.digest import object_digest as object_digest
+    from tempest_common.storage.digest import (
+        read_file_digest as read_file_digest,
+    )
     from tempest_common.storage.errors import (
         IntegrationDisabledError as IntegrationDisabledError,
     )
@@ -287,11 +285,11 @@ __all__: list[str] = [
     "StorageIntegrityError",
     "StorageObjectNotFoundError",
     "StorageUnavailableError",
+    "StoredPathKind",
+    "StoredPathLayout",
     "SubjectErasureError",
     "SubjectObjectStorage",
     "SubjectStorageClient",
-    "StoredPathKind",
-    "StoredPathLayout",
     "SupportsWebViewLink",
     "TusInvalidHeaderError",
     "TusObjectClient",
@@ -300,11 +298,11 @@ __all__: list[str] = [
     "UploadResult",
     "UploadStorage",
     "bound_purpose",
+    "check_object_key",
+    "copy_storage",
     "file_digest",
     "object_digest",
     "read_file_digest",
-    "check_object_key",
-    "copy_storage",
 ]
 
 
