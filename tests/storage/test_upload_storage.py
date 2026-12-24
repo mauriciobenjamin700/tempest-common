@@ -1,0 +1,198 @@
+"""Tests for the upload storage backend protocol + implementations."""
+
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+from datetime import timedelta
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from tempest_common.errors import PayloadTooLargeError
+from tempest_common.media import InvalidFileTypeError
+from tempest_common.storage import (
+    AsyncS3Client,
+    LocalUploadStorage,
+    S3UploadStorage,
+    UploadResult,
+    UploadStorage,
+)
+
+
+async def _stream(payload: bytes, chunk: int = 4) -> AsyncIterator[bytes]:
+    for i in range(0, len(payload), chunk):
+        yield payload[i : i + chunk]
+
+
+class TestLocalUploadStorage:
+    async def test_write_persists_and_returns_path(self, tmp_path: Path) -> None:
+        storage = LocalUploadStorage(tmp_path)
+        result = await storage.write_stream("a.bin", _stream(b"hello"))
+        assert isinstance(result, UploadResult)
+        assert result.key == "a.bin"
+        assert result.size == 5
+        assert result.path == (tmp_path / "a.bin").resolve()
+        assert result.path.read_bytes() == b"hello"
+        assert result.url is None
+
+    async def test_write_rejects_traversal(self, tmp_path: Path) -> None:
+        storage = LocalUploadStorage(tmp_path)
+        with pytest.raises(InvalidFileTypeError):
+            await storage.write_stream("../escape.bin", _stream(b"x"))
+
+    async def test_write_enforces_max_size(self, tmp_path: Path) -> None:
+        storage = LocalUploadStorage(tmp_path)
+        with pytest.raises(PayloadTooLargeError):
+            await storage.write_stream(
+                "big.bin",
+                _stream(b"a" * 100),
+                max_size_bytes=10,
+            )
+        assert not (tmp_path / "big.bin").exists()
+
+    async def test_validator_rejects_first_chunk(self, tmp_path: Path) -> None:
+        storage = LocalUploadStorage(tmp_path)
+        with pytest.raises(InvalidFileTypeError):
+            await storage.write_stream(
+                "bad.bin",
+                _stream(b"reject me"),
+                validator=lambda _: False,
+            )
+        assert not (tmp_path / "bad.bin").exists()
+
+    async def test_delete_existing(self, tmp_path: Path) -> None:
+        storage = LocalUploadStorage(tmp_path)
+        await storage.write_stream("k.bin", _stream(b"x"))
+        assert await storage.delete("k.bin") is True
+        assert await storage.delete("k.bin") is False
+
+    async def test_exists(self, tmp_path: Path) -> None:
+        storage = LocalUploadStorage(tmp_path)
+        assert await storage.exists("k") is False
+        await storage.write_stream("k", _stream(b"x"))
+        assert await storage.exists("k") is True
+
+    async def test_presigned_url_returns_none(self, tmp_path: Path) -> None:
+        storage = LocalUploadStorage(tmp_path)
+        assert await storage.presigned_url("k") is None
+
+    def test_satisfies_protocol(self, tmp_path: Path) -> None:
+        storage = LocalUploadStorage(tmp_path)
+        assert isinstance(storage, UploadStorage)
+
+
+class _FakeMinioObject:
+    def __init__(self, *, key: str, data: bytes, content_type: str) -> None:
+        self.bucket_name: str = "uploads"
+        self.object_name: str = key
+        self.size: int = len(data)
+        self.etag: str = f'"etag-{key}"'
+        self.content_type: str = content_type
+        self.last_modified: Any = None
+        self.metadata: dict[str, str] = {}
+        self._data: bytes = data
+
+
+class _FakeMinioInline:
+    """Compact stand-in covering only the methods S3UploadStorage uses."""
+
+    def __init__(self) -> None:
+        self.objects: dict[str, _FakeMinioObject] = {}
+
+    def bucket_exists(self, bucket: str) -> bool:
+        del bucket
+        return True
+
+    def put_object(
+        self,
+        bucket: str,
+        key: str,
+        data: Any,
+        length: int,
+        *,
+        content_type: str = "application/octet-stream",
+        metadata: dict[str, str] | None = None,
+        part_size: int = 0,
+    ) -> Any:
+        del bucket, length, metadata, part_size
+        payload = data.read()
+        self.objects[key] = _FakeMinioObject(
+            key=key,
+            data=payload,
+            content_type=content_type,
+        )
+        return type("R", (), {"etag": f'"etag-{key}"'})()
+
+    def stat_object(self, bucket: str, key: str) -> _FakeMinioObject:
+        del bucket
+        return self.objects[key]
+
+    def remove_object(
+        self,
+        bucket: str,
+        key: str,
+        version_id: str | None = None,
+    ) -> None:
+        del bucket, version_id
+        self.objects.pop(key, None)
+
+    def presigned_get_object(
+        self,
+        bucket: str,
+        key: str,
+        expires: timedelta,
+    ) -> str:
+        return f"https://fake/{bucket}/{key}?exp={int(expires.total_seconds())}"
+
+
+@pytest.fixture
+def s3_client(monkeypatch: pytest.MonkeyPatch) -> AsyncS3Client:
+    fake = _FakeMinioInline()
+    monkeypatch.setattr("minio.Minio", lambda *a, **kw: fake)
+    return AsyncS3Client(
+        endpoint="x",
+        access_key="ak",
+        secret_key="sk",
+        default_bucket="uploads",
+    )
+
+
+class TestS3UploadStorage:
+    async def test_write_via_client(self, s3_client: AsyncS3Client) -> None:
+        storage = S3UploadStorage(s3_client)
+        result = await storage.write_stream(
+            "x.bin",
+            _stream(b"abcdefgh"),
+            content_type="application/octet-stream",
+        )
+        assert result.key == "x.bin"
+        assert result.size == 8
+        assert result.path is None
+        assert result.url is not None and "x.bin" in result.url
+
+    async def test_write_enforces_size(self, s3_client: AsyncS3Client) -> None:
+        storage = S3UploadStorage(s3_client)
+        with pytest.raises(PayloadTooLargeError):
+            await storage.write_stream(
+                "big",
+                _stream(b"a" * 50, chunk=10),
+                max_size_bytes=20,
+            )
+
+    async def test_delete_then_exists(self, s3_client: AsyncS3Client) -> None:
+        storage = S3UploadStorage(s3_client)
+        await storage.write_stream("k", _stream(b"x"))
+        assert await storage.exists("k") is True
+        await storage.delete("k")
+        assert await storage.exists("k") is False
+
+    async def test_presigned_url(self, s3_client: AsyncS3Client) -> None:
+        storage = S3UploadStorage(s3_client)
+        await storage.write_stream("k", _stream(b"x"))
+        url = await storage.presigned_url("k")
+        assert url and "k" in url
+
+    def test_satisfies_protocol(self, s3_client: AsyncS3Client) -> None:
+        storage = S3UploadStorage(s3_client)
+        assert isinstance(storage, UploadStorage)

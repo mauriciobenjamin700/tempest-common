@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import inspect
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from datetime import timedelta
 from pathlib import Path
 from typing import NoReturn
@@ -75,6 +75,13 @@ async def _fput(client: AsyncS3Client, tmp: Path) -> object:
     return await client.fput_object(KEY, source)
 
 
+async def _write_stream(client: AsyncS3Client, tmp_path: Path) -> object:
+    async def chunks() -> AsyncIterator[bytes]:
+        yield b"x"
+
+    return await client.write_stream(KEY, chunks())
+
+
 CALLS: dict[str, Call] = {
     "bucket_exists": lambda c, t: c.bucket_exists(),
     "copy_object": lambda c, t: c.copy_object(KEY, "other.png"),
@@ -98,6 +105,7 @@ CALLS: dict[str, Call] = {
     "remove_objects": lambda c, t: c.remove_objects([KEY]),
     "stat_object": lambda c, t: c.stat_object(KEY),
     "stream_object": _stream,
+    "write_stream": _write_stream,
 }
 
 

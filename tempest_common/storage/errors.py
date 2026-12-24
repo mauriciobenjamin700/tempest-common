@@ -97,17 +97,19 @@ class StorageObjectNotFoundError(StorageError, NotFoundError, FileNotFoundError)
 
 
 class StorageIntegrityError(TempestError):
-    """Raised when an encrypted object fails authentication or parsing (``500``).
+    """Raised when a stored object is not what it should be (``500``).
 
-    ``details`` carries ``reason`` only (``"authentication"``, ``"format"``,
-    ``"unknown_key"`` or ``"plaintext"``) -- never the bucket, key or file
-    bytes.
+    An encrypted object that fails authentication or parsing, or a copy that
+    differs from its source. ``details`` carries ``reason`` only
+    (``"authentication"``, ``"format"``, ``"unknown_key"``, ``"plaintext"``
+    or ``"copy_mismatch"``) -- never the bucket, key or file bytes.
 
     Attributes:
         reason (str): Which integrity check failed.
         failed_keys (tuple[str, ...]): Set by ``encrypt_existing`` and
             ``reencrypt`` of the local store to every key they could not
-            rewrite, so the operator can find them. Kept out of
+            rewrite, and by ``copy_storage`` to the key whose copy differs,
+            so the operator can find them. Kept out of
             ``details`` -- and so out of any HTTP response built from it.
             Empty everywhere else.
     """
