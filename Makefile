@@ -180,6 +180,9 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		deck = parse_slides('Lesson 1: A\nTitle here\nSome text here.'); \
 		assert '# A' in SlideRenderer().markdown(deck), 'slides markdown broken'; \
 		exec('try:\n asyncio.run(SlideRenderer().pptx(deck))\nexcept ImportError as e:\n assert \"tempest-common[slides]\" in str(e), e\nelse:\n raise AssertionError(\"pptx without python-pptx\")'); \
+		from $(PACKAGE).share import SharePreviewSchema, render_qr, render_share_page; \
+		assert 'og:title' in render_share_page(SharePreviewSchema(title='t', description='d', redirect_url='https://a.example.com'), url='https://a.example.com', image_url=None), 'share page broken'; \
+		exec('try:\n render_qr(\"x\")\nexcept ImportError as e:\n assert \"tempest-common[image]\" in str(e), e\nelse:\n raise AssertionError(\"render_qr without segno\")'); \
 		exec('try:\n from $(PACKAGE).spreadsheet import read_xlsx\n read_xlsx(b\"\")\nexcept ImportError as e:\n assert \"tempest-common[spreadsheet]\" in str(e), e\nelse:\n raise AssertionError(\"read_xlsx without openpyxl\")'); \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
@@ -187,6 +190,8 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).images import decode_image; \
 		buf = io.BytesIO(); Image.new('RGB', (4, 4)).save(buf, format='PNG'); \
 		assert decode_image(buf.getvalue()).size == (4, 4), 'decode broken'; \
+		from $(PACKAGE).share import render_qr; \
+		assert render_qr('x', logo=buf.getvalue()).startswith(b'\x89PNG'), 'qr broken'; \
 		print('Smoke OK ([image])')"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[password,jwt]"
 	/tmp/$(PACKAGE)-smoke/bin/python -c "from $(PACKAGE).security import PasswordUtils, PasswordTooLongError, JWTUtils; \

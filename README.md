@@ -11,7 +11,7 @@ transitively, and the test suite proves it.
 
 ```bash
 uv add tempest-common            # base: pydantic + httpx
-uv add "tempest-common[image]"   # + Pillow, for tempest_common.images
+uv add "tempest-common[image]"   # + Pillow and segno, for tempest_common.images and .share
 uv add "tempest-common[totp]"    # + pyotp and segno, for TOTPHelper
 uv add "tempest-common[password]"  # + bcrypt, for PasswordUtils
 uv add "tempest-common[jwt]"       # + PyJWT, for JWTUtils
@@ -62,6 +62,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.pdf` | `PdfRenderer`, `AssetPolicy`, `AssetRefused`, `TemplateNotFound`, `PdfDecryptError`, `PdfExtractError`, `ReceiptDocument`, `QuoteDocument`, `ReportDocument`, `ContractDocument`, `VoucherDocument`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`, `format_cents`, `valor_por_extenso`, ... (lazy; `[pdf]`, `[pdf-read]`, `[pdf-layout]`) |
 | `tempest_common.spreadsheet` | `SheetWriter`, `Column`, `Formula`, `SheetStyle`, `BR_CURRENCY_FORMAT`, `new_workbook`, `workbook_to_bytes`, `read_xlsx*`, `read_google_sheet*`, `InvalidSpreadsheetError`, `SheetNotFoundError`, `SpreadsheetRowError`, `SpreadsheetTooLargeError`, `GoogleSheetAccessError`, `GoogleSheetRowError`, ... (lazy; `.xlsx` in `[spreadsheet]`, CSV in base) |
 | `tempest_common.slides` | `parse_slides`, `SlideDeck`, `SlideRenderer` (HTML, PDF, PPTX, DOCX, Markdown), `parse_answer_key`, `AnswerKey`, `AnswerKeyRenderer`, `SlideVocabulary`, `AnswerKeyVocabulary`, `MarkdownPdfRenderer`, `DEFAULT_MARKDOWN_CSS`, `ABNT_MARKDOWN_CSS`, `SlideSourceEmptyError`, `SlideSourceTooLargeError`, `MarkdownArchiveError`, ... (`[slides]`, `[slides-mermaid]`; the parsers and schemas in base) |
+| `tempest_common.share` | `render_share_page`, `SharePreviewSchema`, `ShareCardRenderer`, `ShareCardSchema`, `ShareCardLineSchema`, `card_etag`, `ShareFrameRenderer`, `ShareFrameSchema`, `ShareFrameLayoutEnum`, `render_qr`, `MAX_QR_LOGO_FRACTION`, `require_absolute_http_url`, ... (drawing in `[image]`; the page and the schemas in base) |
 
 The package root only exports `__version__`.
 
