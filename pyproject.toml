@@ -111,6 +111,12 @@ metrics = [
     "nvidia-ml-py>=13.610.43",
 ]
 prometheus = ["prometheus-client>=0.26.0"]
+# WebPushDispatcher (tempest_common.webpush) imports pywebpush on its first
+# send; floors match tempest-fastapi-sdk's [webpush] extra.
+webpush = [
+    "pywebpush>=2.5.0",
+    "cryptography>=50.0.1",
+]
 all = [
     "pillow>=13.0.0",
     "pyotp>=2.10.0",
@@ -133,6 +139,7 @@ all = [
     "psutil>=7.2.2",
     "nvidia-ml-py>=13.610.43",
     "prometheus-client>=0.26.0",
+    "pywebpush>=2.5.0",
 ]
 
 [project.urls]
@@ -176,6 +183,7 @@ dev = [
     "pytest-asyncio>=1.4.0",
     "pytest-timeout>=2.4.0",
     "pytest-xdist>=3.8.0",
+    "pywebpush>=2.5.0",
     "python-multipart>=0.0.32",
     "pyyaml>=6.0.3",
     "ruff>=0.16.5",
@@ -263,6 +271,8 @@ module = [
     "openpyxl.*",
     "psutil",
     "pynvml",
+    "py_vapid",
+    "pywebpush",
     "weasyprint",
     "weasyprint.*",
 ]

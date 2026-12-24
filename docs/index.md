@@ -58,6 +58,7 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.slides`](slides.md) | texto estruturado vira apresentação ou gabarito (HTML, PDF, PPTX, DOCX, Markdown), e Markdown vira PDF, nos extras `[slides]` e `[slides-mermaid]` |
 | [`tempest_common.share`](share.md) | prévia de link: página Open Graph (`render_share_page`, na base), card PNG, QR Code com logo e moldura para postar (extra `[image]`) |
 | [`tempest_common.metrics`](metrics.md) | `MetricSink` e os sinks ([Prometheus](metrics.md#prometheus) no extra `[prometheus]`), [`timed`](timing.md), `DependencyMetrics`, [`RedisLatencyStore`](latency-store.md), [`LoopLagMonitor`](loop-lag.md), [`ProductMetrics`](product-metrics.md) e [as leituras do host](host-metrics.md) (extra `[metrics]`) |
+| [`tempest_common.webpush`](webpush.md) | `WebPushDispatcher` (extra `[webpush]`), que envia notificação ao navegador e diz quais inscrições apagar, e os schemas da inscrição e da notificação |
 | [`tempest_common.alerts`](alerts.md) | `AlertNotifier`, `EmailAlertChannel`, `AlertSchema` e os Protocols de canal, mailer e destinatários: um alerta por defeito por janela |
 
 A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.

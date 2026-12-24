@@ -78,7 +78,7 @@ build: ## Build sdist + wheel into dist/
 	rm -rf dist
 	uv build
 
-smoke: build ## Install the built wheel in a clean venv (no extra, then [image], then [password,jwt], then [metrics,prometheus], then [oauth]), import every subpackage and read the bundled BR dataset
+smoke: build ## Install the built wheel in a clean venv (no extra, then [image], then [password,jwt], then [metrics,prometheus], then [oauth], then [webpush]), import every subpackage and read the bundled BR dataset
 	@rm -rf /tmp/$(PACKAGE)-smoke
 	uv venv --quiet --python $(PYTHON_VERSION) /tmp/$(PACKAGE)-smoke
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)"
@@ -264,6 +264,17 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		token = jwt.encode({'iss': 'i', 'sub': 'u', 'azp': 'api', 'exp': 4102444800}, key, algorithm='RS256', headers={'kid': 'k'}); \
 		assert asyncio.run(OIDCTokenVerifier('i', 'https://i/certs', http_client=http).verify(token, accepted_audiences=['api']))['sub'] == 'u', 'oidc verify broken'; \
 		print('Smoke OK ([oauth])')"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import asyncio; \
+		from $(PACKAGE).webpush import WebPushDispatcher, WebPushSubscriptionSchema; \
+		push = WebPushDispatcher('k', vapid_subject='mailto:a@b.co'); \
+		subscription = WebPushSubscriptionSchema(endpoint='https://127.0.0.1/p', keys={'p256dh': 'p', 'auth': 'a'}); \
+		exec('try:\n asyncio.run(push.send(subscription, \"x\"))\nexcept ImportError as e:\n assert \"tempest-common[webpush]\" in str(e), e\nelse:\n raise AssertionError(\"WebPushDispatcher without pywebpush\")')"
+	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[webpush]"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import asyncio; \
+		from $(PACKAGE).webpush import WebPushDispatcher, WebPushSubscriptionSchema; \
+		subscription = WebPushSubscriptionSchema(endpoint='https://127.0.0.1/p', keys={'p256dh': 'p', 'auth': 'a'}); \
+		assert asyncio.run(WebPushDispatcher('k', vapid_subject='mailto:a@b.co').send_many([subscription], 'x')) == ['https://127.0.0.1/p'], 'loopback endpoint not refused'; \
+		print('Smoke OK ([webpush])')"
 	@rm -rf /tmp/$(PACKAGE)-smoke
 
 version: ## Print the version recorded in pyproject.toml and __init__.py

@@ -162,6 +162,12 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   o status, o `code` e a mensagem das exceções do SDK, e saem por
   `make_error`. Extra novo `[oauth]` (PyJWT e `cryptography`), só para o
   `OIDCTokenVerifier`. Página nova OAuth e OIDC.
+- `tempest_common.webpush` (#29): `WebPushDispatcher`, os schemas da
+  inscrição e da notificação e os erros `WebPushError`, `WebPushGoneError`,
+  `WebPushEndpointRefusedError` e `WebPushConfigurationError`, copiados do
+  `tempest-fastapi-sdk` 1.9.0 com os mesmos nomes e assinaturas. Extra novo
+  `[webpush]` (`pywebpush` e `cryptography`), importado no primeiro envio.
+  O router, o serviço com banco e o FCM ficam no SDK. Página nova Web Push.
 
 ### Corrigido
 
@@ -238,6 +244,9 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 - Um perfil com o id nulo (`{"sub": null}`) é recusado com `OAuthError`. No
   SDK até a 1.9.0 ele virava o usuário de id `"None"` no cliente do Google e
   no do GitHub, a mesma conta para toda resposta assim.
+- Web Push: o `repr` da inscrição não mostra mais o `endpoint` nem o `auth`,
+  e a mensagem e o log do `WebPushDispatcher` deixam de trazer o
+  `usuário:senha@` de um endpoint.
 
 ## [0.6.0] — 2026-12-22
 

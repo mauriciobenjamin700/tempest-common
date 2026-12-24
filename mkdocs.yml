@@ -114,6 +114,7 @@ plugins:
               - Text: text.md
               - Time per layer: timing.md
               - Utilities: utils.md
+              - Web Push: webpush.md
               - Webhooks: webhooks.md
             - Reference: reference.md
   # Each locale renders the reference, so every object has two primary URLs
@@ -200,5 +201,6 @@ nav:
     - Tipos de mídia: media.md
     - URLs assinadas: signed-urls.md
     - Utilitários: utils.md
+    - Web Push: webpush.md
     - Webhooks: webhooks.md
   - Referência: reference.md

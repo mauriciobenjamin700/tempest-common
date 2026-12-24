@@ -189,6 +189,16 @@ index: FuzzyIndex[int] = FuzzyIndex([("São Paulo", 1)])
 print(index.search("sao paolo")[0].value)  # 1
 ```
 
+## O extra `[webpush]`
+
+`tempest_common.webpush.WebPushDispatcher` usa o `pywebpush`, importado no
+primeiro envio, com o mesmo piso do extra `[webpush]` do
+`tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[webpush]"
+```
+
 ## Recapitulando
 
 - `uv add tempest-common` instala a base (`pydantic` + `httpx`).
@@ -198,6 +208,7 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.
 - `[oauth]` acrescenta o PyJWT e o `cryptography` para o `OIDCTokenVerifier`.
+- `[webpush]` acrescenta o `pywebpush` e o `cryptography` para o `WebPushDispatcher`.
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.
 - `[kurrentdb]` acrescenta o `kurrentdbclient` para o `KurrentDBEventStore`.
 - `[s3]` e `[storage-encryption]` acrescentam o `minio` e o `cryptography` para `tempest_common.storage`.
