@@ -84,6 +84,16 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   aos do SDK 1.9.0; `card_etag` e `require_absolute_http_url` também saem do
   `__all__`, porque o router (`make_share_router`), que fica no SDK, precisa
   deles. O extra `[image]` passa a trazer o `segno`, como o do SDK.
+- `form_encode` em `tempest_common.http` (#28): achata um corpo aninhado em
+  campos com colchete (`items[0][price]=...`), o formato que a Stripe lê em
+  `data=`. Copiado do `tempest-fastapi-sdk` 1.9.0 com a mesma assinatura;
+  `None` some em vez de virar `""`.
+- `WebhookSignatureVerifier` (HMAC) e `RSAWebhookSignatureVerifier` (RSA
+  `PKCS1v15`, `cryptography` do extra `[storage-encryption]`) em
+  `tempest_common.security` (#27): `verify(body, signature)` sobre o corpo
+  cru, sem framework. Copiados do `tempest-fastapi-sdk` 1.9.0 com as mesmas
+  assinaturas; o `.dependency()` do FastAPI fica no SDK. Página nova
+  Webhooks.
 
 ### Corrigido
 
