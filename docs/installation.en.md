@@ -215,7 +215,6 @@ uv add "tempest-common[webpush]"
 ## Recap
 
 - `uv add tempest-common` installs the base (`pydantic`, `httpx`, `typing-extensions` and `tzdata`).
-- `uv add tempest-common` installs the base: `pydantic`, `httpx`, `typing-extensions` and `tzdata`.
 - `[image]` adds Pillow and `segno` for `tempest_common.images` and the
   renderers of `tempest_common.share`.
 - `[email]` adds `aiosmtplib` and Jinja2 for `tempest_common.email`.
