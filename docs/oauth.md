@@ -153,7 +153,7 @@ token, há três caminhos:
 | --- | --- | --- |
 | `token_verifier=` | confere a assinatura offline com `OIDCTokenVerifier` | nenhuma chamada por login |
 | `introspection_url=` | `POST` da RFC 7662, autenticado com o client | uma chamada |
-| `tokeninfo_url=` | `GET ?access_token=`, no formato do Google | uma chamada, com o token na URL |
+| `tokeninfo_url=` | `GET ?access_token=` | uma chamada, com o token na URL e no log `INFO` do `httpx` |
 
 Sem nenhum dos três, `verify_token_audience` recusa com
 `OAuthAudienceUnverifiableError` (`501`): aceitar sem conferir seria pior.
@@ -223,7 +223,7 @@ asyncio.run(main())
 | --- | --- | --- |
 | `OAuthTokenRejectedError` | o token é inválido, venceu ou foi revogado | `401` |
 | `OAuthTokenAudienceMismatchError` | o token é de outro aplicativo | `401` |
-| `OAuthError` | o provedor recusou a troca do `code` ou o userinfo | `502` |
+| `OAuthError` | o provedor recusou a troca do `code` ou o userinfo, ou respondeu sem token ou sem id | `502` |
 | `OAuthProviderUnavailableError` | o IdP não respondeu; vale tentar de novo | `502` |
 | `OAuthAudienceUnverifiableError` | falta configurar como conferir o token | `501` |
 

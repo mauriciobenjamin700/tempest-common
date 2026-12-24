@@ -154,7 +154,7 @@ issued to, there are three ways:
 | --- | --- | --- |
 | `token_verifier=` | checks the signature offline with `OIDCTokenVerifier` | no call per login |
 | `introspection_url=` | RFC 7662 `POST`, authenticated as the client | one call |
-| `tokeninfo_url=` | `GET ?access_token=`, in Google's shape | one call, with the token in the URL |
+| `tokeninfo_url=` | `GET ?access_token=` | one call, with the token in the URL and in `httpx`'s `INFO` log |
 
 With none of the three, `verify_token_audience` refuses with
 `OAuthAudienceUnverifiableError` (`501`): accepting without checking would be
@@ -225,7 +225,7 @@ asyncio.run(main())
 | --- | --- | --- |
 | `OAuthTokenRejectedError` | the token is invalid, expired or revoked | `401` |
 | `OAuthTokenAudienceMismatchError` | the token belongs to another app | `401` |
-| `OAuthError` | the provider refused the `code` exchange or the userinfo | `502` |
+| `OAuthError` | the provider refused the `code` exchange or the userinfo, or answered with no token or no id | `502` |
 | `OAuthProviderUnavailableError` | the IdP did not answer; retrying can work | `502` |
 | `OAuthAudienceUnverifiableError` | how to check the token is not configured | `501` |
 

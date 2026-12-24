@@ -17,6 +17,7 @@ from tempest_common.security.oauth.base import (
     OAuthUser,
     _as_bool,
     _assert_audience,
+    _subject,
 )
 from tempest_common.security.oauth.clients import _BaseOAuthClient
 from tempest_common.security.oauth.errors import (
@@ -354,7 +355,10 @@ class OIDCProvider(_BaseOAuthClient):
     def _parse_user(self, payload: dict[str, Any]) -> OAuthUser:
         return OAuthUser(
             provider=self.provider_name,
-            subject=str(payload.get("sub") or payload["id"]),
+            subject=_subject(
+                payload.get("sub") or payload.get("id"),
+                provider=self.provider_name,
+            ),
             email=payload.get("email"),
             email_verified=_as_bool(payload.get("email_verified")),
             name=payload.get("name") or payload.get("preferred_username"),

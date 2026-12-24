@@ -8,13 +8,17 @@ from __future__ import annotations
 import secrets
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from typing import Any, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 
 from tempest_common.errors import make_error
 from tempest_common.security.oauth.errors import (
     OAuthAudienceUnverifiableError,
+    OAuthError,
     OAuthTokenAudienceMismatchError,
 )
+
+if TYPE_CHECKING:
+    import httpx
 
 
 def _assert_audience(
@@ -70,6 +74,65 @@ def _assert_audience(
             audiences.add(str(value))
     if not audiences & accepted_ids:
         raise make_error(OAuthTokenAudienceMismatchError, details=details)
+
+
+def _json_object(
+    response: httpx.Response, *, call: str, provider: str
+) -> dict[str, Any]:
+    """Read a provider's ``2xx`` answer as a JSON object.
+
+    Args:
+        response (httpx.Response): The answer.
+        call (str): Which call it answers, for the message.
+        provider (str): Provider key, for the details.
+
+    Returns:
+        dict[str, Any]: The decoded object.
+
+    Raises:
+        OAuthError: When the body is not JSON, or not an object.
+    """
+    try:
+        payload: object = response.json()
+    except ValueError as error:
+        raise make_error(
+            OAuthError,
+            f"{call} did not answer JSON",
+            details={"provider": provider},
+        ) from error
+    if not isinstance(payload, dict):
+        raise make_error(
+            OAuthError,
+            f"{call} did not answer a JSON object",
+            details={"provider": provider},
+        )
+    return payload
+
+
+def _subject(value: object, *, provider: str) -> str:
+    """Read the provider's stable user id.
+
+    ``str(None)`` is a perfectly good dictionary key, so a ``null`` id
+    stringified would sign every such answer in to one shared account.
+
+    Args:
+        value (object): The raw claim.
+        provider (str): Provider key, for the details.
+
+    Returns:
+        str: The id as text.
+
+    Raises:
+        OAuthError: When it is missing, ``null``, empty, or neither text
+            nor an integer.
+    """
+    if isinstance(value, bool) or not isinstance(value, (str, int)) or value == "":
+        raise make_error(
+            OAuthError,
+            "userinfo returned no user id",
+            details={"provider": provider},
+        )
+    return str(value)
 
 
 def _as_bool(value: Any) -> bool | None:
@@ -136,6 +199,9 @@ class OAuthUser:
 class OAuthTokens:
     """Tokens returned by the IdP after the authorization-code exchange.
 
+    Every field that holds a token, ``raw`` included, is left out of the
+    ``repr``, which is what a log line and an error tracker print.
+
     Attributes:
         access_token (str): Bearer token to call provider APIs.
         token_type (str): Usually ``"Bearer"``.
@@ -149,13 +215,13 @@ class OAuthTokens:
         raw (dict[str, Any]): Full token-endpoint response.
     """
 
-    access_token: str
+    access_token: str = field(repr=False)
     token_type: str
-    refresh_token: str | None = None
-    id_token: str | None = None
+    refresh_token: str | None = field(default=None, repr=False)
+    id_token: str | None = field(default=None, repr=False)
     expires_in: int | None = None
     scope: str | None = None
-    raw: dict[str, Any] = field(default_factory=dict)
+    raw: dict[str, Any] = field(default_factory=dict, repr=False)
 
 
 def generate_oauth_state(n_bytes: int = 32) -> str:

@@ -8,7 +8,7 @@ from __future__ import annotations
 import base64
 from collections.abc import Sequence
 from dataclasses import replace
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlencode
 
 from tempest_common.errors import make_error
@@ -18,6 +18,8 @@ from tempest_common.security.oauth.base import (
     OAuthUser,
     _as_bool,
     _assert_audience,
+    _json_object,
+    _subject,
 )
 from tempest_common.security.oauth.errors import (
     OAuthAudienceUnverifiableError,
@@ -25,6 +27,9 @@ from tempest_common.security.oauth.errors import (
     OAuthTokenAudienceMismatchError,
     OAuthTokenRejectedError,
 )
+
+if TYPE_CHECKING:
+    import httpx
 
 
 class _BaseOAuthClient:
@@ -163,7 +168,10 @@ class _BaseOAuthClient:
             OAuthTokens: Parsed token bundle.
 
         Raises:
-            OAuthError: When the provider rejects the exchange.
+            OAuthError: When the provider rejects the exchange, or
+                answers ``2xx`` without an access token. ``details``
+                then carries the provider's ``error`` code only, never
+                the body.
         """
         response = await self._http.post(
             self.token_url,
@@ -182,9 +190,21 @@ class _BaseOAuthClient:
                 f"token exchange failed ({response.status_code})",
                 details={"body": response.text},
             )
-        payload: dict[str, Any] = response.json()
+        payload: dict[str, Any] = _json_object(
+            response, call="token exchange", provider=self.provider_name
+        )
+        access_token = payload.get("access_token")
+        if not isinstance(access_token, str) or not access_token:
+            raise make_error(
+                OAuthError,
+                "token exchange returned no access token",
+                details={
+                    "provider": self.provider_name,
+                    "error": payload.get("error"),
+                },
+            )
         return OAuthTokens(
-            access_token=payload["access_token"],
+            access_token=access_token,
             token_type=payload.get("token_type", "Bearer"),
             refresh_token=payload.get("refresh_token"),
             id_token=payload.get("id_token"),
@@ -210,6 +230,27 @@ class _BaseOAuthClient:
         """
         return None
 
+    async def _ask_tokeninfo(self, url: str, tokens: OAuthTokens) -> httpx.Response:
+        """Ask ``url`` about the token.
+
+        The token goes in the query string, the only shape a generic
+        tokeninfo endpoint is known to take, and ``httpx`` logs every URL
+        at ``INFO``: a provider that reads it from the body overrides
+        this.
+
+        Args:
+            url (str): The tokeninfo endpoint.
+            tokens (OAuthTokens): The bundle the caller presented.
+
+        Returns:
+            httpx.Response: The provider's answer.
+        """
+        return await self._http.get(
+            url,
+            params={"access_token": tokens.access_token},
+            headers={"Accept": "application/json"},
+        )
+
     async def verify_token_audience(self, tokens: OAuthTokens) -> None:
         """Refuse a token that was minted for a different application.
 
@@ -233,7 +274,8 @@ class _BaseOAuthClient:
             OAuthAudienceUnverifiableError: When this client has no
                 :attr:`tokeninfo_url` to ask.
             OAuthTokenRejectedError: When the provider refuses the
-                token, or answers with something that is not JSON.
+                token, or answers with something that is not a JSON
+                object.
             OAuthTokenAudienceMismatchError: When the audience the
                 provider reports is not :attr:`client_id`.
         """
@@ -243,11 +285,7 @@ class _BaseOAuthClient:
                 OAuthAudienceUnverifiableError,
                 details={"provider": self.provider_name},
             )
-        response = await self._http.get(
-            url,
-            params={"access_token": tokens.access_token},
-            headers={"Accept": "application/json"},
-        )
+        response = await self._ask_tokeninfo(url, tokens)
         if response.status_code >= 400:
             raise make_error(
                 OAuthTokenRejectedError,
@@ -257,13 +295,13 @@ class _BaseOAuthClient:
                 },
             )
         try:
-            payload: dict[str, Any] = response.json()
+            payload: Any = response.json()
         except ValueError as error:
             raise make_error(
                 OAuthTokenRejectedError,
                 details={"provider": self.provider_name},
             ) from error
-        if payload.get("active") is False:
+        if not isinstance(payload, dict) or payload.get("active") is False:
             raise make_error(
                 OAuthTokenRejectedError,
                 details={"provider": self.provider_name},
@@ -307,7 +345,10 @@ class _BaseOAuthClient:
                 f"userinfo failed ({response.status_code})",
                 details={"body": response.text},
             )
-        return self._parse_user(response.json())
+        payload: dict[str, Any] = _json_object(
+            response, call="userinfo", provider=self.provider_name
+        )
+        return self._parse_user(payload)
 
 
 class GoogleOAuthClient(_BaseOAuthClient):
@@ -355,13 +396,29 @@ class GoogleOAuthClient(_BaseOAuthClient):
         """
         return "https://oauth2.googleapis.com/tokeninfo"
 
+    async def _ask_tokeninfo(self, url: str, tokens: OAuthTokens) -> httpx.Response:
+        """Ask Google with the token in the form body, out of every URL log.
+
+        Args:
+            url (str): Google's tokeninfo endpoint.
+            tokens (OAuthTokens): The bundle the caller presented.
+
+        Returns:
+            httpx.Response: Google's answer.
+        """
+        return await self._http.post(
+            url,
+            data={"access_token": tokens.access_token},
+            headers={"Accept": "application/json"},
+        )
+
     def _default_scopes(self) -> list[str]:
         return ["openid", "email", "profile"]
 
     def _parse_user(self, payload: dict[str, Any]) -> OAuthUser:
         return OAuthUser(
             provider=self.provider_name,
-            subject=str(payload["sub"]),
+            subject=_subject(payload.get("sub"), provider=self.provider_name),
             email=payload.get("email"),
             email_verified=_as_bool(payload.get("email_verified")),
             name=payload.get("name"),
@@ -512,7 +569,7 @@ class GitHubOAuthClient(_BaseOAuthClient):
         """
         return OAuthUser(
             provider=self.provider_name,
-            subject=str(payload["id"]),
+            subject=_subject(payload.get("id"), provider=self.provider_name),
             email=payload.get("email"),
             name=payload.get("name") or payload.get("login"),
             picture=payload.get("avatar_url"),
