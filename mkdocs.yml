@@ -98,6 +98,7 @@ plugins:
               - PDF: pdf.md
               - Pagination and search: pagination.md
               - Passwords: passwords.md
+              - Product metrics: product-metrics.md
               - Redaction: redaction.md
               - Schemas: schemas.md
               - Security: security.md
@@ -173,6 +174,7 @@ nav:
     - Mascaramento para exibição: masking.md
     - Mensagens (i18n): i18n.md
     - Métricas: metrics.md
+    - Métricas de produto: product-metrics.md
     - Métricas do host: host-metrics.md
     - PDF: pdf.md
     - Paginação e busca: pagination.md
