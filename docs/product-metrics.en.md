@@ -74,6 +74,49 @@ signup.finished 1 0.5
     `appendonly` writes both to disk. Pass a hash made with a secret key, never
     the IP, the e-mail or the user id.
 
+## Visitors by IP
+
+Use [`hash_client_ip`](client-ip.md) to turn the IP into a member. A value that
+is not an IP returns `None`, and then there is nothing to count:
+
+```python
+import asyncio
+from datetime import date, timedelta
+
+from fakeredis import FakeAsyncRedis
+
+from tempest_common.metrics import ProductMetrics
+from tempest_common.redaction import hash_client_ip
+
+SECRET: str = "a-secret-of-the-service"
+
+
+async def visit(metrics: ProductMetrics, ip: str, day: date) -> None:
+    """Count the visitor without keeping the IP."""
+    member: str | None = hash_client_ip(ip, SECRET, "visits")
+    if member is not None:
+        await metrics.unique("visit", member, day)
+
+
+async def main() -> None:
+    metrics: ProductMetrics = ProductMetrics(FakeAsyncRedis())
+    today: date = metrics.today()
+    yesterday: date = today - timedelta(days=1)
+    for day in (yesterday, today):
+        await visit(metrics, "203.0.113.45", day)
+    await visit(metrics, "unknown", today)
+    print((await metrics.uniques("visit", yesterday, today)).total)  # 1
+
+
+asyncio.run(main())
+```
+
+!!! warning "A date in the purpose changes the `total`"
+    With the date inside the purpose (`"visits:2026-12-24"`), the same person has
+    one hash per day. Each day's count stays right, but the interval's `total`
+    becomes the sum of the days. Keep the purpose fixed, or with the month
+    (`"visits:2026-12"`), when you need unique visitors over the period.
+
 ## The unique number is an estimate
 
 Uniques use the Redis HyperLogLog: it does not keep who came, only an estimate

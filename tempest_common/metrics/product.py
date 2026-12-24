@@ -137,7 +137,10 @@ class ProductMetrics:
 
     **Members must arrive anonymized.** ``member`` and ``session`` are sent to
     Redis as given, and a Redis with ``appendonly`` writes them to its log. Pass
-    a keyed hash, never an IP, an e-mail or a user id.
+    a keyed hash (:func:`~tempest_common.redaction.hash_client_ip` for an IP),
+    never an IP, an e-mail or a user id. The hash must be the same on every day
+    of the interval you read: one that rotates daily makes the ``total`` of
+    :meth:`uniques` the sum of the days.
 
     Reads touch one key per day in a single script, so the target is a
     standalone Redis (or one cluster slot, via a ``{hash tag}`` in ``prefix``).
