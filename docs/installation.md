@@ -1,5 +1,5 @@
 ---
-description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password], [jwt], [oauth], [redis], [s3], [storage-encryption], [pdf*] e [spreadsheet] acrescentam."
+description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password], [jwt], [oauth], [redis], [s3], [storage-encryption], [pdf*], [spreadsheet] e [webpush] acrescentam."
 ---
 
 # Instalação
@@ -132,6 +132,16 @@ index: FuzzyIndex[int] = FuzzyIndex([("São Paulo", 1)])
 print(index.search("sao paolo")[0].value)  # 1
 ```
 
+## O extra `[webpush]`
+
+`tempest_common.webpush.WebPushDispatcher` usa o `pywebpush`, importado no
+primeiro envio, com o mesmo piso do extra `[webpush]` do
+`tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[webpush]"
+```
+
 ## Recapitulando
 
 - `uv add tempest-common` instala a base (`pydantic` + `httpx`).
@@ -139,6 +149,7 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.
 - `[oauth]` acrescenta o PyJWT e o `cryptography` para o `OIDCTokenVerifier`.
+- `[webpush]` acrescenta o `pywebpush` e o `cryptography` para o `WebPushDispatcher`.
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.
 - `[s3]` e `[storage-encryption]` acrescentam o `minio` e o `cryptography` para `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` e `[pdf-layout]` acrescentam WeasyPrint/Jinja2/segno, `pypdf` e `pdfplumber` para `tempest_common.pdf`; `[spreadsheet]`, o `openpyxl`.

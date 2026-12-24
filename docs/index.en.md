@@ -53,6 +53,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (`[s3]` extra), `LocalObjectStorageClient` (encryption in `[storage-encryption]`), protocols and `tus` |
 | [`tempest_common.pdf`](pdf.md) | PDF generation and reading (`PdfRenderer`, bundled templates, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) in `[pdf]`, `[pdf-read]` and `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | `.xlsx` writing and reading (`SheetWriter`, `read_xlsx*` in `[spreadsheet]`) and public Google Sheets (CSV in base) |
+| [`tempest_common.webpush`](webpush.md) | `WebPushDispatcher` (`[webpush]` extra), which notifies the browser and says which subscriptions to delete, and the subscription and notification schemas |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.

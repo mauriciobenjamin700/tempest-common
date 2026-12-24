@@ -3,7 +3,7 @@
 Several Tempest components send a request to a URL that someone else chose: the
 RAG ``ContentExtractor`` fetches pages a
 search engine or a user named, the
-``tempest_fastapi_sdk.webpush.WebPushDispatcher`` posts to the
+:class:`~tempest_common.webpush.WebPushDispatcher` posts to the
 endpoint a browser subscriber registered, and the
 ``tempest_fastapi_sdk.api.WebhookSender`` posts to the URL a
 subscriber registered. All must refuse destinations inside the server's own

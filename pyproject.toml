@@ -77,6 +77,12 @@ pdf-layout = ["pdfplumber>=0.11.7"]
 # SheetWriter and read_xlsx* (tempest_common.spreadsheet) import openpyxl on
 # first use; floor matches tempest-fastapi-sdk's [spreadsheet] extra.
 spreadsheet = ["openpyxl>=3.1.5"]
+# WebPushDispatcher (tempest_common.webpush) imports pywebpush on its first
+# send; floors match tempest-fastapi-sdk's [webpush] extra.
+webpush = [
+    "pywebpush>=2.5.0",
+    "cryptography>=50.0.1",
+]
 all = [
     "pillow>=13.0.0",
     "pyotp>=2.10.0",
@@ -91,6 +97,7 @@ all = [
     "pypdf>=6.21.4",
     "pdfplumber>=0.11.7",
     "openpyxl>=3.1.5",
+    "pywebpush>=2.5.0",
 ]
 
 [project.urls]
@@ -129,6 +136,7 @@ dev = [
     "pytest-asyncio>=1.4.0",
     "pytest-timeout>=2.4.0",
     "pytest-xdist>=3.8.0",
+    "pywebpush>=2.5.0",
     "python-multipart>=0.0.32",
     "pyyaml>=6.0.3",
     "ruff>=0.16.5",
@@ -209,6 +217,8 @@ disallow_untyped_defs = false
 module = [
     "openpyxl",
     "openpyxl.*",
+    "py_vapid",
+    "pywebpush",
     "weasyprint",
     "weasyprint.*",
 ]

@@ -23,6 +23,7 @@ uv add "tempest-common[pdf]"       # + weasyprint, jinja2, segno, for PdfRendere
 uv add "tempest-common[pdf-read]"  # + pypdf, for extract_pdf_text / read_pdf_pages
 uv add "tempest-common[pdf-layout]" # + pdfplumber, for PdfExtractorEnum.LAYOUT
 uv add "tempest-common[spreadsheet]" # + openpyxl, for SheetWriter / read_xlsx*
+uv add "tempest-common[webpush]"   # + pywebpush and cryptography, for WebPushDispatcher
 ```
 
 Python 3.12+. If you use `tempest-fastapi-sdk` you already have it, and the
@@ -61,6 +62,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.storage` | `AsyncS3Client`, `BucketRoutedS3Client`, `BucketCredentialLike`, `DownloadableStore`, `ObjectStat`, `PutObjectItem`, `ObjectDeleteError`, `PresignedPost`, `LocalObjectStorageClient`, `LocalObjectCipher`, `LocalObjectNotFoundError`, `StorageError`, `StorageUnavailableError`, `StorageObjectNotFoundError`, `StorageIntegrityError`, `IntegrationDisabledError`, `TusInvalidHeaderError`, `TusUpload`, `TusStore`, `LocalTusStore`, `S3TusStore`, `TusObjectClient` (`[s3]` and `[storage-encryption]` extras) |
 | `tempest_common.pdf` | `PdfRenderer`, `AssetPolicy`, `AssetRefused`, `TemplateNotFound`, `PdfDecryptError`, `PdfExtractError`, `ReceiptDocument`, `QuoteDocument`, `ReportDocument`, `ContractDocument`, `VoucherDocument`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`, `format_cents`, `valor_por_extenso`, ... (lazy; `[pdf]`, `[pdf-read]`, `[pdf-layout]`) |
 | `tempest_common.spreadsheet` | `SheetWriter`, `Column`, `Formula`, `SheetStyle`, `BR_CURRENCY_FORMAT`, `new_workbook`, `workbook_to_bytes`, `read_xlsx*`, `read_google_sheet*`, `InvalidSpreadsheetError`, `SheetNotFoundError`, `SpreadsheetRowError`, `SpreadsheetTooLargeError`, `GoogleSheetAccessError`, `GoogleSheetRowError`, ... (lazy; `.xlsx` in `[spreadsheet]`, CSV in base) |
+| `tempest_common.webpush` | `WebPushDispatcher` (`[webpush]` extra), `WebPushSubscriptionSchema`, `WebPushKeysSchema`, `WebPushPayloadSchema`, `WebPushActionSchema`, `WebPushError`, `WebPushGoneError`, `WebPushEndpointRefusedError`, `WebPushConfigurationError` |
 
 The package root only exports `__version__`.
 

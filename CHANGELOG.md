@@ -51,6 +51,12 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   o status, o `code` e a mensagem das exceções do SDK, e saem por
   `make_error`. Extra novo `[oauth]` (PyJWT e `cryptography`), só para o
   `OIDCTokenVerifier`. Página nova OAuth e OIDC.
+- `tempest_common.webpush` (#29): `WebPushDispatcher`, os schemas da
+  inscrição e da notificação e os erros `WebPushError`, `WebPushGoneError`,
+  `WebPushEndpointRefusedError` e `WebPushConfigurationError`, copiados do
+  `tempest-fastapi-sdk` 1.9.0 com os mesmos nomes e assinaturas. Extra novo
+  `[webpush]` (`pywebpush` e `cryptography`), importado no primeiro envio.
+  O router, o serviço com banco e o FCM ficam no SDK. Página nova Web Push.
 
 ### Corrigido
 

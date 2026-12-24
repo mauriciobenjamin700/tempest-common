@@ -54,6 +54,7 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (extra `[s3]`), `LocalObjectStorageClient` (criptografia no extra `[storage-encryption]`), protocolos e `tus` |
 | [`tempest_common.pdf`](pdf.md) | geração e leitura de PDF (`PdfRenderer`, templates embutidos, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) nos extras `[pdf]`, `[pdf-read]` e `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | escrita e leitura de `.xlsx` (`SheetWriter`, `read_xlsx*` no extra `[spreadsheet]`) e Google Sheets públicos (CSV na base) |
+| [`tempest_common.webpush`](webpush.md) | `WebPushDispatcher` (extra `[webpush]`), que envia notificação ao navegador e diz quais inscrições apagar, e os schemas da inscrição e da notificação |
 
 A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.
 
