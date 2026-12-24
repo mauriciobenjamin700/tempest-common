@@ -1,4 +1,4 @@
-"""Secret handling: comparison, tokens, TOTP, passwords, JWT, signed URLs, throttle.
+"""Secret handling: tokens, TOTP, passwords, JWT, signed URLs, webhooks, throttle.
 
 * :func:`constant_time_equal` — compare a client-supplied string with a
   secret in constant time, whatever characters it holds.
@@ -15,6 +15,10 @@
 * :class:`JWTUtils` (PyJWT, the ``[jwt]`` extra) — encode and verify JWTs.
 * :func:`sign_path` / :func:`verify_path` — short-lived signed URLs to the
   app's own routes.
+* :class:`WebhookSignatureVerifier` (HMAC) and
+  :class:`RSAWebhookSignatureVerifier` (RSA, ``cryptography`` from the
+  ``[storage-encryption]`` extra) — tell a provider's webhook from a forged
+  one.
 * :class:`AttemptThrottle` and :class:`InMemoryThrottleBackend` — a
   fixed-window failure counter for login, OTP and code verification.
 
@@ -103,6 +107,12 @@ from tempest_common.security.totp import (
 from tempest_common.security.totp import (
     provisioning_qr_terminal as provisioning_qr_terminal,
 )
+from tempest_common.security.webhooks import (
+    RSAWebhookSignatureVerifier as RSAWebhookSignatureVerifier,
+)
+from tempest_common.security.webhooks import (
+    WebhookSignatureVerifier as WebhookSignatureVerifier,
+)
 
 __all__: list[str] = [
     "DEFAULT_GENERATED_PASSWORD_LENGTH",
@@ -126,9 +136,11 @@ __all__: list[str] = [
     "PasswordViolationCodeEnum",
     "ProvisioningQrBackground",
     "ProvisioningQrKind",
+    "RSAWebhookSignatureVerifier",
     "TOTPHelper",
     "ThrottleBackend",
     "ThrottleStatus",
+    "WebhookSignatureVerifier",
     "check_password_policy",
     "constant_time_equal",
     "generate_opaque_token",

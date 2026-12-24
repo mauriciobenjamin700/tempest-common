@@ -99,6 +99,9 @@ browsers and phones send, such as `audio/x-m4a`, `audio/mp3` and
 - **Read 8200 bytes.** MP3 and ADTS have no magic number, only a short
   header; when the slice reaches the second frame, that one is checked too.
   On fewer bytes a random file can match.
+Code that refuses a file for its type raises `InvalidFileTypeError` (`415`,
+`INVALID_FILE_TYPE`), from here: it is what the `UploadStorage` of
+[storage](storage.md) and `strip_image_metadata` of [images](images.md) use.
 
 ## Recap
 

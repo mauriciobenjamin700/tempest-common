@@ -5,8 +5,11 @@ PNG, GIF, BMP, WebP, HEIC, PDF); :func:`sniff_audio` does it for audio (WAV,
 Ogg, WebM, MP4/M4A, MP3, AAC, AMR); :func:`guess_media_type` answers from the
 file name without depending on ``/etc/mime.types``; :class:`ImageMediaTypeEnum`
 is a Pydantic-ready enum of the image types whose bytes can be verified.
+:class:`InvalidFileTypeError` is what code that refuses a file for its type
+raises.
 """
 
+from tempest_common.media.errors import InvalidFileTypeError as InvalidFileTypeError
 from tempest_common.media.media_types import DOCX_MEDIA_TYPE as DOCX_MEDIA_TYPE
 from tempest_common.media.media_types import PPTX_MEDIA_TYPE as PPTX_MEDIA_TYPE
 from tempest_common.media.media_types import XLSX_MEDIA_TYPE as XLSX_MEDIA_TYPE
@@ -38,6 +41,7 @@ __all__: list[str] = [
     "XLSX_MEDIA_TYPE",
     "ImageMediaTypeEnum",
     "canonical_audio_mime",
+    "InvalidFileTypeError",
     "guess_media_type",
     "sniff_audio",
     "sniff_mime",

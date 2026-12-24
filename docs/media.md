@@ -99,6 +99,10 @@ navegador e celular mandam, como `audio/x-m4a`, `audio/mp3` e
 - **Leia 8200 bytes.** MP3 e ADTS não têm número mágico, só um cabeçalho
   curto; quando o trecho alcança o segundo quadro, ele também é conferido.
   Com menos bytes, um arquivo aleatório pode casar.
+Quem recusa um arquivo pelo tipo levanta `InvalidFileTypeError` (`415`,
+`INVALID_FILE_TYPE`), daqui mesmo: é o que o `UploadStorage` de
+[storage](storage.md) e o `strip_image_metadata` de [imagens](images.md)
+usam.
 
 ## Recapitulando
 
