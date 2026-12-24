@@ -69,6 +69,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.slides` | `parse_slides`, `SlideDeck`, `SlideRenderer` (HTML, PDF, PPTX, DOCX, Markdown), `parse_answer_key`, `AnswerKey`, `AnswerKeyRenderer`, `SlideVocabulary`, `AnswerKeyVocabulary`, `MarkdownPdfRenderer`, `DEFAULT_MARKDOWN_CSS`, `ABNT_MARKDOWN_CSS`, `SlideSourceEmptyError`, `SlideSourceTooLargeError`, `MarkdownArchiveError`, ... (`[slides]`, `[slides-mermaid]`; the parsers and schemas in base) |
 | `tempest_common.share` | `render_share_page`, `SharePreviewSchema`, `ShareCardRenderer`, `ShareCardSchema`, `ShareCardLineSchema`, `card_etag`, `ShareFrameRenderer`, `ShareFrameSchema`, `ShareFrameLayoutEnum`, `render_qr`, `MAX_QR_LOGO_FRACTION`, `require_absolute_http_url`, ... (drawing in `[image]`; the page and the schemas in base) |
 | `tempest_common.metrics` | `MetricSink`, `FanOutSink`, `RecordingSink`, `PrometheusSink` (`[prometheus]` extra), `timed`, `instrument_layer`, `start_layer_timings`, `DependencyMetrics`, `RedisLatencyStore`, `LatencySummary`, `summarize_windows`, `estimate_percentile`, `LoopLagMonitor`, `ProductMetrics`, `PerformanceMetrics`, `RedisInfoProbe`, `MetricsUtils`, `HostResourceProbe`, `ProcessResourceProbe` (`[metrics]` extra), ... |
+| `tempest_common.alerts` | `AlertNotifier`, `EmailAlertChannel`, `AlertSchema`, `AlertSourceEnum`, `AppErrorSeverityEnum`, and the Protocols `AlertChannel`, `AdminMailer`, `AlertRecipientsProvider` |
 
 The package root only exports `__version__`.
 

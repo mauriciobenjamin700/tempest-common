@@ -102,6 +102,15 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   escrita. Escrita que falha é registrada em `tempest.metrics`; leitura que falha
   levanta. O membro e a sessão devem chegar anonimizados. Página bilíngue Métricas
   de produto.
+- `tempest_common.alerts` (#23), copiado do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes públicos e assinaturas: `AlertNotifier` (um alerta por
+  `fingerprint` por janela, teto por origem, contagem em memória quando o backend
+  falha, nunca levanta exceção), `EmailAlertChannel`, `AlertSchema`,
+  `AlertSourceEnum`, os Protocols `AlertChannel`, `AdminMailer` e
+  `AlertRecipientsProvider`, e o conteúdo de `core.alerting`
+  (`AppErrorSeverityEnum` e os `DEFAULT_ALERT_*`). O logger passa de
+  `tempest_fastapi_sdk.alerts` a `tempest_common.alerts`. Ficam no SDK
+  `builders.py` e `recipients.py`. Página bilíngue Alertas.
 
 ### Corrigido
 

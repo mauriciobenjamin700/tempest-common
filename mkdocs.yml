@@ -68,6 +68,7 @@ plugins:
             - Home: index.md
             - Installation: installation.md
             - Modules:
+              - Alerts: alerts.md
               - Attempt throttle: throttle.md
               - Authorization: authz.md
               - Brazil: br.md
@@ -151,6 +152,7 @@ nav:
   - Início: index.md
   - Instalação: installation.md
   - Módulos:
+    - Alertas: alerts.md
     - Anonimização de IP: client-ip.md
     - Atraso do event loop: loop-lag.md
     - Autorização: authz.md

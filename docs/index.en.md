@@ -56,6 +56,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.slides`](slides.md) | structured text turned into a deck or an answer key (HTML, PDF, PPTX, DOCX, Markdown), and Markdown turned into PDF, in `[slides]` and `[slides-mermaid]` |
 | [`tempest_common.share`](share.md) | link previews: the Open Graph page (`render_share_page`, in base), the PNG card, QR codes with a logo and a frame to post (`[image]` extra) |
 | [`tempest_common.metrics`](metrics.md) | `MetricSink` and the sinks ([Prometheus](metrics.md#prometheus) in the `[prometheus]` extra), [`timed`](timing.md), `DependencyMetrics`, [`RedisLatencyStore`](latency-store.md), [`LoopLagMonitor`](loop-lag.md), [`ProductMetrics`](product-metrics.md) and [the host readings](host-metrics.md) (`[metrics]` extra) |
+| [`tempest_common.alerts`](alerts.md) | `AlertNotifier`, `EmailAlertChannel`, `AlertSchema` and the channel, mailer and recipients Protocols: one alert per defect per window |
 
 The package root only carries `__version__`: every public name comes from
 its subpackage.
