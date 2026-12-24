@@ -74,6 +74,21 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   cru, sem framework. Copiados do `tempest-fastapi-sdk` 1.9.0 com as mesmas
   assinaturas; o `.dependency()` do FastAPI fica no SDK. Página nova
   Webhooks.
+- Datas no fuso local em `tempest_common.utils` (#17, e
+  tempest-fastapi-sdk#1201): `to_local`, `local_date`, `local_day_start` e
+  `local_day_end` (limites do dia em UTC, fim exclusivo, certos em dia de 23h e
+  de 25h), `month_key`, `iso_week_key`, `format_local_date`,
+  `format_local_time`, `format_local_datetime` e `timezone_for_uf` (fuso da
+  capital da UF). O fuso é obrigatório e aceita `ZoneInfo | str`; nome que não
+  existe levanta `ValidationValueError` com o código `INVALID_TIMEZONE`,
+  traduzido no catálogo. `month_key`, `iso_week_key` e os limites do dia
+  recusam um `datetime` com `TypeError`. Página nova: Datas e fusos.
+
+### Alterado
+
+- `tzdata>=2025.2` entra na base, sem teto. O `zoneinfo` usa a base de fusos
+  do sistema e, sem ela, este pacote. Teste em
+  `tests/utils/test_local_time.py`.
 
 ### Corrigido
 

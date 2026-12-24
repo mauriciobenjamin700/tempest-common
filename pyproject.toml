@@ -21,11 +21,15 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Typing :: Typed",
 ]
-# No upper bounds: a cap here caps every consumer's lock, and both floors are
-# the ones tempest-fastapi-sdk already declares.
+# No upper bounds: a cap here caps every consumer's lock. The httpx and pydantic
+# floors are the ones tempest-fastapi-sdk already declares.
 dependencies = [
     "httpx>=0.28.1",
     "pydantic>=2.13.5",
+    # zoneinfo reads the system database first and this package when there is
+    # none (Windows, distroless images), so an IANA key always resolves in
+    # tempest_common.utils.
+    "tzdata>=2025.2",
     # tempest_common.schemas.response imports TypeVar(default=...) from it
     # (PEP 696 is 3.13+). pydantic already requires it; declared because we
     # import it directly.

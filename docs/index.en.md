@@ -10,9 +10,9 @@ description: "What tempest-common is, why it exists, and a map of the subpackage
 model lifecycle, agents, RAG — all bundled with FastAPI and SQLAlchemy.
 Anyone who only wanted an agent in a Django project got FastAPI for free.
 
-`tempest-common` splits off the part that **depends on no framework at
-all**. It depends only on `pydantic` and `httpx`, and it is the base that
-`tempest-fastapi-sdk` and `tempest-agents` import.
+`tempest-common` splits off the part that **depends on no framework at all**.
+It depends only on `pydantic`, `httpx`, `typing-extensions` and `tzdata`, and
+it is the base that `tempest-fastapi-sdk` and `tempest-agents` import.
 
 !!! info "You probably do not install this directly"
     `tempest-fastapi-sdk` users get `tempest-common` as a dependency, and the
@@ -30,7 +30,7 @@ all**. It depends only on `pydantic` and `httpx`, and it is the base that
 | [`tempest_common.http`](http.md) | `HTTPClient`, `RetryPolicy`, `async_retry`, the SSRF guard and `form_encode` |
 | [`tempest_common.lifecycle`](lifecycle.md) | `ModelLifecycle` and `AsyncResourceLifecycle`: in-memory models and async resources with `async with` |
 | [`tempest_common.text`](text.md) | normalization, edit distance and typo-tolerant lookup |
-| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password` |
+| [`tempest_common.utils`](utils.md) | `modify_dict`, `utcnow`, `to_utc`, `mask_url_password`, and the [local dates](dates.md): `local_date`, `local_day_start`, `month_key`, `format_local_datetime`, `timezone_for_uf`... |
 | [`tempest_common.logging`](logging.md) | JSON logs with the request id, one rotating file per level, `LogUtils` |
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, the Sentry `before_send`, [display masks](masking.md) and [IP hashing](client-ip.md) |
 | [`tempest_common.images`](images.md) | `decode_image`, which refuses a truncated image (`[image]` extra) |
@@ -62,4 +62,5 @@ its subpackage.
 
 - `tempest-common` = the part without FastAPI and without SQLAlchemy.
 - Minimal base: `pydantic` + `httpx`. Pillow and segno only in the `[image]` extra.
+- Minimal base: `pydantic`, `httpx`, `typing-extensions` and `tzdata`. Pillow only in the `[image]` extra.
 - Next step: [Installation](installation.md).

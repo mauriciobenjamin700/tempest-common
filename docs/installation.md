@@ -18,13 +18,15 @@ Python **3.12 ou mais novo**.
     pip install tempest-common
     ```
 
-A base traz só duas dependências, sem teto de versão (um teto aqui travaria
+A base traz só quatro dependências, sem teto de versão (um teto aqui travaria
 o lock de todo projeto que instala o pacote):
 
 | Dependência | Piso |
 | --- | --- |
 | `pydantic` | `>=2.13.5` |
 | `httpx` | `>=0.28.1` |
+| `typing-extensions` | `>=4.16.0` |
+| `tzdata` | `>=2025.2` |
 
 ## O extra `[image]`
 
@@ -139,7 +141,7 @@ print(index.search("sao paolo")[0].value)  # 1
 
 ## Recapitulando
 
-- `uv add tempest-common` instala a base (`pydantic` + `httpx`).
+- `uv add tempest-common` instala a base (`pydantic`, `httpx`, `typing-extensions` e `tzdata`).
 - `[image]` acrescenta o Pillow e o `segno` para `decode_image` e os renderizadores de `tempest_common.share`.
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.

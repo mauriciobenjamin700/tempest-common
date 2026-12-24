@@ -24,7 +24,8 @@ print(mask_url_password("amqp://u:p@ss@h1,u:pw2@h2/?password=zzz"))  # amqp://u:
   outras numa passada; `include` ganha das chaves que já existiam.
 - `utcnow()` é o `datetime.now(UTC)` com fuso.
 - `to_utc` converte um `datetime` com fuso para UTC, e trata um `datetime`
-  **sem** fuso como se já fosse UTC.
+  **sem** fuso como se já fosse UTC. Para o caminho de volta (o dia, a hora e
+  o recibo no relógio local), veja [Datas e fusos](dates.md).
 - `mask_url_password(url)` troca por `***` senhas no userinfo (inclusive
   com `@` e listas de hosts separadas por `,`) e parâmetros de query
   `password`, `passwd`, `pwd` e `secret`, sem importar SQLAlchemy.

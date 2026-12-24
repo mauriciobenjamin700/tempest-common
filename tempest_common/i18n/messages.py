@@ -235,6 +235,7 @@ _VALUE_ERROR_MESSAGES: dict[str, dict[str, str]] = {
         "INVALID_MOBILE_PHONE_BR": "Número de celular brasileiro inválido",
         "INVALID_PHONE_BR": "Telefone brasileiro inválido",
         "INVALID_PIX_KEY": "Chave PIX inválida",
+        "INVALID_TIMEZONE": "Fuso horário inválido: {value}",
         "INVALID_UF": "UF inválida: {value}",
         "INVALID_VALUE": "Valor inválido",
         "UNKNOWN_CITY": "Cidade {city} não encontrada na UF {uf}",
@@ -248,12 +249,16 @@ _VALUE_ERROR_MESSAGES: dict[str, dict[str, str]] = {
         "INVALID_MOBILE_PHONE_BR": "Invalid Brazilian mobile number",
         "INVALID_PHONE_BR": "Invalid Brazilian phone number",
         "INVALID_PIX_KEY": "Invalid PIX key",
+        "INVALID_TIMEZONE": "Invalid time zone: {value}",
         "INVALID_UF": "Invalid federative unit: {value}",
         "INVALID_VALUE": "Invalid value",
         "UNKNOWN_CITY": "City {city} not found in {uf}",
     },
 }
-"""Messages for the codes the BR validators of :mod:`tempest_common.br` raise.
+"""Messages for the codes a :class:`ValidationValueError` of this package carries.
+
+They come from the BR validators of :mod:`tempest_common.br` and from the zone
+functions of :mod:`tempest_common.utils` (``INVALID_TIMEZONE``).
 
 Every one of these reaches pydantic as the single error type
 ``value_error``, with the phrase the validator wrote in

@@ -12,7 +12,8 @@ global. Aqui fica só o que difere.
 - **Nenhum import de framework.** Nada de `fastapi`, `starlette`,
   `sqlalchemy` ou `alembic`, nem transitivo. Guard:
   `tests/test_no_framework_import_guard.py` (subprocesso com `meta_path`
-  bloqueando os quatro). Base é só `pydantic` + `httpx`; Pillow no `[image]`.
+  bloqueando os quatro). Base é só `pydantic`, `httpx`, `typing-extensions` e `tzdata` (dados
+  puros, para os fusos); Pillow no `[image]`.
 - **Os nomes públicos são os do SDK**, e o SDK reexporta **os mesmos
   objetos**. Renomear aqui quebra o SDK: trate como quebra de API.
 - **Estado compartilhado mora aqui:** `request_id_ctx` (o middleware do SDK
