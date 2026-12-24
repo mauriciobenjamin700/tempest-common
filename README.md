@@ -17,7 +17,7 @@ uv add "tempest-common[password]"  # + bcrypt, for PasswordUtils
 uv add "tempest-common[jwt]"       # + PyJWT, for JWTUtils
 uv add "tempest-common[redis]"     # + redis, for tempest_common.cache
 uv add "tempest-common[s3]"        # + minio, for AsyncS3Client
-uv add "tempest-common[storage-encryption]"  # + cryptography, for LocalObjectCipher
+uv add "tempest-common[storage-encryption]"  # + cryptography, for LocalObjectCipher and RSAWebhookSignatureVerifier
 uv add "tempest-common[pdf]"       # + weasyprint, jinja2, segno, for PdfRenderer
 uv add "tempest-common[pdf-read]"  # + pypdf, for extract_pdf_text / read_pdf_pages
 uv add "tempest-common[pdf-layout]" # + pdfplumber, for PdfExtractorEnum.LAYOUT
@@ -41,7 +41,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.logging` | `configure_logging`, `configure_root_once`, `reinitialize_logging`, `JSONFormatter`, `LogUtils`, ... |
 | `tempest_common.redaction` | `RedactionPolicy`, `RedactionFilter`, `redact_capability_url`, `make_sentry_before_send`, ... |
 | `tempest_common.images` | `decode_image`, `ImageStream`, `TruncatedImageError` (`[image]` extra) |
-| `tempest_common.security` | `constant_time_equal`, `generate_opaque_token`, `hash_opaque_token`, `verify_opaque_token`, `TOTPHelper`, `provisioning_qr_terminal`, `provisioning_qr_data_uri` (TOTP in the `[totp]` extra); `PasswordUtils` (`[password]` extra), `PasswordPolicy`, `check_password_policy`, `generate_password`, `JWTUtils` (`[jwt]` extra), `sign_path`, `verify_path`, `AttemptThrottle`, `InMemoryThrottleBackend`, `login_throttle_key`, and their errors `PasswordTooLongError`, `InvalidTokenError`, `ExpiredTokenError`, `InvalidSignedURLError`, `ExpiredSignedURLError` |
+| `tempest_common.security` | `constant_time_equal`, `generate_opaque_token`, `hash_opaque_token`, `verify_opaque_token`, `TOTPHelper`, `provisioning_qr_terminal`, `provisioning_qr_data_uri` (TOTP in the `[totp]` extra); `PasswordUtils` (`[password]` extra), `PasswordPolicy`, `check_password_policy`, `generate_password`, `JWTUtils` (`[jwt]` extra), `sign_path`, `verify_path`, `WebhookSignatureVerifier`, `RSAWebhookSignatureVerifier` (`[storage-encryption]` extra), `AttemptThrottle`, `InMemoryThrottleBackend`, `login_throttle_key`, and their errors `PasswordTooLongError`, `InvalidTokenError`, `ExpiredTokenError`, `InvalidSignedURLError`, `ExpiredSignedURLError` |
 | `tempest_common.money` | `parse_currency_br`, `format_currency_br`, `format_percent_br`, `format_quantity_br`, `quantize_money`, `openpix_fee_cents`, `split_net`, `NetSplit`, ... |
 | `tempest_common.introspection` | `accepts_keyword` |
 | `tempest_common.br` | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `is_valid_cpf`, `normalize_cpf`, `parse_phone_br`, `UFEnum`, `RegionEnum`, `list_states`, `get_state`, `normalize_city`, ... |

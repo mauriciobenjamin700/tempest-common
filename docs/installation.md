@@ -106,6 +106,9 @@ uv add "tempest-common[storage-encryption]"  # cryptography
 Sem o extra, `import tempest_common.storage` funciona; `AsyncS3Client(...)`
 levanta `ImportError` citando `tempest-common[s3]`.
 
+O `[storage-encryption]` também serve o `RSAWebhookSignatureVerifier`
+([webhooks](webhooks.md)).
+
 ## Conferindo
 
 ```python
