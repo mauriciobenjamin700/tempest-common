@@ -94,6 +94,41 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   época (era um laço no `RedisLatencyStore.series` e outro igual no
   `LatencyRollup` do SDK), e `canonical_labels_hash` vem de
   `tempest_fastapi_sdk.metrics.rollup` com o mesmo digest.
+- `ProductMetrics` (tempest-fastapi-sdk#1217): métrica de produto no Redis, uma
+  chave por dia. `count` soma, `unique` conta membros diferentes por HyperLogLog
+  e `journey` marca a etapa de um funil; `counts`/`uniques` devolvem uma
+  `DailySeries` (`days`, `total` e `points`) e `funnel`, um `FunnelStep` por
+  etapa. Cada chave expira no fim do dia mais `retention_days`, no mesmo script da
+  escrita. Escrita que falha é registrada em `tempest.metrics`; leitura que falha
+  levanta. O membro e a sessão devem chegar anonimizados. Página bilíngue Métricas
+  de produto.
+- `tempest_common.alerts` (#23), copiado do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes públicos e assinaturas: `AlertNotifier` (um alerta por
+  `fingerprint` por janela, teto por origem, contagem em memória quando o backend
+  falha, nunca levanta exceção), `EmailAlertChannel`, `AlertSchema`,
+  `AlertSourceEnum`, os Protocols `AlertChannel`, `AdminMailer` e
+  `AlertRecipientsProvider`, e o conteúdo de `core.alerting`
+  (`AppErrorSeverityEnum` e os `DEFAULT_ALERT_*`). O logger passa de
+  `tempest_fastapi_sdk.alerts` a `tempest_common.alerts`. Ficam no SDK
+  `builders.py` e `recipients.py`. Página bilíngue Alertas.
+- `SubjectObjectStorage`, `SubjectStorageClient` e `SubjectErasureError` em
+  `tempest_common.storage`, copiados do `tempest_fastapi_sdk.privacy` 1.9.0
+  (#24).
+- `KurrentDBEventStore` e `SNAPSHOT_EVENT_TYPE` em
+  `tempest_common.eventsourcing` (extra novo `[kurrentdb]`:
+  `kurrentdbclient>=1.3.0`), do `tempest_fastapi_sdk.eventsourcing`. O
+  conflito de versão sai por `wrong_expected_version_error`, e `from_uri` sem
+  o extra levanta `ImportError` citando `tempest-common[kurrentdb]` (#24).
+- `file_digest` e `object_digest` em `tempest_common.storage`, do
+  `tempest_fastapi_sdk.artifacts`, e `read_file_digest`, o nome público do
+  antigo `_read_file_digest`: síncrona e sem cache, para arquivo que muda.
+  `object_digest` aceita qualquer `DownloadableStore` (#22).
+- `tempest_common.media.sniff_audio`, `canonical_audio_mime` e
+  `SNIFFABLE_AUDIO_MIMETYPES`: WAV, Ogg, WebM, MP4/M4A, MP3 (ID3v2 e quadro),
+  AAC em ADTS, AMR e AMR-WB. É opt-in: o `sniff_mime` não mudou
+  (tempest-fastapi-sdk#1226).
+- `make test-docker` roda os testes marcados com `docker`, fora da suíte
+  padrão.
 - Peças pequenas do `tempest-fastapi-sdk` 1.9.0 (#22), com os mesmos nomes:
   - `tempest_common.security`: o vocabulário `typ`/`amr`/`act`
     (`token_type_allowed`, `token_amr`, `token_actor`, `ACCESS_TOKEN_TYPE`,
@@ -120,12 +155,6 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Corrigido
 
-- `resolve_byte_range` e `parse_http_date` ignoram um header que o `int` ou o
-  `datetime` não leem: `Range: bytes=` com mais de 4300 dígitos levantava
-  `ValueError`, e `If-Modified-Since`/`If-Range` com ano ou fuso fora de
-  faixa, `OverflowError`. No `tempest-fastapi-sdk` até a 1.9.0, que tem o
-  mesmo código, o cliente derruba a rota de arquivo com um `500`; a correção
-  chega lá quando ele passar a usar estas funções.
 - Chave PIX que era um CNPJ alfanumérico com três letras podia ser lida como
   CPF: as letras eram descartadas, e os 11 dígitos restantes às vezes formam
   um CPF válido de outra pessoa (`66ABC950584660` virava `66950584660`).
@@ -135,6 +164,52 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   entrou.
 - `is_valid_cnpj` recusa dígito fora do ASCII. Antes aceitava algarismo
   arábico-índico e `normalize_cnpj` o devolvia sem converter.
+- `tempest_common.email` (extra novo `[email]`: `aiosmtplib>=5.1.2`,
+  `jinja2>=3.1.6`), copiado do `tempest-fastapi-sdk` 1.9.0: `EmailUtils`
+  (`send`, `send_many`, `render_template`, `require_enabled`),
+  `EmailAttachment`, `BulkEmailReport`, `FailedRecipient`,
+  `DEFAULT_BULK_BATCH_SIZE` e `DEFAULT_BULK_CONCURRENCY`. Falha de transporte
+  é `EmailDeliveryError` (503 `EMAIL_UNAVAILABLE`), e mailer desligado é
+  `IntegrationDisabledError`, os dois por `make_error`. Importar o módulo não
+  carrega `aiosmtplib` nem Jinja2. Os templates que o SDK embutia entram por
+  `register_bundled_templates(pasta, default_locale=...)`, consultado depois
+  do `template_dir` do projeto (#21).
+- `tempest_common.testing` com `FakeEmailUtils` e `SentEmail`, do
+  `tempest_fastapi_sdk.testing.fakes` (#21).
+- `tempest_common.images.strip_image_metadata` (extra `[image]`), do
+  `tempest_fastapi_sdk.utils.images`, com `ImageDecodeError` (422),
+  `ImageTypeMismatchError` e `ImageFormatUnsupportedError` (415, também
+  `InvalidFileTypeError`) e `ImageTooLargeError` (413, também
+  `PayloadTooLargeError`) (#21).
+- `tempest_common.media.InvalidFileTypeError` (415 `INVALID_FILE_TYPE`).
+- `UploadStorage`, `LocalUploadStorage`, `S3UploadStorage`, `UploadResult`,
+  `SupportsWebViewLink` e `ContentValidator` em `tempest_common.storage`, do
+  `tempest_fastapi_sdk.utils.storage_backends`. O `LocalUploadStorage` grava
+  por `asyncio.to_thread` e não precisa mais do `aiofiles` (#21).
+- `tempest_common.storage.ObjectStorageClient`, o protocolo único que
+  `LocalObjectStorageClient`, `AsyncS3Client` e `BucketRoutedS3Client`
+  cumprem, e `ReadableObjectStore`, a parte dele que só lê. Para isso o
+  client local ganha `ensure_bucket` e `bucket_exists`, e o S3 ganha
+  `write_stream`, que passa o corpo por um arquivo temporário e só envia
+  depois do último bloco (mauriciobenjamin700/tempest-fastapi-sdk#1245).
+- `ObjectUploadStorage`, um `UploadStorage` sobre qualquer
+  `ObjectStorageClient` (ou uma função que o devolve), com bucket, content
+  type, metadados e link assinado
+  (mauriciobenjamin700/tempest-fastapi-sdk#1231).
+- `StoredPathLayout`, `StoredPathKind` e `check_object_key`: o caminho que o
+  banco guarda vira bucket, chave, URL pública ou link assinado, e
+  `find_missing` acha os caminhos sem objeto com uma listagem por bucket
+  (mauriciobenjamin700/tempest-fastapi-sdk#1213).
+- `copy_storage`, `StorageCopyReport` e `DirectoryObjectSource`: copia um
+  bucket (ou uma pasta comum) para outro storage, confere cada objeto por
+  SHA-256 e, rodado de novo, pula o que já está lá com o mesmo tamanho
+  (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+- `resolve_byte_range` e `parse_http_date` ignoram um header que o `int` ou o
+  `datetime` não leem: `Range: bytes=` com mais de 4300 dígitos levantava
+  `ValueError`, e `If-Modified-Since`/`If-Range` com ano ou fuso fora de
+  faixa, `OverflowError`. No `tempest-fastapi-sdk` até a 1.9.0, que tem o
+  mesmo código, o cliente derruba a rota de arquivo com um `500`; a correção
+  chega lá quando ele passar a usar estas funções.
 
 ## [0.6.0] — 2026-12-22
 

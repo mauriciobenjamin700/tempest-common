@@ -28,16 +28,16 @@ o lock de todo projeto que instala o pacote):
 
 ## O extra `[image]`
 
-`tempest_common.images.decode_image` usa o Pillow, e os renderizadores de
-[`tempest_common.share`](share.md) (card, QR Code com logo e moldura) usam o
-Pillow e o `segno`. Os dois ficam fora da base:
+`tempest_common.images` (`decode_image`, `strip_image_metadata`) usa o Pillow,
+e os renderizadores de [`tempest_common.share`](share.md) (card, QR Code com
+logo e moldura) usam o Pillow e o `segno`. Os dois ficam fora da base:
 
 ```bash
 uv add "tempest-common[image]"
 ```
 
 Sem o extra, `import tempest_common.images` funciona; o Pillow só é
-importado na primeira chamada de `decode_image`.
+importado na primeira chamada de uma das duas funções.
 
 ## O extra `[totp]`
 
@@ -94,6 +94,31 @@ O `weasyprint` exige também Pango e fontconfig do sistema operacional; o
 caminho CSV de Google Sheets (`read_google_sheet`, `read_google_sheet_as`)
 e todos os schemas/formatadores funcionam na base.
 
+## O extra `[kurrentdb]`
+
+`tempest_common.eventsourcing.KurrentDBEventStore` usa o `kurrentdbclient`,
+com o mesmo piso do extra `[kurrentdb]` do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[kurrentdb]"
+```
+
+Sem o extra, `import tempest_common.eventsourcing` funciona;
+`KurrentDBEventStore.from_uri(...)` levanta `ImportError` citando
+`tempest-common[kurrentdb]`.
+## O extra `[email]`
+
+`tempest_common.email.EmailUtils` importa o `aiosmtplib` ao ser instanciado e
+o Jinja2 no primeiro `render_template`, com os mesmos pisos do extra `[email]`
+do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[email]"
+```
+
+Sem o extra, `import tempest_common.email` funciona; `EmailUtils(...)` levanta
+`ImportError` citando `tempest-common[email]`.
+
 ## Os extras `[slides]` e `[slides-mermaid]`
 
 `tempest_common.slides` importa cada motor no primeiro render, com os mesmos
@@ -123,6 +148,9 @@ uv add "tempest-common[storage-encryption]"  # cryptography
 Sem o extra, `import tempest_common.storage` funciona; `AsyncS3Client(...)`
 levanta `ImportError` citando `tempest-common[s3]`.
 
+O `[storage-encryption]` também serve o `RSAWebhookSignatureVerifier`
+([webhooks](webhooks.md)).
+
 ## Os extras `[metrics]` e `[prometheus]`
 
 `tempest_common.metrics` funciona na base. O `[metrics]` traz `psutil` e
@@ -137,8 +165,6 @@ uv add "tempest-common[prometheus]"  # prometheus-client
 
 Sem o extra, `import tempest_common.metrics` funciona; `MetricsUtils.cpu()` e
 `PrometheusSink(...)` levantam `ImportError` com o nome do extra.
-O `[storage-encryption]` também serve o `RSAWebhookSignatureVerifier`
-([webhooks](webhooks.md)).
 
 ## Conferindo
 
@@ -154,10 +180,13 @@ print(index.search("sao paolo")[0].value)  # 1
 ## Recapitulando
 
 - `uv add tempest-common` instala a base (`pydantic` + `httpx`).
-- `[image]` acrescenta o Pillow e o `segno` para `decode_image` e os renderizadores de `tempest_common.share`.
+- `[image]` acrescenta o Pillow e o `segno` para `tempest_common.images` e os
+  renderizadores de `tempest_common.share`.
+- `[email]` acrescenta o `aiosmtplib` e o Jinja2 para `tempest_common.email`.
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.
+- `[kurrentdb]` acrescenta o `kurrentdbclient` para o `KurrentDBEventStore`.
 - `[s3]` e `[storage-encryption]` acrescentam o `minio` e o `cryptography` para `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` e `[pdf-layout]` acrescentam WeasyPrint/Jinja2/segno, `pypdf` e `pdfplumber` para `tempest_common.pdf`; `[spreadsheet]`, o `openpyxl`.
 - `[slides]` acrescenta WeasyPrint/Jinja2, `python-pptx`, `python-docx` e `markdown` para `tempest_common.slides`; `[slides-mermaid]`, o Playwright (fora do `[all]`).

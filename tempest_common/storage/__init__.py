@@ -7,8 +7,22 @@
   optional AES-256-GCM encryption at rest (:class:`LocalObjectCipher`, lazy
   ``cryptography`` import, ``[storage-encryption]`` extra) and signed links
   via :func:`tempest_common.security.sign_path`.
-* :class:`DownloadableStore`, :class:`BucketCredentialLike` and
-  :class:`~tempest_common.storage.tus.TusObjectClient` are the protocols.
+* :class:`SubjectObjectStorage` puts every object of a data subject under
+  one prefix, so export lists it and erasure deletes it in batch.
+* :func:`file_digest`, :func:`object_digest` and :func:`read_file_digest`
+  compute a streamed SHA-256.
+* :class:`UploadStorage` is where an uploaded file goes:
+  :class:`LocalUploadStorage` (a directory) and :class:`S3UploadStorage` (a
+  bucket) implement it.
+* :class:`ObjectStorageClient` is the protocol both clients satisfy: code
+  that runs over a directory and over S3 names it. :class:`ReadableObjectStore`
+  and :class:`DownloadableStore` are its read-only parts.
+* :class:`ObjectUploadStorage` is an :class:`UploadStorage` over such a
+  client, :func:`copy_storage` copies one store into another and
+  :class:`StoredPathLayout` maps the paths a database keeps to buckets.
+* :class:`BucketCredentialLike` and
+  :class:`~tempest_common.storage.tus.TusObjectClient` are the other
+  protocols.
 * :mod:`tempest_common.storage.tus` provides :class:`TusUpload`,
   :class:`TusStore`, :class:`LocalTusStore` and :class:`S3TusStore`.
 * Framework-free error classes live in
@@ -35,6 +49,18 @@ if TYPE_CHECKING:
     )
     from tempest_common.storage.bucket_router import (
         BucketRoutedS3Client as BucketRoutedS3Client,
+    )
+    from tempest_common.storage.client import ObjectStorageClient as ObjectStorageClient
+    from tempest_common.storage.client import ReadableObjectStore as ReadableObjectStore
+    from tempest_common.storage.copying import (
+        DirectoryObjectSource as DirectoryObjectSource,
+    )
+    from tempest_common.storage.copying import StorageCopyReport as StorageCopyReport
+    from tempest_common.storage.copying import copy_storage as copy_storage
+    from tempest_common.storage.digest import file_digest as file_digest
+    from tempest_common.storage.digest import object_digest as object_digest
+    from tempest_common.storage.digest import (
+        read_file_digest as read_file_digest,
     )
     from tempest_common.storage.errors import (
         IntegrationDisabledError as IntegrationDisabledError,
@@ -106,6 +132,12 @@ if TYPE_CHECKING:
     from tempest_common.storage.local_crypto import (
         LocalObjectCipher as LocalObjectCipher,
     )
+    from tempest_common.storage.object_upload import (
+        ObjectUploadStorage as ObjectUploadStorage,
+    )
+    from tempest_common.storage.path_layout import StoredPathKind as StoredPathKind
+    from tempest_common.storage.path_layout import StoredPathLayout as StoredPathLayout
+    from tempest_common.storage.path_layout import check_object_key as check_object_key
     from tempest_common.storage.presign import (
         POST_FILE_FIELD as POST_FILE_FIELD,
     )
@@ -116,11 +148,38 @@ if TYPE_CHECKING:
     )
     from tempest_common.storage.s3_client import ObjectStat as ObjectStat
     from tempest_common.storage.s3_client import PutObjectItem as PutObjectItem
+    from tempest_common.storage.subject import (
+        SubjectErasureError as SubjectErasureError,
+    )
+    from tempest_common.storage.subject import (
+        SubjectObjectStorage as SubjectObjectStorage,
+    )
+    from tempest_common.storage.subject import (
+        SubjectStorageClient as SubjectStorageClient,
+    )
     from tempest_common.storage.tus import LocalTusStore as LocalTusStore
     from tempest_common.storage.tus import S3TusStore as S3TusStore
     from tempest_common.storage.tus import TusObjectClient as TusObjectClient
     from tempest_common.storage.tus import TusStore as TusStore
     from tempest_common.storage.tus import TusUpload as TusUpload
+    from tempest_common.storage.upload_storage import (
+        ContentValidator as ContentValidator,
+    )
+    from tempest_common.storage.upload_storage import (
+        LocalUploadStorage as LocalUploadStorage,
+    )
+    from tempest_common.storage.upload_storage import (
+        S3UploadStorage as S3UploadStorage,
+    )
+    from tempest_common.storage.upload_storage import (
+        SupportsWebViewLink as SupportsWebViewLink,
+    )
+    from tempest_common.storage.upload_storage import (
+        UploadResult as UploadResult,
+    )
+    from tempest_common.storage.upload_storage import (
+        UploadStorage as UploadStorage,
+    )
 
 _LAZY_EXPORTS: dict[str, str] = {
     "DEFAULT_LOCAL_MAX_UPLOAD_BYTES": "tempest_common.storage.local_client",
@@ -141,26 +200,47 @@ _LAZY_EXPORTS: dict[str, str] = {
     "AsyncS3Client": "tempest_common.storage.s3_client",
     "BucketCredentialLike": "tempest_common.storage.bucket_router",
     "BucketRoutedS3Client": "tempest_common.storage.bucket_router",
+    "ContentValidator": "tempest_common.storage.upload_storage",
+    "DirectoryObjectSource": "tempest_common.storage.copying",
     "DownloadableStore": "tempest_common.storage._download",
     "IntegrationDisabledError": "tempest_common.storage.errors",
     "LocalObjectCipher": "tempest_common.storage.local_crypto",
     "LocalObjectNotFoundError": "tempest_common.storage.local_client",
     "LocalObjectStorageClient": "tempest_common.storage.local_client",
     "LocalTusStore": "tempest_common.storage.tus",
+    "LocalUploadStorage": "tempest_common.storage.upload_storage",
     "ObjectDeleteError": "tempest_common.storage.s3_client",
     "ObjectStat": "tempest_common.storage.s3_client",
+    "ObjectStorageClient": "tempest_common.storage.client",
+    "ObjectUploadStorage": "tempest_common.storage.object_upload",
     "PresignedPost": "tempest_common.storage.presign",
     "PutObjectItem": "tempest_common.storage.s3_client",
+    "ReadableObjectStore": "tempest_common.storage.client",
     "S3TusStore": "tempest_common.storage.tus",
+    "S3UploadStorage": "tempest_common.storage.upload_storage",
+    "StorageCopyReport": "tempest_common.storage.copying",
     "StorageError": "tempest_common.storage.errors",
     "StorageIntegrityError": "tempest_common.storage.errors",
     "StorageObjectNotFoundError": "tempest_common.storage.errors",
     "StorageUnavailableError": "tempest_common.storage.errors",
+    "SubjectErasureError": "tempest_common.storage.subject",
+    "SubjectObjectStorage": "tempest_common.storage.subject",
+    "SubjectStorageClient": "tempest_common.storage.subject",
+    "StoredPathKind": "tempest_common.storage.path_layout",
+    "StoredPathLayout": "tempest_common.storage.path_layout",
+    "SupportsWebViewLink": "tempest_common.storage.upload_storage",
     "TusInvalidHeaderError": "tempest_common.storage.errors",
     "TusObjectClient": "tempest_common.storage.tus",
     "TusStore": "tempest_common.storage.tus",
     "TusUpload": "tempest_common.storage.tus",
+    "UploadResult": "tempest_common.storage.upload_storage",
+    "UploadStorage": "tempest_common.storage.upload_storage",
     "bound_purpose": "tempest_common.storage.local_client",
+    "file_digest": "tempest_common.storage.digest",
+    "object_digest": "tempest_common.storage.digest",
+    "read_file_digest": "tempest_common.storage.digest",
+    "check_object_key": "tempest_common.storage.path_layout",
+    "copy_storage": "tempest_common.storage.copying",
 }
 
 __all__: list[str] = [
@@ -182,26 +262,47 @@ __all__: list[str] = [
     "AsyncS3Client",
     "BucketCredentialLike",
     "BucketRoutedS3Client",
+    "ContentValidator",
+    "DirectoryObjectSource",
     "DownloadableStore",
     "IntegrationDisabledError",
     "LocalObjectCipher",
     "LocalObjectNotFoundError",
     "LocalObjectStorageClient",
     "LocalTusStore",
+    "LocalUploadStorage",
     "ObjectDeleteError",
     "ObjectStat",
+    "ObjectStorageClient",
+    "ObjectUploadStorage",
     "PresignedPost",
     "PutObjectItem",
+    "ReadableObjectStore",
     "S3TusStore",
+    "S3UploadStorage",
+    "StorageCopyReport",
     "StorageError",
     "StorageIntegrityError",
     "StorageObjectNotFoundError",
     "StorageUnavailableError",
+    "StoredPathKind",
+    "StoredPathLayout",
+    "SubjectErasureError",
+    "SubjectObjectStorage",
+    "SubjectStorageClient",
+    "SupportsWebViewLink",
     "TusInvalidHeaderError",
     "TusObjectClient",
     "TusStore",
     "TusUpload",
+    "UploadResult",
+    "UploadStorage",
     "bound_purpose",
+    "check_object_key",
+    "copy_storage",
+    "file_digest",
+    "object_digest",
+    "read_file_digest",
 ]
 
 
