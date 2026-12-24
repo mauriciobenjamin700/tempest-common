@@ -1,0 +1,139 @@
+---
+description: "Use to count accesses per day, unique visitors and funnel conversion in Redis, with a retention; covers ProductMetrics, DailySeries and FunnelStep."
+---
+
+# Product metrics
+
+How many orders per day? How many different people visited this month? How many
+of those who started the sign-up finished it? `ProductMetrics` keeps those
+answers in the Redis you already run, one day per key, and drops each day when
+the retention ends.
+
+!!! info "Installation"
+    The store takes a ready client (`redis.asyncio.Redis`) and only calls
+    `eval`. This package does not import `redis`: install the client your
+    project uses. In tests, `uv add --dev "fakeredis[lua]"` runs the scripts.
+
+## Complete example
+
+```python
+import asyncio
+from datetime import date, timedelta
+
+from fakeredis import FakeAsyncRedis
+
+from tempest_common.metrics import DailySeries, ProductMetrics
+
+ANA: str = "8c1f0e6b"
+BIA: str = "d42a97c3"
+
+
+async def main() -> None:
+    metrics: ProductMetrics = ProductMetrics(FakeAsyncRedis(), retention_days=90)
+    today: date = metrics.today()
+    yesterday: date = today - timedelta(days=1)
+
+    await metrics.count("order.paid")
+    await metrics.count("order.paid")
+    orders: DailySeries = await metrics.counts("order.paid", yesterday, today)
+    print([item.value for item in orders.days], orders.total)  # [0, 2] 2
+
+    await metrics.unique("visit", ANA, yesterday)
+    await metrics.unique("visit", ANA)
+    await metrics.unique("visit", BIA)
+    visits: DailySeries = await metrics.uniques("visit", yesterday, today)
+    print([item.value for item in visits.days], visits.total)  # [1, 2] 2
+
+    await metrics.journey("signup.started", ANA)
+    await metrics.journey("signup.started", BIA)
+    await metrics.journey("signup.finished", ANA)
+    steps: list[str] = ["signup.started", "signup.finished"]
+    for step in await metrics.funnel(steps, today, today):
+        print(step.step, step.sessions, step.conversion)
+
+
+asyncio.run(main())
+```
+
+The funnel prints:
+
+```text
+signup.started 2 1.0
+signup.finished 1 0.5
+```
+
+* `counts`, `uniques` and `funnel` include the first and the last day. A day
+  without data comes back as `0`.
+* The `total` of `uniques` is how many **different** people the interval saw. Ana
+  came on both days and counts once: it is 2, not 3.
+* `conversion` is the share of the first step. Each step is counted on its own:
+  whoever skipped a step still shows up in the next one.
+
+!!! danger "Send the identifier already anonymized"
+    `member` and `session` go to Redis as you passed them, and a Redis with
+    `appendonly` writes both to disk. Pass a hash made with a secret key, never
+    the IP, the e-mail or the user id.
+
+## The unique number is an estimate
+
+Uniques use the Redis HyperLogLog: it does not keep who came, only an estimate
+of how many. That keeps the key small and lets different days be added up
+without counting anybody twice.
+
+On a Redis 7.4, with 100,000 members and 30 repetitions, the mean (RMS) error was
+0.64% and the largest 1.57%. A key took 440 bytes with 100 members and about
+14 KB with 10,000 or more. The numbers of `count` are exact.
+
+## Retention
+
+Use `retention_days` to say for how many days a finished day stays readable (90
+by default, up to 3650).
+
+* The deadline is fixed: the end of the day, in UTC, plus the retention. Writing
+  again does not extend it.
+* An interval longer than the retention raises `ValueError`, because the dropped
+  days would show as zero.
+* Writing to a day already past the retention leaves no key.
+
+## Which day is today
+
+Without `day`, a write goes to the current day in UTC. In Brazil the UTC day
+turns at 21:00, so pass the timezone of your report:
+
+```python
+from datetime import date
+from zoneinfo import ZoneInfo
+
+from fakeredis import FakeAsyncRedis
+
+from tempest_common.metrics import ProductMetrics
+
+metrics: ProductMetrics = ProductMetrics(
+    FakeAsyncRedis(), tz=ZoneInfo("America/Sao_Paulo")
+)
+today: date = metrics.today()
+```
+
+## When Redis fails
+
+* A **write** that fails is logged on `tempest.metrics` and dropped: the metric
+  does not break the request. The log carries the key's name, without the member.
+* A **read** that fails raises: a dashboard must not show zero when Redis is
+  down.
+
+A read touches one key per day in a single script, so the target is a standalone
+Redis (or one cluster slot, with a `{hash tag}` in `prefix`).
+
+!!! info "In `tempest-fastapi-sdk`"
+    `MetricSeries(series.points)` draws the series in the admin, and
+    `MetricTrend(value=current.total, previous=before.total)` compares two
+    periods.
+
+## Recap
+
+- `count` adds up, `unique` counts different people, `journey` marks a funnel
+  step.
+- `counts` and `uniques` return a `DailySeries`, with `days`, `total` and
+  `points`; `funnel` returns one `FunnelStep` per step.
+- Each day expires on its own at the end of the retention.
+- Anonymize the member and the session before calling.

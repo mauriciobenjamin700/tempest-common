@@ -28,6 +28,14 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   época (era um laço no `RedisLatencyStore.series` e outro igual no
   `LatencyRollup` do SDK), e `canonical_labels_hash` vem de
   `tempest_fastapi_sdk.metrics.rollup` com o mesmo digest.
+- `ProductMetrics` (tempest-fastapi-sdk#1217): métrica de produto no Redis, uma
+  chave por dia. `count` soma, `unique` conta membros diferentes por HyperLogLog
+  e `journey` marca a etapa de um funil; `counts`/`uniques` devolvem uma
+  `DailySeries` (`days`, `total` e `points`) e `funnel`, um `FunnelStep` por
+  etapa. Cada chave expira no fim do dia mais `retention_days`, no mesmo script da
+  escrita. Escrita que falha é registrada em `tempest.metrics`; leitura que falha
+  levanta. O membro e a sessão devem chegar anonimizados. Página bilíngue Métricas
+  de produto.
 
 ## [0.6.0] — 2026-12-22
 
