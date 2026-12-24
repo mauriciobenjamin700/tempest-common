@@ -6,6 +6,23 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `tempest_common.text.normalize_unicode(text, form="NFC")` e
+  `MAX_COMBINING_RUN`: `unicodedata.normalize` com a sequência de marcas
+  combinantes cortada em 30, o limite do Stream-Safe Text Format (UAX #15). O
+  resultado é o da função padrão para todo code point do Unicode, nas quatro
+  formas (`tests/text/test_normalize_unicode.py`).
+
+### Corrigido
+
+- Texto com uma letra seguida de milhares de acentos avulsos não trava mais o
+  processo. No Python 3.12 e no 3.13, `unicodedata.normalize` é quadrático nesse
+  caso: 32 000 marcas levam um segundo. `strip_accents`, `normalize_text`,
+  `tokenize`, a comparação de cidade (`is_valid_city`, `normalize_city`),
+  `mask_person_name` e `sanitize_upload_filename` recebiam o texto inteiro. O
+  Python 3.14 não tem o problema.
+
 ## [0.7.0] — 2026-12-24
 
 ### Adicionado

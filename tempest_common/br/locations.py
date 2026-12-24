@@ -31,6 +31,7 @@ from typing import Annotated, Final, TypedDict
 from pydantic import AfterValidator, BaseModel, BeforeValidator, Field
 
 from tempest_common.errors import ValidationValueError
+from tempest_common.text import normalize_unicode
 
 
 class UFEnum(StrEnum):
@@ -183,7 +184,7 @@ def _strip_accents(value: str) -> str:
     Returns:
         str: The text with combining marks removed and casefolded.
     """
-    decomposed = unicodedata.normalize("NFKD", value)
+    decomposed = normalize_unicode(value, "NFKD")
     without_marks = "".join(c for c in decomposed if not unicodedata.combining(c))
     return without_marks.casefold().strip()
 

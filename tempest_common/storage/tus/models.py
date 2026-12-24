@@ -18,6 +18,7 @@ from typing import Any
 
 from tempest_common.errors import make_error
 from tempest_common.storage.errors import TusInvalidHeaderError
+from tempest_common.text import normalize_unicode
 
 TUS_VERSION: str = "1.0.0"
 """The tus protocol version, sent as ``Tus-Resumable``."""
@@ -107,7 +108,7 @@ def sanitize_upload_filename(name: str | None) -> str | None:
     if not name:
         return None
     base = re.split(r"[\\/]", name)[-1]
-    normalized = unicodedata.normalize("NFC", base)
+    normalized = normalize_unicode(base)
     kept: list[str] = []
     has_base = False
     for char in normalized:

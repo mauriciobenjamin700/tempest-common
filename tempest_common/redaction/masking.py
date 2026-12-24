@@ -16,6 +16,7 @@ import unicodedata
 from typing import Final
 
 from tempest_common.redaction.client_ip import client_network
+from tempest_common.text import normalize_unicode
 
 DISPLAY_MASK: Final[str] = "***"
 """What stands for the hidden part, and for a value that cannot be masked."""
@@ -93,7 +94,7 @@ def mask_person_name(name: str | None) -> str:
     """
     words = [
         word
-        for word in unicodedata.normalize("NFC", name or "").split()
+        for word in normalize_unicode(name or "").split()
         if word.lower() not in NAME_PARTICLES
     ]
     if not words or not _is_name_word(words[0]):
