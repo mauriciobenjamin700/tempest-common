@@ -14,7 +14,8 @@
   that runs over a directory and over S3 names it. :class:`ReadableObjectStore`
   and :class:`DownloadableStore` are its read-only parts.
 * :class:`ObjectUploadStorage` is an :class:`UploadStorage` over such a
-  client, and :func:`copy_storage` copies one store into another.
+  client, :func:`copy_storage` copies one store into another and
+  :class:`StoredPathLayout` maps the paths a database keeps to buckets.
 * :class:`BucketCredentialLike` and
   :class:`~tempest_common.storage.tus.TusObjectClient` are the other
   protocols.
@@ -125,6 +126,9 @@ if TYPE_CHECKING:
     from tempest_common.storage.object_upload import (
         ObjectUploadStorage as ObjectUploadStorage,
     )
+    from tempest_common.storage.path_layout import StoredPathKind as StoredPathKind
+    from tempest_common.storage.path_layout import StoredPathLayout as StoredPathLayout
+    from tempest_common.storage.path_layout import check_object_key as check_object_key
     from tempest_common.storage.presign import (
         POST_FILE_FIELD as POST_FILE_FIELD,
     )
@@ -201,6 +205,8 @@ _LAZY_EXPORTS: dict[str, str] = {
     "StorageIntegrityError": "tempest_common.storage.errors",
     "StorageObjectNotFoundError": "tempest_common.storage.errors",
     "StorageUnavailableError": "tempest_common.storage.errors",
+    "StoredPathKind": "tempest_common.storage.path_layout",
+    "StoredPathLayout": "tempest_common.storage.path_layout",
     "SupportsWebViewLink": "tempest_common.storage.upload_storage",
     "TusInvalidHeaderError": "tempest_common.storage.errors",
     "TusObjectClient": "tempest_common.storage.tus",
@@ -209,6 +215,7 @@ _LAZY_EXPORTS: dict[str, str] = {
     "UploadResult": "tempest_common.storage.upload_storage",
     "UploadStorage": "tempest_common.storage.upload_storage",
     "bound_purpose": "tempest_common.storage.local_client",
+    "check_object_key": "tempest_common.storage.path_layout",
     "copy_storage": "tempest_common.storage.copying",
 }
 
@@ -254,6 +261,8 @@ __all__: list[str] = [
     "StorageIntegrityError",
     "StorageObjectNotFoundError",
     "StorageUnavailableError",
+    "StoredPathKind",
+    "StoredPathLayout",
     "SupportsWebViewLink",
     "TusInvalidHeaderError",
     "TusObjectClient",
@@ -262,6 +271,7 @@ __all__: list[str] = [
     "UploadResult",
     "UploadStorage",
     "bound_purpose",
+    "check_object_key",
     "copy_storage",
 ]
 
