@@ -126,6 +126,10 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 
 ::: tempest_common.share
 
+## `tempest_common.metrics`
+
+::: tempest_common.metrics
+
 ## `tempest_common.alerts`
 
 ::: tempest_common.alerts

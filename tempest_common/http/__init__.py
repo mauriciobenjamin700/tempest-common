@@ -5,6 +5,8 @@
 * :class:`RetryPolicy` / :func:`async_retry` describe and run the backoff.
 * :func:`pin_public_address` / :func:`is_public_address` refuse destinations
   inside the server's own network (the SSRF guard).
+* :func:`form_encode` flattens a nested payload into the bracket-notation
+  fields form-encoded APIs (Stripe) read.
 """
 
 from tempest_common.http.client import REQUEST_ID_HEADER as REQUEST_ID_HEADER
@@ -26,6 +28,7 @@ from tempest_common.http.egress import is_public_address as is_public_address
 from tempest_common.http.egress import pin_public_address as pin_public_address
 from tempest_common.http.egress import system_resolver as system_resolver
 from tempest_common.http.egress import tls_name_matches as tls_name_matches
+from tempest_common.http.forms import form_encode as form_encode
 from tempest_common.http.retry import RetryLogger as RetryLogger
 from tempest_common.http.retry import RetryPolicy as RetryPolicy
 from tempest_common.http.retry import async_retry as async_retry
@@ -47,6 +50,7 @@ __all__: list[str] = [
     "RetryLogger",
     "RetryPolicy",
     "async_retry",
+    "form_encode",
     "is_public_address",
     "pin_public_address",
     "system_resolver",
