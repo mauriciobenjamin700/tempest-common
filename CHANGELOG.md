@@ -8,6 +8,121 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
+- CNPJ alfanumérico (#30), o formato que a Receita Federal emite desde julho
+  de 2026: `CNPJ_PATTERN`, `CPF_CNPJ_PATTERN`, `is_valid_cnpj`,
+  `is_valid_cpf_cnpj`, `normalize_cnpj`, `normalize_cpf_cnpj`,
+  `detect_pix_key_type`, `is_valid_pix_key`, `normalize_pix_key`, os campos
+  `CNPJField`, `CPFOrCNPJField` e `PixKeyField`, e o `format_document` do PDF
+  aceitam `12.ABC.345/01DE-35` e devolvem `12ABC34501DE35`. Letra minúscula é
+  aceita na entrada e sai maiúscula. O CNPJ só numérico tem o mesmo resultado
+  de antes: `tests/br/test_cnpj_alphanumeric.py` compara com o cálculo da
+  0.6.0 em 10 000 números.
+- `cnpj_check_digits(base)` calcula os dois dígitos de uma base de 12
+  posições, pela regra do manual da Receita, e
+  `generate_cnpj(alphanumeric=..., rng=...)` monta um CNPJ válido para teste.
+- `BrazilianRedactionPolicy` e `mask_pix_key` em `tempest_common.br` (#22),
+  vindos do `tempest-fastapi-sdk` (`core/br_redaction.py` e
+  `wallet/manual_payout.py`) com os mesmos nomes. A política passa a esconder
+  também o CNPJ alfanumérico digitado em minúsculas, quando o dígito
+  verificador confere (#30).
+- `format_cpf_cnpj` valida e devolve `529.982.247-25`, `11.222.333/0001-81` ou
+  `12.ABC.345/01DE-35` (tempest-fastapi-sdk#1219).
+- `validate_pix_key(key, declared_type)`: com o tipo declarado, ele vence
+  quando o valor é válido para ele. `52998224725` declarado como telefone vira
+  `+5552998224725`; declarado como CPF, ou sem tipo, continua CPF
+  (tempest-fastapi-sdk#1219).
+- Placa de veículo: `is_valid_car_plate`, `normalize_car_plate`,
+  `CarPlateField` e `CAR_PLATE_PATTERN`. A antiga sai `ABC-1234` e a Mercosul
+  `ABC1D23`; o erro tem o código `INVALID_CAR_PLATE`, traduzido no catálogo
+  PT-BR e EN-US (tempest-fastapi-sdk#1219).
+- Máscaras de exibição (tempest-fastapi-sdk#1199): `mask_email`,
+  `mask_person_name` e `mask_ip` em `tempest_common.redaction`, e
+  `mask_cpf_cnpj` em `tempest_common.br`. Valor vazio, `None` ou malformado
+  vira `***` (`DISPLAY_MASK`), sem exceção. A página Máscara de exibição diz
+  quando usar a máscara e quando usar a `RedactionPolicy`.
+- `normalize_client_ip` e `hash_client_ip` em `tempest_common.redaction`
+  (tempest-fastapi-sdk#1216): contar visitante sem guardar o IP. O IPv6 é
+  cortado em `/64`, e a chave do HMAC é derivada do segredo e da finalidade.
+- `allocate_cents(total_cents, weights)` em `tempest_common.money`
+  (tempest-fastapi-sdk#1214): rateio por peso pelo método do maior resto. A
+  soma é sempre o total, e o empate vai para o item anterior.
+- `tempest_common.slides` (#25), vindo do `tempest-fastapi-sdk`: o texto
+  estruturado de uma aula vira `SlideDeck` (`parse_slides`) e sai em HTML,
+  PDF, PPTX, DOCX e Markdown (`SlideRenderer`); gabarito
+  (`parse_answer_key`, `AnswerKeyRenderer`); e Markdown, solto ou em `.zip`,
+  vira PDF (`MarkdownPdfRenderer`), com diagramas Mermaid opcionais. Nomes
+  públicos, assinaturas e saída iguais aos do SDK 1.9.0. As três exceções
+  (`SlideSourceEmptyError`, `SlideSourceTooLargeError`,
+  `MarkdownArchiveError`) são `TempestError` construídos por `make_error`,
+  com os mesmos `code`, status, mensagem e `details`; o construtor delas
+  passa a ser o de `TempestError`. Extras novos: `[slides]` e
+  `[slides-mermaid]` (este fora do `[all]`).
+- `tempest_common.share` (#26), vindo do `tempest-fastapi-sdk`: a página Open
+  Graph (`render_share_page`, `SharePreviewSchema`), o card PNG 1200×630
+  (`ShareCardRenderer`), o QR Code com logo (`render_qr`) e a moldura para
+  postar (`ShareFrameRenderer`). Nomes públicos, assinaturas e saída iguais
+  aos do SDK 1.9.0; `card_etag` e `require_absolute_http_url` também saem do
+  `__all__`, porque o router (`make_share_router`), que fica no SDK, precisa
+  deles. O extra `[image]` passa a trazer o `segno`, como o do SDK.
+- `form_encode` em `tempest_common.http` (#28): achata um corpo aninhado em
+  campos com colchete (`items[0][price]=...`), o formato que a Stripe lê em
+  `data=`. Copiado do `tempest-fastapi-sdk` 1.9.0 com a mesma assinatura;
+  `None` some em vez de virar `""`.
+- `WebhookSignatureVerifier` (HMAC) e `RSAWebhookSignatureVerifier` (RSA
+  `PKCS1v15`, `cryptography` do extra `[storage-encryption]`) em
+  `tempest_common.security` (#27): `verify(body, signature)` sobre o corpo
+  cru, sem framework. Copiados do `tempest-fastapi-sdk` 1.9.0 com as mesmas
+  assinaturas; o `.dependency()` do FastAPI fica no SDK. Página nova
+  Webhooks.
+- `tempest_common.metrics` (#19), copiado do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes públicos e assinaturas: `MetricSink`, `FanOutSink`,
+  `RecordingSink`, `PrometheusSink`, `DependencyMetrics`, `RedisLatencyStore`,
+  `LatencySummary`, `summarize_windows`, `estimate_percentile`,
+  `PerformanceMetrics`, `HostResourceProbe`, `ProcessResourceProbe`,
+  `RedisInfoProbe`; `timed`, `instrument_layer`, `start_layer_timings` e o resto
+  de `core.timing`; `LoopLagMonitor` (`core.loop_lag`); e `MetricsUtils` com as
+  dataclasses de `utils.metrics`. Extras novos `[metrics]` (`psutil`,
+  `nvidia-ml-py`) e `[prometheus]` (`prometheus-client`), com os pisos do SDK.
+  `import tempest_common.metrics` não importa nenhum deles, nem `redis`, `httpx`
+  ou `opentelemetry` (`tests/metrics/test_import_surface.py`). Os loggers que
+  levavam o caminho do módulo passam a `tempest_common.metrics.probes` e
+  `tempest_common.metrics.system`; `tempest.metrics`, `tempest.timing` e
+  `tempest.loop_lag` não mudam. Ficam no SDK os middlewares, as rotas,
+  `PoolMetrics` e o `LatencyRollup`. Páginas bilíngues Métricas, Tempo por
+  camada, Latência no Redis, Métricas do host e Atraso do event loop.
+- `summarize_steps(windows, step_seconds)` agrupa janelas por passo alinhado à
+  época (era um laço no `RedisLatencyStore.series` e outro igual no
+  `LatencyRollup` do SDK), e `canonical_labels_hash` vem de
+  `tempest_fastapi_sdk.metrics.rollup` com o mesmo digest.
+- `ProductMetrics` (tempest-fastapi-sdk#1217): métrica de produto no Redis, uma
+  chave por dia. `count` soma, `unique` conta membros diferentes por HyperLogLog
+  e `journey` marca a etapa de um funil; `counts`/`uniques` devolvem uma
+  `DailySeries` (`days`, `total` e `points`) e `funnel`, um `FunnelStep` por
+  etapa. Cada chave expira no fim do dia mais `retention_days`, no mesmo script da
+  escrita. Escrita que falha é registrada em `tempest.metrics`; leitura que falha
+  levanta. O membro e a sessão devem chegar anonimizados. Página bilíngue Métricas
+  de produto.
+- `tempest_common.alerts` (#23), copiado do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes públicos e assinaturas: `AlertNotifier` (um alerta por
+  `fingerprint` por janela, teto por origem, contagem em memória quando o backend
+  falha, nunca levanta exceção), `EmailAlertChannel`, `AlertSchema`,
+  `AlertSourceEnum`, os Protocols `AlertChannel`, `AdminMailer` e
+  `AlertRecipientsProvider`, e o conteúdo de `core.alerting`
+  (`AppErrorSeverityEnum` e os `DEFAULT_ALERT_*`). O logger passa de
+  `tempest_fastapi_sdk.alerts` a `tempest_common.alerts`. Ficam no SDK
+  `builders.py` e `recipients.py`. Página bilíngue Alertas.
+
+### Corrigido
+
+- Chave PIX que era um CNPJ alfanumérico com três letras podia ser lida como
+  CPF: as letras eram descartadas, e os 11 dígitos restantes às vezes formam
+  um CPF válido de outra pessoa (`66ABC950584660` virava `66950584660`).
+- `format_document` descartava as letras do documento: `12ABC345000188`, um
+  CNPJ alfanumérico, saía `123.450.001-88`, com cara de CPF. Agora sai
+  `12.ABC.345/0001-88`, e um valor com letras que não é CNPJ válido volta como
+  entrou.
+- `is_valid_cnpj` recusa dígito fora do ASCII. Antes aceitava algarismo
+  arábico-índico e `normalize_cnpj` o devolvia sem converter.
 - `tempest_common.email` (extra novo `[email]`: `aiosmtplib>=5.1.2`,
   `jinja2>=3.1.6`), copiado do `tempest-fastapi-sdk` 1.9.0: `EmailUtils`
   (`send`, `send_many`, `render_template`, `require_enabled`),

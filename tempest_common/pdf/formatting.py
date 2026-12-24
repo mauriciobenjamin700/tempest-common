@@ -314,21 +314,24 @@ def format_document(value: str) -> str:
     """Format a CPF or CNPJ for display, leaving anything else alone.
 
     Args:
-        value (str): Digits, with or without punctuation.
+        value (str): The document, with or without punctuation.
 
     Returns:
         str: ``000.000.000-00`` for 11 digits, ``00.000.000/0000-00``
         for 14, and the input unchanged otherwise -- a foreign passport
-        number in this field must not be mangled into a shape it is not.
+        number in this field must not be mangled into a shape it is not. An
+        alphanumeric CNPJ gets the same mask when its check digits are
+        valid; any other value with letters is returned as it came.
     """
-    from tempest_common.br import only_digits
+    from tempest_common.br import is_valid_cnpj, normalize_cnpj, only_digits
+    from tempest_common.br.formatting import punctuate_document
 
+    if is_valid_cnpj(value):
+        return punctuate_document(normalize_cnpj(value))
     digits = only_digits(value)
-    if len(digits) == 11:
-        return f"{digits[:3]}.{digits[3:6]}.{digits[6:9]}-{digits[9:]}"
-    if len(digits) == 14:
-        return f"{digits[:2]}.{digits[2:5]}.{digits[5:8]}/{digits[8:12]}-{digits[12:]}"
-    return value
+    if len(digits) not in (11, 14) or any(char.isalpha() for char in value):
+        return value
+    return punctuate_document(digits)
 
 
 __all__: list[str] = [
