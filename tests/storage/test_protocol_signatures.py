@@ -15,6 +15,8 @@ from tempest_common.storage import (
     AsyncS3Client,
     DownloadableStore,
     LocalObjectStorageClient,
+    ObjectStorageClient,
+    ReadableObjectStore,
 )
 
 REPO_ROOT: Path = Path(__file__).resolve().parents[2]
@@ -23,8 +25,8 @@ REPO_ROOT: Path = Path(__file__).resolve().parents[2]
 def _methods(protocol: type[Any]) -> list[str]:
     return [
         name
-        for name, member in vars(protocol).items()
-        if not name.startswith("_") and callable(member)
+        for name, member in inspect.getmembers(protocol, inspect.isfunction)
+        if not name.startswith("_")
     ]
 
 
@@ -36,13 +38,32 @@ def _shape(parameter: inspect.Parameter) -> tuple[str, Any, Any]:
     return (parameter.name, parameter.kind, parameter.default)
 
 
+def test_the_protocol_covers_both_halves() -> None:
+    read = {"list_objects", "stat_object", "stream_object"}
+    assert set(_methods(ReadableObjectStore)) == read
+    assert set(_methods(ObjectStorageClient)) == read | {
+        "bucket_exists",
+        "ensure_bucket",
+        "presigned_get_url",
+        "presigned_post_policy",
+        "presigned_put_url",
+        "put_object",
+        "remove_object",
+        "remove_objects",
+        "write_stream",
+    }
+
+
 @pytest.mark.parametrize("client", [AsyncS3Client, LocalObjectStorageClient])
-def test_clients_match_downloadable_store_signatures(client: type[Any]) -> None:
-    for name in _methods(DownloadableStore):
+@pytest.mark.parametrize("protocol", [DownloadableStore, ObjectStorageClient])
+def test_clients_match_the_protocol_signatures(
+    client: type[Any], protocol: type[Any]
+) -> None:
+    for name in _methods(protocol):
         assert inspect.iscoroutinefunction(getattr(client, name)) == (
-            inspect.iscoroutinefunction(getattr(DownloadableStore, name))
+            inspect.iscoroutinefunction(getattr(protocol, name))
         )
-        expected = _parameters(DownloadableStore, name)
+        expected = _parameters(protocol, name)
         actual = _parameters(client, name)
         expected_pos = [
             p for p in expected if p.kind is not inspect.Parameter.KEYWORD_ONLY
@@ -56,14 +77,14 @@ def test_clients_match_downloadable_store_signatures(client: type[Any]) -> None:
             if wanted.kind is inspect.Parameter.KEYWORD_ONLY:
                 assert _shape(by_name[wanted.name]) == _shape(wanted)
         assert str(inspect.signature(getattr(client, name)).return_annotation) == str(
-            inspect.signature(getattr(DownloadableStore, name)).return_annotation
+            inspect.signature(getattr(protocol, name)).return_annotation
         )
 
 
 def test_bucket_credential_like_and_tus_protocol_mypy_strict() -> None:
     """A frozen Pydantic model shaped like SDK ``StorageBucketCredential`` satisfies
-    ``BucketCredentialLike``, and both clients satisfy ``DownloadableStore`` and
-    ``TusObjectClient`` under ``mypy --strict``.
+    ``BucketCredentialLike``, and every client satisfies ``DownloadableStore``,
+    ``TusObjectClient`` and ``ObjectStorageClient`` under ``mypy --strict``.
     """
     snippet = """
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
@@ -74,7 +95,10 @@ from tempest_common.storage import (
     BucketRoutedS3Client,
     DownloadableStore,
     LocalObjectStorageClient,
+    ObjectStorageClient,
+    ObjectUploadStorage,
     TusObjectClient,
+    UploadStorage,
 )
 
 
@@ -100,7 +124,13 @@ d3: DownloadableStore = routed
 t1: TusObjectClient = s3
 t2: TusObjectClient = local
 t3: TusObjectClient = routed
-_ = (d1, d2, d3, t1, t2, t3)
+o1: ObjectStorageClient = s3
+o2: ObjectStorageClient = local
+o3: ObjectStorageClient = routed
+u1: UploadStorage = ObjectUploadStorage(s3)
+u2: UploadStorage = ObjectUploadStorage(local, bucket="models")
+u3: UploadStorage = ObjectUploadStorage(lambda: routed, bucket="models")
+_ = (d1, d2, d3, t1, t2, t3, o1, o2, o3, u1, u2, u3)
 """
     with tempfile.TemporaryDirectory() as tmp:
         probe = Path(tmp) / "storage_protocol_probe.py"

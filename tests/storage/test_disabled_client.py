@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sys
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from datetime import timedelta
 from pathlib import Path
 from typing import Any
@@ -21,6 +21,11 @@ Operation = Callable[[AsyncS3Client], Awaitable[Any]]
 
 async def call_stream(client: AsyncS3Client) -> Any:
     return await client.stream_object("a.txt")
+
+
+async def unread_stream() -> AsyncIterator[bytes]:
+    pytest.fail("a disabled client read the stream")
+    yield b""
 
 
 OPERATIONS: dict[str, Operation] = {
@@ -46,6 +51,7 @@ OPERATIONS: dict[str, Operation] = {
     ),
     "put_objects": lambda c: c.put_objects([PutObjectItem(key="a.txt", data=b"x")]),
     "get_objects_bytes": lambda c: c.get_objects_bytes(["a.txt"]),
+    "write_stream": lambda c: c.write_stream("a.txt", unread_stream()),
 }
 
 

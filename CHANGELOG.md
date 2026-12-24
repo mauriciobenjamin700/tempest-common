@@ -145,6 +145,24 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `SupportsWebViewLink` e `ContentValidator` em `tempest_common.storage`, do
   `tempest_fastapi_sdk.utils.storage_backends`. O `LocalUploadStorage` grava
   por `asyncio.to_thread` e não precisa mais do `aiofiles` (#21).
+- `tempest_common.storage.ObjectStorageClient`, o protocolo único que
+  `LocalObjectStorageClient`, `AsyncS3Client` e `BucketRoutedS3Client`
+  cumprem, e `ReadableObjectStore`, a parte dele que só lê. Para isso o
+  client local ganha `ensure_bucket` e `bucket_exists`, e o S3 ganha
+  `write_stream`, que passa o corpo por um arquivo temporário e só envia
+  depois do último bloco (mauriciobenjamin700/tempest-fastapi-sdk#1245).
+- `ObjectUploadStorage`, um `UploadStorage` sobre qualquer
+  `ObjectStorageClient` (ou uma função que o devolve), com bucket, content
+  type, metadados e link assinado
+  (mauriciobenjamin700/tempest-fastapi-sdk#1231).
+- `StoredPathLayout`, `StoredPathKind` e `check_object_key`: o caminho que o
+  banco guarda vira bucket, chave, URL pública ou link assinado, e
+  `find_missing` acha os caminhos sem objeto com uma listagem por bucket
+  (mauriciobenjamin700/tempest-fastapi-sdk#1213).
+- `copy_storage`, `StorageCopyReport` e `DirectoryObjectSource`: copia um
+  bucket (ou uma pasta comum) para outro storage, confere cada objeto por
+  SHA-256 e, rodado de novo, pula o que já está lá com o mesmo tamanho
+  (mauriciobenjamin700/tempest-fastapi-sdk#1247).
 
 ## [0.6.0] — 2026-12-22
 
