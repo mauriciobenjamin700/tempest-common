@@ -120,6 +120,7 @@ def test_the_walk_finds_every_subpackage() -> None:
         "slides",
         "spreadsheet",
         "share",
+        "metrics",
     ):
         assert f"tempest_common.{sub}" in modules
 
