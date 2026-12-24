@@ -43,6 +43,9 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 - `normalize_client_ip` e `hash_client_ip` em `tempest_common.redaction`
   (tempest-fastapi-sdk#1216): contar visitante sem guardar o IP. O IPv6 é
   cortado em `/64`, e a chave do HMAC é derivada do segredo e da finalidade.
+- `allocate_cents(total_cents, weights)` em `tempest_common.money`
+  (tempest-fastapi-sdk#1214): rateio por peso pelo método do maior resto. A
+  soma é sempre o total, e o empate vai para o item anterior.
 
 ### Corrigido
 

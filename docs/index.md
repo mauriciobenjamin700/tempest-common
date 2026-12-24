@@ -36,7 +36,7 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.redaction`](redaction.md) | `RedactionPolicy`, `RedactionFilter`, o `before_send` do Sentry, [máscara de exibição](masking.md) e [hash de IP](client-ip.md) |
 | [`tempest_common.images`](images.md) | `decode_image`, que recusa imagem truncada (extra `[image]`) |
 | [`tempest_common.security`](security.md) | `constant_time_equal`, tokens opacos e `TOTPHelper` (TOTP no extra `[totp]`); [senhas](passwords.md) (`PasswordUtils` no extra `[password]`), [JWT](jwt.md) (`JWTUtils` no extra `[jwt]`), [URLs assinadas](signed-urls.md) e o [limite de tentativas](throttle.md) |
-| [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net` |
+| [`tempest_common.money`](money.md) | `parse_currency_br`, `format_currency_br`, `openpix_fee_cents`, `split_net`, `allocate_cents` |
 | [`tempest_common.introspection`](introspection.md) | `accepts_keyword` |
 | [`tempest_common.br`](br.md) | CPF, CNPJ, CEP, telefone, placa e PIX validados, e os estados e municípios do Brasil, offline |
 | [`tempest_common.errors`](errors.md) | `TempestError` e as categorias 4xx sem framework, `make_error` com registro por processo, e o `ValidationValueError` |
