@@ -68,12 +68,14 @@ plugins:
             - Home: index.md
             - Installation: installation.md
             - Modules:
+              - Alerts: alerts.md
               - Attempt throttle: throttle.md
               - Authorization: authz.md
               - Brazil: br.md
               - Cache: cache.md
               - Context: context.md
               - Display masks: masking.md
+              - E-mail: email.md
               - Enums: enums.md
               - Errors: errors.md
               - Event loop lag: loop-lag.md
@@ -99,6 +101,7 @@ plugins:
               - PDF: pdf.md
               - Pagination and search: pagination.md
               - Passwords: passwords.md
+              - Product metrics: product-metrics.md
               - Redaction: redaction.md
               - Schemas: schemas.md
               - Security: security.md
@@ -151,6 +154,7 @@ nav:
   - Início: index.md
   - Instalação: installation.md
   - Módulos:
+    - Alertas: alerts.md
     - Anonimização de IP: client-ip.md
     - Atraso do event loop: loop-lag.md
     - Autorização: authz.md
@@ -161,6 +165,7 @@ nav:
     - Compartilhamento e QR Code: share.md
     - Contexto: context.md
     - Dinheiro: money.md
+    - E-mail: email.md
     - Enums: enums.md
     - Erros: errors.md
     - Event sourcing: eventsourcing.md
@@ -176,6 +181,7 @@ nav:
     - Mascaramento para exibição: masking.md
     - Mensagens (i18n): i18n.md
     - Métricas: metrics.md
+    - Métricas de produto: product-metrics.md
     - Métricas do host: host-metrics.md
     - OAuth e OIDC: oauth.md
     - PDF: pdf.md

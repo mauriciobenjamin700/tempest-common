@@ -1,5 +1,5 @@
 ---
-description: "Event sourcing without a database: DomainEvent, EventRegistry, the EventStore protocol, Aggregate and AggregateRepository, and WrongExpectedVersionError (409)."
+description: "Event sourcing without a framework: DomainEvent, EventRegistry, the EventStore protocol, Aggregate, WrongExpectedVersionError (409) and KurrentDBEventStore ([kurrentdb] extra)."
 ---
 
 # Event sourcing
@@ -18,11 +18,12 @@ to a *stream*; loading is replaying them.
 - `Aggregate` + `AggregateRepository`: load by replaying the stream, save
   with a single append;
 - `WrongExpectedVersionError` (`409`) and `wrong_expected_version_error`,
-  the concurrency conflict.
+  the concurrency conflict;
+- `KurrentDBEventStore`: the protocol on KurrentDB (`[kurrentdb]` extra).
 
-The backends (`SqlEventStore` over SQLAlchemy, `KurrentDBEventStore`), their
-tables and the `ProjectionRunner` stay in `tempest-fastapi-sdk`, which
-implements this protocol and re-exports the same objects from here.
+`SqlEventStore` over SQLAlchemy, its tables and the `ProjectionRunner` stay
+in `tempest-fastapi-sdk`, which implements this protocol and re-exports the
+same objects from here.
 
 ## Complete example: event, aggregate and registry
 
@@ -110,6 +111,76 @@ the same append blindly discards the other process's decision.
     subclass, with the same `code`, `message` and `details`, and
     `except WrongExpectedVersionError` keeps catching it.
 
+## KurrentDB: `KurrentDBEventStore`
+
+The protocol on KurrentDB (formerly EventStoreDB) comes in the `[kurrentdb]`
+extra:
+
+```bash
+uv add "tempest-common[kurrentdb]"
+docker run -d --name kurrentdb -p 127.0.0.1:2113:2113 \
+  -e KURRENTDB_INSECURE=true kurrentplatform/kurrentdb:26.2.3
+```
+
+```py
+import asyncio
+from typing import ClassVar
+
+from tempest_common.eventsourcing import (
+    DomainEvent,
+    EventRegistry,
+    KurrentDBEventStore,
+    StreamStateEnum,
+    WrongExpectedVersionError,
+)
+
+
+class OrderPlaced(DomainEvent):
+    event_type: ClassVar[str] = "order.placed"
+
+    order_id: str
+    total_cents: int
+
+
+async def main() -> None:
+    store = KurrentDBEventStore.from_uri(
+        "kurrentdb://127.0.0.1:2113?Tls=false",
+        registry=EventRegistry(OrderPlaced),
+    )
+    placed = OrderPlaced(order_id="42", total_cents=990)
+    try:
+        first = await store.append(
+            "order-42", [placed], expected_version=StreamStateEnum.NO_STREAM
+        )
+        print(first.version)  # 0
+        try:
+            await store.append(
+                "order-42", [placed], expected_version=StreamStateEnum.NO_STREAM
+            )
+        except WrongExpectedVersionError as error:
+            print(error.expected_version, error.actual_version)  # no_stream 0
+    finally:
+        await store.close()
+
+
+asyncio.run(main())
+```
+
+What changes under the protocol:
+
+- `read_all` and `subscribe_all` only bring registered types, and
+  `after_position` is exclusive in both. In the official client one includes
+  the position and the other does not.
+- Metadata uses KurrentDB's own `$correlationId` and `$causationId` keys.
+- A snapshot lives in the `snapshot-<stream>` stream, with `$maxCount: 1`.
+- The client is imported on first use: `import tempest_common.eventsourcing`
+  works without the extra, and `from_uri` raises `ImportError` naming
+  `tempest-common[kurrentdb]`.
+
+!!! info "Measured on"
+    KurrentDB 26.2.3 with `kurrentdbclient` 1.3.0 (the extra's floor) and
+    1.3.6, through `make test-docker`. No other server version was exercised.
+
 ## Recap
 
 - An event is an immutable fact; the state is the sum of the events.
@@ -118,3 +189,5 @@ the same append blindly discards the other process's decision.
   saves over any `EventStore`.
 - A conflict is `WrongExpectedVersionError` (`409`), built by
   `wrong_expected_version_error`.
+- `KurrentDBEventStore.from_uri(...)` is the backend that ships here, in the
+  `[kurrentdb]` extra.
