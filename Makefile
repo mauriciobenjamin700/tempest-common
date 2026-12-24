@@ -175,6 +175,11 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert type(make_error(SpreadsheetTooLargeError)) is SpreadsheetTooLargeError and SpreadsheetTooLargeError.status_code == 413, 'spreadsheet error broken'; \
 		assert google_sheet_export_url('abc123') == 'https://docs.google.com/spreadsheets/d/abc123/export?format=csv', 'google sheet url broken'; \
 		exec('try:\n from $(PACKAGE).pdf import extract_pdf_text\n extract_pdf_text(b\"\")\nexcept ImportError as e:\n assert \"tempest-common[pdf-read]\" in str(e), e\nelse:\n raise AssertionError(\"extract_pdf_text without pypdf\")'); \
+		from $(PACKAGE).slides import SlideRenderer, parse_slides; \
+		import asyncio; \
+		deck = parse_slides('Lesson 1: A\nTitle here\nSome text here.'); \
+		assert '# A' in SlideRenderer().markdown(deck), 'slides markdown broken'; \
+		exec('try:\n asyncio.run(SlideRenderer().pptx(deck))\nexcept ImportError as e:\n assert \"tempest-common[slides]\" in str(e), e\nelse:\n raise AssertionError(\"pptx without python-pptx\")'); \
 		exec('try:\n from $(PACKAGE).spreadsheet import read_xlsx\n read_xlsx(b\"\")\nexcept ImportError as e:\n assert \"tempest-common[spreadsheet]\" in str(e), e\nelse:\n raise AssertionError(\"read_xlsx without openpyxl\")'); \
 		print('Smoke OK (base) · version =', m.__version__)"
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[image]"
