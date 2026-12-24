@@ -203,9 +203,10 @@ def _is_gone(status: int | None, endpoint: str) -> bool:
 def _mask_endpoint(endpoint: str) -> str:
     """Return a stable but non-sensitive identifier for an endpoint.
 
-    Keeps the host (useful for routing errors to the right push
-    service) and replaces the full path + query with a short SHA-256
-    prefix so subscription tokens never reach logs or API responses.
+    Keeps the host and port (useful for routing errors to the right push
+    service), drops ``user:password@``, and replaces the full path + query
+    with a short SHA-256 prefix, so subscription tokens never reach logs or
+    API responses.
 
     Args:
         endpoint (str): The full push service URL.
@@ -218,7 +219,7 @@ def _mask_endpoint(endpoint: str) -> str:
         parsed = urlsplit(endpoint)
     except ValueError:
         return "<unparsable-endpoint>"
-    host = parsed.netloc or "<unknown-host>"
+    host = parsed.netloc.rpartition("@")[2] or "<unknown-host>"
     digest = hashlib.sha256(endpoint.encode("utf-8")).hexdigest()[:12]
     return f"{host}/{digest}"
 

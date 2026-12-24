@@ -27,7 +27,8 @@ class WebPushKeysSchema(BaseSchema):
 
     Attributes:
         p256dh (str): Client public ECDH key (URL-safe base64).
-        auth (str): Client auth secret (URL-safe base64).
+        auth (str): Client auth secret (URL-safe base64). Left out of the
+            ``repr``.
     """
 
     p256dh: str = Field(
@@ -38,6 +39,7 @@ class WebPushKeysSchema(BaseSchema):
     )
     auth: str = Field(
         min_length=1,
+        repr=False,
         title="Client auth secret",
         description=(
             "URL-safe base64 auth secret. Used as the IKM for the "
@@ -55,7 +57,8 @@ class WebPushSubscriptionSchema(BaseSchema):
     ``JSON.stringify(subscription)`` without manual key mangling.
 
     Attributes:
-        endpoint (str): Push service endpoint URL.
+        endpoint (str): Push service endpoint URL. Whoever has it can post
+            to the device, so it is left out of the ``repr``.
         keys (WebPushKeysSchema): Encryption keys.
         expiration_time (int | None): Optional expiration timestamp
             in milliseconds since epoch. Aliased to ``expirationTime``
@@ -74,6 +77,7 @@ class WebPushSubscriptionSchema(BaseSchema):
 
     endpoint: str = Field(
         min_length=1,
+        repr=False,
         title="Push service endpoint URL",
         description=(
             "HTTPS URL the push service exposes for this subscription. "

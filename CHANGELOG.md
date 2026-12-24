@@ -84,6 +84,9 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 - Um perfil com o id nulo (`{"sub": null}`) é recusado com `OAuthError`. No
   SDK até a 1.9.0 ele virava o usuário de id `"None"` no cliente do Google e
   no do GitHub, a mesma conta para toda resposta assim.
+- Web Push: o `repr` da inscrição não mostra mais o `endpoint` nem o `auth`,
+  e a mensagem e o log do `WebPushDispatcher` deixam de trazer o
+  `usuário:senha@` de um endpoint.
 
 ## [0.6.0] — 2026-12-22
 
