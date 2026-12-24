@@ -93,3 +93,29 @@ def test_reaches_nested_values() -> None:
 def test_the_plain_policy_is_unchanged() -> None:
     """:class:`RedactionPolicy` does not redact documents by itself."""
     assert RedactionPolicy().redact_text(CPF) == CPF
+
+
+@pytest.mark.parametrize(
+    "secret",
+    ["12abc34501de35", "12.abc.345/01de-35", "12AbC34501dE35", "R55231b3000757"],
+)
+def test_redacts_a_cnpj_typed_in_lower_case(secret: str) -> None:
+    """``normalize_cnpj`` accepts it, so the raw input can reach a log."""
+    assert BrazilianRedactionPolicy().redact_text(f"payer {secret}") == (
+        "payer [REDACTED]"
+    )
+
+
+@pytest.mark.parametrize(
+    "harmless",
+    [
+        "12abc34501de36",
+        "to the api/user 42",
+        "ab.cde.fgh/ijkl-12",
+        "x12abc34501de35",
+        "12abc34501de351",
+    ],
+)
+def test_keeps_lower_case_text_that_is_not_a_cnpj(harmless: str) -> None:
+    """Lower case is ordinary text, so only valid check digits count."""
+    assert BrazilianRedactionPolicy().redact_text(harmless) == harmless

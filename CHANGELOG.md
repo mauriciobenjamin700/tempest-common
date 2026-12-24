@@ -22,7 +22,9 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `generate_cnpj(alphanumeric=..., rng=...)` monta um CNPJ válido para teste.
 - `BrazilianRedactionPolicy` e `mask_pix_key` em `tempest_common.br` (#22),
   vindos do `tempest-fastapi-sdk` (`core/br_redaction.py` e
-  `wallet/manual_payout.py`) com os mesmos nomes e o mesmo comportamento.
+  `wallet/manual_payout.py`) com os mesmos nomes. A política passa a esconder
+  também o CNPJ alfanumérico digitado em minúsculas, quando o dígito
+  verificador confere (#30).
 
 ### Corrigido
 

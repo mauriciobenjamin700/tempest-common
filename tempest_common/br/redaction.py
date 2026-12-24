@@ -22,6 +22,17 @@ _CNPJ_CANDIDATE: Final[re.Pattern[str]] = re.compile(
 )
 """A CNPJ written any way, the alphanumeric format of 2026 included."""
 
+_CNPJ_ANY_CASE_CANDIDATE: Final[re.Pattern[str]] = re.compile(
+    r"(?<![0-9A-Za-z])"
+    r"[0-9A-Za-z]{2}\.?[0-9A-Za-z]{3}\.?[0-9A-Za-z]{3}/?[0-9A-Za-z]{4}-?[0-9]{2}"
+    r"(?![0-9A-Za-z])"
+)
+"""The same with lower-case letters, which is also what ordinary text is.
+
+No spaces between the groups, and a match counts only with valid check
+digits, so ``to the api/user 42`` stays.
+"""
+
 _CPF_CANDIDATE: Final[re.Pattern[str]] = re.compile(
     r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}[-.\s]?\d{2}(?!\d)"
 )
@@ -59,32 +70,6 @@ _PHONE_CANDIDATES: Final[tuple[re.Pattern[str], ...]] = (
 """Phone numbers, from the most to the least explicit spelling."""
 
 
-def _is_alphanumeric_cnpj(value: str) -> bool:
-    """Validate the check digits of a CNPJ, letters allowed.
-
-    The 2026 format keeps the modulo 11 weights and reads each character as
-    ``ord(char) - 48``, so it covers the numeric CNPJ too.
-
-    Args:
-        value (str): Fourteen characters, without punctuation.
-
-    Returns:
-        bool: ``True`` when both check digits match.
-    """
-    if value.isdigit():
-        return is_valid_cnpj(value)
-    weights: list[int] = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
-    for size in (12, 13):
-        total = sum(
-            (ord(char) - 48) * weight
-            for char, weight in zip(value[:size], weights[13 - size :], strict=True)
-        )
-        rest = total % 11
-        if value[size] != str(0 if rest < 2 else 11 - rest):
-            return False
-    return True
-
-
 class BrazilianRedactionPolicy(RedactionPolicy):
     """A :class:`RedactionPolicy` that also hides CPF, CNPJ and phone numbers.
 
@@ -98,6 +83,8 @@ class BrazilianRedactionPolicy(RedactionPolicy):
     * a CPF or CNPJ without punctuation only when its check digits are
       valid, so an order number of 11 digits stays. The alphanumeric CNPJ
       is included;
+    * an alphanumeric CNPJ typed in lower case, punctuated or not, when its
+      check digits are valid;
     * a phone with or without ``+55``, area code, parentheses, spaces or
       hyphen. Without an area code it needs the hyphen (``99999-8888``).
 
@@ -121,6 +108,7 @@ class BrazilianRedactionPolicy(RedactionPolicy):
         """
         text = RedactionPolicy.redact_text(self, text)
         text = _CNPJ_CANDIDATE.sub(self._replace_cnpj, text)
+        text = _CNPJ_ANY_CASE_CANDIDATE.sub(self._replace_any_case_cnpj, text)
         text = _CPF_CANDIDATE.sub(self._replace_cpf, text)
         for pattern in _PHONE_CANDIDATES:
             text = pattern.sub(lambda _match: self.replacement, text)
@@ -136,11 +124,22 @@ class BrazilianRedactionPolicy(RedactionPolicy):
             str: ``replacement``, or the candidate unchanged.
         """
         value = match[0]
-        if _CNPJ_MASKED.fullmatch(value) or _is_alphanumeric_cnpj(
+        if _CNPJ_MASKED.fullmatch(value) or is_valid_cnpj(
             re.sub(r"[./\s-]", "", value)
         ):
             return self.replacement
         return value
+
+    def _replace_any_case_cnpj(self, match: re.Match[str]) -> str:
+        """Redact a CNPJ candidate, lower case allowed, that checks out.
+
+        Args:
+            match (re.Match[str]): The candidate.
+
+        Returns:
+            str: ``replacement``, or the candidate unchanged.
+        """
+        return self.replacement if is_valid_cnpj(match[0]) else match[0]
 
     def _replace_cpf(self, match: re.Match[str]) -> str:
         """Redact a CPF candidate that is punctuated or checks out.
