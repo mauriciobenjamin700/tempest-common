@@ -55,6 +55,7 @@ que o `tempest-fastapi-sdk` e o `tempest-agents` importam.
 | [`tempest_common.spreadsheet`](spreadsheet.md) | escrita e leitura de `.xlsx` (`SheetWriter`, `read_xlsx*` no extra `[spreadsheet]`) e Google Sheets públicos (CSV na base) |
 | [`tempest_common.slides`](slides.md) | texto estruturado vira apresentação ou gabarito (HTML, PDF, PPTX, DOCX, Markdown), e Markdown vira PDF, nos extras `[slides]` e `[slides-mermaid]` |
 | [`tempest_common.share`](share.md) | prévia de link: página Open Graph (`render_share_page`, na base), card PNG, QR Code com logo e moldura para postar (extra `[image]`) |
+| [`tempest_common.status`](status.md) | `StatusTransitions`: a tabela de mudanças de status permitidas, com a conferência e as próximas opções |
 | [`tempest_common.streak`](streak.md) | sequência de dias com perdão mensal, em funções puras: `StreakState`, `advance_streak`, `replay_streak`, `effective_streak` |
 
 A raiz do pacote só tem `__version__`: todo nome público sai do subpacote.

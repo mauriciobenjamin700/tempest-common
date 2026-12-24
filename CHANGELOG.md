@@ -110,6 +110,11 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   trabalho enquanto o contexto está aberto, sem sobrepor rodadas, segue depois
   de uma que falhou e, ao sair, cancela e espera. Página nova: Tarefas em
   segundo plano.
+- Subpacote `tempest_common.status` (tempest-fastapi-sdk#1250):
+  `StatusTransitions` confere uma mudança de status contra uma tabela tirada
+  de um enum (`ensure`, `allows`, `allowed_from`, `is_terminal`) e levanta a
+  exceção do domínio, ou `InvalidStatusTransitionError` (`409`,
+  `INVALID_STATUS_TRANSITION`). Página nova: Transições de status.
 
 ### Alterado
 

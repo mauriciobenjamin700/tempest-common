@@ -104,6 +104,7 @@ plugins:
               - Signed URLs: signed-urls.md
               - Slides and answer keys: slides.md
               - Spreadsheets: spreadsheet.md
+              - Status transitions: status.md
               - Storage: storage.md
               - Streaks: streak.md
               - Text: text.md
@@ -186,6 +187,7 @@ nav:
     - Texto: text.md
     - Tipagem em runtime: runtime-types.md
     - Tipos de mídia: media.md
+    - Transições de status: status.md
     - URLs assinadas: signed-urls.md
     - Utilitários: utils.md
     - Webhooks: webhooks.md

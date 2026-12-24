@@ -88,6 +88,7 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		from $(PACKAGE).text import FuzzyIndex; \
 		from $(PACKAGE).utils import utcnow, modify_dict, local_date, timezone_for_uf; \
 		from $(PACKAGE).streak import StreakState, advance_streak; \
+		from $(PACKAGE).status import StatusTransitions; \
 		from $(PACKAGE).images import decode_image; \
 		from $(PACKAGE).errors import ValidationValueError; \
 		from $(PACKAGE).br import list_states, normalize_cpf, normalize_city; \
