@@ -1,5 +1,5 @@
 ---
-description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*] and [spreadsheet] extras add."
+description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt], [oauth], [redis], [s3], [storage-encryption], [pdf*] and [spreadsheet] extras add."
 ---
 
 # Installation
@@ -61,6 +61,18 @@ uv add "tempest-common[password,jwt]"
 
 Without them, `import tempest_common.security` works; instantiating the
 class raises `ImportError` naming the extra.
+
+## The `[oauth]` extra
+
+`tempest_common.security.oauth.OIDCTokenVerifier` uses PyJWT with
+`cryptography`, which checks the realm's RS256 signature, with the floors of
+`tempest-fastapi-sdk`'s `[oidc]` extra:
+
+```bash
+uv add "tempest-common[oauth]"
+```
+
+The Google and GitHub clients and `OIDCProvider` need no extra.
 
 ## The `[redis]` extra
 
@@ -126,6 +138,7 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[image]` adds Pillow for `decode_image`.
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
+- `[oauth]` adds PyJWT and `cryptography` for `OIDCTokenVerifier`.
 - `[redis]` adds `redis` for `tempest_common.cache`.
 - `[s3]` and `[storage-encryption]` add `minio` and `cryptography` for `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` and `[pdf-layout]` add WeasyPrint/Jinja2/segno, `pypdf` and `pdfplumber` for `tempest_common.pdf`; `[spreadsheet]` adds `openpyxl`.

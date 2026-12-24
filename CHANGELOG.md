@@ -41,6 +41,16 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   no boot, do banco ou de um cofre. Antes do `bind`, `encode` e `decode`
   levantam `RuntimeError` e `decode_or_none` devolve `None`; chave vazia é
   recusada.
+- `tempest_common.security.oauth` (#20): `GoogleOAuthClient`,
+  `GitHubOAuthClient`, `OIDCProvider`, `OIDCTokenVerifier` e os tipos em
+  volta (`OAuthUser`, `OAuthTokens`, `OAuthClient`, `OAuthAudienceVerifier`,
+  `generate_oauth_state`), copiados do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes e assinaturas. Os erros são `OAuthError`,
+  `OAuthProviderUnavailableError`, `OAuthTokenRejectedError`,
+  `OAuthTokenAudienceMismatchError` e `OAuthAudienceUnverifiableError`, com
+  o status, o `code` e a mensagem das exceções do SDK, e saem por
+  `make_error`. Extra novo `[oauth]` (PyJWT e `cryptography`), só para o
+  `OIDCTokenVerifier`. Página nova OAuth e OIDC.
 
 ### Corrigido
 

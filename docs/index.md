@@ -50,6 +50,7 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.schemas`](pagination.md) (paginação e busca) | `BasePaginationFilterSchema`, `CursorPaginationFilterSchema`, `SyncFilterSchema`, `BaseSearchSchema`, os envelopes, `encode_cursor`/`decode_cursor` e `OrderByNotAllowedError` |
 | [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, o protocolo `EventStore`, `Aggregate`/`AggregateRepository` e `WrongExpectedVersionError` |
 | [`tempest_common.cache`](cache.md) | `AsyncRedisManager` (sobre `AsyncResourceLifecycle`), `@cached` e `CacheInvalidator` (extra `[redis]`) |
+| [`tempest_common.security.oauth`](oauth.md) | `GoogleOAuthClient`, `GitHubOAuthClient`, `OIDCProvider` e a verificação offline do token do realm com `OIDCTokenVerifier` (extra `[oauth]`) |
 | [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (extra `[s3]`), `LocalObjectStorageClient` (criptografia no extra `[storage-encryption]`), protocolos e `tus` |
 | [`tempest_common.pdf`](pdf.md) | geração e leitura de PDF (`PdfRenderer`, templates embutidos, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) nos extras `[pdf]`, `[pdf-read]` e `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | escrita e leitura de `.xlsx` (`SheetWriter`, `read_xlsx*` no extra `[spreadsheet]`) e Google Sheets públicos (CSV na base) |

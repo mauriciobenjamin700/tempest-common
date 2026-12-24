@@ -75,7 +75,7 @@ build: ## Build sdist + wheel into dist/
 	rm -rf dist
 	uv build
 
-smoke: build ## Install the built wheel in a clean venv (no extra, then [image], then [password,jwt]), import every subpackage and read the bundled BR dataset
+smoke: build ## Install the built wheel in a clean venv (no extra, then [image], then [password,jwt], then [oauth]), import every subpackage and read the bundled BR dataset
 	@rm -rf /tmp/$(PACKAGE)-smoke
 	uv venv --quiet --python $(PYTHON_VERSION) /tmp/$(PACKAGE)-smoke
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)"
@@ -207,6 +207,21 @@ smoke: build ## Install the built wheel in a clean venv (no extra, then [image],
 		assert late.decode(j.encode({'sub': 'u'}))['sub'] == 'u', 'deferred jwt broken'; \
 		assert JWTUtils('x' * 32, default_ttl=datetime.timedelta(seconds=-1)).decode_or_none(j.encode({'sub': 'u'}, ttl=datetime.timedelta(seconds=-1))) is None, 'expiry broken'; \
 		print('Smoke OK ([password,jwt])')"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "from $(PACKAGE).security.oauth import GoogleOAuthClient, OIDCTokenVerifier, generate_oauth_state; \
+		url = GoogleOAuthClient(client_id='id', client_secret='s', redirect_uri='https://a/cb').build_authorize_url(state=generate_oauth_state()); \
+		assert url.startswith('https://accounts.google.com/') and 'client_secret' not in url, 'authorize url broken'; \
+		exec('try:\n OIDCTokenVerifier(\"i\", \"u\")\nexcept ImportError as e:\n assert \"tempest-common[oauth]\" in str(e), e\nelse:\n raise AssertionError(\"OIDCTokenVerifier without cryptography\")')"
+	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)[oauth]"
+	/tmp/$(PACKAGE)-smoke/bin/python -c "import asyncio, json, httpx, jwt; \
+		from cryptography.hazmat.primitives.asymmetric import rsa; \
+		from $(PACKAGE).http import HTTPClient; \
+		from $(PACKAGE).security.oauth import OIDCTokenVerifier; \
+		key = rsa.generate_private_key(65537, 2048); \
+		jwk = {**json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(key.public_key())), 'kid': 'k', 'use': 'sig'}; \
+		http = HTTPClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={'keys': [jwk]}))); \
+		token = jwt.encode({'iss': 'i', 'sub': 'u', 'azp': 'api', 'exp': 4102444800}, key, algorithm='RS256', headers={'kid': 'k'}); \
+		assert asyncio.run(OIDCTokenVerifier('i', 'https://i/certs', http_client=http).verify(token, accepted_audiences=['api']))['sub'] == 'u', 'oidc verify broken'; \
+		print('Smoke OK ([oauth])')"
 	@rm -rf /tmp/$(PACKAGE)-smoke
 
 version: ## Print the version recorded in pyproject.toml and __init__.py
