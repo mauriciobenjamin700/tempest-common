@@ -51,6 +51,14 @@ class OrderShipped(DomainEvent):
     carrier: str = "post"
 
 
+class OrderNoted(DomainEvent):
+    """A note was attached; registered only by some tests."""
+
+    event_type: ClassVar[str] = "order.noted"
+
+    text: str
+
+
 def make_registry() -> EventRegistry:
     """Return a registry with the two order events.
 

@@ -7,6 +7,10 @@
   optional AES-256-GCM encryption at rest (:class:`LocalObjectCipher`, lazy
   ``cryptography`` import, ``[storage-encryption]`` extra) and signed links
   via :func:`tempest_common.security.sign_path`.
+* :class:`SubjectObjectStorage` puts every object of a data subject under
+  one prefix, so export lists it and erasure deletes it in batch.
+* :func:`file_digest`, :func:`object_digest` and :func:`read_file_digest`
+  compute a streamed SHA-256.
 * :class:`UploadStorage` is where an uploaded file goes:
   :class:`LocalUploadStorage` (a directory) and :class:`S3UploadStorage` (a
   bucket) implement it.
@@ -53,6 +57,11 @@ if TYPE_CHECKING:
     )
     from tempest_common.storage.copying import StorageCopyReport as StorageCopyReport
     from tempest_common.storage.copying import copy_storage as copy_storage
+    from tempest_common.storage.digest import file_digest as file_digest
+    from tempest_common.storage.digest import object_digest as object_digest
+    from tempest_common.storage.digest import (
+        read_file_digest as read_file_digest,
+    )
     from tempest_common.storage.errors import (
         IntegrationDisabledError as IntegrationDisabledError,
     )
@@ -139,6 +148,15 @@ if TYPE_CHECKING:
     )
     from tempest_common.storage.s3_client import ObjectStat as ObjectStat
     from tempest_common.storage.s3_client import PutObjectItem as PutObjectItem
+    from tempest_common.storage.subject import (
+        SubjectErasureError as SubjectErasureError,
+    )
+    from tempest_common.storage.subject import (
+        SubjectObjectStorage as SubjectObjectStorage,
+    )
+    from tempest_common.storage.subject import (
+        SubjectStorageClient as SubjectStorageClient,
+    )
     from tempest_common.storage.tus import LocalTusStore as LocalTusStore
     from tempest_common.storage.tus import S3TusStore as S3TusStore
     from tempest_common.storage.tus import TusObjectClient as TusObjectClient
@@ -205,6 +223,9 @@ _LAZY_EXPORTS: dict[str, str] = {
     "StorageIntegrityError": "tempest_common.storage.errors",
     "StorageObjectNotFoundError": "tempest_common.storage.errors",
     "StorageUnavailableError": "tempest_common.storage.errors",
+    "SubjectErasureError": "tempest_common.storage.subject",
+    "SubjectObjectStorage": "tempest_common.storage.subject",
+    "SubjectStorageClient": "tempest_common.storage.subject",
     "StoredPathKind": "tempest_common.storage.path_layout",
     "StoredPathLayout": "tempest_common.storage.path_layout",
     "SupportsWebViewLink": "tempest_common.storage.upload_storage",
@@ -215,6 +236,9 @@ _LAZY_EXPORTS: dict[str, str] = {
     "UploadResult": "tempest_common.storage.upload_storage",
     "UploadStorage": "tempest_common.storage.upload_storage",
     "bound_purpose": "tempest_common.storage.local_client",
+    "file_digest": "tempest_common.storage.digest",
+    "object_digest": "tempest_common.storage.digest",
+    "read_file_digest": "tempest_common.storage.digest",
     "check_object_key": "tempest_common.storage.path_layout",
     "copy_storage": "tempest_common.storage.copying",
 }
@@ -263,6 +287,9 @@ __all__: list[str] = [
     "StorageUnavailableError",
     "StoredPathKind",
     "StoredPathLayout",
+    "SubjectErasureError",
+    "SubjectObjectStorage",
+    "SubjectStorageClient",
     "SupportsWebViewLink",
     "TusInvalidHeaderError",
     "TusObjectClient",
@@ -273,6 +300,9 @@ __all__: list[str] = [
     "bound_purpose",
     "check_object_key",
     "copy_storage",
+    "file_digest",
+    "object_digest",
+    "read_file_digest",
 ]
 
 

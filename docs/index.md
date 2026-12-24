@@ -43,15 +43,15 @@ Ele depende só de `pydantic` e `httpx`, e é a base que o
 | [`tempest_common.errors`](errors.md) | `TempestError` e as categorias 4xx sem framework, `make_error` com registro por processo, e o `ValidationValueError` |
 | [`tempest_common.lazy`](lazy.md) | `load_lazy_attribute`, o `__getattr__` da PEP 562 para reexportar sem importar antes da hora |
 | [`tempest_common.mypy`](mypy.md) | plugin do mypy: campo enum de model com `use_enum_values` lido como o valor |
-| [`tempest_common.media`](media.md) | `sniff_mime`, `guess_media_type` e `ImageMediaTypeEnum`: o tipo do arquivo pelos bytes e pelo nome |
+| [`tempest_common.media`](media.md) | `sniff_mime`, `sniff_audio`, `guess_media_type` e `ImageMediaTypeEnum`: o tipo do arquivo pelos bytes e pelo nome |
 | [`tempest_common.fields`](fields.md) | `CentsField`, `PercentField`, `SlugField`, `RawTextField`, `LocaleField`, `image_media_type_field`... |
 | [`tempest_common.i18n`](i18n.md) | `MessageCatalog`, `default_message_catalog` (PT-BR + EN-US) e `parse_accept_language` |
 | [`tempest_common.authz`](authz.md) | `PermissionRegistry`, `has_perm`, `check_permission` e o decorador `@requires` com guards, em qualquer camada |
 | [`tempest_common.flags`](flags.md) | `FeatureFlags` sobre backends de memória, variável de ambiente e Redis, em camadas |
 | [`tempest_common.schemas`](pagination.md) (paginação e busca) | `BasePaginationFilterSchema`, `CursorPaginationFilterSchema`, `SyncFilterSchema`, `BaseSearchSchema`, os envelopes, `encode_cursor`/`decode_cursor` e `OrderByNotAllowedError` |
-| [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, o protocolo `EventStore`, `Aggregate`/`AggregateRepository` e `WrongExpectedVersionError` |
+| [`tempest_common.eventsourcing`](eventsourcing.md) | `DomainEvent`, `EventRegistry`, o protocolo `EventStore`, `Aggregate`/`AggregateRepository`, `WrongExpectedVersionError` e `KurrentDBEventStore` (extra `[kurrentdb]`) |
 | [`tempest_common.cache`](cache.md) | `AsyncRedisManager` (sobre `AsyncResourceLifecycle`), `@cached` e `CacheInvalidator` (extra `[redis]`) |
-| [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (extra `[s3]`), `LocalObjectStorageClient` (criptografia no extra `[storage-encryption]`), `ObjectStorageClient` (o protocolo dos dois), `UploadStorage` (`LocalUploadStorage`, `S3UploadStorage`, `ObjectUploadStorage`), `StoredPathLayout`, `copy_storage` e `tus` |
+| [`tempest_common.storage`](storage.md) | `AsyncS3Client`, `BucketRoutedS3Client` (extra `[s3]`), `LocalObjectStorageClient` (criptografia no extra `[storage-encryption]`), `ObjectStorageClient` (o protocolo dos dois), `UploadStorage` (`LocalUploadStorage`, `S3UploadStorage`, `ObjectUploadStorage`), `StoredPathLayout`, `copy_storage`, `SubjectObjectStorage`, `file_digest`/`object_digest` e `tus` |
 | [`tempest_common.pdf`](pdf.md) | geração e leitura de PDF (`PdfRenderer`, templates embutidos, `AssetPolicy`, `qr_data_uri`, `extract_pdf_text`, `read_pdf_pages`) nos extras `[pdf]`, `[pdf-read]` e `[pdf-layout]` |
 | [`tempest_common.spreadsheet`](spreadsheet.md) | escrita e leitura de `.xlsx` (`SheetWriter`, `read_xlsx*` no extra `[spreadsheet]`) e Google Sheets públicos (CSV na base) |
 | [`tempest_common.slides`](slides.md) | texto estruturado vira apresentação ou gabarito (HTML, PDF, PPTX, DOCX, Markdown), e Markdown vira PDF, nos extras `[slides]` e `[slides-mermaid]` |

@@ -94,6 +94,18 @@ O `weasyprint` exige também Pango e fontconfig do sistema operacional; o
 caminho CSV de Google Sheets (`read_google_sheet`, `read_google_sheet_as`)
 e todos os schemas/formatadores funcionam na base.
 
+## O extra `[kurrentdb]`
+
+`tempest_common.eventsourcing.KurrentDBEventStore` usa o `kurrentdbclient`,
+com o mesmo piso do extra `[kurrentdb]` do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[kurrentdb]"
+```
+
+Sem o extra, `import tempest_common.eventsourcing` funciona;
+`KurrentDBEventStore.from_uri(...)` levanta `ImportError` citando
+`tempest-common[kurrentdb]`.
 ## O extra `[email]`
 
 `tempest_common.email.EmailUtils` importa o `aiosmtplib` ao ser instanciado e
@@ -174,6 +186,7 @@ print(index.search("sao paolo")[0].value)  # 1
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.
+- `[kurrentdb]` acrescenta o `kurrentdbclient` para o `KurrentDBEventStore`.
 - `[s3]` e `[storage-encryption]` acrescentam o `minio` e o `cryptography` para `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` e `[pdf-layout]` acrescentam WeasyPrint/Jinja2/segno, `pypdf` e `pdfplumber` para `tempest_common.pdf`; `[spreadsheet]`, o `openpyxl`.
 - `[slides]` acrescenta WeasyPrint/Jinja2, `python-pptx`, `python-docx` e `markdown` para `tempest_common.slides`; `[slides-mermaid]`, o Playwright (fora do `[all]`).

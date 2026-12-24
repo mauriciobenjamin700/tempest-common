@@ -13,6 +13,9 @@ não dependem de FastAPI, Starlette ou SQLAlchemy:
   assinadas por `sign_path`;
 - `LocalObjectCipher` e as constantes de formato AES-256-GCM (importação
   lazy de `cryptography` no extra `[storage-encryption]`);
+- `SubjectObjectStorage`, que põe cada arquivo de um titular sob um
+  prefixo só, para exportar e apagar;
+- `file_digest`, `object_digest` e `read_file_digest`, o SHA-256 em blocos;
 - `UploadStorage`, o protocolo de destino de um upload, com
   `LocalUploadStorage` (uma pasta), `S3UploadStorage` (um bucket) e
   `ObjectUploadStorage` (qualquer client);
@@ -352,6 +355,69 @@ origem é `DirectoryObjectSource`:
 ```py
 await copy_storage(DirectoryObjectSource("static/images"), s3, target_bucket="images")
 ```
+
+## Arquivos por titular: `SubjectObjectStorage`
+
+Apagar os dados de uma pessoa inclui os arquivos dela. Achar "tudo que é da
+usuária 7" num bucket só funciona quando a chave diz isso, então
+`SubjectObjectStorage` grava tudo em `<prefix>/<titular>/<nome>`:
+
+```python
+import asyncio
+import tempfile
+
+from tempest_common.storage import LocalObjectStorageClient, SubjectObjectStorage
+
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        client = LocalObjectStorageClient(
+            tmp, public_url="https://api.example.com", signing_secret="example-secret"
+        )
+        storage = SubjectObjectStorage(client, prefix="users")
+        print(await storage.put(7, "docs/rg.pdf", b"%PDF-"))  # users/7/docs/rg.pdf
+        await storage.put(77, "avatar.png", b"png")
+        print(await storage.names(7))  # ['docs/rg.pdf']
+        print(await storage.delete_all(7))  # 1
+        print(await storage.names(77))  # ['avatar.png']
+
+
+asyncio.run(main())
+```
+
+- O prefixo termina em `/`: apagar o titular `7` não toca no `77`.
+- `delete_all` lista o prefixo e apaga em lote. Se o store recusar alguma
+  chave, levanta `SubjectErasureError` com as chaves em `errors`; as outras
+  já foram apagadas.
+- `read(titular, nome, max_bytes=limite + 1)` confere um upload direto sem
+  trazer o arquivo inteiro: se vierem mais de `limite` bytes, ele é grande
+  demais.
+- `presign`, `presign_put` e `presign_post` assinam sempre sob o prefixo do
+  titular. Nome com `..` ou `/` no começo é `ValueError`.
+
+## Digest: `read_file_digest`, `file_digest`, `object_digest`
+
+As três devolvem `(sha256, tamanho)` lendo em blocos de 1 MiB:
+
+```python
+import hashlib
+import tempfile
+from pathlib import Path
+
+from tempest_common.storage import read_file_digest
+
+with tempfile.TemporaryDirectory() as tmp:
+    model = Path(tmp) / "model.onnx"
+    model.write_bytes(b"weights")
+    sha256, size = read_file_digest(model)
+    print(sha256 == hashlib.sha256(b"weights").hexdigest(), size)  # True 7
+```
+
+- `read_file_digest` é síncrona e lê o arquivo a cada chamada. De código
+  async, chame por `asyncio.to_thread`.
+- `file_digest(path)` e `object_digest(client, bucket, key)` são async e
+  guardam o primeiro resultado no processo. Use só para conteúdo **imutável**:
+  um arquivo reescrito no mesmo caminho continua devolvendo o digest antigo.
 
 ## Erros sem framework
 
