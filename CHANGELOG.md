@@ -83,6 +83,10 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   existe levanta `ValidationValueError` com o código `INVALID_TIMEZONE`,
   traduzido no catálogo. `month_key`, `iso_week_key` e os limites do dia
   recusam um `datetime` com `TypeError`. Página nova: Datas e fusos.
+- `OptionalTextField` (texto em branco vira `None`) e `CollapsedStrField`
+  (espaços repetidos viram um) em `tempest_common.fields`, com as funções
+  `blank_text_as_none` e `collapse_whitespace` (#18). `min_length` e
+  `max_length` declarados em `= Field(...)` medem o texto já normalizado.
 
 ### Alterado
 

@@ -1,5 +1,5 @@
 ---
-description: "Tipos de campo Annotated com a regra de validação embutida: CentsField, PercentField, SlugField, RawTextField, LocaleField e image_media_type_field."
+description: "Tipos de campo Annotated com a regra de validação embutida: CentsField, PercentField, SlugField, RawTextField, OptionalTextField, CollapsedStrField, LocaleField e image_media_type_field."
 ---
 
 # Campos
@@ -99,8 +99,62 @@ tipo final.
 | `NonEmptyStrField` | aparada e não vazia |
 | `SlugField` | `minusculo-com-hifen` |
 | `RawTextField` | mantida como veio |
+| `OptionalTextField` | `str` ou `None`; texto em branco vira `None` |
+| `CollapsedStrField` | aparada, com um espaço só entre as palavras |
 | `HexColorField` | `#fff` ou `#abc123` |
 | `LocaleField` | tag solta vira `LocaleEnum` |
+
+## Texto vindo de formulário
+
+Um formulário manda o campo opcional que ninguém preencheu como `""`. Se ele
+entra assim, o banco passa a ter dois jeitos de dizer "sem valor". E um
+identificador digitado à mão chega com espaços repetidos, e `"A  12"` e
+`"A 12"` viram duas chaves.
+
+```python
+from pydantic import Field, ValidationError
+
+from tempest_common.fields import CollapsedStrField, OptionalTextField
+from tempest_common.schemas import BaseSchema
+
+
+class AnimalSchema(BaseSchema):
+    tag: CollapsedStrField = Field(min_length=1)
+    nickname: OptionalTextField = Field(default=None, min_length=2, max_length=10)
+
+
+animal: AnimalSchema = AnimalSchema(tag=" A   12 ", nickname="   ")
+print(animal)  # tag='A 12' nickname=None
+
+animal.nickname = "  Mimosa  "
+print(animal.nickname)  # Mimosa
+
+try:
+    AnimalSchema(tag="   ", nickname=" a ")
+except ValidationError as error:
+    print([(item["loc"][0], item["type"]) for item in error.errors()])  # [('tag', 'string_too_short'), ('nickname', 'string_too_short')]
+```
+
+- `min_length` e `max_length` medem o texto **já normalizado**: `" a "` tem um
+  caractere.
+- Valer na atribuição vem do `BaseSchema` (`validate_assignment=True`).
+- Valor que não é texto não é convertido: segue para a validação de tipo.
+
+!!! tip "O limite do `OptionalTextField` vai no `= Field(...)`"
+    Escrito como `Annotated[OptionalTextField, Field(max_length=10)]`, o limite
+    roda **depois** da conversão e o Pydantic levanta `TypeError` ao medir
+    `None`. Se precisar do `Annotated` (num alias seu, por exemplo), ponha
+    o limite antes do validador: `Annotated[str | None, Field(max_length=10),
+    BeforeValidator(blank_text_as_none)]`.
+
+As funções também servem fora de um schema:
+
+```python
+from tempest_common.fields import blank_text_as_none, collapse_whitespace
+
+print(blank_text_as_none("   "))  # None
+print(collapse_whitespace("  Rua   das\tFlores "))  # Rua das Flores
+```
 
 !!! tip "Dinheiro com `Decimal`"
     Use as variantes `Decimal*` onde a fração multiplica dinheiro:
@@ -112,4 +166,5 @@ tipo final.
 - O tipo carrega a regra; o schema fica legível.
 - `image_media_type_field(...)` restringe um `ImageMediaTypeEnum` e lista só
   os tipos aceitos no JSON Schema.
+- `OptionalTextField` e `CollapsedStrField` dão uma forma só ao texto digitado.
 - Veja também [Tipos de mídia](media.md) e [Brasil](br.md) (`CPFField`...).
