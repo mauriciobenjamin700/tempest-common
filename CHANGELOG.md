@@ -20,6 +20,9 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 - `cnpj_check_digits(base)` calcula os dois dígitos de uma base de 12
   posições, pela regra do manual da Receita, e
   `generate_cnpj(alphanumeric=..., rng=...)` monta um CNPJ válido para teste.
+- `BrazilianRedactionPolicy` e `mask_pix_key` em `tempest_common.br` (#22),
+  vindos do `tempest-fastapi-sdk` (`core/br_redaction.py` e
+  `wallet/manual_payout.py`) com os mesmos nomes e o mesmo comportamento.
 
 ### Corrigido
 

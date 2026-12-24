@@ -9,13 +9,16 @@ code), phone, UF (state), city, PIX key. Each has a mask, check digits or a
 closed list of values, and writing the regex by hand in every service is the
 quickest way to accept `111.111.111-11` as a CPF.
 
-`tempest_common.br` covers that with three modules:
+`tempest_common.br` covers that with these modules:
 
 - `tempest_common.br.regex`: patterns, `is_valid_*`, `normalize_*` and
   ready-made `Annotated` types for Pydantic (`CPFField`, `CEPField`,
   `PixKeyField`...).
 - `tempest_common.br.cnpj`: the CNPJ check digits, numeric or alphanumeric,
   and a generator for tests.
+- `tempest_common.br.redaction`: `BrazilianRedactionPolicy`, which hides CPF,
+  CNPJ and phone inside free text.
+- `tempest_common.br.masking`: display masks.
 - `tempest_common.br.locations`: the 27 states, the IBGE regions and the
   municipalities of each UF, read from a JSON file shipped **inside the
   wheel**. No network.
@@ -143,6 +146,28 @@ modulo 11, each character worth its ASCII code minus 48. The
 `generate_cnpj` does not consult Receita: the number has correct check digits
 and may belong to a real company. It is for tests and seed data.
 
+## Hide documents and phones in free text
+
+`BrazilianRedactionPolicy` is a [`RedactionPolicy`](redaction.md) that also
+hides CPF, CNPJ and phone numbers. It takes the same arguments and fits
+wherever a policy goes: `RedactionFilter`, `configure_logging`,
+`make_sentry_before_send`.
+
+```python
+from tempest_common.br import BrazilianRedactionPolicy
+
+policy = BrazilianRedactionPolicy()
+print(policy.redact_text("refund of 529.982.247-25"))  # refund of [REDACTED]
+print(policy.redact_text("invoice from 12ABC34501DE35"))  # invoice from [REDACTED]
+print(policy.redact_text("call (86) 99999-8888"))  # call [REDACTED]
+print(policy.redact_text("order 12345678901"))  # order 12345678901
+```
+
+A punctuated document always goes; without punctuation, only when the check
+digits are right, so an 11-digit order number stays in the log. A number
+shaped like an area code plus a phone goes, whatever it is. A person's name is
+not recognized by any pattern.
+
 ## States, regions and municipalities
 
 ```python
@@ -174,7 +199,7 @@ print(city_choices("AC")[0].model_dump())  # {'value': 'Acrelândia', 'label': '
 The JSON is read once, on the first call, and cached
 (`functools.lru_cache`) for the rest of the process.
 
-## The `regex` pieces
+## Every piece
 
 | Piece | What it does |
 | --- | --- |
@@ -183,6 +208,7 @@ The JSON is read once, on the first call, and cached
 | `is_valid_phone_br`, `is_valid_mobile_phone_br`, `parse_phone_br` | phone, mobile, and the number split into area code, number and E.164 |
 | `detect_pix_key_type`, `is_valid_pix_key`, `normalize_pix_key` | PIX key (CPF, CNPJ, e-mail, phone or random) |
 | `cnpj_check_digits`, `generate_cnpj` | the two digits of a 12-position base, and a valid CNPJ for tests |
+| `mask_pix_key` | the first two and last two characters of a PIX key, for a log line |
 | `only_digits` and the `normalize_*` | strip the mask; the `normalize_*` raise `ValidationValueError` on an invalid value |
 | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `CityNameField` | `Annotated` types for Pydantic fields |
 
@@ -196,4 +222,5 @@ The JSON is read once, on the first call, and cached
 - Use the `*Field` types in the schema and store the canonical value.
 - A CNPJ is 14 characters of text, with or without letters.
 - `normalize_*` raises `ValidationValueError`, which is a `ValueError`.
+- Personal data in free text: `BrazilianRedactionPolicy`.
 - The municipality dataset ships in the wheel; no network call.

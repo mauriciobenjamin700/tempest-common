@@ -27,6 +27,10 @@ print(policy.redact_value({"user": "ana", "password": "x", "cpf": "123"}))  # {'
 print(policy.is_sensitive_key("X-Api-Key"))  # True
 ```
 
+CPF, CNPJ and phone numbers need check digits, which a text pattern cannot
+verify: for those use
+[`BrazilianRedactionPolicy`](br.md#hide-documents-and-phones-in-free-text).
+
 `redact_value` returns a copy and walks dicts, lists and tuples;
 `redact_in_place` rewrites the object itself.
 

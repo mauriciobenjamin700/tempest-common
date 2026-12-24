@@ -6,6 +6,8 @@ types; a CNPJ is accepted in the numeric and in the alphanumeric format, whose
 check digits live in :mod:`tempest_common.br.cnpj`.
 :mod:`tempest_common.br.locations` answers the 27 states, their regions
 and every municipality from a dataset bundled in the wheel, offline.
+:class:`BrazilianRedactionPolicy` hides documents and phones inside free text,
+and :func:`mask_pix_key` shows the ends of one key.
 Every validator raises :class:`tempest_common.errors.ValidationValueError`.
 """
 
@@ -29,6 +31,10 @@ from tempest_common.br.locations import normalize_uf as normalize_uf
 from tempest_common.br.locations import region_choices as region_choices
 from tempest_common.br.locations import states_by_region as states_by_region
 from tempest_common.br.locations import uf_choices as uf_choices
+from tempest_common.br.masking import mask_pix_key as mask_pix_key
+from tempest_common.br.redaction import (
+    BrazilianRedactionPolicy as BrazilianRedactionPolicy,
+)
 from tempest_common.br.regex import CEP_PATTERN as CEP_PATTERN
 from tempest_common.br.regex import CNPJ_PATTERN as CNPJ_PATTERN
 from tempest_common.br.regex import CPF_CNPJ_PATTERN as CPF_CNPJ_PATTERN
@@ -69,6 +75,7 @@ __all__: list[str] = [
     "CPF_CNPJ_PATTERN",
     "CPF_PATTERN",
     "PHONE_BR_PATTERN",
+    "BrazilianRedactionPolicy",
     "CEPField",
     "CNPJField",
     "CPFField",
@@ -101,6 +108,7 @@ __all__: list[str] = [
     "is_valid_pix_key",
     "is_valid_uf",
     "list_states",
+    "mask_pix_key",
     "normalize_cep",
     "normalize_city",
     "normalize_cnpj",
