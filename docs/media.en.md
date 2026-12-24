@@ -68,6 +68,10 @@ codec-neutral one (`HEIF_STRUCTURAL_BRANDS`, `mif1`/`msf1`) is HEIC only when
 a compatible brand of the box is in `HEIC_BRANDS`. AVIF shares the container
 and returns `None`. Read at least 32 bytes to cover the brands.
 
+Code that refuses a file for its type raises `InvalidFileTypeError` (`415`,
+`INVALID_FILE_TYPE`), from here: it is what the `UploadStorage` of
+[storage](storage.md) and `strip_image_metadata` of [images](images.md) use.
+
 ## Recap
 
 - Trust the bytes (`sniff_mime`, `ImageMediaTypeEnum.matches`), not the

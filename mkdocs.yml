@@ -73,6 +73,7 @@ plugins:
               - Brazil: br.md
               - Cache: cache.md
               - Context: context.md
+              - E-mail: email.md
               - Enums: enums.md
               - Errors: errors.md
               - Event sourcing: eventsourcing.md
@@ -146,6 +147,7 @@ nav:
     - Ciclo de vida de modelo: lifecycle.md
     - Contexto: context.md
     - Dinheiro: money.md
+    - E-mail: email.md
     - Enums: enums.md
     - Erros: errors.md
     - Event sourcing: eventsourcing.md

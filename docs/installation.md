@@ -1,5 +1,5 @@
 ---
-description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*] e [spreadsheet] acrescentam."
+description: "Como instalar o tempest-common com uv ou pip, o que vem na base e o que os extras [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [email], [pdf*] e [spreadsheet] acrescentam."
 ---
 
 # Instalação
@@ -28,14 +28,15 @@ o lock de todo projeto que instala o pacote):
 
 ## O extra `[image]`
 
-`tempest_common.images.decode_image` usa o Pillow. Ele fica fora da base:
+`tempest_common.images` (`decode_image`, `strip_image_metadata`) usa o
+Pillow. Ele fica fora da base:
 
 ```bash
 uv add "tempest-common[image]"
 ```
 
 Sem o extra, `import tempest_common.images` funciona; o Pillow só é
-importado na primeira chamada de `decode_image`.
+importado na primeira chamada de uma das duas funções.
 
 ## O extra `[totp]`
 
@@ -92,6 +93,19 @@ O `weasyprint` exige também Pango e fontconfig do sistema operacional; o
 caminho CSV de Google Sheets (`read_google_sheet`, `read_google_sheet_as`)
 e todos os schemas/formatadores funcionam na base.
 
+## O extra `[email]`
+
+`tempest_common.email.EmailUtils` importa o `aiosmtplib` ao ser instanciado e
+o Jinja2 no primeiro `render_template`, com os mesmos pisos do extra `[email]`
+do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[email]"
+```
+
+Sem o extra, `import tempest_common.email` funciona; `EmailUtils(...)` levanta
+`ImportError` citando `tempest-common[email]`.
+
 ## Os extras `[s3]` e `[storage-encryption]`
 
 `tempest_common.storage` importa o `minio` ao instanciar `AsyncS3Client`, e o
@@ -120,7 +134,8 @@ print(index.search("sao paolo")[0].value)  # 1
 ## Recapitulando
 
 - `uv add tempest-common` instala a base (`pydantic` + `httpx`).
-- `[image]` acrescenta o Pillow para `decode_image`.
+- `[image]` acrescenta o Pillow para `tempest_common.images`.
+- `[email]` acrescenta o `aiosmtplib` e o Jinja2 para `tempest_common.email`.
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.

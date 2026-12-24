@@ -6,6 +6,31 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `tempest_common.email` (extra novo `[email]`: `aiosmtplib>=5.1.2`,
+  `jinja2>=3.1.6`), copiado do `tempest-fastapi-sdk` 1.9.0: `EmailUtils`
+  (`send`, `send_many`, `render_template`, `require_enabled`),
+  `EmailAttachment`, `BulkEmailReport`, `FailedRecipient`,
+  `DEFAULT_BULK_BATCH_SIZE` e `DEFAULT_BULK_CONCURRENCY`. Falha de transporte
+  é `EmailDeliveryError` (503 `EMAIL_UNAVAILABLE`), e mailer desligado é
+  `IntegrationDisabledError`, os dois por `make_error`. Importar o módulo não
+  carrega `aiosmtplib` nem Jinja2. Os templates que o SDK embutia entram por
+  `register_bundled_templates(pasta, default_locale=...)`, consultado depois
+  do `template_dir` do projeto (#21).
+- `tempest_common.testing` com `FakeEmailUtils` e `SentEmail`, do
+  `tempest_fastapi_sdk.testing.fakes` (#21).
+- `tempest_common.images.strip_image_metadata` (extra `[image]`), do
+  `tempest_fastapi_sdk.utils.images`, com `ImageDecodeError` (422),
+  `ImageTypeMismatchError` e `ImageFormatUnsupportedError` (415, também
+  `InvalidFileTypeError`) e `ImageTooLargeError` (413, também
+  `PayloadTooLargeError`) (#21).
+- `tempest_common.media.InvalidFileTypeError` (415 `INVALID_FILE_TYPE`).
+- `UploadStorage`, `LocalUploadStorage`, `S3UploadStorage`, `UploadResult`,
+  `SupportsWebViewLink` e `ContentValidator` em `tempest_common.storage`, do
+  `tempest_fastapi_sdk.utils.storage_backends`. O `LocalUploadStorage` grava
+  por `asyncio.to_thread` e não precisa mais do `aiofiles` (#21).
+
 ## [0.6.0] — 2026-12-22
 
 ### Segurança

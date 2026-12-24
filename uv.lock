@@ -10,6 +10,15 @@ resolution-markers = [
 ]
 
 [[package]]
+name = "aiosmtplib"
+version = "5.1.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9b/5c/9cabc5db6d607616e81ba6d8f1f231cd5a75955807a308c1090a59072d6d/aiosmtplib-5.1.3.tar.gz", hash = "sha256:ac2b418d3260ba62d9cfd0fe7359726e9dc009a4e8e8d9909fdfae332f522a7c", size = 77010, upload-time = "2026-09-08T02:11:20.532Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9c/0a/b56ab8163d54960337fdca475d3dfd56c8badf6172e79cf2ad00d5335dc1/aiosmtplib-5.1.3-py3-none-any.whl", hash = "sha256:f7d76ce3d4995a65a178c1f11e1bd1607706b921d00cb768e7a2c7f7ef5517a8", size = 30116, upload-time = "2026-09-08T02:11:19.352Z" },
+]
+
+[[package]]
 name = "annotated-types"
 version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2266,6 +2275,7 @@ dependencies = [
 
 [package.optional-dependencies]
 all = [
+    { name = "aiosmtplib" },
     { name = "bcrypt" },
     { name = "cryptography" },
     { name = "jinja2" },
@@ -2279,6 +2289,10 @@ all = [
     { name = "redis" },
     { name = "segno" },
     { name = "weasyprint" },
+]
+email = [
+    { name = "aiosmtplib" },
+    { name = "jinja2" },
 ]
 image = [
     { name = "pillow" },
@@ -2319,6 +2333,7 @@ totp = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "aiosmtplib" },
     { name = "bcrypt" },
     { name = "cryptography" },
     { name = "fakeredis" },
@@ -2357,12 +2372,15 @@ docs = [
 
 [package.metadata]
 requires-dist = [
+    { name = "aiosmtplib", marker = "extra == 'all'", specifier = ">=5.1.2" },
+    { name = "aiosmtplib", marker = "extra == 'email'", specifier = ">=5.1.2" },
     { name = "bcrypt", marker = "extra == 'all'", specifier = ">=5.0.0" },
     { name = "bcrypt", marker = "extra == 'password'", specifier = ">=5.0.0" },
     { name = "cryptography", marker = "extra == 'all'", specifier = ">=50.0.1" },
     { name = "cryptography", marker = "extra == 'storage-encryption'", specifier = ">=50.0.1" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "jinja2", marker = "extra == 'all'", specifier = ">=3.1.6" },
+    { name = "jinja2", marker = "extra == 'email'", specifier = ">=3.1.6" },
     { name = "jinja2", marker = "extra == 'pdf'", specifier = ">=3.1.6" },
     { name = "minio", marker = "extra == 'all'", specifier = ">=7.2.20" },
     { name = "minio", marker = "extra == 's3'", specifier = ">=7.2.20" },
@@ -2388,10 +2406,11 @@ requires-dist = [
     { name = "weasyprint", marker = "extra == 'all'", specifier = ">=69.0" },
     { name = "weasyprint", marker = "extra == 'pdf'", specifier = ">=69.0" },
 ]
-provides-extras = ["image", "totp", "password", "jwt", "redis", "s3", "storage-encryption", "pdf", "pdf-read", "pdf-layout", "spreadsheet", "all"]
+provides-extras = ["image", "totp", "password", "jwt", "email", "redis", "s3", "storage-encryption", "pdf", "pdf-read", "pdf-layout", "spreadsheet", "all"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "aiosmtplib", specifier = ">=5.1.2" },
     { name = "bcrypt", specifier = ">=5.0.0" },
     { name = "cryptography", specifier = ">=50.0.1" },
     { name = "fakeredis", specifier = ">=2.41.0" },

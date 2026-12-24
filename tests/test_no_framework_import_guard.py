@@ -27,7 +27,13 @@ import tempest_common
 
 ROOT: Path = Path(__file__).resolve().parent.parent
 
-BLOCKED: tuple[str, ...] = ("fastapi", "starlette", "sqlalchemy", "alembic")
+BLOCKED: tuple[str, ...] = (
+    "fastapi",
+    "starlette",
+    "sqlalchemy",
+    "alembic",
+    "tempest_fastapi_sdk",
+)
 """Top-level packages the probe refuses to import."""
 
 PROBE: str = """
@@ -112,6 +118,9 @@ def test_the_walk_finds_every_subpackage() -> None:
         "storage",
         "pdf",
         "spreadsheet",
+        "email",
+        "images",
+        "testing",
     ):
         assert f"tempest_common.{sub}" in modules
 
