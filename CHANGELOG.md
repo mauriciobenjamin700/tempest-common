@@ -74,6 +74,26 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   cru, sem framework. Copiados do `tempest-fastapi-sdk` 1.9.0 com as mesmas
   assinaturas; o `.dependency()` do FastAPI fica no SDK. Página nova
   Webhooks.
+- `tempest_common.metrics` (#19), copiado do `tempest-fastapi-sdk` 1.9.0 com os
+  mesmos nomes públicos e assinaturas: `MetricSink`, `FanOutSink`,
+  `RecordingSink`, `PrometheusSink`, `DependencyMetrics`, `RedisLatencyStore`,
+  `LatencySummary`, `summarize_windows`, `estimate_percentile`,
+  `PerformanceMetrics`, `HostResourceProbe`, `ProcessResourceProbe`,
+  `RedisInfoProbe`; `timed`, `instrument_layer`, `start_layer_timings` e o resto
+  de `core.timing`; `LoopLagMonitor` (`core.loop_lag`); e `MetricsUtils` com as
+  dataclasses de `utils.metrics`. Extras novos `[metrics]` (`psutil`,
+  `nvidia-ml-py`) e `[prometheus]` (`prometheus-client`), com os pisos do SDK.
+  `import tempest_common.metrics` não importa nenhum deles, nem `redis`, `httpx`
+  ou `opentelemetry` (`tests/metrics/test_import_surface.py`). Os loggers que
+  levavam o caminho do módulo passam a `tempest_common.metrics.probes` e
+  `tempest_common.metrics.system`; `tempest.metrics`, `tempest.timing` e
+  `tempest.loop_lag` não mudam. Ficam no SDK os middlewares, as rotas,
+  `PoolMetrics` e o `LatencyRollup`. Páginas bilíngues Métricas, Tempo por
+  camada, Latência no Redis, Métricas do host e Atraso do event loop.
+- `summarize_steps(windows, step_seconds)` agrupa janelas por passo alinhado à
+  época (era um laço no `RedisLatencyStore.series` e outro igual no
+  `LatencyRollup` do SDK), e `canonical_labels_hash` vem de
+  `tempest_fastapi_sdk.metrics.rollup` com o mesmo digest.
 
 ### Corrigido
 
