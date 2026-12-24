@@ -51,6 +51,18 @@ totp = ["pyotp>=2.10.0", "segno>=1.6.6"]
 # [auth] extra declares.
 password = ["bcrypt>=5.0.0"]
 jwt = ["pyjwt>=2.13.0"]
+# OIDCTokenVerifier (tempest_common.security.oauth) imports PyJWT and needs
+# cryptography for RS256 and EC keys; the floors match the ones
+# tempest-fastapi-sdk's [oidc] extra declares. The provider clients need
+# nothing beyond the base install.
+oauth = [
+    "pyjwt>=2.13.0",
+    "cryptography>=50.0.1",
+]
+# EmailUtils (tempest_common.email) imports aiosmtplib on instantiation and
+# Jinja2 on the first render; the floors match the ones tempest-fastapi-sdk's
+# [email] extra declares.
+email = ["aiosmtplib>=5.1.2", "jinja2>=3.1.6"]
 # AsyncRedisManager (tempest_common.cache) imports redis.asyncio on connect;
 # the floor matches the one tempest-fastapi-sdk's [cache] extra declares.
 redis = ["redis>=8.1.0"]
@@ -61,6 +73,10 @@ s3 = ["minio>=7.2.20"]
 # instantiation; the floor matches the one tempest-fastapi-sdk's
 # [storage-encryption] extra declares.
 storage-encryption = ["cryptography>=50.0.1"]
+# KurrentDBEventStore (tempest_common.eventsourcing) imports kurrentdbclient
+# inside its methods. The floor is the first 1.3 release, the oldest one the
+# live suite runs against (tests/eventsourcing/test_kurrentdb_matrix.py).
+kurrentdb = ["kurrentdbclient>=1.3.0"]
 # PdfRenderer and qr_data_uri (tempest_common.pdf) import WeasyPrint, Jinja2
 # and segno on first use; read_pdf_pages / extract_pdf_* import pypdf or
 # pdfplumber lazily. Floors match tempest-fastapi-sdk's [pdf], [pdf-read] and
@@ -90,6 +106,21 @@ slides = [
 # and out of [all] because Playwright also needs `playwright install
 # chromium`; the floor matches tempest-fastapi-sdk's [slides-mermaid] extra.
 slides-mermaid = ["playwright>=1.64.1"]
+# MetricsUtils and the resource probes (tempest_common.metrics) read the host
+# through psutil and pynvml (nvidia-ml-py); PrometheusSink imports
+# prometheus_client when it is built. Floors match tempest-fastapi-sdk's
+# [metrics] and [prometheus] extras.
+metrics = [
+    "psutil>=7.2.2",
+    "nvidia-ml-py>=13.610.43",
+]
+prometheus = ["prometheus-client>=0.26.0"]
+# WebPushDispatcher (tempest_common.webpush) imports pywebpush on its first
+# send; floors match tempest-fastapi-sdk's [webpush] extra.
+webpush = [
+    "pywebpush>=2.5.0",
+    "cryptography>=50.0.1",
+]
 all = [
     "pillow>=13.0.0",
     "pyotp>=2.10.0",
@@ -104,9 +135,15 @@ all = [
     "pypdf>=6.21.4",
     "pdfplumber>=0.11.7",
     "openpyxl>=3.1.5",
+    "kurrentdbclient>=1.3.0",
+    "aiosmtplib>=5.1.2",
     "python-pptx>=1.0.2",
     "python-docx>=1.2.0",
     "markdown>=3.11.2",
+    "psutil>=7.2.2",
+    "nvidia-ml-py>=13.610.43",
+    "prometheus-client>=0.26.0",
+    "pywebpush>=2.5.0",
 ]
 
 [project.urls]
@@ -130,20 +167,27 @@ exclude = ["**/CLAUDE.md"]
 
 [dependency-groups]
 dev = [
+    "aiosmtplib>=5.1.2",
     "bcrypt>=5.0.0",
     "cryptography>=50.0.1",
     "fakeredis>=2.41.0",
+    "kurrentdbclient>=1.3.0",
     "lupa>=2.8",
     "minio>=7.2.20",
     "mypy>=2.3.1",
+    "nvidia-ml-py>=13.610.43",
     "opentelemetry-sdk>=1.44.0",
     "pillow>=13.0.0",
+    "prometheus-client>=0.26.0",
+    "psutil>=7.2.2",
     "pyjwt>=2.13.0",
+    "py-vapid>=1.9.4",
     "pyotp>=2.10.0",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
     "pytest-timeout>=2.4.0",
     "pytest-xdist>=3.8.0",
+    "pywebpush>=2.5.0",
     "python-multipart>=0.0.32",
     "pyyaml>=6.0.3",
     "ruff>=0.16.5",
@@ -229,6 +273,10 @@ disallow_untyped_defs = false
 module = [
     "openpyxl",
     "openpyxl.*",
+    "psutil",
+    "pynvml",
+    "py_vapid",
+    "pywebpush",
     "weasyprint",
     "weasyprint.*",
 ]
@@ -241,6 +289,17 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = ["-ra", "--strict-markers", "--strict-config", "-n", "auto"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "-n",
+    "auto",
+    "-m",
+    "not docker",
+]
+markers = [
+    "docker: starts a real container; opt-in, needs a running daemon (make test-docker)",
+]
 timeout = 300
 timeout_method = "thread"

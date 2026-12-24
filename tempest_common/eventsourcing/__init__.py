@@ -1,4 +1,4 @@
-"""Event sourcing without a database driver: events, the store protocol, aggregates.
+"""Event sourcing: events, the store protocol, aggregates, a KurrentDB store.
 
 * :class:`DomainEvent` + :class:`EventRegistry` — typed Pydantic payloads,
   stored by type name.
@@ -10,10 +10,11 @@
 * :class:`WrongExpectedVersionError` (409) and
   :func:`wrong_expected_version_error`, which builds it through
   :func:`tempest_common.errors.make_error`.
+* :class:`KurrentDBEventStore` — the protocol on KurrentDB (``[kurrentdb]``
+  extra, imported on first use).
 
-The backends (``SqlEventStore`` over SQLAlchemy, ``KurrentDBEventStore``),
-their tables and the projection runner stay in ``tempest-fastapi-sdk``,
-which implements this protocol.
+``SqlEventStore`` over SQLAlchemy, its tables and the projection runner stay
+in ``tempest-fastapi-sdk``, which implements this protocol.
 """
 
 from tempest_common.eventsourcing.aggregate import Aggregate as Aggregate
@@ -38,9 +39,16 @@ from tempest_common.eventsourcing.events import (
 from tempest_common.eventsourcing.events import (
     UnknownEventTypeError as UnknownEventTypeError,
 )
+from tempest_common.eventsourcing.kurrentdb import (
+    SNAPSHOT_EVENT_TYPE as SNAPSHOT_EVENT_TYPE,
+)
+from tempest_common.eventsourcing.kurrentdb import (
+    KurrentDBEventStore as KurrentDBEventStore,
+)
 from tempest_common.eventsourcing.store import EventStore as EventStore
 
 __all__: list[str] = [
+    "SNAPSHOT_EVENT_TYPE",
     "Aggregate",
     "AggregateRepository",
     "AppendResult",
@@ -48,6 +56,7 @@ __all__: list[str] = [
     "EventMetadata",
     "EventRegistry",
     "EventStore",
+    "KurrentDBEventStore",
     "RecordedEvent",
     "Snapshot",
     "StreamStateEnum",
