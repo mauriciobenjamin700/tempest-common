@@ -1,5 +1,5 @@
 ---
-description: "CPF, CNPJ, CEP, phone and PIX key validated and normalized, plus the 27 states with their municipalities, offline, for Pydantic fields."
+description: "CPF, CNPJ (numeric and alphanumeric), CEP, phone and PIX key validated and normalized, plus the 27 states with their municipalities, offline, for Pydantic fields."
 ---
 
 # Brazil
@@ -9,11 +9,13 @@ code), phone, UF (state), city, PIX key. Each has a mask, check digits or a
 closed list of values, and writing the regex by hand in every service is the
 quickest way to accept `111.111.111-11` as a CPF.
 
-`tempest_common.br` covers that with two modules:
+`tempest_common.br` covers that with three modules:
 
 - `tempest_common.br.regex`: patterns, `is_valid_*`, `normalize_*` and
   ready-made `Annotated` types for Pydantic (`CPFField`, `CEPField`,
   `PixKeyField`...).
+- `tempest_common.br.cnpj`: the CNPJ check digits, numeric or alphanumeric,
+  and a generator for tests.
 - `tempest_common.br.locations`: the 27 states, the IBGE regions and the
   municipalities of each UF, read from a JSON file shipped **inside the
   wheel**. No network.
@@ -75,8 +77,8 @@ except ValidationError as exc:
 
 What happened:
 
-1. Each field accepted the masked form and kept the canonical one, digits
-   only. That is what goes to the database.
+1. Each field accepted the masked form and kept the canonical one, without
+   punctuation. That is what goes to the database.
 2. `UFField` accepts `"sp"` and returns `UFEnum.SP`.
 3. `MobilePhoneBRField` refuses landlines: the question every WhatsApp or SMS
    delivery needs answered, and `is_valid_phone_br` alone does not answer it.
@@ -89,6 +91,57 @@ What happened:
     data arrives (JSON, form). Passing `uf="sp"` straight to the constructor
     works at runtime, but mypy with the Pydantic plugin (`init_typed = true`)
     refuses it, because the field is typed as `UFEnum`.
+
+## Alphanumeric CNPJ
+
+Since July 2026 Receita Federal (the Brazilian tax authority) issues CNPJs
+with letters in the first twelve positions (IN RFB 2.229/2024). The length,
+the mask and the two check digits stay, and a digits-only CNPJ is still valid.
+Every function, field and PIX key here accepts both formats:
+
+```python
+import random
+
+from tempest_common.br import (
+    PixKeyType,
+    cnpj_check_digits,
+    detect_pix_key_type,
+    generate_cnpj,
+    is_valid_cnpj,
+    normalize_cpf_cnpj,
+    normalize_pix_key,
+)
+
+print(is_valid_cnpj("12.ABC.345/01DE-35"))  # True
+print(normalize_cpf_cnpj("12.abc.345/01de-35"))  # 12ABC34501DE35
+print(normalize_cpf_cnpj("11.222.333/0001-81"))  # 11222333000181
+print(detect_pix_key_type("12ABC34501DE35") is PixKeyType.CNPJ)  # True
+print(normalize_pix_key("12.ABC.345/01DE-35"))  # 12ABC34501DE35
+
+print(cnpj_check_digits("12ABC34501DE"))  # 35
+print(is_valid_cnpj(generate_cnpj()))  # True
+print(generate_cnpj(alphanumeric=True, rng=random.Random(7)))  # B5N2JD2I1F2326
+```
+
+`cnpj_check_digits` follows Receita's
+[check-digit manual](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/documentos-tecnicos/cnpj/manual-dv-cnpj.pdf):
+modulo 11, each character worth its ASCII code minus 48. The
+`12.ABC.345/01DE-35` in the example is the one the manual itself works out.
+
+!!! warning "What changes in your code"
+    - The CNPJ column has to be **text**: 14 characters, not an integer.
+    - `only_digits` on an alphanumeric CNPJ throws the letters away and
+      returns another number. Use `normalize_cnpj` or `normalize_cpf_cnpj`.
+    - Telling CPF from CNPJ by counting digits stops working. Compare the
+      length of the **normalized** value: 11 is a CPF, 14 a CNPJ.
+
+!!! info "Lower case"
+    The official grammar is upper case, and that is what `CNPJ_PATTERN`
+    describes. `is_valid_cnpj` and the `normalize_*` read lower case as a
+    typing slip, the way they read the mask, and return upper case.
+
+`generate_cnpj` does not consult Receita: the number has correct check digits
+and may belong to a real company. It is for tests and seed data.
 
 ## States, regions and municipalities
 
@@ -129,6 +182,7 @@ The JSON is read once, on the first call, and cached
 | `is_valid_cpf`, `is_valid_cnpj`, `is_valid_cpf_cnpj` | format **and** check digits |
 | `is_valid_phone_br`, `is_valid_mobile_phone_br`, `parse_phone_br` | phone, mobile, and the number split into area code, number and E.164 |
 | `detect_pix_key_type`, `is_valid_pix_key`, `normalize_pix_key` | PIX key (CPF, CNPJ, e-mail, phone or random) |
+| `cnpj_check_digits`, `generate_cnpj` | the two digits of a 12-position base, and a valid CNPJ for tests |
 | `only_digits` and the `normalize_*` | strip the mask; the `normalize_*` raise `ValidationValueError` on an invalid value |
 | `CPFField`, `CNPJField`, `CPFOrCNPJField`, `CEPField`, `PhoneBRField`, `MobilePhoneBRField`, `PixKeyField`, `UFField`, `CityNameField` | `Annotated` types for Pydantic fields |
 
@@ -140,5 +194,6 @@ The JSON is read once, on the first call, and cached
 ## Recap
 
 - Use the `*Field` types in the schema and store the canonical value.
+- A CNPJ is 14 characters of text, with or without letters.
 - `normalize_*` raises `ValidationValueError`, which is a `ValueError`.
 - The municipality dataset ships in the wheel; no network call.

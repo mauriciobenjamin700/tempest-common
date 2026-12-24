@@ -2,11 +2,15 @@
 
 :mod:`tempest_common.br.regex` validates and normalizes CPF, CNPJ, CEP, phone
 numbers and PIX keys, and ships the matching pydantic ``Annotated`` field
-types. :mod:`tempest_common.br.locations` answers the 27 states, their regions
+types; a CNPJ is accepted in the numeric and in the alphanumeric format, whose
+check digits live in :mod:`tempest_common.br.cnpj`.
+:mod:`tempest_common.br.locations` answers the 27 states, their regions
 and every municipality from a dataset bundled in the wheel, offline.
 Every validator raises :class:`tempest_common.errors.ValidationValueError`.
 """
 
+from tempest_common.br.cnpj import cnpj_check_digits as cnpj_check_digits
+from tempest_common.br.cnpj import generate_cnpj as generate_cnpj
 from tempest_common.br.locations import ChoiceBR as ChoiceBR
 from tempest_common.br.locations import CityBR as CityBR
 from tempest_common.br.locations import CityNameField as CityNameField
@@ -83,7 +87,9 @@ __all__: list[str] = [
     "UFField",
     "cities_by_uf",
     "city_choices",
+    "cnpj_check_digits",
     "detect_pix_key_type",
+    "generate_cnpj",
     "get_state",
     "is_valid_cep",
     "is_valid_city",

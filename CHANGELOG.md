@@ -6,6 +6,33 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- CNPJ alfanumérico (#30), o formato que a Receita Federal emite desde julho
+  de 2026: `CNPJ_PATTERN`, `CPF_CNPJ_PATTERN`, `is_valid_cnpj`,
+  `is_valid_cpf_cnpj`, `normalize_cnpj`, `normalize_cpf_cnpj`,
+  `detect_pix_key_type`, `is_valid_pix_key`, `normalize_pix_key`, os campos
+  `CNPJField`, `CPFOrCNPJField` e `PixKeyField`, e o `format_document` do PDF
+  aceitam `12.ABC.345/01DE-35` e devolvem `12ABC34501DE35`. Letra minúscula é
+  aceita na entrada e sai maiúscula. O CNPJ só numérico tem o mesmo resultado
+  de antes: `tests/br/test_cnpj_alphanumeric.py` compara com o cálculo da
+  0.6.0 em 10 000 números.
+- `cnpj_check_digits(base)` calcula os dois dígitos de uma base de 12
+  posições, pela regra do manual da Receita, e
+  `generate_cnpj(alphanumeric=..., rng=...)` monta um CNPJ válido para teste.
+
+### Corrigido
+
+- Chave PIX que era um CNPJ alfanumérico com três letras podia ser lida como
+  CPF: as letras eram descartadas, e os 11 dígitos restantes às vezes formam
+  um CPF válido de outra pessoa (`66ABC950584660` virava `66950584660`).
+- `format_document` descartava as letras do documento: `12ABC345000188`, um
+  CNPJ alfanumérico, saía `123.450.001-88`, com cara de CPF. Agora sai
+  `12.ABC.345/0001-88`, e um valor com letras que não é CNPJ válido volta como
+  entrou.
+- `is_valid_cnpj` recusa dígito fora do ASCII. Antes aceitava algarismo
+  arábico-índico e `normalize_cnpj` o devolvia sem converter.
+
 ## [0.6.0] — 2026-12-22
 
 ### Segurança
