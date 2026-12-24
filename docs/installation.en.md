@@ -1,5 +1,5 @@
 ---
-description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*] and [spreadsheet] extras add."
+description: "How to install tempest-common with uv or pip, what the base brings and what the [image], [totp], [password], [jwt], [redis], [s3], [storage-encryption], [pdf*], [spreadsheet] and [slides*] extras add."
 ---
 
 # Installation
@@ -28,7 +28,9 @@ would cap the lock of every project that installs the package):
 
 ## The `[image]` extra
 
-`tempest_common.images.decode_image` uses Pillow. It stays out of the base:
+`tempest_common.images.decode_image` uses Pillow, and the renderers of
+[`tempest_common.share`](share.md) (card, QR code with a logo and frame) use
+Pillow and `segno`. Both stay out of the base:
 
 ```bash
 uv add "tempest-common[image]"
@@ -92,6 +94,21 @@ WeasyPrint also requires Pango and fontconfig from the operating system;
 the Google Sheets CSV path (`read_google_sheet`, `read_google_sheet_as`)
 and every schema/formatter work on the base install.
 
+## The `[slides]` and `[slides-mermaid]` extras
+
+`tempest_common.slides` imports each engine on the first render, with
+`tempest-fastapi-sdk`'s floors:
+
+```bash
+uv add "tempest-common[slides]"          # weasyprint, jinja2, python-pptx, python-docx, markdown
+uv add "tempest-common[slides-mermaid]"  # playwright
+uv run playwright install chromium       # the browser [slides-mermaid] drives
+```
+
+The parsers (`parse_slides`, `parse_answer_key`) and the schemas work on the
+base install. `[slides-mermaid]` stays out of `[all]`, because it needs a
+browser download.
+
 ## The `[s3]` and `[storage-encryption]` extras
 
 `tempest_common.storage` imports `minio` when `AsyncS3Client` is
@@ -123,9 +140,10 @@ print(index.search("sao paolo")[0].value)  # 1
 ## Recap
 
 - `uv add tempest-common` installs the base (`pydantic` + `httpx`).
-- `[image]` adds Pillow for `decode_image`.
+- `[image]` adds Pillow and `segno` for `decode_image` and the `tempest_common.share` renderers.
 - `[totp]` adds `pyotp` and `segno` for TOTP.
 - `[password]` adds `bcrypt`, and `[jwt]` PyJWT.
 - `[redis]` adds `redis` for `tempest_common.cache`.
 - `[s3]` and `[storage-encryption]` add `minio` and `cryptography` for `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` and `[pdf-layout]` add WeasyPrint/Jinja2/segno, `pypdf` and `pdfplumber` for `tempest_common.pdf`; `[spreadsheet]` adds `openpyxl`.
+- `[slides]` adds WeasyPrint/Jinja2, `python-pptx`, `python-docx` and `markdown` for `tempest_common.slides`; `[slides-mermaid]` adds Playwright (out of `[all]`).

@@ -8,10 +8,12 @@
 * :func:`openpix_fee_cents` / :func:`split_net` — fees and splits in
   integer cents, percentages in basis points, every split adding back up to
   the total.
+* :func:`allocate_cents` — one amount divided by weight, to the last cent.
 
 No dependency beyond the standard library.
 """
 
+from tempest_common.money.allocation import allocate_cents as allocate_cents
 from tempest_common.money.currency import CENT as CENT
 from tempest_common.money.currency import HUNDRED as HUNDRED
 from tempest_common.money.currency import format_currency_br as format_currency_br
@@ -33,6 +35,7 @@ __all__: list[str] = [
     "OPENPIX_FEE_TIERS",
     "NetSplit",
     "OpenPixFeeTiers",
+    "allocate_cents",
     "format_currency_br",
     "format_percent_br",
     "format_quantity_br",

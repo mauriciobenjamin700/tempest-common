@@ -12,6 +12,7 @@ from datetime import date
 
 import pytest
 
+from tempest_common.br import cnpj_check_digits
 from tempest_common.pdf.formatting import (
     MAX_EXTENSO_CENTS,
     format_cents,
@@ -116,6 +117,21 @@ class TestFormatDocument:
     def test_accepts_already_punctuated_input(self) -> None:
         """Re-formatting a formatted document is a no-op."""
         assert format_document("123.456.789-01") == "123.456.789-01"
+
+    def test_formats_an_alphanumeric_cnpj(self) -> None:
+        """The 2026 format keeps its letters and gets the same mask."""
+        assert format_document("12ABC34501DE35") == "12.ABC.345/01DE-35"
+        assert format_document("12.abc.345/01de-35") == "12.ABC.345/01DE-35"
+
+    def test_an_alphanumeric_cnpj_with_eleven_digits_is_not_a_cpf(self) -> None:
+        """Its digits alone have the length of a CPF."""
+        value = "12ABC3450001" + cnpj_check_digits("12ABC3450001")
+        assert format_document(value) == f"12.ABC.345/0001-{value[12:]}"
+
+    def test_letters_without_the_check_digits_are_left_alone(self) -> None:
+        """A 14-character code that is not a CNPJ keeps its own shape."""
+        assert format_document("ABCDEFGHIJKL81") == "ABCDEFGHIJKL81"
+        assert format_document("12ABC345000189") == "12ABC345000189"
 
     def test_leaves_anything_else_untouched(self) -> None:
         """A passport number must not be mangled into a CPF shape."""
