@@ -63,6 +63,7 @@ SDK keeps exporting these names from its usual paths.
 | `tempest_common.spreadsheet` | `SheetWriter`, `Column`, `Formula`, `SheetStyle`, `BR_CURRENCY_FORMAT`, `new_workbook`, `workbook_to_bytes`, `read_xlsx*`, `read_google_sheet*`, `InvalidSpreadsheetError`, `SheetNotFoundError`, `SpreadsheetRowError`, `SpreadsheetTooLargeError`, `GoogleSheetAccessError`, `GoogleSheetRowError`, ... (lazy; `.xlsx` in `[spreadsheet]`, CSV in base) |
 | `tempest_common.slides` | `parse_slides`, `SlideDeck`, `SlideRenderer` (HTML, PDF, PPTX, DOCX, Markdown), `parse_answer_key`, `AnswerKey`, `AnswerKeyRenderer`, `SlideVocabulary`, `AnswerKeyVocabulary`, `MarkdownPdfRenderer`, `DEFAULT_MARKDOWN_CSS`, `ABNT_MARKDOWN_CSS`, `SlideSourceEmptyError`, `SlideSourceTooLargeError`, `MarkdownArchiveError`, ... (`[slides]`, `[slides-mermaid]`; the parsers and schemas in base) |
 | `tempest_common.share` | `render_share_page`, `SharePreviewSchema`, `ShareCardRenderer`, `ShareCardSchema`, `ShareCardLineSchema`, `card_etag`, `ShareFrameRenderer`, `ShareFrameSchema`, `ShareFrameLayoutEnum`, `render_qr`, `MAX_QR_LOGO_FRACTION`, `require_absolute_http_url`, ... (drawing in `[image]`; the page and the schemas in base) |
+| `tempest_common.streak` | `StreakState`, `advance_streak`, `replay_streak`, `effective_streak`, `forgive_missed_days`, `calendar_days_between` |
 
 The package root only exports `__version__`.
 

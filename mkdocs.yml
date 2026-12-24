@@ -103,6 +103,7 @@ plugins:
               - Slides and answer keys: slides.md
               - Spreadsheets: spreadsheet.md
               - Storage: storage.md
+              - Streaks: streak.md
               - Text: text.md
               - Utilities: utils.md
               - Webhooks: webhooks.md
@@ -176,6 +177,7 @@ nav:
     - Schemas: schemas.md
     - Segurança: security.md
     - Senhas: passwords.md
+    - Sequência de dias: streak.md
     - Slides e gabaritos: slides.md
     - Storage: storage.md
     - Texto: text.md

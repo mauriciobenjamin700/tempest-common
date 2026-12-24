@@ -125,3 +125,7 @@ Gerada das docstrings (em inglês), um subpacote por seção.
 ## `tempest_common.share`
 
 ::: tempest_common.share
+
+## `tempest_common.streak`
+
+::: tempest_common.streak
