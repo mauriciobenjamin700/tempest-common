@@ -3,9 +3,7 @@
 Pacote PyPI público com os utilitários **sem framework** que o
 `tempest-fastapi-sdk` e o `tempest-agents` compartilham (issue #1099 do SDK).
 Segue as regras do SDK — leia o `CLAUDE.md`, o `tests/CLAUDE.md` e o
-`docs/CLAUDE.md` de
-`/home/mauriciobenjamin700/projects/my/packages/tempest-fastapi-sdk` — e o
-global. Aqui fica só o que difere.
+`docs/CLAUDE.md` do repositório `tempest-fastapi-sdk` — e o global. Aqui fica só o que difere.
 
 ## O que é diferente do SDK
 

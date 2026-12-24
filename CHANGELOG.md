@@ -6,6 +6,11 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.7.1] — 2026-12-24
+
+A 0.7.0 não foi ao PyPI: quem vem da 0.6.0 recebe nesta versão tudo o que está
+na seção dela, abaixo.
+
 ### Adicionado
 
 - `tempest_common.text.normalize_unicode(text, form="NFC")` e
