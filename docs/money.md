@@ -1,5 +1,5 @@
 ---
-description: "Dinheiro sem float: ler e escrever valores em reais com Decimal exato, e taxa e divisão em centavos inteiros com basis points."
+description: "Dinheiro sem float: ler e escrever valores em reais com Decimal exato, e taxa, divisão e rateio em centavos inteiros."
 ---
 
 # Dinheiro
@@ -78,6 +78,26 @@ thread-safe.
   taxa do gateway e reparte o líquido entre os `shares_bps`. O
   `residual_recipient` fica com o resto, então o arredondamento de cada parte
   cai num recebedor conhecido e a soma sempre fecha o total.
+
+### Rateio por peso
+
+Um pagamento só que cobre três passagens precisa ser repartido entre elas, e
+R$ 1,00 dividido por três não fecha. `allocate_cents` divide um total pelos
+pesos sem sobrar nem faltar centavo:
+
+```python
+from tempest_common.money import allocate_cents
+
+print(allocate_cents(100, [1, 1, 1]))  # [34, 33, 33]
+print(allocate_cents(180, [5_000, 2_500, 0]))  # [120, 60, 0]
+print(sum(allocate_cents(9_999, [3_350, 4_120, 2_530])))  # 9999
+```
+
+Cada item recebe a sua parte arredondada para baixo, e os centavos que sobram
+vão para quem tem o maior resto; no empate, para o item que vem antes. O
+resultado depende só da entrada, então o rateio refeito amanhã dá o mesmo
+valor. Peso zero recebe zero. Total negativo, peso negativo ou nenhum peso
+positivo levanta `ValueError`.
 
 Um basis point é 0,01 %: `10_000` bp (`BASIS_POINTS_PER_UNIT`) é 100 %.
 

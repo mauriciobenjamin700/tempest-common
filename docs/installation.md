@@ -1,5 +1,5 @@
 ---
-description: "Como instalar o tempest-common, o que vem na base e o que acrescentam os extras [image], [totp], [password], [jwt], [oauth], [redis], [s3], [storage-encryption], [pdf*], [spreadsheet] e [webpush]."
+description: "Como instalar o tempest-common: a base e os extras [image], [totp], [password], [jwt], [oauth], [redis], [s3], [storage-encryption], [pdf*], [spreadsheet], [slides*] e [webpush]."
 ---
 
 # Instalação
@@ -28,7 +28,9 @@ o lock de todo projeto que instala o pacote):
 
 ## O extra `[image]`
 
-`tempest_common.images.decode_image` usa o Pillow. Ele fica fora da base:
+`tempest_common.images.decode_image` usa o Pillow, e os renderizadores de
+[`tempest_common.share`](share.md) (card, QR Code com logo e moldura) usam o
+Pillow e o `segno`. Os dois ficam fora da base:
 
 ```bash
 uv add "tempest-common[image]"
@@ -104,6 +106,21 @@ O `weasyprint` exige também Pango e fontconfig do sistema operacional; o
 caminho CSV de Google Sheets (`read_google_sheet`, `read_google_sheet_as`)
 e todos os schemas/formatadores funcionam na base.
 
+## Os extras `[slides]` e `[slides-mermaid]`
+
+`tempest_common.slides` importa cada motor no primeiro render, com os mesmos
+pisos do `tempest-fastapi-sdk`:
+
+```bash
+uv add "tempest-common[slides]"          # weasyprint, jinja2, python-pptx, python-docx, markdown
+uv add "tempest-common[slides-mermaid]"  # playwright
+uv run playwright install chromium       # o navegador do [slides-mermaid]
+```
+
+Os parsers (`parse_slides`, `parse_answer_key`) e os schemas funcionam na
+base. O `[slides-mermaid]` fica fora do `[all]`, porque pede o download de um
+navegador.
+
 ## Os extras `[s3]` e `[storage-encryption]`
 
 `tempest_common.storage` importa o `minio` ao instanciar `AsyncS3Client`, e o
@@ -145,7 +162,7 @@ uv add "tempest-common[webpush]"
 ## Recapitulando
 
 - `uv add tempest-common` instala a base (`pydantic` + `httpx`).
-- `[image]` acrescenta o Pillow para `decode_image`.
+- `[image]` acrescenta o Pillow e o `segno` para `decode_image` e os renderizadores de `tempest_common.share`.
 - `[totp]` acrescenta o `pyotp` e o `segno` para o TOTP.
 - `[password]` acrescenta o `bcrypt`, e `[jwt]` o PyJWT.
 - `[oauth]` acrescenta o PyJWT e o `cryptography` para o `OIDCTokenVerifier`.
@@ -153,3 +170,4 @@ uv add "tempest-common[webpush]"
 - `[redis]` acrescenta o `redis` para `tempest_common.cache`.
 - `[s3]` e `[storage-encryption]` acrescentam o `minio` e o `cryptography` para `tempest_common.storage`.
 - `[pdf]`, `[pdf-read]` e `[pdf-layout]` acrescentam WeasyPrint/Jinja2/segno, `pypdf` e `pdfplumber` para `tempest_common.pdf`; `[spreadsheet]`, o `openpyxl`.
+- `[slides]` acrescenta WeasyPrint/Jinja2, `python-pptx`, `python-docx` e `markdown` para `tempest_common.slides`; `[slides-mermaid]`, o Playwright (fora do `[all]`).

@@ -117,3 +117,11 @@ Generated from the docstrings, one subpackage per section.
 ## `tempest_common.spreadsheet`
 
 ::: tempest_common.spreadsheet
+
+## `tempest_common.slides`
+
+::: tempest_common.slides
+
+## `tempest_common.share`
+
+::: tempest_common.share
