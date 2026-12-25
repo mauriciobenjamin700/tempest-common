@@ -83,8 +83,10 @@ def test_clients_match_the_protocol_signatures(
 
 def test_bucket_credential_like_and_tus_protocol_mypy_strict() -> None:
     """A frozen Pydantic model shaped like SDK ``StorageBucketCredential`` satisfies
-    ``BucketCredentialLike``, and every client satisfies ``DownloadableStore``,
-    ``TusObjectClient`` and ``ObjectStorageClient`` under ``mypy --strict``.
+    ``BucketCredentialLike``, every client satisfies ``DownloadableStore``,
+    ``TusObjectClient`` and ``ObjectStorageClient``, and a value annotated with
+    the last one goes wherever a smaller protocol is asked for, all under
+    ``mypy --strict``.
     """
     snippet = """
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
@@ -97,6 +99,9 @@ from tempest_common.storage import (
     LocalObjectStorageClient,
     ObjectStorageClient,
     ObjectUploadStorage,
+    ReadableObjectStore,
+    SubjectObjectStorage,
+    SubjectStorageClient,
     TusObjectClient,
     UploadStorage,
 )
@@ -131,6 +136,15 @@ u1: UploadStorage = ObjectUploadStorage(s3)
 u2: UploadStorage = ObjectUploadStorage(local, bucket="models")
 u3: UploadStorage = ObjectUploadStorage(lambda: routed, bucket="models")
 _ = (d1, d2, d3, t1, t2, t3, o1, o2, o3, u1, u2, u3)
+
+
+def one_type_is_enough(client: ObjectStorageClient) -> None:
+    readable: ReadableObjectStore = client
+    downloadable: DownloadableStore = readable
+    subject: SubjectStorageClient = client
+    tus: TusObjectClient = client
+    upload: UploadStorage = ObjectUploadStorage(client)
+    _ = (downloadable, subject, tus, upload, SubjectObjectStorage(client))
 """
     with tempfile.TemporaryDirectory() as tmp:
         probe = Path(tmp) / "storage_protocol_probe.py"

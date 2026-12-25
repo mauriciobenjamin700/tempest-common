@@ -124,8 +124,14 @@ O protocolo tem `bucket_exists`, `ensure_bucket`, `put_object`, `write_stream`,
     num bucket que não existe falha. Com o `ensure_bucket` no início, o código
     se comporta igual nos dois.
 
+`ensure_bucket` aguenta vários processos ao mesmo tempo, como os workers de um
+serviço subindo juntos: um deles cria o bucket e responde `True`, os outros
+respondem `False`.
+
 Para uma função que só lê, anote `ReadableObjectStore` (`stat_object`,
-`stream_object` e `list_objects`).
+`stream_object` e `list_objects`). Um valor `ObjectStorageClient` entra nela sem
+conversão, e também onde a assinatura pede `DownloadableStore`,
+`SubjectStorageClient` ou `TusObjectClient`.
 
 ## Destino de um upload: `UploadStorage`
 

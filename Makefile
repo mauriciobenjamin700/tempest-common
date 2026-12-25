@@ -42,8 +42,10 @@ type: ## Run mypy in strict mode
 test: ## Run pytest in parallel
 	uv run pytest -p no:cacheprovider
 
+# One worker per file: the tests of a module share one container by its name,
+# and workers racing for that name would skip the ones that lose.
 test-docker: ## Run the tests that start a real container (needs a docker daemon)
-	uv run pytest -p no:cacheprovider -m docker
+	uv run pytest -p no:cacheprovider -m docker --dist loadfile
 
 check: lint fmt-check type test ## Run every gate (lint + format check + mypy + tests)
 

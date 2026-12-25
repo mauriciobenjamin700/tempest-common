@@ -76,6 +76,9 @@ class ObjectStorageClient(ReadableObjectStore, Protocol):
     async def ensure_bucket(self, bucket: str | None = None) -> bool:
         """Create a bucket when it does not exist yet.
 
+        Safe to call from several processes at once: one of them creates
+        the bucket and answers ``True``, the others answer ``False``.
+
         Args:
             bucket (str | None): The bucket; ``None`` for the default.
 

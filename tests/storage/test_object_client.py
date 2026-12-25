@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import tempfile
 from collections.abc import AsyncIterator
 from pathlib import Path
@@ -15,9 +16,10 @@ from tempest_common.storage import (
     IntegrationDisabledError,
     LocalObjectStorageClient,
     ObjectStorageClient,
+    StorageError,
 )
 from tempest_common.storage._s3_stream import _SPOOL_MEMORY_BYTES
-from tests.storage._s3_fakes import fake_s3_client, local_client
+from tests.storage._s3_fakes import fake_s3_client, local_client, refusal
 
 
 @pytest.fixture(params=["local", "s3"])
@@ -50,6 +52,40 @@ class TestBuckets:
         assert await client.ensure_bucket("models") is True
         assert await client.bucket_exists("models") is True
         assert await client.bucket_exists() is False
+
+    async def test_concurrent_callers_create_it_once(
+        self, client: ObjectStorageClient
+    ) -> None:
+        answers = await asyncio.gather(*(client.ensure_bucket() for _ in range(8)))
+        assert sorted(answers) == [False] * 7 + [True]
+
+    async def test_s3_losing_the_creation_race_is_not_an_error(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        client, fake = fake_s3_client()
+        create = fake.make_bucket
+
+        def beaten(bucket: str, location: str | None = None) -> None:
+            create(bucket)
+            create(bucket, location)
+
+        monkeypatch.setattr(fake, "make_bucket", beaten)
+        assert await client.ensure_bucket() is False
+        assert await client.bucket_exists() is True
+
+    async def test_s3_refusing_to_create_is_an_error(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        client, fake = fake_s3_client()
+
+        def taken(bucket: str, location: str | None = None) -> None:
+            del location
+            raise refusal("BucketAlreadyExists", f"/{bucket}")
+
+        monkeypatch.setattr(fake, "make_bucket", taken)
+        with pytest.raises(StorageError) as caught:
+            await client.ensure_bucket()
+        assert caught.value.s3_code == "BucketAlreadyExists"
 
     async def test_local_bucket_is_a_directory(self, tmp_path: Path) -> None:
         store = local_client(tmp_path)
@@ -135,6 +171,7 @@ class TestWriteStream:
             yield b"half"
             raise ConnectionResetError("client went away")
 
+        await client.ensure_bucket()
         with pytest.raises(ConnectionResetError):
             await client.write_stream("a", broken())
         assert await client.list_objects() == []

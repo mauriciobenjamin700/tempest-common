@@ -356,19 +356,38 @@ class AsyncS3Client(_S3StreamMixin, _S3PresignMixin):
     async def ensure_bucket(self, bucket: str | None = None) -> bool:
         """Create the bucket if it does not exist yet.
 
+        Several processes may call this at once, as the workers of one
+        service do at boot. When the store refuses the creation, the bucket
+        is looked up once more: one that another caller created in between
+        counts as already existing.
+
         Args:
             bucket (str | None): Target bucket; defaults to
                 ``default_bucket``.
 
         Returns:
             bool: ``True`` when created, ``False`` when it already existed.
+
+        Raises:
+            StorageError: When the store refuses the creation and the bucket
+                still does not exist, or cannot be reached
+                (:class:`StorageUnavailableError`).
+            IntegrationDisabledError: When built with ``enabled=False``.
         """
         target = self._bucket(bucket)
 
         def _ensure() -> bool:
-            if self._client_for(target).bucket_exists(target):
+            from minio.error import S3Error
+
+            client = self._client_for(target)
+            if client.bucket_exists(target):
                 return False
-            self._client_for(target).make_bucket(target, location=self.region)
+            try:
+                client.make_bucket(target, location=self.region)
+            except S3Error:
+                if client.bucket_exists(target):
+                    return False
+                raise
             return True
 
         return await run_s3(_ensure)

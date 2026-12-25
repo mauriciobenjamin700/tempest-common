@@ -125,8 +125,14 @@ The protocol has `bucket_exists`, `ensure_bucket`, `put_object`,
     writing to a bucket that does not exist fails. With `ensure_bucket` at the
     start, the code behaves the same in both.
 
+`ensure_bucket` takes several processes at once, such as the workers of a service
+booting together: one of them creates the bucket and answers `True`, the others
+answer `False`.
+
 For a function that only reads, annotate `ReadableObjectStore`
-(`stat_object`, `stream_object` and `list_objects`).
+(`stat_object`, `stream_object` and `list_objects`). An `ObjectStorageClient`
+value goes into it without conversion, and also where a signature asks for
+`DownloadableStore`, `SubjectStorageClient` or `TusObjectClient`.
 
 ## Where an upload goes: `UploadStorage`
 

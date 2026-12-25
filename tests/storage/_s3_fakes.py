@@ -14,6 +14,26 @@ from minio.error import S3Error
 from tempest_common.storage import AsyncS3Client, LocalObjectStorageClient
 
 
+def refusal(code: str, resource: str) -> S3Error:
+    """Build the error ``minio`` raises when the store refuses a request.
+
+    Args:
+        code (str): The S3 error code, such as ``NoSuchBucket``.
+        resource (str): The path the request named.
+
+    Returns:
+        S3Error: The error, without an HTTP response behind it.
+    """
+    return S3Error(
+        response=None,  # type: ignore[arg-type]
+        code=code,
+        message=f"{code} from the fake",
+        resource=resource,
+        request_id="",
+        host_id="",
+    )
+
+
 class _FakeObject:
     """Stand-in for ``minio.datatypes.Object``."""
 
@@ -58,7 +78,12 @@ class _FakeResponse:
 
 
 class _FakeMinio:
-    """In-memory fake covering the methods ``AsyncS3Client`` calls."""
+    """In-memory fake covering the methods ``AsyncS3Client`` calls.
+
+    Creating a bucket twice and listing one that does not exist are refused
+    with the codes a real server answers. Writing is more lenient than a
+    real server: the first object creates its bucket.
+    """
 
     def __init__(self, *_: Any, **__: Any) -> None:
         self.buckets: dict[str, dict[str, _FakeObject]] = {}
@@ -72,7 +97,9 @@ class _FakeMinio:
 
     def make_bucket(self, bucket: str, location: str | None = None) -> None:
         del location
-        self.buckets[bucket] = {}
+        created: dict[str, _FakeObject] = {}
+        if self.buckets.setdefault(bucket, created) is not created:
+            raise refusal("BucketAlreadyOwnedByYou", f"/{bucket}")
 
     def list_buckets(self) -> list[Any]:
         return [type("B", (), {"name": name})() for name in self.buckets]
@@ -127,14 +154,7 @@ class _FakeMinio:
         """Return an object, or raise what ``minio`` raises for a missing one."""
         found = self.buckets.get(bucket, {}).get(key)
         if found is None:
-            raise S3Error(
-                response=None,  # type: ignore[arg-type]
-                code="NoSuchKey",
-                message="Object does not exist",
-                resource=f"/{bucket}/{key}",
-                request_id="",
-                host_id="",
-            )
+            raise refusal("NoSuchKey", f"/{bucket}/{key}")
         return found
 
     def get_object(
@@ -158,10 +178,10 @@ class _FakeMinio:
         recursive: bool = True,
     ) -> list[_FakeObject]:
         del recursive
+        if bucket not in self.buckets:
+            raise refusal("NoSuchBucket", f"/{bucket}")
         return [
-            obj
-            for key, obj in self.buckets.get(bucket, {}).items()
-            if key.startswith(prefix)
+            obj for key, obj in self.buckets[bucket].items() if key.startswith(prefix)
         ]
 
     def remove_object(

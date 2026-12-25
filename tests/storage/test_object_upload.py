@@ -54,7 +54,7 @@ async def test_writes_to_the_bucket_with_a_signed_url(
     assert result.url is not None
     assert "a/b.onnx" in result.url
     assert await client.list_objects(bucket="models") == ["a/b.onnx"]
-    assert await client.list_objects() == []
+    assert await client.bucket_exists() is False
     stat = await client.stat_object("a/b.onnx", bucket="models")
     assert (stat.size, stat.metadata) == (5, {"version": "3"})
 
@@ -89,6 +89,7 @@ async def test_a_refused_first_chunk_leaves_the_store_alone(
 async def test_an_oversized_payload_leaves_the_store_alone(
     client: ObjectStorageClient,
 ) -> None:
+    await client.ensure_bucket()
     storage = ObjectUploadStorage(client)
     source = _Source(b"123", b"456", b"789")
     with pytest.raises(PayloadTooLargeError) as caught:
