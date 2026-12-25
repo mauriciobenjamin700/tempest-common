@@ -8,12 +8,13 @@ out. :class:`StoredPathLayout` is that mapping, declared once.
 from __future__ import annotations
 
 import mimetypes
+import re
 import uuid
 from collections.abc import AsyncIterator, Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import timedelta
 from itertools import combinations
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from tempest_common.media.media_types import _KNOWN_MEDIA_TYPES
 from tempest_common.storage._local_base import LOCAL_META_SUFFIX, _segment_ok
@@ -27,6 +28,34 @@ _MAX_SEGMENT_BYTES: int = 255 - len(LOCAL_META_SUFFIX)
 """Longest segment the local client can store: Linux file systems cap a file
 name at 255 bytes, and the metadata file adds a suffix to it."""
 
+_CONTROL_CHARACTER: re.Pattern[str] = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def _is_safe_segment(segment: str) -> bool:
+    """Tell whether one segment stays a plain name however it is decoded.
+
+    Whatever sits between the stored path and the object, such as a proxy or
+    a hand-written URL, may percent-decode it once more than expected. So the
+    rule is applied again after each decoding, until decoding changes nothing.
+
+    Args:
+        segment (str): What stands between two ``/``.
+
+    Returns:
+        bool: ``False`` when the segment, or anything it decodes to, is one
+        the local client refuses or holds a ``/`` or a control character.
+    """
+    while (
+        _segment_ok(segment)
+        and "/" not in segment
+        and _CONTROL_CHARACTER.search(segment) is None
+    ):
+        decoded = unquote(segment)
+        if decoded == segment:
+            return True
+        segment = decoded
+    return False
+
 
 def check_object_key(key: str) -> str:
     """Refuse a key that is not safe for an S3 or a local object.
@@ -37,6 +66,10 @@ def check_object_key(key: str) -> str:
     characters and text that is not valid UTF-8 are refused, and the whole
     key takes at most 1024 bytes.
 
+    A segment that breaks those rules once percent-decoded, one or more
+    times, is refused too: ``%2e%2e%2fa`` and ``a%2fb``. One that decodes
+    into a plain name, such as ``foto%20da%20mae.png``, is accepted.
+
     Args:
         key (str): The candidate, relative to the bucket.
 
@@ -46,14 +79,9 @@ def check_object_key(key: str) -> str:
     Raises:
         ValueError: When it is not safe.
     """
-    size = len(key.encode())
-    if (
-        size > _MAX_KEY_BYTES
-        or any(ord(char) < 32 or ord(char) == 127 for char in key)
-        or not all(
-            _segment_ok(segment) and len(segment.encode()) <= _MAX_SEGMENT_BYTES
-            for segment in key.split("/")
-        )
+    if len(key.encode()) > _MAX_KEY_BYTES or not all(
+        len(segment.encode()) <= _MAX_SEGMENT_BYTES and _is_safe_segment(segment)
+        for segment in key.split("/")
     ):
         raise ValueError(f"unsafe object key {key!r}")
     return key
@@ -196,6 +224,26 @@ class StoredPathLayout:
             ObjectStorageClient: The client.
         """
         return next(iter(self._uploads.values())).client
+
+    async def ensure_buckets(self) -> list[str]:
+        """Create the buckets of the declared kinds that do not exist yet.
+
+        :meth:`save` does not create them, and S3 refuses a write to a bucket
+        that does not exist. Call this when the service starts; several
+        processes may call it at once. It sets no access policy: opening the
+        bucket behind a ``public_base_url`` is up to whoever runs the store.
+
+        Returns:
+            list[str]: The buckets this call created, in the order of the
+            kinds. Empty when all of them existed.
+
+        Raises:
+            StorageError: When the store refuses to create a bucket or cannot
+                be reached (:class:`StorageUnavailableError`).
+        """
+        client = self.client
+        buckets = dict.fromkeys(kind.bucket for kind in self.kinds.values())
+        return [bucket for bucket in buckets if await client.ensure_bucket(bucket)]
 
     def _kind_named(self, name: str) -> StoredPathKind:
         """Return a declared kind.
@@ -341,6 +389,8 @@ class StoredPathLayout:
         Raises:
             ValueError: When the kind is not declared or the name is not
                 safe.
+            StorageError: When S3 refuses the upload, which includes a bucket
+                that does not exist (:meth:`ensure_buckets`).
         """
         path = self.path_for(
             kind, name if name is not None else _random_name(content_type)
@@ -368,6 +418,9 @@ class StoredPathLayout:
 
         Raises:
             ValueError: When a path belongs to no kind or is not valid.
+            StorageError: When S3 refuses the listing, which includes a
+                bucket that does not exist. On disk, a bucket that does not
+                exist lists nothing, so all of its paths are missing.
         """
         wanted = {path: (self.bucket_of(path), self.key_of(path)) for path in paths}
         client = self.client

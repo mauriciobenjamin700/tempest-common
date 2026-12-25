@@ -11,6 +11,7 @@ import pytest
 from tempest_common.storage import (
     LocalObjectStorageClient,
     ObjectStorageClient,
+    StorageError,
     StoredPathKind,
     StoredPathLayout,
     check_object_key,
@@ -66,6 +67,9 @@ class TestReading:
             "/images//a",
             "/images/a/",
             "/images/a\\b",
+            "/images/a\x00",
+            "/images/%2e%2e%2fprivate%2fa",
+            "/images/%252e%252e/a",
         ],
     )
     async def test_an_unsafe_path_is_refused(
@@ -139,12 +143,35 @@ class TestSave:
     async def test_refuses_an_unsafe_name_or_an_unknown_kind(
         self, layout: StoredPathLayout, client: ObjectStorageClient
     ) -> None:
-        for name in ("", "../a", "/a", "a/../../b"):
+        for name in ("", "../a", "/a", "a/../../b", "..%2fa", "https://a/b"):
             with pytest.raises(ValueError, match="unsafe object key"):
                 await layout.save("images", b"x", "image/png", name=name)
         with pytest.raises(ValueError, match="unknown kind 'videos'"):
             await layout.save("videos", b"x", "video/mp4")
         assert await client.bucket_exists("images") is False
+
+
+class TestEnsureBuckets:
+    async def test_creates_each_bucket_once(
+        self, client: ObjectStorageClient, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        asked: list[str | None] = []
+        ensure_bucket = client.ensure_bucket
+
+        async def counting(bucket: str | None = None) -> bool:
+            asked.append(bucket)
+            return await ensure_bucket(bucket)
+
+        monkeypatch.setattr(client, "ensure_bucket", counting)
+        shared = StoredPathKind(path_prefix="/rg/", bucket="private", key_prefix="rg/")
+        cnh = StoredPathKind(path_prefix="/cnh/", bucket="private", key_prefix="cnh/")
+        layout = StoredPathLayout(
+            client, {"images": KINDS["images"], "rg": shared, "cnh": cnh}
+        )
+        await client.put_object("rg/old.png", b"x", bucket="private")
+        assert await layout.ensure_buckets() == ["images"]
+        assert await layout.ensure_buckets() == []
+        assert asked == ["images", "private"] * 2
 
 
 class TestFindMissing:
@@ -176,6 +203,18 @@ class TestFindMissing:
         gone = ["/documents/gone.pdf", "/images/gone.png"]
         assert await layout.find_missing([gone[0], *kept, gone[1], gone[0]]) == gone
         assert sorted(listed, key=str) == ["images", "private"]
+
+    async def test_a_bucket_that_does_not_exist(self, tmp_path: Path) -> None:
+        """The store answers: S3 refuses the listing, the disk lists nothing."""
+        paths = ["/documents/a.pdf"]
+        on_disk = StoredPathLayout(local_client(tmp_path), KINDS)
+        assert await on_disk.find_missing(paths) == paths
+        on_s3 = StoredPathLayout(fake_s3_client()[0], KINDS)
+        with pytest.raises(StorageError) as caught:
+            await on_s3.find_missing(paths)
+        assert caught.value.s3_code == "NoSuchBucket"
+        await on_s3.ensure_buckets()
+        assert await on_s3.find_missing(paths) == paths
 
     async def test_only_the_buckets_involved(self, layout: StoredPathLayout) -> None:
         assert await layout.find_missing([]) == []
@@ -266,7 +305,11 @@ class TestDeclaration:
 class TestCheckObjectKey:
     @pytest.mark.parametrize(
         "key",
-        ["a", "a/b.png", "ação.png", "..a", "a b", "a" * 245, "/".join("a" * 512)],
+        [
+            *("a", "a/b.png", "ação.png", "..a", "a b", "a" * 245),
+            *("foto%20da%20mae.png", "100%.png", "50%de.png", "v1%2e2.txt", "%"),
+            "/".join("a" * 512),
+        ],
     )
     async def test_accepted_keys_work_on_both_clients(
         self, key: str, client: ObjectStorageClient
@@ -285,4 +328,17 @@ class TestCheckObjectKey:
     )
     def test_refused_keys(self, key: str) -> None:
         with pytest.raises(ValueError, match=r"unsafe object key|surrogates"):
+            check_object_key(key)
+
+    @pytest.mark.parametrize(
+        "key",
+        [
+            *("%2e", "%2E%2e", "%2e%2e%2fsecret", "%2e%2e/secret", "a/.%2e/b"),
+            *("a%2fb", "a%2Fb", "a%5cb", "a%5Cb", "https%3A%2F%2Fevil"),
+            *("a%00b", "a%0d%0ab", "a%7f", "a%2emeta.json"),
+            *("%252e%252e%252fx", "a%25252fb", "%" + "25" * 118 + "2f"),
+        ],
+    )
+    def test_a_name_that_decodes_into_an_unsafe_one_is_refused(self, key: str) -> None:
+        with pytest.raises(ValueError, match="unsafe object key"):
             check_object_key(key)

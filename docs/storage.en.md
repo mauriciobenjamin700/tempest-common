@@ -269,6 +269,7 @@ async def main() -> None:
             tmp, public_url="https://api.example.com", signing_secret="example-secret"
         )
         layout = StoredPathLayout(client, KINDS)
+        print(await layout.ensure_buckets())  # ['images', 'private']
 
         photo: str = await layout.save("images", b"...", "image/png", name="7.png")
         print(photo)  # /images/7.png
@@ -287,14 +288,19 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
+- `ensure_buckets` creates the buckets that are missing and returns the ones it
+  created. Call it when the service starts: `save` does not create a bucket, and
+  S3 refuses a write to one that does not exist. Opening the bucket of a
+  `public_base_url` to the public is still up to you.
 - `public_url` only answers for a kind with a `public_base_url`; for a private
   one it raises `ValueError`. `link` signs a URL that expires.
 - `save` without `name` generates a random name with the content type's
-  extension. It does not create the bucket: call `ensure_bucket` when the
-  service starts.
+  extension.
 - `find_missing` lists each bucket once, however many paths it gets.
 - A name that does not work as a key (`../a`, `a//b`, a backslash, a control
-  character) is refused. The same rule is in `check_object_key`.
+  character) is refused with `ValueError`, also when it comes URL-encoded
+  (`%2e%2e%2fa`, `a%2fb`). `foto%20da%20mae.png` goes through. The same rule is
+  in `check_object_key`.
 
 Two kinds may share a bucket, each with its own `key_prefix`. A public and a
 private one may not: the `public_base_url` reaches the whole bucket, and the

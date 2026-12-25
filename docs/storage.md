@@ -268,6 +268,7 @@ async def main() -> None:
             tmp, public_url="https://api.example.com", signing_secret="example-secret"
         )
         layout = StoredPathLayout(client, KINDS)
+        print(await layout.ensure_buckets())  # ['images', 'private']
 
         photo: str = await layout.save("images", b"...", "image/png", name="7.png")
         print(photo)  # /images/7.png
@@ -286,14 +287,18 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
+- `ensure_buckets` cria os buckets que faltam e devolve os que criou. Chame no
+  início do serviço: `save` não cria bucket, e o S3 recusa gravar num que não
+  existe. Abrir ao público o bucket de um `public_base_url` continua com você.
 - `public_url` só responde para tipo com `public_base_url`; para um privado,
   levanta `ValueError`. `link` assina uma URL que expira.
-- `save` sem `name` gera um nome aleatório com a extensão do content type. Ele
-  não cria o bucket: chame `ensure_bucket` no início do serviço.
+- `save` sem `name` gera um nome aleatório com a extensão do content type.
 - `find_missing` lista cada bucket uma vez, não importa quantos caminhos
   recebe.
 - Nome que não serve como chave (`../a`, `a//b`, barra invertida, caractere de
-  controle) é recusado. A mesma regra está em `check_object_key`.
+  controle) é recusado com `ValueError`, também quando vem codificado como URL
+  (`%2e%2e%2fa`, `a%2fb`). `foto%20da%20mae.png` passa. A mesma regra está em
+  `check_object_key`.
 
 Dois tipos podem dividir um bucket, cada um com o seu `key_prefix`. Um público
 e um privado, não: o `public_base_url` alcança o bucket inteiro, e a declaração

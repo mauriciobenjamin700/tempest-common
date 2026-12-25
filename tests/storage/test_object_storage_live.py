@@ -28,6 +28,7 @@ from tempest_common.errors import PayloadTooLargeError
 from tempest_common.storage import (
     ObjectUploadStorage,
     ReadableObjectStore,
+    StorageError,
     StoredPathKind,
     StoredPathLayout,
     copy_storage,
@@ -185,10 +186,19 @@ async def test_layout_saves_links_and_audits(s3_endpoint: str) -> None:
     layout = StoredPathLayout(
         client, {"documents": StoredPathKind(path_prefix="/documents/", bucket="docs")}
     )
-    await client.ensure_bucket("docs")
-    path = await layout.save("documents", b"%PDF", "application/pdf", name="ação 1.pdf")
+    with pytest.raises(StorageError):
+        await layout.save("documents", b"%PDF", "application/pdf")
+    with pytest.raises(StorageError):
+        await layout.find_missing(["/documents/x"])
+    assert await layout.ensure_buckets() == ["docs"]
+    assert await layout.ensure_buckets() == []
+    paths = [
+        await layout.save("documents", b"%PDF", "application/pdf", name=name)
+        for name in ("ação 1.pdf", "2026/a%20b.pdf", "100%.pdf")
+    ]
     async with httpx.AsyncClient() as http:
-        answer = await http.get(await layout.link(path))
-    assert (answer.status_code, answer.content) == (200, b"%PDF")
-    assert answer.headers["content-type"] == "application/pdf"
-    assert await layout.find_missing([path, "/documents/x"]) == ["/documents/x"]
+        for path in paths:
+            answer = await http.get(await layout.link(path))
+            assert (answer.status_code, answer.content) == (200, b"%PDF")
+            assert answer.headers["content-type"] == "application/pdf"
+    assert await layout.find_missing([*paths, "/documents/x"]) == ["/documents/x"]

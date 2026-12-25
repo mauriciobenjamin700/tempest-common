@@ -12,6 +12,9 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   mesmo tamanho e copia de novo o que tiver outro SHA-256. Com `dry_run=True`,
   vira auditoria: nada é gravado e `copied` lista o que falta ou difere
   (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+- `StoredPathLayout.ensure_buckets()` cria os buckets dos tipos declarados que
+  ainda não existem e devolve os que criou, para o início do serviço
+  (mauriciobenjamin700/tempest-fastapi-sdk#1213).
 
 ### Alterado
 
@@ -45,6 +48,15 @@ o [SemVer](https://semver.org/lang/pt-BR/).
   `s3_code="BucketAlreadyOwnedByYou"`: de oito processos chamando juntos, um
   criava o bucket e sete recebiam o erro
   (mauriciobenjamin700/tempest-fastapi-sdk#1245).
+
+### Segurança
+
+- `check_object_key`, e com ele o `StoredPathLayout`, recusa o nome que vira
+  travessia, barra ou caractere de controle quando alguém o decodifica como URL,
+  uma ou mais vezes: `%2e%2e%2fsegredo`, `a%2fb`, `a%00b`, `%252e%252e%252fx`. Um
+  nome codificado inofensivo, como `foto%20da%20mae.png`, continua aceito. Se o
+  banco já guarda um caminho desses, `key_of`, `link` e `find_missing` passam a
+  levantar `ValueError` para ele (mauriciobenjamin700/tempest-fastapi-sdk#1213).
 
 ## [0.7.1] — 2026-12-24
 
