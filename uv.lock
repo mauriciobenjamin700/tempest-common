@@ -3206,7 +3206,7 @@ wheels = [
 
 [[package]]
 name = "tempest-common"
-version = "0.7.1"
+version = "0.8.0"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },

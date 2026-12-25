@@ -10,6 +10,6 @@ Every public name lives in its subpackage (``tempest_common.schemas``,
 ``tempest_common.http``...); the package root only carries ``__version__``.
 """
 
-__version__: str = "0.7.1"
+__version__: str = "0.8.0"
 
 __all__: list[str] = ["__version__"]
