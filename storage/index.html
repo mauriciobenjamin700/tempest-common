@@ -1826,6 +1826,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Migrar de um storage para outro: copy_storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparar-o-conteudo-nao-so-o-tamanho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparar o conteúdo, não só o tamanho
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o-que-nao-vai-igual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que não vai igual
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2313,6 +2341,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Migrar de um storage para outro: copy_storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparar-o-conteudo-nao-so-o-tamanho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparar o conteúdo, não só o tamanho
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o-que-nao-vai-igual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que não vai igual
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2500,8 +2556,13 @@ protocolo que <code>LocalObjectStorageClient</code>, <code>AsyncS3Client</code> 
 num bucket que não existe falha. Com o <code>ensure_bucket</code> no início, o código
 se comporta igual nos dois.</p>
 </div>
+<p><code>ensure_bucket</code> aguenta vários processos ao mesmo tempo, como os workers de um
+serviço subindo juntos: um deles cria o bucket e responde <code>True</code>, os outros
+respondem <code>False</code>.</p>
 <p>Para uma função que só lê, anote <code>ReadableObjectStore</code> (<code>stat_object</code>,
-<code>stream_object</code> e <code>list_objects</code>).</p>
+<code>stream_object</code> e <code>list_objects</code>). Um valor <code>ObjectStorageClient</code> entra nela sem
+conversão, e também onde a assinatura pede <code>DownloadableStore</code>,
+<code>SubjectStorageClient</code> ou <code>TusObjectClient</code>.</p>
 <h2 id="destino-de-um-upload-uploadstorage">Destino de um upload: <code>UploadStorage</code><a class="headerlink" href="#destino-de-um-upload-uploadstorage" title="Permanent link">&para;</a></h2>
 <p>Um upload precisa ir para algum lugar, e esse lugar muda: uma pasta no
 notebook, um bucket em produção. <code>UploadStorage</code> é o protocolo dos dois:</p>
@@ -2625,32 +2686,37 @@ que bucket cada tipo mora e se ele é público:</p>
 <a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>            <span class="n">tmp</span><span class="p">,</span> <span class="n">public_url</span><span class="o">=</span><span class="s2">"https://api.example.com"</span><span class="p">,</span> <span class="n">signing_secret</span><span class="o">=</span><span class="s2">"example-secret"</span>
 <a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>        <span class="p">)</span>
 <a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>        <span class="n">layout</span> <span class="o">=</span> <span class="n">StoredPathLayout</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">KINDS</span><span class="p">)</span>
-<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
-<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>        <span class="n">photo</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="k">await</span> <span class="n">layout</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"images"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"..."</span><span class="p">,</span> <span class="s2">"image/png"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"7.png"</span><span class="p">)</span>
-<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">photo</span><span class="p">)</span>  <span class="c1"># /images/7.png</span>
-<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">public_url</span><span class="p">(</span><span class="n">photo</span><span class="p">))</span>  <span class="c1"># https://cdn.example.com/images/7.png</span>
-<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>
-<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>        <span class="n">contract</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="k">await</span> <span class="n">layout</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"documents"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"%PDF"</span><span class="p">,</span> <span class="s2">"application/pdf"</span><span class="p">)</span>
-<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">contract</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/documents/"</span><span class="p">))</span>  <span class="c1"># True</span>
-<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">bucket_of</span><span class="p">(</span><span class="n">contract</span><span class="p">))</span>  <span class="c1"># private</span>
-<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>        <span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="k">await</span> <span class="n">layout</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">contract</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
-<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"https://api.example.com/"</span><span class="p">))</span>  <span class="c1"># True</span>
-<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>
-<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>        <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">photo</span><span class="p">,</span> <span class="n">contract</span><span class="p">,</span> <span class="s2">"/documents/lost.pdf"</span><span class="p">]</span>
-<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">layout</span><span class="o">.</span><span class="n">find_missing</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>  <span class="c1"># ['/documents/lost.pdf']</span>
-<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">layout</span><span class="o">.</span><span class="n">ensure_buckets</span><span class="p">())</span>  <span class="c1"># ['images', 'private']</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>        <span class="n">photo</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="k">await</span> <span class="n">layout</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"images"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"..."</span><span class="p">,</span> <span class="s2">"image/png"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"7.png"</span><span class="p">)</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">photo</span><span class="p">)</span>  <span class="c1"># /images/7.png</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">public_url</span><span class="p">(</span><span class="n">photo</span><span class="p">))</span>  <span class="c1"># https://cdn.example.com/images/7.png</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>        <span class="n">contract</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="k">await</span> <span class="n">layout</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"documents"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"%PDF"</span><span class="p">,</span> <span class="s2">"application/pdf"</span><span class="p">)</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">contract</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/documents/"</span><span class="p">))</span>  <span class="c1"># True</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">bucket_of</span><span class="p">(</span><span class="n">contract</span><span class="p">))</span>  <span class="c1"># private</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>        <span class="n">link</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="k">await</span> <span class="n">layout</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">contract</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"https://api.example.com/"</span><span class="p">))</span>  <span class="c1"># True</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>
+<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>        <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">photo</span><span class="p">,</span> <span class="n">contract</span><span class="p">,</span> <span class="s2">"/documents/lost.pdf"</span><span class="p">]</span>
+<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">layout</span><span class="o">.</span><span class="n">find_missing</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>  <span class="c1"># ['/documents/lost.pdf']</span>
 <a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>
-<a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+<a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>
+<a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
 <ul>
+<li><code>ensure_buckets</code> cria os buckets que faltam e devolve os que criou. Chame no
+  início do serviço: <code>save</code> não cria bucket, e o S3 recusa gravar num que não
+  existe. Abrir ao público o bucket de um <code>public_base_url</code> continua com você.</li>
 <li><code>public_url</code> só responde para tipo com <code>public_base_url</code>; para um privado,
   levanta <code>ValueError</code>. <code>link</code> assina uma URL que expira.</li>
-<li><code>save</code> sem <code>name</code> gera um nome aleatório com a extensão do content type. Ele
-  não cria o bucket: chame <code>ensure_bucket</code> no início do serviço.</li>
+<li><code>save</code> sem <code>name</code> gera um nome aleatório com a extensão do content type.</li>
 <li><code>find_missing</code> lista cada bucket uma vez, não importa quantos caminhos
   recebe.</li>
 <li>Nome que não serve como chave (<code>../a</code>, <code>a//b</code>, barra invertida, caractere de
-  controle) é recusado. A mesma regra está em <code>check_object_key</code>.</li>
+  controle) é recusado com <code>ValueError</code>, também quando vem codificado como URL
+  (<code>%2e%2e%2fa</code>, <code>a%2fb</code>). <code>foto%20da%20mae.png</code> passa. A mesma regra está em
+  <code>check_object_key</code>.</li>
 </ul>
 <p>Dois tipos podem dividir um bucket, cada um com o seu <code>key_prefix</code>. Um público
 e um privado, não: o <code>public_base_url</code> alcança o bucket inteiro, e a declaração
@@ -2696,47 +2762,103 @@ client é a migração inteira, do disco para o S3 ou de volta:</p>
 <ul>
 <li>Cada objeto é lido de volta do destino e comparado por SHA-256. Se diferir, a
   cópia ruim é apagada e sai <code>StorageIntegrityError</code>, com a chave em
-  <code>failed_keys</code>.</li>
+  <code>failed_keys</code>. Se a leitura de volta falhar ou for cancelada, a cópia também é
+  apagada.</li>
 <li>Interrompeu? Rode de novo: o que já está no destino com o mesmo tamanho é
   pulado, sem ler nenhum dos lados.</li>
+<li>A execução para no primeiro objeto que não consegue copiar, e a última linha
+  do erro diz qual foi: <code>copy_storage stopped at 'docs/a.pdf'</code>.</li>
 <li>Content type e metadados vão junto, e a origem só é lida.</li>
 <li>Os objetos passam em blocos, um por vez, sem ficar inteiros em memória.</li>
 <li><code>print(report.render())</code> resume a execução em texto.</li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">O mesmo tamanho conta como já copiado</p>
-<p>Um objeto que mudou na origem sem mudar de tamanho não é copiado de novo.
-Pare as escritas antes da última execução, ou apague o objeto do destino.</p>
-</div>
 <p>Uma chamada copia um bucket; use <code>source_bucket</code> e <code>target_bucket</code> para
 escolher. Para uma pasta comum, gravada sem o <code>LocalObjectStorageClient</code>, a
 origem é <code>DirectoryObjectSource</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">await</span> <span class="n">copy_storage</span><span class="p">(</span><span class="n">DirectoryObjectSource</span><span class="p">(</span><span class="s2">"static/images"</span><span class="p">),</span> <span class="n">s3</span><span class="p">,</span> <span class="n">target_bucket</span><span class="o">=</span><span class="s2">"images"</span><span class="p">)</span>
 </code></pre></div>
+<h3 id="comparar-o-conteudo-nao-so-o-tamanho">Comparar o conteúdo, não só o tamanho<a class="headerlink" href="#comparar-o-conteudo-nao-so-o-tamanho" title="Permanent link">&para;</a></h3>
+<p>Use <code>compare_content=True</code> na última execução antes de trocar de storage, e
+depois de uma execução que morreu no meio. Pelo tamanho, dois objetos passam sem
+serem vistos: o que mudou na origem sem mudar de tamanho, e o que um processo
+morto gravou no destino e não chegou a conferir. Com a opção, os dois lados são
+lidos, e só é pulado o objeto com o mesmo SHA-256:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalObjectStorageClient</span><span class="p">,</span> <span class="n">copy_storage</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">open_store</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LocalObjectStorageClient</span><span class="p">:</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="k">return</span> <span class="n">LocalObjectStorageClient</span><span class="p">(</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="n">folder</span><span class="p">,</span> <span class="n">public_url</span><span class="o">=</span><span class="s2">"https://api.example.com"</span><span class="p">,</span> <span class="n">signing_secret</span><span class="o">=</span><span class="s2">"example-secret"</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="p">)</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="n">source</span> <span class="o">=</span> <span class="n">open_store</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"old"</span><span class="p">)</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>        <span class="n">target</span> <span class="o">=</span> <span class="n">open_store</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"new"</span><span class="p">)</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>        <span class="k">await</span> <span class="n">source</span><span class="o">.</span><span class="n">put_object</span><span class="p">(</span><span class="s2">"a.txt"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"hello"</span><span class="p">)</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>        <span class="k">await</span> <span class="n">copy_storage</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>        <span class="k">await</span> <span class="n">source</span><span class="o">.</span><span class="n">put_object</span><span class="p">(</span><span class="s2">"a.txt"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"HELLO"</span><span class="p">)</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>        <span class="n">by_size</span> <span class="o">=</span> <span class="k">await</span> <span class="n">copy_storage</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">by_size</span><span class="o">.</span><span class="n">copied</span><span class="p">)</span>  <span class="c1"># ()</span>
+<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>
+<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>        <span class="n">by_content</span> <span class="o">=</span> <span class="k">await</span> <span class="n">copy_storage</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">compare_content</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">by_content</span><span class="o">.</span><span class="n">copied</span><span class="p">)</span>  <span class="c1"># ('a.txt',)</span>
+<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>
+<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>        <span class="n">audit</span> <span class="o">=</span> <span class="k">await</span> <span class="n">copy_storage</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">compare_content</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">audit</span><span class="o">.</span><span class="n">copied</span><span class="p">,</span> <span class="n">audit</span><span class="o">.</span><span class="n">skipped</span><span class="p">)</span>  <span class="c1"># () ('a.txt',)</span>
+<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>
+<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>
+<a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>Com <code>dry_run=True</code> junto, a chamada é uma auditoria: <code>copied</code> lista o que falta
+ou difere no destino, e nada é gravado.</p>
+<h3 id="o-que-nao-vai-igual">O que não vai igual<a class="headerlink" href="#o-que-nao-vai-igual" title="Permanent link">&para;</a></h3>
+<p>Leia antes de migrar para ou a partir do S3:</p>
+<ul>
+<li><strong>Cabeçalhos do S3.</strong> <code>Cache-Control</code>, <code>Content-Disposition</code> e
+  <code>Content-Language</code> ficam para trás. Um objeto gravado com
+  <code>Content-Encoding: gzip</code> chega descompactado e sem esse cabeçalho.</li>
+<li><strong>Metadados.</strong> O S3 devolve o nome em minúsculas e recusa valor fora do ASCII:
+  um <code>filename</code> igual a <code>ação.pdf</code>, que o disco aceita, para a cópia com
+  <code>ValueError</code>.</li>
+<li><strong>Chaves.</strong> O S3 guarda <code>a</code> e <code>a/b</code> no mesmo bucket; no disco, <code>a</code> seria
+  arquivo e pasta, e a cópia para com <code>FileExistsError</code>. Chave que o client
+  local recusa, como <code>a//b</code>, para com <code>ValueError</code>.</li>
+<li><strong>Origem criptografada.</strong> Abra o client local com as <code>encryption_keys</code>. Sem
+  elas, o que chega ao destino é o texto cifrado, sem erro.</li>
+<li><strong>Espaço em disco.</strong> Para o S3, cada objeto passa antes por um arquivo
+  temporário: a pasta temporária (<code>TMPDIR</code>) precisa caber o maior deles.</li>
+</ul>
 <h2 id="arquivos-por-titular-subjectobjectstorage">Arquivos por titular: <code>SubjectObjectStorage</code><a class="headerlink" href="#arquivos-por-titular-subjectobjectstorage" title="Permanent link">&para;</a></h2>
 <p>Apagar os dados de uma pessoa inclui os arquivos dela. Achar "tudo que é da
 usuária 7" num bucket só funciona quando a chave diz isso, então
 <code>SubjectObjectStorage</code> grava tudo em <code>&lt;prefix&gt;/&lt;titular&gt;/&lt;nome&gt;</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalObjectStorageClient</span><span class="p">,</span> <span class="n">SubjectObjectStorage</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        <span class="n">client</span> <span class="o">=</span> <span class="n">LocalObjectStorageClient</span><span class="p">(</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>            <span class="n">tmp</span><span class="p">,</span> <span class="n">public_url</span><span class="o">=</span><span class="s2">"https://api.example.com"</span><span class="p">,</span> <span class="n">signing_secret</span><span class="o">=</span><span class="s2">"example-secret"</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>        <span class="p">)</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        <span class="n">storage</span> <span class="o">=</span> <span class="n">SubjectObjectStorage</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"users"</span><span class="p">)</span>
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"docs/rg.pdf"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"%PDF-"</span><span class="p">))</span>  <span class="c1"># users/7/docs/rg.pdf</span>
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="mi">77</span><span class="p">,</span> <span class="s2">"avatar.png"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"png"</span><span class="p">)</span>
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>  <span class="c1"># ['docs/rg.pdf']</span>
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">delete_all</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>  <span class="c1"># 1</span>
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="mi">77</span><span class="p">))</span>  <span class="c1"># ['avatar.png']</span>
-<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
-<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>
-<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalObjectStorageClient</span><span class="p">,</span> <span class="n">SubjectObjectStorage</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>        <span class="n">client</span> <span class="o">=</span> <span class="n">LocalObjectStorageClient</span><span class="p">(</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>            <span class="n">tmp</span><span class="p">,</span> <span class="n">public_url</span><span class="o">=</span><span class="s2">"https://api.example.com"</span><span class="p">,</span> <span class="n">signing_secret</span><span class="o">=</span><span class="s2">"example-secret"</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="p">)</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>        <span class="n">storage</span> <span class="o">=</span> <span class="n">SubjectObjectStorage</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"users"</span><span class="p">)</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"docs/rg.pdf"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"%PDF-"</span><span class="p">))</span>  <span class="c1"># users/7/docs/rg.pdf</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="mi">77</span><span class="p">,</span> <span class="s2">"avatar.png"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"png"</span><span class="p">)</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>  <span class="c1"># ['docs/rg.pdf']</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">delete_all</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>  <span class="c1"># 1</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">storage</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="mi">77</span><span class="p">))</span>  <span class="c1"># ['avatar.png']</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
 <ul>
 <li>O prefixo termina em <code>/</code>: apagar o titular <code>7</code> não toca no <code>77</code>.</li>
@@ -2751,17 +2873,17 @@ usuária 7" num bucket só funciona quando a chave diz isso, então
 </ul>
 <h2 id="digest-read_file_digest-file_digest-object_digest">Digest: <code>read_file_digest</code>, <code>file_digest</code>, <code>object_digest</code><a class="headerlink" href="#digest-read_file_digest-file_digest-object_digest" title="Permanent link">&para;</a></h2>
 <p>As três devolvem <code>(sha256, tamanho)</code> lendo em blocos de 1 MiB:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_file_digest</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"model.onnx"</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="n">model</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"weights"</span><span class="p">)</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">sha256</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">read_file_digest</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">sha256</span> <span class="o">==</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="sa">b</span><span class="s2">"weights"</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">(),</span> <span class="n">size</span><span class="p">)</span>  <span class="c1"># True 7</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_file_digest</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"model.onnx"</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="n">model</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"weights"</span><span class="p">)</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="n">sha256</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">read_file_digest</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">sha256</span> <span class="o">==</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="sa">b</span><span class="s2">"weights"</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">(),</span> <span class="n">size</span><span class="p">)</span>  <span class="c1"># True 7</span>
 </code></pre></div>
 <ul>
 <li><code>read_file_digest</code> é síncrona e lê o arquivo a cada chamada. De código

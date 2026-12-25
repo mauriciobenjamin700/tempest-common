@@ -10269,6 +10269,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tempest_common.storage.StoredPathLayout.ensure_buckets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ensure_buckets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tempest_common.storage.StoredPathLayout.kind_of" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -25011,6 +25022,17 @@
     <span class="md-ellipsis">
       
         client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_common.storage.StoredPathLayout.ensure_buckets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ensure_buckets
       
     </span>
   </a>
@@ -82855,6 +82877,8 @@ adds keyword arguments of its own (<code>part_size</code>).</p>
     <div class="doc doc-contents ">
 
         <p>Create a bucket when it does not exist yet.</p>
+<p>Safe to call from several processes at once: one of them creates
+the bucket and answers <code>True</code>, the others answer <code>False</code>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -84646,8 +84670,8 @@ order. On a dry run, the keys that would be copied.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Keys already at the target with the same
-size.</p>
+                <p>Keys already at the target, with the same
+size or, under <code>compare_content</code>, with the same bytes.</p>
               </div>
             </td>
           </tr>
@@ -87437,6 +87461,91 @@ layout.bucket_of("/documents/rg.pdf")
 <div class="doc doc-object doc-function">
 
 
+<h3 id="tempest_common.storage.StoredPathLayout.ensure_buckets" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ensure_buckets</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+<a href="#tempest_common.storage.StoredPathLayout.ensure_buckets" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">ensure_buckets</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Create the buckets of the declared kinds that do not exist yet.</p>
+<p>:meth:<code>save</code> does not create them, and S3 refuses a write to a bucket
+that does not exist. Call this when the service starts; several
+processes may call it at once. It sets no access policy: opening the
+bucket behind a <code>public_base_url</code> is up to whoever runs the store.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>list[str]: The buckets this call created, in the order of the</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>kinds. Empty when all of them existed.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="StorageError (tempest_common.storage.errors.StorageError)" href="#tempest_common.storage.StorageError">StorageError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the store refuses to create a bucket or cannot
+be reached (:class:<code>StorageUnavailableError</code>).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h3 id="tempest_common.storage.StoredPathLayout.kind_of" class="doc doc-heading">
             <span class="doc doc-object-name doc-function-name">kind_of</span>
 
@@ -88212,6 +88321,17 @@ safe.</p>
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="StorageError (tempest_common.storage.errors.StorageError)" href="#tempest_common.storage.StorageError">StorageError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When S3 refuses the upload, which includes a bucket
+that does not exist (:meth:<code>ensure_buckets</code>).</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -88312,6 +88432,18 @@ compares in memory.</p>
             <td>
               <div class="doc-md-description">
                 <p>When a path belongs to no kind or is not valid.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="StorageError (tempest_common.storage.errors.StorageError)" href="#tempest_common.storage.StorageError">StorageError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When S3 refuses the listing, which includes a
+bucket that does not exist. On disk, a bucket that does not
+exist lists nothing, so all of its paths are missing.</p>
               </div>
             </td>
           </tr>
@@ -88643,6 +88775,10 @@ pool.</p>
     <div class="doc doc-contents ">
 
         <p>Create the bucket if it does not exist yet.</p>
+<p>Several processes may call this at once, as the workers of one
+service do at boot. When the store refuses the creation, the bucket
+is looked up once more: one that another caller created in between
+counts as already existing.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -88693,6 +88829,41 @@ pool.</p>
             <td>
               <div class="doc-md-description">
                 <p><code>True</code> when created, <code>False</code> when it already existed.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="StorageError (tempest_common.storage.errors.StorageError)" href="#tempest_common.storage.StorageError">StorageError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the store refuses the creation and the bucket
+still does not exist, or cannot be reached
+(:class:<code>StorageUnavailableError</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="IntegrationDisabledError (tempest_common.storage.errors.IntegrationDisabledError)" href="#tempest_common.storage.IntegrationDisabledError">IntegrationDisabledError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When built with <code>enabled=False</code>.</p>
               </div>
             </td>
           </tr>
@@ -90395,7 +90566,8 @@ cannot be reached (:class:<code>StorageUnavailableError</code>, <code>503</code>
             <td>
               <div class="doc-md-description">
                 <p>User metadata keyed without the
-<code>x-amz-meta-</code> prefix.</p>
+<code>x-amz-meta-</code> prefix. S3 gives the names in lower case, however
+they were written; the local client keeps them as they were.</p>
               </div>
             </td>
           </tr>
@@ -99565,7 +99737,8 @@ handles both forms the same way.</p>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">target_bucket</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">dry_run</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StorageCopyReport</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">compare_content</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StorageCopyReport</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -99576,11 +99749,18 @@ one at a time, streamed in chunks, with their content type and user
 metadata. Each one is read back from <code>target</code> and its SHA-256 compared
 with what was read from <code>source</code>.</p>
 <p>Running it again resumes: a key already at the target <strong>with the same
-size</strong> is skipped, without reading either side. An object rewritten at
-the source with the same size is therefore not copied again; delete it
-from the target first.</p>
+size</strong> is skipped, without reading either side. Two cases need
+<code>compare_content=True</code>, which reads both sides of those keys and copies
+again the ones whose SHA-256 differs: an object rewritten at the source
+with the same size, and the last object of a process killed after writing
+it and before checking it.</p>
 <p>One call copies one bucket. For a store with several, call it for each
 name of the source's <code>list_buckets()</code>.</p>
+<p>An S3 object stored with <code>Content-Encoding: gzip</code> is read decoded, so
+it arrives decoded and without that header. Other S3 headers, such as
+<code>Cache-Control</code>, are not part of :class:<code>ObjectStat</code> and stay behind.</p>
+<p>The run stops at the first object it cannot copy, and the error carries a
+note (:meth:<code>BaseException.add_note</code>) with that key.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -99696,6 +99876,24 @@ not even the bucket.</p>
                   <code>False</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>compare_content</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>True</code> skips a key only when both sides
+hold the same bytes. With <code>dry_run</code> it is an audit: <code>copied</code>
+lists what differs or is missing.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -99759,9 +99957,10 @@ not even the bucket.</p>
             <td>
               <div class="doc-md-description">
                 <p>When what the target gives back differs from
-what the source gave, with <code>reason</code> <code>"copy_mismatch"</code> and the
-key in <code>failed_keys</code>. The bad copy is deleted from the target,
-so the next run tries it again.</p>
+what the source gave, or when the source gave another number of
+bytes than the object's size, with <code>reason</code>
+<code>"copy_mismatch"</code> and the key in <code>failed_keys</code>. The bad copy
+is not kept, so the next run tries it again.</p>
               </div>
             </td>
           </tr>
@@ -99783,7 +99982,8 @@ the run.</p>
             <td>
               <div class="doc-md-description">
                 <p>When the target refuses a key the source accepts (the
-local client refuses <code>a//b</code> or <code>../a</code>).</p>
+local client refuses <code>a//b</code> or <code>../a</code>), or metadata outside
+ASCII (S3).</p>
               </div>
             </td>
           </tr>
@@ -100245,6 +100445,9 @@ changes.</p>
 <code>.meta.json</code> suffix, which the local client keeps for itself. Control
 characters and text that is not valid UTF-8 are refused, and the whole
 key takes at most 1024 bytes.</p>
+<p>A segment that breaks those rules once percent-decoded, one or more
+times, is refused too: <code>%2e%2e%2fa</code> and <code>a%2fb</code>. One that decodes
+into a plain name, such as <code>foto%20da%20mae.png</code>, is accepted.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
