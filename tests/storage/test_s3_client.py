@@ -67,6 +67,19 @@ async def test_s3_client_lifecycle_and_io(
         await s3.remove_bucket()
 
 
+async def test_s3_metadata_names_ignore_the_case_of_the_header(
+    fake_minio: _FakeMinio,
+) -> None:
+    """Go proxies such as Caddy and Traefik send ``X-Amz-Meta-Owner``."""
+    s3 = AsyncS3Client("localhost:9000", "ak", "sk", default_bucket="b")
+    await s3.put_object("a", b"x", metadata={"owner": "7"})
+    fake_minio.buckets["b"]["a"].metadata = {
+        "Content-Type": "text/plain",
+        "X-Amz-Meta-Owner": "7",
+    }
+    assert (await s3.stat_object("a")).metadata == {"owner": "7"}
+
+
 async def test_s3_public_endpoint_split() -> None:
     s3 = AsyncS3Client(
         "minio.internal:9000",

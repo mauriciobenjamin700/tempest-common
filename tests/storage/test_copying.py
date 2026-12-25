@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import AsyncIterator, Callable
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from tempest_common.storage import (
     ObjectStorageClient,
     ReadableObjectStore,
     StorageCopyReport,
+    StorageError,
     StorageIntegrityError,
     copy_storage,
 )
@@ -75,6 +77,35 @@ class ReadOnly:
         return await self._inner.stream_object(
             key, bucket=bucket, chunk_size=chunk_size, offset=offset, length=length
         )
+
+
+class CutShort(ReadOnly):
+    """A source whose stream ends after three bytes, without an error."""
+
+    async def stream_object(
+        self,
+        key: str,
+        *,
+        bucket: str | None = None,
+        chunk_size: int = 64 * 1024,
+        offset: int = 0,
+        length: int | None = None,
+    ) -> AsyncIterator[bytes]:
+        del length
+        return await super().stream_object(
+            key, bucket=bucket, chunk_size=chunk_size, offset=offset, length=3
+        )
+
+
+async def _dropped(key: str, *, bucket: str | None = None) -> AsyncIterator[bytes]:
+    """Stand in for a ``stream_object`` whose connection falls midway."""
+
+    async def parts() -> AsyncIterator[bytes]:
+        yield b"r"
+        raise ConnectionResetError("the network went away")
+
+    del key, bucket
+    return parts()
 
 
 async def _read(client: ReadableObjectStore, key: str) -> bytes:
@@ -207,6 +238,134 @@ async def test_a_divergent_copy_raises_and_is_deleted(
     assert await target.list_objects() == []
     monkeypatch.setattr(target, "stream_object", healthy)
     assert (await copy_storage(source, target)).copied == ("a",)
+
+
+class TestNothingUncheckedIsLeftBehind:
+    async def test_a_source_cut_short_keeps_what_the_target_had(
+        self, pair: Pair
+    ) -> None:
+        source, target = pair
+        await source.put_object("a", b"0123456789")
+        await target.put_object("a", b"old")
+        with pytest.raises(StorageIntegrityError) as caught:
+            await copy_storage(CutShort(source), target)
+        assert caught.value.failed_keys == ("a",)
+        assert caught.value.details == {"reason": "copy_mismatch"}
+        assert await _read(target, "a") == b"old"
+        assert (await copy_storage(source, target)).copied == ("a",)
+
+    async def test_a_check_that_fails_deletes_the_copy(
+        self, pair: Pair, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        source, target = pair
+        await source.put_object("a", b"right")
+        with monkeypatch.context() as broken:
+            broken.setattr(target, "stream_object", _dropped)
+            with pytest.raises(ConnectionResetError):
+                await copy_storage(source, target)
+        assert await target.list_objects() == []
+        assert (await copy_storage(source, target)).copied == ("a",)
+
+    async def test_a_cancelled_check_deletes_the_copy(
+        self, pair: Pair, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        source, target = pair
+        await source.put_object("a", b"right")
+        checking = asyncio.Event()
+
+        async def stuck(key: str, *, bucket: str | None = None) -> AsyncIterator[bytes]:
+            checking.set()
+            await asyncio.Event().wait()
+            return await _dropped(key, bucket=bucket)
+
+        monkeypatch.setattr(target, "stream_object", stuck)
+        run = asyncio.create_task(copy_storage(source, target))
+        await checking.wait()
+        run.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await run
+        assert await target.list_objects() == []
+
+    async def test_an_unchecked_copy_that_stays_is_announced(
+        self, pair: Pair, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        async def unreachable(key: str, *, bucket: str | None = None) -> None:
+            raise ConnectionRefusedError(key, bucket)
+
+        source, target = pair
+        await source.put_object("a", b"right")
+        with monkeypatch.context() as broken:
+            broken.setattr(target, "stream_object", _dropped)
+            broken.setattr(target, "remove_object", unreachable)
+            with pytest.raises(ConnectionResetError) as caught:
+                await copy_storage(source, target)
+        assert "compare_content=True" in "".join(caught.value.__notes__)
+        assert await target.list_objects() == ["a"]
+        await target.put_object("a", b"wrong")
+        assert (await copy_storage(source, target)).skipped == ("a",)
+        report = await copy_storage(source, target, compare_content=True)
+        assert report.copied == ("a",)
+        assert await _read(target, "a") == b"right"
+
+    async def test_the_error_names_the_object_it_stopped_at(
+        self, pair: Pair, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        async def refused(key: str, *_: object, **__: object) -> str:
+            raise ValueError("unsupported metadata value")
+
+        source, target = pair
+        await source.put_object("docs/b.pdf", b"right")
+        monkeypatch.setattr(target, "write_stream", refused)
+        with pytest.raises(ValueError, match="unsupported") as caught:
+            await copy_storage(source, target)
+        assert "'docs/b.pdf'" in "".join(caught.value.__notes__)
+
+    async def test_a_missing_source_bucket_leaves_the_target_alone(
+        self, tmp_path: Path
+    ) -> None:
+        source, _ = fake_s3_client()
+        target = local_client(tmp_path)
+        with pytest.raises(StorageError):
+            await copy_storage(source, target, source_bucket="typo")
+        assert await target.list_buckets() == []
+
+
+class TestCompareContent:
+    async def test_finds_a_change_of_the_same_size(self, pair: Pair) -> None:
+        source, target = pair
+        await _fill(source)
+        await copy_storage(source, target)
+        await source.put_object("images/a.png", b"PNG", content_type="image/png")
+        assert (await copy_storage(source, target)).copied == ()
+
+        plan = await copy_storage(source, target, dry_run=True, compare_content=True)
+        assert plan.copied == ("images/a.png",)
+        assert await _read(target, "images/a.png") == b"png"
+
+        report = await copy_storage(source, target, compare_content=True)
+        assert report.copied == ("images/a.png",)
+        assert sorted(report.skipped) == ["docs/b.pdf", "empty"]
+        assert await _read(target, "images/a.png") == b"PNG"
+
+    async def test_an_object_stored_compressed_is_compared_decoded(
+        self, tmp_path: Path
+    ) -> None:
+        source, fake = fake_s3_client()
+        target = local_client(tmp_path)
+
+        async def store_compressed(decoded: bytes) -> None:
+            await source.put_object("app.js", decoded, content_type="text/javascript")
+            stored = fake.buckets["uploads"]["app.js"]
+            stored.size = 4
+            stored.metadata["Content-Encoding"] = "gzip"
+
+        await store_compressed(b"first version")
+        assert (await copy_storage(source, target)).copied == ("app.js",)
+        assert await _read(target, "app.js") == b"first version"
+        assert (await copy_storage(source, target)).skipped == ("app.js",)
+        await store_compressed(b"later version")
+        assert (await copy_storage(source, target)).copied == ("app.js",)
+        assert await _read(target, "app.js") == b"later version"
 
 
 async def test_the_registered_error_class_is_raised(

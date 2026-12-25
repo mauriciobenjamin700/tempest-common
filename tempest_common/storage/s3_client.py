@@ -35,6 +35,13 @@ if TYPE_CHECKING:
     from minio import Minio
     from minio.datatypes import Object as _S3Object
 
+_USER_METADATA_PREFIX: str = "x-amz-meta-"
+"""Header prefix of user metadata, compared in lower case.
+
+Header names have no case, and Go proxies such as Caddy and Traefik rewrite
+them to ``X-Amz-Meta-Owner``.
+"""
+
 
 @dataclass(frozen=True, slots=True)
 class ObjectStat:
@@ -48,7 +55,8 @@ class ObjectStat:
         content_type (str | None): MIME type recorded at upload.
         last_modified (datetime | None): Last modification timestamp in UTC.
         metadata (dict[str, str]): User metadata keyed without the
-            ``x-amz-meta-`` prefix.
+            ``x-amz-meta-`` prefix. S3 gives the names in lower case, however
+            they were written; the local client keeps them as they were.
         raw (minio.datatypes.Object | None): Underlying ``minio`` object
             when returned by S3; ``None`` for local or fake stores.
     """
@@ -605,9 +613,9 @@ class AsyncS3Client(_S3StreamMixin, _S3PresignMixin):
         target = self._bucket(bucket)
         raw = await run_s3(self._client_for(target).stat_object, target, key)
         metadata: dict[str, str] = {
-            k.removeprefix("x-amz-meta-"): v
-            for k, v in (raw.metadata or {}).items()
-            if k.lower().startswith("x-amz-meta-")
+            name.lower().removeprefix(_USER_METADATA_PREFIX): value
+            for name, value in (raw.metadata or {}).items()
+            if name.lower().startswith(_USER_METADATA_PREFIX)
         }
         return ObjectStat(
             bucket=target,

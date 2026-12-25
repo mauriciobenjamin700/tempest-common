@@ -6,8 +6,39 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `copy_storage(..., compare_content=True)` lê os dois lados de cada objeto de
+  mesmo tamanho e copia de novo o que tiver outro SHA-256. Com `dry_run=True`,
+  vira auditoria: nada é gravado e `copied` lista o que falta ou difere
+  (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+
+### Alterado
+
+- O erro que interrompe o `copy_storage` traz uma nota com a chave do objeto em
+  que ele parou, visível na última linha do traceback
+  (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+- `copy_storage` copia uma vez só o objeto do S3 gravado com
+  `Content-Encoding: gzip`: nas execuções seguintes, compara o conteúdo em vez do
+  tamanho, que nunca batia
+  (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+
 ### Corrigido
 
+- `copy_storage` não deixa mais no destino um objeto que não conferiu. Quando a
+  leitura de volta falhava, a cópia ficava lá e a execução seguinte a pulava por
+  ter o tamanho certo; agora ela é apagada
+  (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+- `copy_storage` levanta `StorageIntegrityError` quando a origem entrega um número
+  de bytes diferente do tamanho do objeto. Antes, a cópia cortada contava como
+  boa (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+- `copy_storage` com um `source_bucket` que não existe no S3 não cria mais o
+  bucket vazio no destino antes de falhar
+  (mauriciobenjamin700/tempest-fastapi-sdk#1247).
+- `AsyncS3Client.stat_object` devolve o metadado `owner` como `owner` também atrás
+  de um proxy que reescreve o cabeçalho para `X-Amz-Meta-Owner`, como o Caddy.
+  Antes, a chave vinha com o prefixo inteiro, e o `copy_storage` a gravava assim
+  no destino (mauriciobenjamin700/tempest-fastapi-sdk#1247).
 - `AsyncS3Client.ensure_bucket` chamado por vários processos ao mesmo tempo
   responde `True` para o que criou o bucket e `False` para os outros, como o
   client local. Antes, quem perdia a corrida recebia `StorageError` (502) com

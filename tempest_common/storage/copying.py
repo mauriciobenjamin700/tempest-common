@@ -35,8 +35,8 @@ class StorageCopyReport:
     Attributes:
         copied (tuple[str, ...]): Keys copied and verified, in listing
             order. On a dry run, the keys that would be copied.
-        skipped (tuple[str, ...]): Keys already at the target with the same
-            size.
+        skipped (tuple[str, ...]): Keys already at the target, with the same
+            size or, under ``compare_content``, with the same bytes.
         copied_bytes (int): Total size of ``copied``.
         dry_run (bool): ``True`` when nothing was written.
     """
@@ -72,6 +72,7 @@ async def copy_storage(
     target_bucket: str | None = None,
     prefix: str = "",
     dry_run: bool = False,
+    compare_content: bool = False,
 ) -> StorageCopyReport:
     """Copy every object of a bucket from ``source`` to ``target``.
 
@@ -81,12 +82,21 @@ async def copy_storage(
     with what was read from ``source``.
 
     Running it again resumes: a key already at the target **with the same
-    size** is skipped, without reading either side. An object rewritten at
-    the source with the same size is therefore not copied again; delete it
-    from the target first.
+    size** is skipped, without reading either side. Two cases need
+    ``compare_content=True``, which reads both sides of those keys and copies
+    again the ones whose SHA-256 differs: an object rewritten at the source
+    with the same size, and the last object of a process killed after writing
+    it and before checking it.
 
     One call copies one bucket. For a store with several, call it for each
     name of the source's ``list_buckets()``.
+
+    An S3 object stored with ``Content-Encoding: gzip`` is read decoded, so
+    it arrives decoded and without that header. Other S3 headers, such as
+    ``Cache-Control``, are not part of :class:`ObjectStat` and stay behind.
+
+    The run stops at the first object it cannot copy, and the error carries a
+    note (:meth:`BaseException.add_note`) with that key.
 
     Args:
         source (ReadableObjectStore): Where to read from. Only its read
@@ -101,6 +111,9 @@ async def copy_storage(
         prefix (str): Only keys starting with it.
         dry_run (bool): ``True`` compares the two sides and writes nothing,
             not even the bucket.
+        compare_content (bool): ``True`` skips a key only when both sides
+            hold the same bytes. With ``dry_run`` it is an audit: ``copied``
+            lists what differs or is missing.
 
     Returns:
         StorageCopyReport: The keys copied and skipped. Zero-byte keys ending
@@ -108,15 +121,18 @@ async def copy_storage(
 
     Raises:
         StorageIntegrityError: When what the target gives back differs from
-            what the source gave, with ``reason`` ``"copy_mismatch"`` and the
-            key in ``failed_keys``. The bad copy is deleted from the target,
-            so the next run tries it again.
+            what the source gave, or when the source gave another number of
+            bytes than the object's size, with ``reason``
+            ``"copy_mismatch"`` and the key in ``failed_keys``. The bad copy
+            is not kept, so the next run tries it again.
         FileNotFoundError: When an object disappears from the source during
             the run.
         ValueError: When the target refuses a key the source accepts (the
-            local client refuses ``a//b`` or ``../a``).
+            local client refuses ``a//b`` or ``../a``), or metadata outside
+            ASCII (S3).
     """
     destination = target_bucket if target_bucket is not None else source_bucket
+    keys = await source.list_objects(prefix, bucket=source_bucket)
     if not dry_run:
         await target.ensure_bucket(destination)
     present: set[str] = set()
@@ -125,17 +141,21 @@ async def copy_storage(
     copied: list[str] = []
     skipped: list[str] = []
     copied_bytes = 0
-    for key in await source.list_objects(prefix, bucket=source_bucket):
-        stat = await source.stat_object(key, bucket=source_bucket)
-        if key.endswith("/") and stat.size == 0:
-            continue
-        if key in present:
-            existing = await target.stat_object(key, bucket=destination)
-            if existing.size == stat.size:
+    for key in keys:
+        try:
+            stat = await source.stat_object(key, bucket=source_bucket)
+            if key.endswith("/") and stat.size == 0:
+                continue
+            if key in present and await _is_at_target(
+                source, target, stat, source_bucket, destination, compare_content
+            ):
                 skipped.append(key)
                 continue
-        if not dry_run:
-            await _copy_object(source, target, stat, source_bucket, destination)
+            if not dry_run:
+                await _copy_object(source, target, stat, source_bucket, destination)
+        except Exception as error:
+            error.add_note(f"copy_storage stopped at {key!r}")
+            raise
         copied.append(key)
         copied_bytes += stat.size
     return StorageCopyReport(
@@ -143,6 +163,90 @@ async def copy_storage(
         skipped=tuple(skipped),
         copied_bytes=copied_bytes,
         dry_run=dry_run,
+    )
+
+
+def _is_read_decoded(stat: ObjectStat) -> bool:
+    """Tell whether reading an object gives other bytes than the stored ones.
+
+    The ``minio`` client decodes a body stored with ``Content-Encoding``,
+    while ``size`` stays the one of the encoded body.
+
+    Args:
+        stat (ObjectStat): The object, as its store described it.
+
+    Returns:
+        bool: ``True`` when ``size`` says nothing about what is read.
+    """
+    if stat.raw is None:
+        return False
+    return any(name.lower() == "content-encoding" for name in stat.raw.metadata or {})
+
+
+async def _sha256(store: ReadableObjectStore, key: str, bucket: str | None) -> bytes:
+    """Digest one object as its store gives it, a chunk at a time.
+
+    Args:
+        store (ReadableObjectStore): Where to read from.
+        key (str): Object key.
+        bucket (str | None): Bucket; ``None`` for the default.
+
+    Returns:
+        bytes: The SHA-256 digest.
+    """
+    digest = hashlib.sha256()
+    async for chunk in await store.stream_object(key, bucket=bucket):
+        digest.update(chunk)
+    return digest.digest()
+
+
+def _mismatch(message: str, key: str) -> StorageIntegrityError:
+    """Build the error of an object whose copy cannot be trusted.
+
+    Args:
+        message (str): What did not match.
+        key (str): The object, kept out of the message and of ``details``.
+
+    Returns:
+        StorageIntegrityError: The error, or its registered subclass.
+    """
+    error = make_error(
+        StorageIntegrityError, message, details={"reason": "copy_mismatch"}
+    )
+    error.failed_keys = (key,)
+    return error
+
+
+async def _is_at_target(
+    source: ReadableObjectStore,
+    target: ObjectStorageClient,
+    stat: ObjectStat,
+    source_bucket: str | None,
+    target_bucket: str | None,
+    compare_content: bool,
+) -> bool:
+    """Tell whether an object listed at the target needs no copy.
+
+    Args:
+        source (ReadableObjectStore): Where to read from.
+        target (ObjectStorageClient): Where the object already is.
+        stat (ObjectStat): The object, as the source described it.
+        source_bucket (str | None): Bucket at the source.
+        target_bucket (str | None): Bucket at the target.
+        compare_content (bool): ``True`` compares the bytes even when the
+            sizes agree.
+
+    Returns:
+        bool: ``True`` when both sides hold the same object.
+    """
+    if not _is_read_decoded(stat):
+        existing = await target.stat_object(stat.key, bucket=target_bucket)
+        if existing.size != stat.size:
+            return False
+        if not compare_content:
+            return True
+    return await _sha256(source, stat.key, source_bucket) == await _sha256(
+        target, stat.key, target_bucket
     )
 
 
@@ -155,6 +259,10 @@ async def _copy_object(
 ) -> None:
     """Copy one object and compare what the target gives back.
 
+    A copy that could not be compared, because reading it back failed or was
+    cancelled, is deleted as a wrong one would be: left there, the next run
+    would skip it for having the right size.
+
     Args:
         source (ReadableObjectStore): Where to read from.
         target (ObjectStorageClient): Where to write.
@@ -163,36 +271,59 @@ async def _copy_object(
         target_bucket (str | None): Bucket to write.
 
     Raises:
-        StorageIntegrityError: When the copy differs; it is deleted first.
+        StorageIntegrityError: When the source gives another number of bytes
+            than ``stat.size``, which leaves the target as it was, or when
+            the copy differs, which deletes it.
     """
     key = stat.key
     sent = hashlib.sha256()
 
-    async def _hashed() -> AsyncIterator[bytes]:
+    async def _measured() -> AsyncIterator[bytes]:
+        received = 0
         async for chunk in await source.stream_object(key, bucket=source_bucket):
             sent.update(chunk)
+            received += len(chunk)
             yield chunk
+        if received != stat.size and not _is_read_decoded(stat):
+            raise _mismatch("The source object ended at another size", key)
 
     await target.write_stream(
         key,
-        _hashed(),
+        _measured(),
         bucket=target_bucket,
         content_type=stat.content_type or _DEFAULT_CONTENT_TYPE,
         metadata=stat.metadata or None,
     )
-    stored = hashlib.sha256()
-    async for chunk in await target.stream_object(key, bucket=target_bucket):
-        stored.update(chunk)
-    if stored.digest() == sent.digest():
-        return
-    await target.remove_object(key, bucket=target_bucket)
-    error = make_error(
-        StorageIntegrityError,
-        "The copied object does not match its source",
-        details={"reason": "copy_mismatch"},
-    )
-    error.failed_keys = (key,)
-    raise error
+    try:
+        if await _sha256(target, key, target_bucket) != sent.digest():
+            raise _mismatch("The copied object does not match its source", key)
+    except (Exception, asyncio.CancelledError) as error:
+        await _discard(target, key, target_bucket, error)
+        raise
+
+
+async def _discard(
+    target: ObjectStorageClient,
+    key: str,
+    bucket: str | None,
+    error: BaseException,
+) -> None:
+    """Delete a copy that failed its check, or tell that it stayed.
+
+    Args:
+        target (ObjectStorageClient): Where the copy is.
+        key (str): Object key.
+        bucket (str | None): Bucket at the target.
+        error (BaseException): What is about to be raised; it gains a note
+            when the store does not delete the copy either.
+    """
+    try:
+        await target.remove_object(key, bucket=bucket)
+    except Exception:
+        error.add_note(
+            f"the unchecked copy of {key!r} could not be deleted from the "
+            "target; run again with compare_content=True"
+        )
 
 
 class DirectoryObjectSource:

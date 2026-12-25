@@ -344,17 +344,15 @@ asyncio.run(main())
 
 - Each object is read back from the target and compared by SHA-256. If it
   differs, the bad copy is deleted and `StorageIntegrityError` comes out, with
-  the key in `failed_keys`.
+  the key in `failed_keys`. If reading it back fails or is cancelled, the copy is
+  deleted as well.
 - Interrupted? Run it again: whatever is already at the target with the same
   size is skipped, without reading either side.
+- The run stops at the first object it cannot copy, and the last line of the
+  error says which one: `copy_storage stopped at 'docs/a.pdf'`.
 - The content type and the metadata go along, and the source is only read.
 - Objects go through in chunks, one at a time, never whole in memory.
 - `print(report.render())` sums the run up in text.
-
-!!! warning "The same size counts as already copied"
-    An object that changed at the source without changing size is not copied
-    again. Stop the writes before the last run, or delete the object from the
-    target.
 
 One call copies one bucket; use `source_bucket` and `target_bucket` to choose.
 For a plain folder, written without `LocalObjectStorageClient`, the source is
@@ -363,6 +361,70 @@ For a plain folder, written without `LocalObjectStorageClient`, the source is
 ```py
 await copy_storage(DirectoryObjectSource("static/images"), s3, target_bucket="images")
 ```
+
+### Compare the content, not only the size
+
+Use `compare_content=True` on the last run before you switch storage, and after a
+run that died halfway. By size, two objects go unnoticed: the one that changed at
+the source without changing size, and the one a killed process wrote to the
+target and never got to check. With the option, both sides are read, and only an
+object with the same SHA-256 is skipped:
+
+```python
+import asyncio
+import tempfile
+from pathlib import Path
+
+from tempest_common.storage import LocalObjectStorageClient, copy_storage
+
+
+def open_store(folder: Path) -> LocalObjectStorageClient:
+    return LocalObjectStorageClient(
+        folder, public_url="https://api.example.com", signing_secret="example-secret"
+    )
+
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        source = open_store(Path(tmp) / "old")
+        target = open_store(Path(tmp) / "new")
+        await source.put_object("a.txt", b"hello")
+        await copy_storage(source, target)
+
+        await source.put_object("a.txt", b"HELLO")
+        by_size = await copy_storage(source, target)
+        print(by_size.copied)  # ()
+
+        by_content = await copy_storage(source, target, compare_content=True)
+        print(by_content.copied)  # ('a.txt',)
+
+        audit = await copy_storage(source, target, dry_run=True, compare_content=True)
+        print(audit.copied, audit.skipped)  # () ('a.txt',)
+
+
+asyncio.run(main())
+```
+
+Together with `dry_run=True`, the call is an audit: `copied` lists what is
+missing or different at the target, and nothing is written.
+
+### What does not arrive the same
+
+Read this before you migrate to or from S3:
+
+- **S3 headers.** `Cache-Control`, `Content-Disposition` and `Content-Language`
+  stay behind. An object stored with `Content-Encoding: gzip` arrives
+  decompressed and without that header.
+- **Metadata.** S3 gives the names back in lower case and refuses a value outside
+  ASCII: a `filename` of `ação.pdf`, which the disk accepts, stops the copy with
+  `ValueError`.
+- **Keys.** S3 keeps `a` and `a/b` in the same bucket; on disk `a` would be a file
+  and a folder, and the copy stops with `FileExistsError`. A key the local client
+  refuses, such as `a//b`, stops it with `ValueError`.
+- **Encrypted source.** Open the local client with its `encryption_keys`. Without
+  them, what reaches the target is the ciphertext, with no error.
+- **Disk space.** Going to S3, each object passes through a temporary file first:
+  the temporary folder (`TMPDIR`) must have room for the largest one.
 
 ## Files per data subject: `SubjectObjectStorage`
 

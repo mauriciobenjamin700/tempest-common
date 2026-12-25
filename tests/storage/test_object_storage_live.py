@@ -3,15 +3,19 @@
 Opt-in (``make test-docker``). The offline fake proves the call shape; this
 proves the store agrees: ``ensure_bucket`` and ``write_stream`` answer like
 the local client, ``copy_storage`` moves a multipart-sized object both ways
-with its content type and metadata, and ``StoredPathLayout`` signs a link that
+with its content type and metadata, under a memory limit smaller than the
+object and after a ``SIGKILL``, and ``StoredPathLayout`` signs a link that
 really downloads.
 """
 
 from __future__ import annotations
 
 import asyncio
+import gzip
 import hashlib
+import json
 import resource
+import signal
 import time
 from collections.abc import AsyncIterator, Iterator
 from multiprocessing import get_context
@@ -28,12 +32,15 @@ from tempest_common.storage import (
     StoredPathLayout,
     copy_storage,
 )
+from tests.storage._copy_child import open_store, run_child
 from tests.storage._s3_fakes import local_client
 from tests.storage._s3_server import build_client, s3_server
 
 CONTAINER: str = "tempest-common-object-storage-probe"
 MEBIBYTE: int = 1024 * 1024
 LARGE_MEBIBYTES: int = 200
+LIMITED_MEBIBYTES: int = 300
+HEADROOM_MEBIBYTES: int = 128
 WORKERS: int = 8
 
 pytestmark = pytest.mark.docker
@@ -120,6 +127,57 @@ async def test_copies_both_ways_without_holding_the_object(
     assert grown < LARGE_MEBIBYTES / 2, f"peak memory grew {grown:.0f} MiB"
     assert (await copy_storage(first, remote)).copied == ()
     assert (await copy_storage(remote, second)).copied == ()
+
+
+@pytest.mark.parametrize("to_s3", [True, False], ids=["to-s3", "from-s3"])
+def test_copies_an_object_bigger_than_the_memory_it_may_take(
+    to_s3: bool, s3_endpoint: str, tmp_path: Path
+) -> None:
+    """The ``minio`` client alone buffers three parts of 10 MiB at a time."""
+    ends = ("local", s3_endpoint) if to_s3 else (s3_endpoint, "local")
+    child = run_child("bounded", *ends, tmp_path, LIMITED_MEBIBYTES, HEADROOM_MEBIBYTES)
+    assert child.returncode == 0, child.stderr
+    assert json.loads(child.stdout) == {
+        "copied": ["large"],
+        "size": LIMITED_MEBIBYTES * MEBIBYTE,
+        "content_type": "application/x-onnx",
+        "fits_in_memory": False,
+    }
+
+
+async def test_a_killed_run_is_resumed_where_it_stopped(
+    s3_endpoint: str, tmp_path: Path
+) -> None:
+    source = open_store("local", tmp_path)
+    keys = [f"killed/{index}.bin" for index in range(5)]
+    for index, key in enumerate(keys):
+        await source.put_object(key, bytes([index]) * 200_000)
+    child = run_child("killed", "local", s3_endpoint, tmp_path, keys[2])
+    assert child.returncode == -signal.SIGKILL, child.stderr
+    target = open_store(s3_endpoint, tmp_path)
+    assert await target.list_objects("killed/") == keys[:2]
+    report = await copy_storage(source, target)
+    assert (report.skipped, report.copied) == (tuple(keys[:2]), tuple(keys[2:]))
+    audit = await copy_storage(source, target, dry_run=True, compare_content=True)
+    assert (audit.skipped, audit.copied) == (tuple(keys), ())
+
+
+async def test_an_object_stored_compressed_arrives_decoded(
+    s3_endpoint: str, tmp_path: Path
+) -> None:
+    source = build_client(s3_endpoint, "compressed")
+    target = local_client(tmp_path, "compressed")
+    body = b"hello world" * 1000
+    await source.ensure_bucket()
+    await source.put_object(
+        "app.js",
+        gzip.compress(body),
+        content_type="text/javascript",
+        metadata={"Content-Encoding": "gzip"},
+    )
+    assert (await copy_storage(source, target)).copied == ("app.js",)
+    assert await _digest(target, "app.js") == hashlib.sha256(body).hexdigest()
+    assert (await copy_storage(source, target)).skipped == ("app.js",)
 
 
 async def test_layout_saves_links_and_audits(s3_endpoint: str) -> None:

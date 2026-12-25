@@ -343,16 +343,15 @@ asyncio.run(main())
 
 - Cada objeto é lido de volta do destino e comparado por SHA-256. Se diferir, a
   cópia ruim é apagada e sai `StorageIntegrityError`, com a chave em
-  `failed_keys`.
+  `failed_keys`. Se a leitura de volta falhar ou for cancelada, a cópia também é
+  apagada.
 - Interrompeu? Rode de novo: o que já está no destino com o mesmo tamanho é
   pulado, sem ler nenhum dos lados.
+- A execução para no primeiro objeto que não consegue copiar, e a última linha
+  do erro diz qual foi: `copy_storage stopped at 'docs/a.pdf'`.
 - Content type e metadados vão junto, e a origem só é lida.
 - Os objetos passam em blocos, um por vez, sem ficar inteiros em memória.
 - `print(report.render())` resume a execução em texto.
-
-!!! warning "O mesmo tamanho conta como já copiado"
-    Um objeto que mudou na origem sem mudar de tamanho não é copiado de novo.
-    Pare as escritas antes da última execução, ou apague o objeto do destino.
 
 Uma chamada copia um bucket; use `source_bucket` e `target_bucket` para
 escolher. Para uma pasta comum, gravada sem o `LocalObjectStorageClient`, a
@@ -361,6 +360,70 @@ origem é `DirectoryObjectSource`:
 ```py
 await copy_storage(DirectoryObjectSource("static/images"), s3, target_bucket="images")
 ```
+
+### Comparar o conteúdo, não só o tamanho
+
+Use `compare_content=True` na última execução antes de trocar de storage, e
+depois de uma execução que morreu no meio. Pelo tamanho, dois objetos passam sem
+serem vistos: o que mudou na origem sem mudar de tamanho, e o que um processo
+morto gravou no destino e não chegou a conferir. Com a opção, os dois lados são
+lidos, e só é pulado o objeto com o mesmo SHA-256:
+
+```python
+import asyncio
+import tempfile
+from pathlib import Path
+
+from tempest_common.storage import LocalObjectStorageClient, copy_storage
+
+
+def open_store(folder: Path) -> LocalObjectStorageClient:
+    return LocalObjectStorageClient(
+        folder, public_url="https://api.example.com", signing_secret="example-secret"
+    )
+
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        source = open_store(Path(tmp) / "old")
+        target = open_store(Path(tmp) / "new")
+        await source.put_object("a.txt", b"hello")
+        await copy_storage(source, target)
+
+        await source.put_object("a.txt", b"HELLO")
+        by_size = await copy_storage(source, target)
+        print(by_size.copied)  # ()
+
+        by_content = await copy_storage(source, target, compare_content=True)
+        print(by_content.copied)  # ('a.txt',)
+
+        audit = await copy_storage(source, target, dry_run=True, compare_content=True)
+        print(audit.copied, audit.skipped)  # () ('a.txt',)
+
+
+asyncio.run(main())
+```
+
+Com `dry_run=True` junto, a chamada é uma auditoria: `copied` lista o que falta
+ou difere no destino, e nada é gravado.
+
+### O que não vai igual
+
+Leia antes de migrar para ou a partir do S3:
+
+- **Cabeçalhos do S3.** `Cache-Control`, `Content-Disposition` e
+  `Content-Language` ficam para trás. Um objeto gravado com
+  `Content-Encoding: gzip` chega descompactado e sem esse cabeçalho.
+- **Metadados.** O S3 devolve o nome em minúsculas e recusa valor fora do ASCII:
+  um `filename` igual a `ação.pdf`, que o disco aceita, para a cópia com
+  `ValueError`.
+- **Chaves.** O S3 guarda `a` e `a/b` no mesmo bucket; no disco, `a` seria
+  arquivo e pasta, e a cópia para com `FileExistsError`. Chave que o client
+  local recusa, como `a//b`, para com `ValueError`.
+- **Origem criptografada.** Abra o client local com as `encryption_keys`. Sem
+  elas, o que chega ao destino é o texto cifrado, sem erro.
+- **Espaço em disco.** Para o S3, cada objeto passa antes por um arquivo
+  temporário: a pasta temporária (`TMPDIR`) precisa caber o maior deles.
 
 ## Arquivos por titular: `SubjectObjectStorage`
 
