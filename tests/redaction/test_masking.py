@@ -92,6 +92,18 @@ class TestMaskPersonName:
         assert mask_person_name(name) == masked
 
     @pytest.mark.parametrize(
+        ("name", "shown"),
+        [
+            ("Maria", "Maria"),
+            (" da Silva ", "Silva"),
+            ("Maria 2", "Maria"),
+            ("Maria Benedita dos Santos", "Maria B. S."),
+        ],
+    )
+    def test_a_single_word_can_be_kept(self, name: str, shown: str) -> None:
+        assert mask_person_name(name, keep_single_name=True) == shown
+
+    @pytest.mark.parametrize(
         "value",
         [
             None,
@@ -109,6 +121,7 @@ class TestMaskPersonName:
     )
     def test_a_first_word_that_is_no_name_is_hidden(self, value: str | None) -> None:
         assert mask_person_name(value) == DISPLAY_MASK
+        assert mask_person_name(value, keep_single_name=True) == DISPLAY_MASK
 
 
 class TestMaskIp:

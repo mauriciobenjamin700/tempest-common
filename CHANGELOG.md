@@ -6,6 +6,12 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `mask_person_name(..., keep_single_name=True)` mostra inteiro o nome de uma
+  palavra só, para quem confere com um documento. O padrão continua sendo a
+  inicial (`M***`).
+
 ## [0.8.0] — 2026-12-25
 
 ### Adicionado

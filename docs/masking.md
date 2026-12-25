@@ -57,6 +57,19 @@ O CPF com dígito verificador errado também some: se o valor não é um
 documento, ninguém sabe o que são os seis caracteres que ficariam à mostra.
 Nome de uma palavra só vira a inicial, porque pode ser um apelido ou um login.
 
+Quando alguém confere o nome com um documento, como na portaria de um evento,
+a inicial não basta. `keep_single_name=True` mostra a palavra inteira:
+
+```python
+from tempest_common.redaction import mask_person_name
+
+print(mask_person_name("Maria", keep_single_name=True))  # Maria
+print(mask_person_name("Maria Benedita dos Santos", keep_single_name=True))  # Maria B. S.
+print(mask_person_name("52998224725", keep_single_name=True))  # ***
+```
+
+Não use no campo que pode guardar um login: ele sairia inteiro.
+
 ## Máscara ou `RedactionPolicy`?
 
 | | Máscara | [`RedactionPolicy`](redaction.md) |
