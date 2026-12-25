@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="HTTPClient with retries, circuit breaker and X-Request-ID; RetryPolicy and async_retry; and the SSRF egress guard.">
+        <meta name="description" content="HTTPClient with retries, circuit breaker and X-Request-ID; RetryPolicy and async_retry; the SSRF egress guard; and form_encode for form-encoded APIs.">
       
       
       
@@ -16,7 +16,7 @@
         <link rel="prev" href="../fields/">
       
       
-        <link rel="next" href="../images/">
+        <link rel="next" href="../host-metrics/">
       
       
         
@@ -418,6 +418,48 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -470,6 +512,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../throttle/" class="md-nav__link">
         
   
@@ -506,6 +576,34 @@
     
   
     Authorization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background tasks
   
 
     
@@ -610,6 +708,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../dates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates and time zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../masking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Display masks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E-mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../enums/" class="md-nav__link">
         
   
@@ -646,6 +828,34 @@
     
   
     Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop-lag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event loop lag
   
 
     
@@ -843,6 +1053,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#form-body-form_encode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Form body: form_encode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serving-a-file-304-206-and-416" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving a file: 304, 206 and 416
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -857,6 +1089,62 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP anonymization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -933,6 +1221,34 @@
     
   
     JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latency-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latency in Redis
   
 
     
@@ -1065,6 +1381,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../lifecycle/" class="md-nav__link">
         
   
@@ -1129,6 +1473,34 @@
     
   
     Mypy plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../oauth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OAuth and OIDC
   
 
     
@@ -1233,6 +1605,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../product-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../redaction/" class="md-nav__link">
         
   
@@ -1241,6 +1641,34 @@
     
   
     Redaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime types
   
 
     
@@ -1317,6 +1745,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../share/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharing and QR codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../signed-urls/" class="md-nav__link">
         
   
@@ -1325,6 +1781,62 @@
     
   
     Signed URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../signed-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slides and answer keys
   
 
     
@@ -1373,6 +1885,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status transitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/" class="md-nav__link">
         
   
@@ -1381,6 +1921,34 @@
     
   
     Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaks
   
 
     
@@ -1429,6 +1997,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time per layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../utils/" class="md-nav__link">
         
   
@@ -1437,6 +2033,62 @@
     
   
     Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webpush/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
   
 
     
@@ -1544,6 +2196,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#form-body-form_encode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Form body: form_encode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serving-a-file-304-206-and-416" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving a file: 304, 206 and 416
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1575,13 +2249,16 @@
 
 
 <h1 id="http">HTTP<a class="headerlink" href="#http" title="Permanent link">&para;</a></h1>
-<p>Three pieces for talking to the outside world:</p>
+<p>Four pieces for talking to the outside world, and one for answering it:</p>
 <ol>
 <li><code>HTTPClient</code> — <code>httpx.AsyncClient</code> with retries, a circuit breaker and
    <code>X-Request-ID</code>.</li>
 <li><code>RetryPolicy</code> + <code>async_retry</code> — the backoff, for any <code>async def</code>.</li>
 <li><code>pin_public_address</code> / <code>is_public_address</code> — refuse destinations inside
    the server's own network (SSRF).</li>
+<li><code>form_encode</code> — a nested body for an API that only takes forms.</li>
+<li><code>is_not_modified</code>, <code>if_range_allows</code> and <code>resolve_byte_range</code> — decide
+   between <code>200</code>, <code>206</code>, <code>304</code> and <code>416</code> when serving a file.</li>
 </ol>
 <h2 id="httpclient"><code>HTTPClient</code><a class="headerlink" href="#httpclient" title="Permanent link">&para;</a></h2>
 <p>The example uses <code>httpx.MockTransport</code> to run without a network: the fake
@@ -1710,17 +2387,103 @@ fetches), the destination may be <code>127.0.0.1</code> or the cloud metadata en
 </code></pre></div>
 <ul>
 <li><code>is_public_address</code> refuses loopback, private networks, link-local, CGNAT,
-  multicast and the IPv6 forms that carry an internal IPv4.</li>
+  multicast, the IPv6 forms that carry an internal IPv4 and every IPv6 outside
+  <code>2000::/3</code>.</li>
 <li><code>pin_public_address</code> resolves the name <strong>once</strong>, requires <strong>every</strong>
   address of the answer to be public and returns the IP to connect to — a
   DNS answer that changes after the check never reaches the connection.</li>
 <li>In production, pass <code>system_resolver</code> as the resolver.</li>
+</ul>
+<h2 id="form-body-form_encode">Form body: <code>form_encode</code><a class="headerlink" href="#form-body-form_encode" title="Permanent link">&para;</a></h2>
+<p>Stripe (among other APIs) takes writes as
+<code>application/x-www-form-urlencoded</code>, with nested objects in bracket
+notation. <code>form_encode</code> flattens the dict:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">form_encode</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">fields</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">form_encode</span><span class="p">(</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="p">{</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="s2">"amount"</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"10.50"</span><span class="p">),</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"user_id"</span><span class="p">:</span> <span class="mi">42</span><span class="p">},</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        <span class="s2">"items"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"price"</span><span class="p">:</span> <span class="s2">"price_123"</span><span class="p">,</span> <span class="s2">"quantity"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}],</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="s2">"paid"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="s2">"note"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="p">}</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">fields</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>amount 10.50
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>metadata[user_id] 42
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>items[0][price] price_123
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>items[0][quantity] 2
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>paid true
+</code></pre></div>
+<ul>
+<li>Pass the result as <code>data=</code> to <code>HTTPClient</code> or <code>httpx</code>.</li>
+<li><code>None</code> is <strong>dropped</strong> instead of becoming <code>""</code>: on these APIs an empty
+  string clears the field. <code>0</code> and <code>""</code> are sent.</li>
+<li>A boolean becomes <code>true</code>/<code>false</code>, an <code>Enum</code> its value, a date ISO 8601,
+  and <code>Decimal</code> keeps its exact text.</li>
+</ul>
+<h2 id="serving-a-file-304-206-and-416">Serving a file: <code>304</code>, <code>206</code> and <code>416</code><a class="headerlink" href="#serving-a-file-304-206-and-416" title="Permanent link">&para;</a></h2>
+<p>A route that delivers a file gets <code>If-None-Match</code>, <code>If-Modified-Since</code>,
+<code>Range</code> and <code>If-Range</code> from the browser. These functions decide the answer
+from the header values, with no request object:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span><span class="p">,</span> <span class="n">datetime</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.http</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">RangeNotSatisfiableError</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">format_http_date</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">if_range_allows</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">is_not_modified</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">resolve_byte_range</span><span class="p">,</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">)</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">SIZE</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">ETAG</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'"v7"'</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">MODIFIED</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">)</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="k">def</span><span class="w"> </span><span class="nf">answer</span><span class="p">(</span><span class="n">headers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    <span class="k">if</span> <span class="n">is_not_modified</span><span class="p">(</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>        <span class="n">if_none_match</span><span class="o">=</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"if-none-match"</span><span class="p">),</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        <span class="n">if_modified_since</span><span class="o">=</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"if-modified-since"</span><span class="p">),</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>        <span class="n">etag</span><span class="o">=</span><span class="n">ETAG</span><span class="p">,</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        <span class="n">last_modified</span><span class="o">=</span><span class="n">MODIFIED</span><span class="p">,</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    <span class="p">):</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>        <span class="k">return</span> <span class="s2">"304"</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">if_range_allows</span><span class="p">(</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"if-range"</span><span class="p">),</span> <span class="n">etag</span><span class="o">=</span><span class="n">ETAG</span><span class="p">,</span> <span class="n">last_modified</span><span class="o">=</span><span class="n">MODIFIED</span><span class="p">):</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>        <span class="k">return</span> <span class="s2">"200"</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>        <span class="n">part</span> <span class="o">=</span> <span class="n">resolve_byte_range</span><span class="p">(</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"range"</span><span class="p">),</span> <span class="n">SIZE</span><span class="p">)</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>    <span class="k">except</span> <span class="n">RangeNotSatisfiableError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"416 </span><span class="si">{</span><span class="n">error</span><span class="o">.</span><span class="n">content_range</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    <span class="k">return</span> <span class="s2">"200"</span> <span class="k">if</span> <span class="n">part</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"206 </span><span class="si">{</span><span class="n">part</span><span class="o">.</span><span class="n">content_range</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="nb">print</span><span class="p">(</span><span class="n">format_http_date</span><span class="p">(</span><span class="n">MODIFIED</span><span class="p">))</span>  <span class="c1"># Thu, 01 Jan 2026 12:00:00 GMT</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a><span class="nb">print</span><span class="p">(</span><span class="n">answer</span><span class="p">({</span><span class="s2">"if-none-match"</span><span class="p">:</span> <span class="s1">'"v7"'</span><span class="p">}))</span>  <span class="c1"># 304</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="nb">print</span><span class="p">(</span><span class="n">answer</span><span class="p">({</span><span class="s2">"range"</span><span class="p">:</span> <span class="s2">"bytes=900-"</span><span class="p">}))</span>  <span class="c1"># 206 bytes 900-999/1000</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="nb">print</span><span class="p">(</span><span class="n">answer</span><span class="p">({</span><span class="s2">"range"</span><span class="p">:</span> <span class="s2">"bytes=900-"</span><span class="p">,</span> <span class="s2">"if-range"</span><span class="p">:</span> <span class="s1">'"v6"'</span><span class="p">}))</span>  <span class="c1"># 200</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a><span class="nb">print</span><span class="p">(</span><span class="n">answer</span><span class="p">({</span><span class="s2">"range"</span><span class="p">:</span> <span class="s2">"bytes=5000-"</span><span class="p">}))</span>  <span class="c1"># 416 bytes */1000</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="nb">print</span><span class="p">(</span><span class="n">answer</span><span class="p">({</span><span class="s2">"range"</span><span class="p">:</span> <span class="s2">"bytes=0-9,20-29"</span><span class="p">}))</span>  <span class="c1"># 200</span>
+</code></pre></div>
+<ul>
+<li><code>If-None-Match</code>, when sent, decides alone; the date only counts without it.</li>
+<li>An <code>If-Range</code> that does not match returns the whole file: a resumed
+  download never mixes bytes of two versions.</li>
+<li>Several ranges in one <code>Range</code> return the whole file, which RFC 9110
+  allows.</li>
 </ul>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>HTTPClient</code> for HTTP calls with retries and the request id.</li>
 <li><code>async_retry</code> to retry any coroutine.</li>
 <li><code>pin_public_address</code> before connecting to a URL you did not choose.</li>
+<li><code>form_encode</code> in <code>data=</code> when the API only takes forms.</li>
+<li><code>is_not_modified</code> and <code>resolve_byte_range</code> when serving a file.</li>
 </ul>
 
 
@@ -1779,13 +2542,13 @@ fetches), the destination may be <code>127.0.0.1</code> or the cloud metadata en
         
         
           
-          <a href="../images/" class="md-footer__link md-footer__link--next" aria-label="Next: Images">
+          <a href="../host-metrics/" class="md-footer__link md-footer__link--next" aria-label="Next: Host metrics">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Images
+                Host metrics
               </div>
             </div>
             <div class="md-footer__button md-icon">

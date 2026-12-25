@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CPF, CNPJ, CEP, phone and PIX key validated and normalized, plus the 27 states with their municipalities, offline, for Pydantic fields.">
+        <meta name="description" content="CPF, CNPJ (numeric and alphanumeric), CEP, phone, vehicle plate and PIX key validated and normalized, plus the 27 states with their municipalities, offline, for Pydantic fields.">
       
       
       
         <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-common/en/br/">
       
       
-        <link rel="prev" href="../authz/">
+        <link rel="prev" href="../background/">
       
       
         <link rel="next" href="../cache/">
@@ -418,6 +418,48 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -470,6 +512,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../throttle/" class="md-nav__link">
         
   
@@ -506,6 +576,34 @@
     
   
     Authorization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background tasks
   
 
     
@@ -597,6 +695,61 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#alphanumeric-cnpj" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alphanumeric CNPJ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#show-a-document-punctuated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show a document punctuated
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pix-key-with-a-declared-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PIX key with a declared type
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vehicle-plate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vehicle plate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hide-documents-and-phones-in-free-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hide documents and phones in free text
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#states-regions-and-municipalities" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -608,10 +761,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-regex-pieces" class="md-nav__link">
+  <a href="#every-piece" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The regex pieces
+        Every piece
       
     </span>
   </a>
@@ -701,6 +854,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../dates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates and time zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../masking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Display masks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E-mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../enums/" class="md-nav__link">
         
   
@@ -737,6 +974,34 @@
     
   
     Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop-lag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event loop lag
   
 
     
@@ -869,6 +1134,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../host-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP anonymization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../images/" class="md-nav__link">
         
   
@@ -933,6 +1254,34 @@
     
   
     JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latency-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latency in Redis
   
 
     
@@ -1065,6 +1414,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../lifecycle/" class="md-nav__link">
         
   
@@ -1129,6 +1506,34 @@
     
   
     Mypy plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../oauth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OAuth and OIDC
   
 
     
@@ -1233,6 +1638,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../product-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../redaction/" class="md-nav__link">
         
   
@@ -1241,6 +1674,34 @@
     
   
     Redaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime types
   
 
     
@@ -1317,6 +1778,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../share/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharing and QR codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../signed-urls/" class="md-nav__link">
         
   
@@ -1325,6 +1814,62 @@
     
   
     Signed URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../signed-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slides and answer keys
   
 
     
@@ -1373,6 +1918,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status transitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/" class="md-nav__link">
         
   
@@ -1381,6 +1954,34 @@
     
   
     Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaks
   
 
     
@@ -1429,6 +2030,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time per layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../utils/" class="md-nav__link">
         
   
@@ -1437,6 +2066,62 @@
     
   
     Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webpush/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
   
 
     
@@ -1522,6 +2207,61 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#alphanumeric-cnpj" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alphanumeric CNPJ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#show-a-document-punctuated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show a document punctuated
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pix-key-with-a-declared-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PIX key with a declared type
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vehicle-plate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vehicle plate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hide-documents-and-phones-in-free-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hide documents and phones in free text
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#states-regions-and-municipalities" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1533,10 +2273,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-regex-pieces" class="md-nav__link">
+  <a href="#every-piece" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The regex pieces
+        Every piece
       
     </span>
   </a>
@@ -1579,11 +2319,18 @@
 code), phone, UF (state), city, PIX key. Each has a mask, check digits or a
 closed list of values, and writing the regex by hand in every service is the
 quickest way to accept <code>111.111.111-11</code> as a CPF.</p>
-<p><code>tempest_common.br</code> covers that with two modules:</p>
+<p><code>tempest_common.br</code> covers that with these modules:</p>
 <ul>
 <li><code>tempest_common.br.regex</code>: patterns, <code>is_valid_*</code>, <code>normalize_*</code> and
   ready-made <code>Annotated</code> types for Pydantic (<code>CPFField</code>, <code>CEPField</code>,
   <code>PixKeyField</code>...).</li>
+<li><code>tempest_common.br.cnpj</code>: the CNPJ check digits, numeric or alphanumeric,
+  and a generator for tests.</li>
+<li><code>tempest_common.br.formatting</code>: CPF and CNPJ punctuated, for display.</li>
+<li><code>tempest_common.br.plates</code>: vehicle plates, old format and Mercosul.</li>
+<li><code>tempest_common.br.redaction</code>: <code>BrazilianRedactionPolicy</code>, which hides CPF,
+  CNPJ and phone inside free text.</li>
+<li><code>tempest_common.br.masking</code>: display masks.</li>
 <li><code>tempest_common.br.locations</code>: the 27 states, the IBGE regions and the
   municipalities of each UF, read from a JSON file shipped <strong>inside the
   wheel</strong>. No network.</li>
@@ -1641,8 +2388,8 @@ quickest way to accept <code>111.111.111-11</code> as a CPF.</p>
 </code></pre></div>
 <p>What happened:</p>
 <ol>
-<li>Each field accepted the masked form and kept the canonical one, digits
-   only. That is what goes to the database.</li>
+<li>Each field accepted the masked form and kept the canonical one, without
+   punctuation. That is what goes to the database.</li>
 <li><code>UFField</code> accepts <code>"sp"</code> and returns <code>UFEnum.SP</code>.</li>
 <li><code>MobilePhoneBRField</code> refuses landlines: the question every WhatsApp or SMS
    delivery needs answered, and <code>is_valid_phone_br</code> alone does not answer it.</li>
@@ -1657,22 +2404,143 @@ data arrives (JSON, form). Passing <code>uf="sp"</code> straight to the construc
 works at runtime, but mypy with the Pydantic plugin (<code>init_typed = true</code>)
 refuses it, because the field is typed as <code>UFEnum</code>.</p>
 </div>
+<h2 id="alphanumeric-cnpj">Alphanumeric CNPJ<a class="headerlink" href="#alphanumeric-cnpj" title="Permanent link">&para;</a></h2>
+<p>Since July 2026 Receita Federal (the Brazilian tax authority) issues CNPJs
+with letters in the first twelve positions (IN RFB 2.229/2024). The length,
+the mask and the two check digits stay, and a digits-only CNPJ is still valid.
+Every function, field and PIX key here accepts both formats:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">PixKeyType</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">cnpj_check_digits</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">detect_pix_key_type</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">generate_cnpj</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">is_valid_cnpj</span><span class="p">,</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">normalize_cpf_cnpj</span><span class="p">,</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">normalize_pix_key</span><span class="p">,</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">)</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">is_valid_cnpj</span><span class="p">(</span><span class="s2">"12.ABC.345/01DE-35"</span><span class="p">))</span>  <span class="c1"># True</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">normalize_cpf_cnpj</span><span class="p">(</span><span class="s2">"12.abc.345/01de-35"</span><span class="p">))</span>  <span class="c1"># 12ABC34501DE35</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">normalize_cpf_cnpj</span><span class="p">(</span><span class="s2">"11.222.333/0001-81"</span><span class="p">))</span>  <span class="c1"># 11222333000181</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">detect_pix_key_type</span><span class="p">(</span><span class="s2">"12ABC34501DE35"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">PixKeyType</span><span class="o">.</span><span class="n">CNPJ</span><span class="p">)</span>  <span class="c1"># True</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">normalize_pix_key</span><span class="p">(</span><span class="s2">"12.ABC.345/01DE-35"</span><span class="p">))</span>  <span class="c1"># 12ABC34501DE35</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">cnpj_check_digits</span><span class="p">(</span><span class="s2">"12ABC34501DE"</span><span class="p">))</span>  <span class="c1"># 35</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">is_valid_cnpj</span><span class="p">(</span><span class="n">generate_cnpj</span><span class="p">()))</span>  <span class="c1"># True</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">generate_cnpj</span><span class="p">(</span><span class="n">alphanumeric</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">7</span><span class="p">)))</span>  <span class="c1"># B5N2JD2I1F2326</span>
+</code></pre></div>
+<p><code>cnpj_check_digits</code> follows Receita's
+<a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/documentos-tecnicos/cnpj/manual-dv-cnpj.pdf">check-digit manual</a>:
+modulo 11, each character worth its ASCII code minus 48. The
+<code>12.ABC.345/01DE-35</code> in the example is the one the manual itself works out.</p>
+<div class="admonition warning">
+<p class="admonition-title">What changes in your code</p>
+<ul>
+<li>The CNPJ column has to be <strong>text</strong>: 14 characters, not an integer.</li>
+<li><code>only_digits</code> on an alphanumeric CNPJ throws the letters away and
+  returns another number. Use <code>normalize_cnpj</code> or <code>normalize_cpf_cnpj</code>.</li>
+<li>Telling CPF from CNPJ by counting digits stops working. Compare the
+  length of the <strong>normalized</strong> value: 11 is a CPF, 14 a CNPJ.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Lower case</p>
+<p>The official grammar is upper case, and that is what <code>CNPJ_PATTERN</code>
+describes. <code>is_valid_cnpj</code> and the <code>normalize_*</code> read lower case as a
+typing slip, the way they read the mask, and return upper case.</p>
+</div>
+<p><code>generate_cnpj</code> does not consult Receita: the number has correct check digits
+and may belong to a real company. It is for tests and seed data.</p>
+<h2 id="show-a-document-punctuated">Show a document punctuated<a class="headerlink" href="#show-a-document-punctuated" title="Permanent link">&para;</a></h2>
+<p><code>normalize_cpf_cnpj</code> is for storing; <code>format_cpf_cnpj</code> is for showing. Both
+validate first and raise <code>ValidationValueError</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_cpf_cnpj</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">format_cpf_cnpj</span><span class="p">(</span><span class="s2">"52998224725"</span><span class="p">))</span>  <span class="c1"># 529.982.247-25</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">format_cpf_cnpj</span><span class="p">(</span><span class="s2">"11222333000181"</span><span class="p">))</span>  <span class="c1"># 11.222.333/0001-81</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">format_cpf_cnpj</span><span class="p">(</span><span class="s2">"12ABC34501DE35"</span><span class="p">))</span>  <span class="c1"># 12.ABC.345/01DE-35</span>
+</code></pre></div>
+<p>To show only part of the document, use the <a href="../masking/">display mask</a>.</p>
+<h2 id="pix-key-with-a-declared-type">PIX key with a declared type<a class="headerlink" href="#pix-key-with-a-declared-type" title="Permanent link">&para;</a></h2>
+<p>Eleven digits without <code>+55</code> can be a phone <strong>and</strong> a valid CPF at once: every
+CPF whose third digit is <code>9</code> has the shape of a mobile number. The key alone
+does not say which one it is, so ask the user for the type and pass it on:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">model_validator</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixKeyType</span><span class="p">,</span> <span class="n">validate_pix_key</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">validate_pix_key</span><span class="p">(</span><span class="s2">"52998224725"</span><span class="p">,</span> <span class="n">PixKeyType</span><span class="o">.</span><span class="n">PHONE</span><span class="p">))</span>  <span class="c1"># +5552998224725</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">validate_pix_key</span><span class="p">(</span><span class="s2">"52998224725"</span><span class="p">,</span> <span class="n">PixKeyType</span><span class="o">.</span><span class="n">CPF</span><span class="p">))</span>  <span class="c1"># 52998224725</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">validate_pix_key</span><span class="p">(</span><span class="s2">"52998224725"</span><span class="p">))</span>  <span class="c1"># 52998224725</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">WithdrawalSchema</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">pix_key_type</span><span class="p">:</span> <span class="n">PixKeyType</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">pix_key</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">normalize_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pix_key</span> <span class="o">=</span> <span class="n">validate_pix_key</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pix_key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pix_key_type</span><span class="p">)</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>        <span class="k">return</span> <span class="bp">self</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="n">row</span> <span class="o">=</span> <span class="n">WithdrawalSchema</span><span class="p">(</span><span class="n">pix_key_type</span><span class="o">=</span><span class="n">PixKeyType</span><span class="o">.</span><span class="n">PHONE</span><span class="p">,</span> <span class="n">pix_key</span><span class="o">=</span><span class="s2">"(11) 98888-7777"</span><span class="p">)</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">pix_key</span><span class="p">)</span>  <span class="c1"># +5511988887777</span>
+</code></pre></div>
+<p>The declared type wins when the value is valid for it, and a phone comes out
+in E.164, the form the DICT (BACEN's key directory) stores. A value that is
+not of that type raises <code>ValidationValueError</code> with the code
+<code>INVALID_PIX_KEY</code>. Without a type, <code>normalize_pix_key</code>'s rule holds: eleven
+ambiguous digits are a CPF.</p>
+<h2 id="vehicle-plate">Vehicle plate<a class="headerlink" href="#vehicle-plate" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_valid_car_plate</span><span class="p">,</span> <span class="n">normalize_car_plate</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">normalize_car_plate</span><span class="p">(</span><span class="s2">"abc1234"</span><span class="p">))</span>  <span class="c1"># ABC-1234</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">normalize_car_plate</span><span class="p">(</span><span class="s2">"abc-1d23"</span><span class="p">))</span>  <span class="c1"># ABC1D23</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">is_valid_car_plate</span><span class="p">(</span><span class="s2">"ABC12345"</span><span class="p">))</span>  <span class="c1"># False</span>
+</code></pre></div>
+<p>The canonical spelling is <code>ABC-1234</code> for the old plate and <code>ABC1D23</code> for
+Mercosul. Always store the normalized one: the same plate typed two ways
+becomes the same text in the column. In a schema the field is
+<code>CarPlateField</code>. Only the format is checked, because a plate has no check
+digit.</p>
+<h2 id="hide-documents-and-phones-in-free-text">Hide documents and phones in free text<a class="headerlink" href="#hide-documents-and-phones-in-free-text" title="Permanent link">&para;</a></h2>
+<p><code>BrazilianRedactionPolicy</code> is a <a href="../redaction/"><code>RedactionPolicy</code></a> that also
+hides CPF, CNPJ and phone numbers. It takes the same arguments and fits
+wherever a policy goes: <code>RedactionFilter</code>, <code>configure_logging</code>,
+<code>make_sentry_before_send</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrazilianRedactionPolicy</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">policy</span> <span class="o">=</span> <span class="n">BrazilianRedactionPolicy</span><span class="p">()</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"refund of 529.982.247-25"</span><span class="p">))</span>  <span class="c1"># refund of [REDACTED]</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"invoice from 12ABC34501DE35"</span><span class="p">))</span>  <span class="c1"># invoice from [REDACTED]</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"call (86) 99999-8888"</span><span class="p">))</span>  <span class="c1"># call [REDACTED]</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"order 12345678901"</span><span class="p">))</span>  <span class="c1"># order 12345678901</span>
+</code></pre></div>
+<p>A punctuated document always goes; without punctuation, only when the check
+digits are right, so an 11-digit order number stays in the log. A number
+shaped like an area code plus a phone goes, whatever it is. A person's name is
+not recognized by any pattern.</p>
 <h2 id="states-regions-and-municipalities">States, regions and municipalities<a class="headerlink" href="#states-regions-and-municipalities" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">RegionEnum</span><span class="p">,</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">city_choices</span><span class="p">,</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">get_state</span><span class="p">,</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">is_valid_city</span><span class="p">,</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">states_by_region</span><span class="p">,</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">uf_choices</span><span class="p">,</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">)</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">state</span> <span class="o">=</span> <span class="n">get_state</span><span class="p">(</span><span class="s2">"pi"</span><span class="p">)</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">cities</span><span class="p">))</span>  <span class="c1"># Piauí Nordeste 224</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="nb">print</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">uf</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states_by_region</span><span class="p">(</span><span class="n">RegionEnum</span><span class="o">.</span><span class="n">SOUTH</span><span class="p">)])</span>  <span class="c1"># ['PR', 'RS', 'SC']</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">is_valid_city</span><span class="p">(</span><span class="s2">"PI"</span><span class="p">,</span> <span class="s2">"teresina"</span><span class="p">))</span>  <span class="c1"># True</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">uf_choices</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>  <span class="c1"># {'value': 'AC', 'label': 'Acre'}</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">city_choices</span><span class="p">(</span><span class="s2">"AC"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>  <span class="c1"># {'value': 'Acrelândia', 'label': 'Acrelândia'}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">RegionEnum</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">city_choices</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">get_state</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">is_valid_city</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">states_by_region</span><span class="p">,</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">uf_choices</span><span class="p">,</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">)</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">state</span> <span class="o">=</span> <span class="n">get_state</span><span class="p">(</span><span class="s2">"pi"</span><span class="p">)</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">cities</span><span class="p">))</span>  <span class="c1"># Piauí Nordeste 224</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="nb">print</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">uf</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states_by_region</span><span class="p">(</span><span class="n">RegionEnum</span><span class="o">.</span><span class="n">SOUTH</span><span class="p">)])</span>  <span class="c1"># ['PR', 'RS', 'SC']</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">is_valid_city</span><span class="p">(</span><span class="s2">"PI"</span><span class="p">,</span> <span class="s2">"teresina"</span><span class="p">))</span>  <span class="c1"># True</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">uf_choices</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>  <span class="c1"># {'value': 'AC', 'label': 'Acre'}</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">city_choices</span><span class="p">(</span><span class="s2">"AC"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>  <span class="c1"># {'value': 'Acrelândia', 'label': 'Acrelândia'}</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1706,7 +2574,7 @@ refuses it, because the field is typed as <code>UFEnum</code>.</p>
 </table>
 <p>The JSON is read once, on the first call, and cached
 (<code>functools.lru_cache</code>) for the rest of the process.</p>
-<h2 id="the-regex-pieces">The <code>regex</code> pieces<a class="headerlink" href="#the-regex-pieces" title="Permanent link">&para;</a></h2>
+<h2 id="every-piece">Every piece<a class="headerlink" href="#every-piece" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1732,11 +2600,31 @@ refuses it, because the field is typed as <code>UFEnum</code>.</p>
 <td>PIX key (CPF, CNPJ, e-mail, phone or random)</td>
 </tr>
 <tr>
+<td><code>validate_pix_key</code></td>
+<td>the PIX key checked against the type the user declared</td>
+</tr>
+<tr>
+<td><code>format_cpf_cnpj</code></td>
+<td>validates and returns the punctuated form</td>
+</tr>
+<tr>
+<td><code>is_valid_car_plate</code>, <code>normalize_car_plate</code>, <code>CAR_PLATE_PATTERN</code></td>
+<td>old and Mercosul plates</td>
+</tr>
+<tr>
+<td><code>cnpj_check_digits</code>, <code>generate_cnpj</code></td>
+<td>the two digits of a 12-position base, and a valid CNPJ for tests</td>
+</tr>
+<tr>
+<td><code>mask_cpf_cnpj</code>, <code>mask_pix_key</code></td>
+<td><a href="../masking/">display mask</a> of a document and of a PIX key</td>
+</tr>
+<tr>
 <td><code>only_digits</code> and the <code>normalize_*</code></td>
 <td>strip the mask; the <code>normalize_*</code> raise <code>ValidationValueError</code> on an invalid value</td>
 </tr>
 <tr>
-<td><code>CPFField</code>, <code>CNPJField</code>, <code>CPFOrCNPJField</code>, <code>CEPField</code>, <code>PhoneBRField</code>, <code>MobilePhoneBRField</code>, <code>PixKeyField</code>, <code>UFField</code>, <code>CityNameField</code></td>
+<td><code>CPFField</code>, <code>CNPJField</code>, <code>CPFOrCNPJField</code>, <code>CEPField</code>, <code>PhoneBRField</code>, <code>MobilePhoneBRField</code>, <code>PixKeyField</code>, <code>CarPlateField</code>, <code>UFField</code>, <code>CityNameField</code></td>
 <td><code>Annotated</code> types for Pydantic fields</td>
 </tr>
 </tbody>
@@ -1750,7 +2638,10 @@ according to <code>Accept-Language</code>.</p>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Use the <code>*Field</code> types in the schema and store the canonical value.</li>
+<li>A CNPJ is 14 characters of text, with or without letters.</li>
+<li>A PIX key typed by the user: ask for the type and use <code>validate_pix_key</code>.</li>
 <li><code>normalize_*</code> raises <code>ValidationValueError</code>, which is a <code>ValueError</code>.</li>
+<li>Personal data in free text: <code>BrazilianRedactionPolicy</code>.</li>
 <li>The municipality dataset ships in the wheel; no network call.</li>
 </ul>
 
@@ -1793,7 +2684,7 @@ according to <code>Accept-Language</code>.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../authz/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Authorization">
+          <a href="../background/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Background tasks">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1803,7 +2694,7 @@ according to <code>Accept-Language</code>.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Authorization
+                Background tasks
               </div>
             </div>
           </a>

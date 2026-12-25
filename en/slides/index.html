@@ -1,0 +1,3202 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Turn lesson text into slides, answer keys or PDF without a framework: typed parser, vocabulary in your language, HTML, PDF, PPTX, DOCX, Markdown to PDF and Mermaid.">
+      
+      
+      
+        <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-common/en/slides/">
+      
+      
+        <link rel="prev" href="../signed-ids/">
+      
+      
+        <link rel="next" href="../spreadsheet/">
+      
+      
+        
+          <link rel="alternate" href="../../slides/" hreflang="pt">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Slides and answer keys - tempest-common</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#slides-answer-keys-and-markdown-to-pdf" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../" title="tempest-common" class="md-header__button md-logo" aria-label="tempest-common" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tempest-common
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Slides and answer keys
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../slides/" hreflang="pt" class="md-select__link">
+              Português (BR)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English (US)
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mauriciobenjamin700/tempest-common" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-common
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="tempest-common" class="md-nav__button md-logo" aria-label="tempest-common" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tempest-common
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mauriciobenjamin700/tempest-common" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-common
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../throttle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attempt throttle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authorization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates and time zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../masking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Display masks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E-mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop-lag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event loop lag
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eventsourcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event sourcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP anonymization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introspection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latency-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latency in Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lazy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lazy re-exports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messages (i18n)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../money/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Money
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mypy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mypy plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../oauth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OAuth and OIDC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination and search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passwords/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passwords
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../product-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../share/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharing and QR codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../signed-urls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../signed-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slides and answer keys
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slides and answer keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#your-first-deck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your first deck
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Your first deck">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#slides-that-do-not-overflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slides that do not overflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-vocabulary-text-in-your-services-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The vocabulary: text in your service's language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#every-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#answer-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Answer keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#markdown-to-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markdown to PDF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Markdown to PDF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#markdown-with-images-the-zip-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markdown with images: the .zip archive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mermaid-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mermaid diagrams
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recap
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spreadsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spreadsheets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status transitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time per layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webpush/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#your-first-deck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your first deck
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Your first deck">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#slides-that-do-not-overflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slides that do not overflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-vocabulary-text-in-your-services-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The vocabulary: text in your service's language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#every-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#answer-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Answer keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#markdown-to-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markdown to PDF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Markdown to PDF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#markdown-with-images-the-zip-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markdown with images: the .zip archive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mermaid-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mermaid diagrams
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recap
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="slides-answer-keys-and-markdown-to-pdf">Slides, answer keys and Markdown to PDF<a class="headerlink" href="#slides-answer-keys-and-markdown-to-pdf" title="Permanent link">&para;</a></h1>
+<p>A service that teaches — or that asks a language model to put a lesson
+together — ends up holding text like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Lesson 1: Logic gates
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>What a gate is
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>A logic gate maps binary inputs to a single binary output.
+</code></pre></div>
+<p>And it has to deliver that as a presentation, as a PDF to print, as a
+presenter handout. The usual path is one parser per format, each with its own
+idea of what a bullet is, and the PowerPoint ends up saying one thing and the
+PDF another.</p>
+<p><code>tempest_common.slides</code> reads the text <strong>once</strong>, into a typed object, and
+every format comes out of that same object: HTML, PDF, PPTX, DOCX and
+Markdown. The same holds for answer keys (numbered questions and answers) and
+for free-form Markdown turned into PDF, with the stylesheet you choose — ABNT
+included.</p>
+<div class="admonition info">
+<p class="admonition-title">Required extra</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[slides]"</span>
+</code></pre></div>
+Brings in <code>weasyprint</code>, <code>jinja2</code>, <code>python-pptx</code>, <code>python-docx</code> and
+<code>markdown</code>. The PDF uses the same engine as
+<a href="../pdf/"><code>tempest_common.pdf</code></a>, so it <strong>needs the same system libraries</strong>
+(Pango and fontconfig). The parser and the schemas import without the
+extra: each engine loads on first use.</p>
+</div>
+<h2 id="your-first-deck">Your first deck<a class="headerlink" href="#your-first-deck" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># scripts/lesson.py</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.slides</span><span class="w"> </span><span class="kn">import</span> <span class="n">SlideDeck</span><span class="p">,</span> <span class="n">SlideRenderer</span><span class="p">,</span> <span class="n">parse_slides</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">SOURCE</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"""Lesson 1: Logic gates</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="s2">What a gate is</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="s2">A logic gate maps binary inputs to a single binary output.</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="s2">Notes: ask the class for a real-world example first.</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="s2">The gates you will meet</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="s2">- NOT gate: inverts its only input, so 0 becomes 1.</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="s2">- AND gate: outputs 1 only when every input is 1.</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="s2">- OR gate: outputs 1 when at least one input is 1.</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="s2">Conclusion</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="s2">Every digital circuit is built from a handful of gates.</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="s2">"""</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="sd">"""Parse the lesson and render it as HTML and PowerPoint."""</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="n">deck</span><span class="p">:</span> <span class="n">SlideDeck</span> <span class="o">=</span> <span class="n">parse_slides</span><span class="p">(</span><span class="n">SOURCE</span><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="n">renderer</span> <span class="o">=</span> <span class="n">SlideRenderer</span><span class="p">()</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="n">html</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">html</span><span class="p">(</span><span class="n">deck</span><span class="p">)</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="n">pptx</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="k">await</span> <span class="n">renderer</span><span class="o">.</span><span class="n">pptx</span><span class="p">(</span><span class="n">deck</span><span class="p">)</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">html</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"&lt;section"</span><span class="p">),</span> <span class="n">pptx</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># 4 b'PK'</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    <span class="k">for</span> <span class="n">slide</span> <span class="ow">in</span> <span class="n">deck</span><span class="o">.</span><span class="n">slides</span><span class="p">:</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">slide</span><span class="o">.</span><span class="n">slide_number</span><span class="p">,</span> <span class="n">slide</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">slide</span><span class="o">.</span><span class="n">title</span><span class="p">)</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>Run it and you get this (<code>pptx</code> holds the file's bytes; save them with
+<code>Path("lesson.pptx").write_bytes(pptx)</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>4 b'PK'
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>1 lesson_title Logic gates
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>2 content What a gate is
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>3 bullets The gates you will meet
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>4 conclusion Conclusion
+</code></pre></div>
+<p>Four slides, and every line of the text landed somewhere:</p>
+<ul>
+<li><strong><code>Lesson 1: Logic gates</code></strong> opens a lesson and becomes its cover
+  (<code>lesson_title</code>). The deck title, when you pass no <code>deck_title=</code>, is the
+  first lesson's.</li>
+<li><strong>A short line (4 to 90 characters), capitalized, with no closing
+  punctuation</strong> (<code>What a gate is</code>) opens a section; a single word needs at
+  least 8 characters, so a stray <code>Yes</code> does not open one. The section title is the slide title.</li>
+<li><strong>A paragraph</strong> under a section becomes a content slide (<code>content</code>).</li>
+<li><strong><code>Term: description</code></strong> becomes a bullet, and the bullets of a section share
+  one slide (<code>bullets</code>). The leading dash is optional.</li>
+<li><strong><code>Notes:</code></strong> is a speaker note, attached to the paragraph or bullet right
+  above it.</li>
+<li><strong>A section whose title contains <code>conclusion</code></strong> becomes a conclusion slide.</li>
+</ul>
+<p><code>parse_slides</code> is synchronous: it is pure CPU over a string. The renderers
+that produce binaries (<code>pdf</code>, <code>pptx</code>, <code>docx</code>) are <code>async</code> and run in a worker
+thread, so a long deck does not block the event loop.</p>
+<div class="admonition tip">
+<p class="admonition-title">What does not become a bullet</p>
+<p>A sentence with a colon in the middle would pass as a bullet if the rule
+were just "has a <code>:</code>". So the term must start with a capital, have at most
+8 words and 80 characters, carry no <code>.,!?;</code> and no unbalanced
+parenthesis, and contain no sentence verb (<code>is</code>, <code>are</code>, <code>means</code>, …);
+the description needs at least 20 characters. <code>The result is: 42 after
+the second pass.</code> stays a paragraph — without the full stop, the same
+line on its own becomes a section title.</p>
+</div>
+<h3 id="slides-that-do-not-overflow">Slides that do not overflow<a class="headerlink" href="#slides-that-do-not-overflow" title="Permanent link">&para;</a></h3>
+<p>A section with a lot of content becomes more than one slide, instead of one
+slide in a tiny font:</p>
+<ul>
+<li><strong>More than 6 bullets</strong> open another slide with the same title. Measured
+  with 8 bullets in a section: one slide with 6 and another with 2.</li>
+<li><strong>Paragraphs</strong> group up to 700 characters per slide. A paragraph is never
+  cut: one longer than the limit sits alone on its own slide.</li>
+</ul>
+<h2 id="the-vocabulary-text-in-your-services-language">The vocabulary: text in your service's language<a class="headerlink" href="#the-vocabulary-text-in-your-services-language" title="Permanent link">&para;</a></h2>
+<p>The markers the parser reads and the labels the renderers print are not
+fixed. They live in a <code>SlideVocabulary</code>, English by default. A service that
+writes Portuguese passes its own:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.slides</span><span class="w"> </span><span class="kn">import</span> <span class="n">SlideDeck</span><span class="p">,</span> <span class="n">SlideVocabulary</span><span class="p">,</span> <span class="n">parse_slides</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">PT_BR</span><span class="p">:</span> <span class="n">SlideVocabulary</span> <span class="o">=</span> <span class="n">SlideVocabulary</span><span class="p">(</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">lesson_pattern</span><span class="o">=</span><span class="sa">r</span><span class="s2">"^Aula\s+(\d+)\s*:\s*(.+?)\s*$"</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">notes_pattern</span><span class="o">=</span><span class="sa">r</span><span class="s2">"^(?:Notas|Nota)\s*:\s*(.+)$"</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">conclusion_marker</span><span class="o">=</span><span class="s2">"conclus"</span><span class="p">,</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">sentence_verbs</span><span class="o">=</span><span class="p">(</span><span class="s2">" é "</span><span class="p">,</span> <span class="s2">" são "</span><span class="p">,</span> <span class="s2">" foi "</span><span class="p">,</span> <span class="s2">" foram "</span><span class="p">,</span> <span class="s2">" será "</span><span class="p">,</span> <span class="s2">" tem "</span><span class="p">,</span> <span class="s2">" significa "</span><span class="p">),</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">default_lesson_title</span><span class="o">=</span><span class="s2">"Conteúdo"</span><span class="p">,</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">lesson_label</span><span class="o">=</span><span class="s2">"Aula </span><span class="si">{index}</span><span class="s2">"</span><span class="p">,</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="n">conclusion_label</span><span class="o">=</span><span class="s2">"Conclusão"</span><span class="p">,</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">handout_subtitle</span><span class="o">=</span><span class="s2">"Roteiro do apresentador"</span><span class="p">,</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="n">handout_cover_note</span><span class="o">=</span><span class="s2">"Slide de capa."</span><span class="p">,</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">notes_heading</span><span class="o">=</span><span class="s2">"Notas do apresentador"</span><span class="p">,</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="n">language</span><span class="o">=</span><span class="s2">"pt-BR"</span><span class="p">,</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="p">)</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="n">TEXT</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"""Aula 1: Portas lógicas</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="s2">O que é uma porta</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="s2">Uma porta lógica recebe entradas binárias e devolve uma única saída binária.</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="s2">Notas: peça um exemplo do dia a dia antes de seguir.</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="s2">As portas básicas</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="s2">- Porta NOT: inverte a única entrada, então 0 vira 1.</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="s2">- Porta AND: devolve 1 só quando todas as entradas valem 1.</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="s2">Conclusão</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="s2">Todo circuito digital é montado a partir de poucas portas.</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="s2">"""</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="n">deck</span><span class="p">:</span> <span class="n">SlideDeck</span> <span class="o">=</span> <span class="n">parse_slides</span><span class="p">(</span><span class="n">TEXT</span><span class="p">,</span> <span class="n">vocabulary</span><span class="o">=</span><span class="n">PT_BR</span><span class="p">)</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="k">for</span> <span class="n">slide</span> <span class="ow">in</span> <span class="n">deck</span><span class="o">.</span><span class="n">slides</span><span class="p">:</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">slide</span><span class="o">.</span><span class="n">slide_number</span><span class="p">,</span> <span class="n">slide</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">slide</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">slide</span><span class="o">.</span><span class="n">subtitle</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1 lesson_title Portas lógicas Aula 1
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>2 content O que é uma porta None
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>3 bullets As portas básicas None
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>4 conclusion Conclusão None
+</code></pre></div>
+<p>Two parts, with different jobs:</p>
+<ul>
+<li><strong>Markers</strong> (<code>lesson_pattern</code>, <code>notes_pattern</code>, <code>conclusion_marker</code>,
+  <code>sentence_verbs</code>, <code>ignored_lines</code>) decide how the text is <strong>read</strong>. Both
+  patterns are regular expressions, matched case-insensitively;
+  <code>lesson_pattern</code> needs two groups (number and title), <code>notes_pattern</code> one
+  (the note text). <code>conclusion_marker="conclus"</code> matches <code>Conclusão</code> and
+  <code>Conclusões</code>.</li>
+<li><strong>Labels</strong> (<code>lesson_label</code>, <code>conclusion_label</code>, <code>handout_subtitle</code>,
+  <code>notes_heading</code>, <code>slide_label</code>, <code>language</code>, …) decide what is <strong>printed</strong>.
+  <code>{index}</code> in <code>lesson_label</code> becomes the lesson number; <code>language</code> goes into
+  <code>&lt;html lang&gt;</code>.</li>
+</ul>
+<p>Without the vocabulary, the same Portuguese text comes out wrong — and with no
+error at all, because nothing in it is invalid, it just is not what you meant.
+Measured with the English default over the <code>TEXT</code> above:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>[('lesson_title', 'Content'), ('content', 'O que é uma porta'),
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a> ('bullets', 'O que é uma porta'), ('bullets', 'As portas básicas'),
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a> ('content', 'Conclusão')]
+</code></pre></div>
+<p><code>Aula 1:</code> opened no lesson (the cover is the implicit <code>Content</code> one), the
+<code>Notas:</code> line became a bullet and the conclusion became an ordinary slide.</p>
+<div class="admonition warning">
+<p class="admonition-title">Pass the same vocabulary to the renderer</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.slides</span><span class="w"> </span><span class="kn">import</span> <span class="n">SlideRenderer</span><span class="p">,</span> <span class="n">SlideVocabulary</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">PT_BR</span><span class="p">:</span> <span class="n">SlideVocabulary</span> <span class="o">=</span> <span class="n">SlideVocabulary</span><span class="p">(</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">lesson_pattern</span><span class="o">=</span><span class="sa">r</span><span class="s2">"^Aula\s+(\d+)\s*:\s*(.+?)\s*$"</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">lesson_label</span><span class="o">=</span><span class="s2">"Aula </span><span class="si">{index}</span><span class="s2">"</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">conclusion_label</span><span class="o">=</span><span class="s2">"Conclusão"</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">renderer</span><span class="p">:</span> <span class="n">SlideRenderer</span> <span class="o">=</span> <span class="n">SlideRenderer</span><span class="p">(</span><span class="n">vocabulary</span><span class="o">=</span><span class="n">PT_BR</span><span class="p">)</span>
+</code></pre></div>
+The parser uses the markers; the renderer, the labels. A
+<code>SlideRenderer()</code> without a vocabulary prints <code>Lesson 1</code> and <code>Conclusion</code>
+on a deck read in Portuguese. Build the vocabulary once, as a service
+constant, and hand it to both.</p>
+</div>
+<p>An invalid pattern fails at <strong>construction</strong>, far from the first user text,
+and the message names the field:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ValueError: lesson_pattern needs two groups: number and title
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ValueError: lesson_pattern is not a valid regular expression: missing ), unterminated subpattern at position 0
+</code></pre></div>
+<h2 id="every-format">Every format<a class="headerlink" href="#every-format" title="Permanent link">&para;</a></h2>
+<p>One <code>SlideDeck</code>, five outputs:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Call</th>
+<th>Speaker notes</th>
+<th>Theme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML</td>
+<td><code>renderer.html(deck, theme=...)</code> — sync, <code>str</code></td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td><code>await renderer.pdf(deck, theme=...)</code> — <code>bytes</code></td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>PPTX</td>
+<td><code>await renderer.pptx(deck, theme=...)</code> — <code>bytes</code></td>
+<td>in the notes pane</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>DOCX</td>
+<td><code>await renderer.docx(deck)</code> — <code>bytes</code></td>
+<td>a block per page</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td><code>renderer.markdown(deck)</code> — sync, <code>str</code></td>
+<td>a <code>Note:</code> block</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># scripts/formats.py</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.slides</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">SlideDeck</span><span class="p">,</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">SlideRenderer</span><span class="p">,</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">SlideThemeEnum</span><span class="p">,</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="n">parse_slides</span><span class="p">,</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="p">)</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="n">TEXT</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"""Lesson 1: Logic gates</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="s2">What a gate is</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="s2">A logic gate maps binary inputs to a single binary output.</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="s2">Notes: ask the class for a real-world example first.</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="s2">"""</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="w">    </span><span class="sd">"""Render one deck in every format."""</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="n">deck</span><span class="p">:</span> <span class="n">SlideDeck</span> <span class="o">=</span> <span class="n">parse_slides</span><span class="p">(</span><span class="n">TEXT</span><span class="p">)</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="n">renderer</span> <span class="o">=</span> <span class="n">SlideRenderer</span><span class="p">(</span><span class="n">max_concurrent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>    <span class="n">html</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">html</span><span class="p">(</span><span class="n">deck</span><span class="p">)</span>
+<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>    <span class="n">markdown</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">renderer</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="n">deck</span><span class="p">)</span>
+<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>    <span class="n">pdf</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="k">await</span> <span class="n">renderer</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">deck</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">SlideThemeEnum</span><span class="o">.</span><span class="n">DARK</span><span class="p">)</span>
+<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>    <span class="n">pptx</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="k">await</span> <span class="n">renderer</span><span class="o">.</span><span class="n">pptx</span><span class="p">(</span><span class="n">deck</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">SlideThemeEnum</span><span class="o">.</span><span class="n">DARK</span><span class="p">)</span>
+<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>    <span class="n">docx</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="k">await</span> <span class="n">renderer</span><span class="o">.</span><span class="n">docx</span><span class="p">(</span><span class="n">deck</span><span class="p">)</span>
+<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">html</span><span class="p">[:</span><span class="mi">15</span><span class="p">],</span> <span class="n">pdf</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span> <span class="n">pptx</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">docx</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># &lt;!DOCTYPE html&gt; b'%PDF-' b'PK' b'PK'</span>
+<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">markdown</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># &lt;!-- Deck: Logic gates --&gt;</span>
+<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>
+<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>
+<a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>What each one delivers, measured on the four-slide deck from the start:</p>
+<ul>
+<li><strong>HTML</strong> is a single document, CSS inlined and nothing fetched — it opens
+  offline and fits an <code>&lt;iframe srcdoc&gt;</code> preview. Every value is escaped.</li>
+<li><strong>PDF</strong> is that same HTML laid out: one page per slide, 960 × 540 pt
+  (1280 × 720 px). The four slides gave four pages.</li>
+<li><strong>PPTX</strong> comes out 16:9 (13.33 × 7.5 inches), one slide per slide, with the
+  speaker note in the notes pane — slide 2 carried
+  <code>ask the class for a real-world example first.</code>, the others none.</li>
+<li><strong>DOCX</strong> is the presenter handout: a cover with the title and
+  <code>Presenter handout</code> (the <code>handout_subtitle</code>), then one page per slide with
+  the lesson label, the title, the content and a <code>Speaker notes</code> block —
+  holding the note, or blank lines to write on by hand. The footer reads
+  <code>Logic gates  ·  Slide 1 / 4</code>.</li>
+<li><strong>Markdown</strong> is reveal.js flavoured, slides separated by <code>---</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>&lt;!-- Deck: Logic gates --&gt;
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>&lt;!-- Total slides: 4 --&gt;
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>&lt;small&gt;Lesson 1&lt;/small&gt;
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a># Logic gates
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>---
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>&lt;small&gt;Lesson 1&lt;/small&gt;
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>## What a gate is
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>A logic gate maps binary inputs to a single binary output.
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>Note:
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>ask the class for a real-world example first.
+</code></pre></div>
+<p><code>SlideThemeEnum.DEFAULT</code> is dark text on white with blue accents;
+<code>SlideThemeEnum.DARK</code>, light text on a slate background. <code>max_concurrent</code> caps
+how many PDF, PPTX and DOCX renders run at once on that renderer — each is CPU
+in a worker thread, and without a ceiling a burst of requests takes every
+core.</p>
+<h2 id="answer-keys">Answer keys<a class="headerlink" href="#answer-keys" title="Permanent link">&para;</a></h2>
+<p>An answer key is another text format — title, parts, numbered questions and
+answers — with its own parser and renderer:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># scripts/answer_key.py</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.slides</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">AnswerKey</span><span class="p">,</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">AnswerKeyRenderer</span><span class="p">,</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">AnswerKeyVocabulary</span><span class="p">,</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="n">parse_answer_key</span><span class="p">,</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="p">)</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="n">PT_BR</span><span class="p">:</span> <span class="n">AnswerKeyVocabulary</span> <span class="o">=</span> <span class="n">AnswerKeyVocabulary</span><span class="p">(</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="n">title_prefixes</span><span class="o">=</span><span class="p">(</span><span class="s2">"título:"</span><span class="p">,),</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>    <span class="n">subtitle_prefixes</span><span class="o">=</span><span class="p">(</span><span class="s2">"subtítulo:"</span><span class="p">,),</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>    <span class="n">answer_pattern</span><span class="o">=</span><span class="sa">r</span><span class="s2">"^(?:R|Resposta)\s*[:.]\s*(.*)$"</span><span class="p">,</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>    <span class="n">default_title</span><span class="o">=</span><span class="s2">"Gabarito"</span><span class="p">,</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>    <span class="n">answer_label</span><span class="o">=</span><span class="s2">"Resposta:"</span><span class="p">,</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>    <span class="n">footer</span><span class="o">=</span><span class="s2">"Gabarito de uso do professor"</span><span class="p">,</span>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>    <span class="n">language</span><span class="o">=</span><span class="s2">"pt-BR"</span><span class="p">,</span>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="p">)</span>
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="n">TEXT</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"""Título: Portas lógicas — gabarito</span>
+<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="s2">Subtítulo: Turma 3B, 2026</span>
+<a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a>
+<a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a><span class="s2">Parte 1: Conceitos</span>
+<a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a><span class="s2">1. O que faz uma porta NOT?</span>
+<a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a><span class="s2">R: Inverte a entrada: 0 vira 1 e 1 vira 0.</span>
+<a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="s2">2. Quando a porta AND devolve 1?</span>
+<a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a><span class="s2">Resposta:</span>
+<a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a><span class="s2">Só quando &lt;b&gt;todas&lt;/b&gt; as entradas valem 1.</span>
+<a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a>
+<a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a><span class="s2">Parte 2: Aplicação</span>
+<a id="__codelineno-11-33" name="__codelineno-11-33" href="#__codelineno-11-33"></a><span class="s2">1) Qual porta implementa "pelo menos um"?</span>
+<a id="__codelineno-11-34" name="__codelineno-11-34" href="#__codelineno-11-34"></a><span class="s2">R: A porta OR.</span>
+<a id="__codelineno-11-35" name="__codelineno-11-35" href="#__codelineno-11-35"></a><span class="s2">"""</span>
+<a id="__codelineno-11-36" name="__codelineno-11-36" href="#__codelineno-11-36"></a>
+<a id="__codelineno-11-37" name="__codelineno-11-37" href="#__codelineno-11-37"></a>
+<a id="__codelineno-11-38" name="__codelineno-11-38" href="#__codelineno-11-38"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-11-39" name="__codelineno-11-39" href="#__codelineno-11-39"></a><span class="w">    </span><span class="sd">"""Parse the answer key and render it as Markdown, PDF and DOCX."""</span>
+<a id="__codelineno-11-40" name="__codelineno-11-40" href="#__codelineno-11-40"></a>    <span class="n">answer_key</span><span class="p">:</span> <span class="n">AnswerKey</span> <span class="o">=</span> <span class="n">parse_answer_key</span><span class="p">(</span><span class="n">TEXT</span><span class="p">,</span> <span class="n">vocabulary</span><span class="o">=</span><span class="n">PT_BR</span><span class="p">)</span>
+<a id="__codelineno-11-41" name="__codelineno-11-41" href="#__codelineno-11-41"></a>    <span class="n">renderer</span> <span class="o">=</span> <span class="n">AnswerKeyRenderer</span><span class="p">(</span><span class="n">vocabulary</span><span class="o">=</span><span class="n">PT_BR</span><span class="p">)</span>
+<a id="__codelineno-11-42" name="__codelineno-11-42" href="#__codelineno-11-42"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">answer_key</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">answer_key</span><span class="o">.</span><span class="n">subtitle</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">answer_key</span><span class="o">.</span><span class="n">total_items</span><span class="p">)</span>
+<a id="__codelineno-11-43" name="__codelineno-11-43" href="#__codelineno-11-43"></a>    <span class="n">pdf</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="k">await</span> <span class="n">renderer</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">answer_key</span><span class="p">)</span>
+<a id="__codelineno-11-44" name="__codelineno-11-44" href="#__codelineno-11-44"></a>    <span class="n">docx</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="k">await</span> <span class="n">renderer</span><span class="o">.</span><span class="n">docx</span><span class="p">(</span><span class="n">answer_key</span><span class="p">)</span>
+<a id="__codelineno-11-45" name="__codelineno-11-45" href="#__codelineno-11-45"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">pdf</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span> <span class="n">docx</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># b'%PDF-' b'PK'</span>
+<a id="__codelineno-11-46" name="__codelineno-11-46" href="#__codelineno-11-46"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">renderer</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="n">answer_key</span><span class="p">))</span>
+<a id="__codelineno-11-47" name="__codelineno-11-47" href="#__codelineno-11-47"></a>
+<a id="__codelineno-11-48" name="__codelineno-11-48" href="#__codelineno-11-48"></a>
+<a id="__codelineno-11-49" name="__codelineno-11-49" href="#__codelineno-11-49"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-11-50" name="__codelineno-11-50" href="#__codelineno-11-50"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Portas lógicas — gabarito | Turma 3B, 2026 | 3
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>b'%PDF-' b'PK'
+</code></pre></div>
+<p>And the Markdown:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a># Portas lógicas — gabarito
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>_Turma 3B, 2026_
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>## Parte 1: Conceitos
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>**1. O que faz uma porta NOT?**
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>&gt; Resposta: Inverte a entrada: 0 vira 1 e 1 vira 0.
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>**2. Quando a porta AND devolve 1?**
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>&gt; Resposta: Só quando todas as entradas valem 1.
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>## Parte 2: Aplicação
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>**1) Qual porta implementa "pelo menos um"?**
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>&gt; Resposta: A porta OR.
+</code></pre></div>
+<p>The reading rules:</p>
+<ul>
+<li><strong><code>1.</code> or <code>1)</code></strong> opens a question, and the numbering stays in its text.</li>
+<li><strong>The answer marker</strong> (<code>answer_pattern</code>) opens the answer, which runs until
+  the next question or part. The answer can start on the same line
+  (<code>R: A porta OR.</code>) or on the next one (<code>Resposta:</code> alone) — several lines
+  are joined with spaces.</li>
+<li><strong>A capitalized line that does not end like a sentence</strong> opens a part — but
+  only outside a question or after a blank line, so the second line of a
+  wrapped question stays in the question.</li>
+<li><code>title=</code> and <code>subtitle=</code> on the call override the lines in the text.</li>
+</ul>
+<p><code>AnswerKeyRenderer</code> has <code>html</code>, <code>markdown</code> (sync), <code>pdf</code> (A4) and <code>docx</code>
+(<code>async</code>). <code>footer</code> prints one line at the end of the HTML and the PDF;
+<code>None</code>, the default, prints none.</p>
+<div class="admonition note">
+<p class="admonition-title">HTML tags in the text are stripped, in every format</p>
+<p>Answer keys written by a model sometimes arrive with <code>&lt;b&gt;</code>. The schema
+keeps the text as it came (<code>'Só quando &lt;b&gt;todas&lt;/b&gt; as entradas valem
+1.'</code>), and every renderer strips the tag before writing — look at the
+Markdown above. The HTML then still escapes whatever is left. An answer
+<code>&lt;script&gt;alert(1)&lt;/script&gt;yes</code> comes out <code>alert(1)yes</code>, as text, in all
+four formats.</p>
+</div>
+<h2 id="markdown-to-pdf">Markdown to PDF<a class="headerlink" href="#markdown-to-pdf" title="Permanent link">&para;</a></h2>
+<p>The third job has no parser: free-form Markdown — a report, a thesis, a
+document a model wrote — laid out as PDF. The stylesheet is a parameter:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># scripts/thesis.py</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.slides</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABNT_MARKDOWN_CSS</span><span class="p">,</span> <span class="n">MarkdownPdf</span><span class="p">,</span> <span class="n">MarkdownPdfRenderer</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="n">TEXT</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"""# Introdução</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="s2">Este trabalho descreve as portas lógicas.</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="s2">| Porta | Saída |</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="s2">| --- | --- |</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="s2">| NOT | inverte |</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="s2">"""</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="w">    </span><span class="sd">"""Render a Markdown document with the ABNT stylesheet."""</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>    <span class="n">renderer</span> <span class="o">=</span> <span class="n">MarkdownPdfRenderer</span><span class="p">(</span><span class="n">stylesheet</span><span class="o">=</span><span class="n">ABNT_MARKDOWN_CSS</span><span class="p">)</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>    <span class="n">document</span><span class="p">:</span> <span class="n">MarkdownPdf</span> <span class="o">=</span> <span class="k">await</span> <span class="n">renderer</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">TEXT</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"TCC"</span><span class="p">)</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">document</span><span class="o">.</span><span class="n">content</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>  <span class="c1"># TCC b'%PDF-'</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>
+<a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p><code>render</code> returns a <code>MarkdownPdf</code> with <code>content</code> (the bytes) and <code>title</code> —
+yours, or <code>default_title</code> (<code>"Document"</code>) when you pass none. Three possible
+stylesheets:</p>
+<ul>
+<li><strong><code>DEFAULT_MARKDOWN_CSS</code></strong> (the default): A4, sans-serif, page numbers.</li>
+<li><strong><code>ABNT_MARKDOWN_CSS</code></strong>: the ABNT NBR 14724 layout for Brazilian academic
+  work — A4, 3 cm top and left margins and 2 cm bottom and right, Times New
+  Roman 12 pt, 1.5 line spacing, justified text, 1.25 cm first-line indent,
+  first-level headings in upper case. Measured: <code># Introdução</code> comes out
+  <code>INTRODUÇÃO</code> in the PDF text with this sheet, and <code>Introdução</code> with the
+  default.</li>
+<li><strong>Yours</strong>: any CSS the service maintains, passed as <code>stylesheet=</code>.</li>
+</ul>
+<p>The Markdown enables tables, fenced code blocks, footnotes, a table of
+contents (<code>toc</code>) and <code>attr_list</code>. Code is coloured when Pygments is installed
+and left plain when it is not.</p>
+<div class="admonition danger">
+<p class="admonition-title">Raw text fetches nothing</p>
+<p>Markdown from a user is a URL from a user: <code>![x](file:///etc/passwd)</code>
+would read the server's disk, and <code>![x](http://169.254.169.254/...)</code> would
+make a request from inside your network. <code>render</code> goes through the same
+<a href="../pdf/#complete-example-asset-policy">asset policy</a> as PDF
+generation, with nothing allowed: both raise <code>AssetRefused</code> (422,
+<code>PDF_ASSET_REFUSED</code>) and no PDF comes out. <code>data:</code> still passes, because
+it carries its own bytes — measured with an SVG image as
+<code>data:image/svg+xml;base64,...</code>.</p>
+</div>
+<h3 id="markdown-with-images-the-zip-archive">Markdown with images: the <code>.zip</code> archive<a class="headerlink" href="#markdown-with-images-the-zip-archive" title="Permanent link">&para;</a></h3>
+<p>A document with an image has to bring the image along. <code>render_archive</code> takes
+a <code>.zip</code> holding the Markdown and the files it references:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># scripts/zipped_report.py</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.slides</span><span class="w"> </span><span class="kn">import</span> <span class="n">MarkdownPdf</span><span class="p">,</span> <span class="n">MarkdownPdfRenderer</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="n">SQUARE</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    <span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"&gt;'</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>    <span class="s1">'&lt;rect width="10" height="10"/&gt;&lt;/svg&gt;'</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="p">)</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_archive</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="w">    </span><span class="sd">"""Zip one Markdown file and the image it references."""</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>    <span class="n">buffer</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">()</span>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>    <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="n">zipfile</span><span class="o">.</span><span class="n">ZIP_DEFLATED</span><span class="p">)</span> <span class="k">as</span> <span class="n">archive</span><span class="p">:</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>        <span class="n">archive</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="s2">"report/report.md"</span><span class="p">,</span> <span class="s2">"# With an image</span><span class="se">\n\n</span><span class="s2">![square](img/q.svg)</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>        <span class="n">archive</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="s2">"report/img/q.svg"</span><span class="p">,</span> <span class="n">SQUARE</span><span class="p">)</span>
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>    <span class="k">return</span> <span class="n">buffer</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>
+<a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a><span class="w">    </span><span class="sd">"""Render a zipped Markdown document with its image."""</span>
+<a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>    <span class="n">document</span><span class="p">:</span> <span class="n">MarkdownPdf</span> <span class="o">=</span> <span class="k">await</span> <span class="n">MarkdownPdfRenderer</span><span class="p">()</span><span class="o">.</span><span class="n">render_archive</span><span class="p">(</span><span class="n">build_archive</span><span class="p">())</span>
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">document</span><span class="o">.</span><span class="n">content</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>  <span class="c1"># report b'%PDF-'</span>
+<a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a>
+<a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a>
+<a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>The title came out <code>report</code>: without <code>title=</code>, the title is the Markdown file's name
+without its extension. How the file is chosen and what it may read:</p>
+<ul>
+<li><strong>The first <code>.md</code> in path order</strong> is the document. With <code>a.md</code> and <code>b.md</code>
+  in the same zip, <code>a.md</code> wins.</li>
+<li><strong>Relative paths resolve from the Markdown's directory</strong> — <code>img/q.svg</code>
+  above is <code>report/img/q.svg</code>.</li>
+<li><strong>Nothing outside the extracted zip can be read.</strong>
+  <code>![x](../../../../etc/passwd)</code> raises <code>AssetRefused</code>: that render's asset
+  policy allows only the extraction directory.</li>
+</ul>
+<p>And the archive is checked <strong>before</strong> a single byte reaches the disk, from
+the zip's central directory. Each refusal is a <code>MarkdownArchiveError</code> (422,
+<code>MARKDOWN_ARCHIVE_INVALID</code>) with <code>details["reason"]</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>reason</code></th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>not_a_zip</code></td>
+<td>the bytes are not a zip</td>
+</tr>
+<tr>
+<td><code>unsafe_member</code></td>
+<td>an entry would land outside the extraction directory (<code>../outside.md</code>, <code>/abs.md</code>)</td>
+</tr>
+<tr>
+<td><code>too_many_members</code></td>
+<td>more entries than <code>max_archive_members</code> (default <code>DEFAULT_MAX_ARCHIVE_MEMBERS</code>, 500)</td>
+</tr>
+<tr>
+<td><code>too_large</code></td>
+<td>the declared uncompressed size exceeds <code>max_archive_bytes</code> (default <code>DEFAULT_MAX_ARCHIVE_BYTES</code>, 50 MiB)</td>
+</tr>
+<tr>
+<td><code>no_markdown</code></td>
+<td>no <code>.md</code> in the zip</td>
+</tr>
+<tr>
+<td><code>not_utf8</code></td>
+<td>the Markdown is not UTF-8</td>
+</tr>
+</tbody>
+</table>
+<p><code>too_large</code> is what holds a zip bomb back: measured, a 220-byte zip declaring
+100,000 uncompressed bytes is refused with <code>max_archive_bytes=50_000</code>,
+without extracting. The refused entry's name never goes into the error — it
+is text chosen by whoever sent the file.</p>
+<h3 id="mermaid-diagrams">Mermaid diagrams<a class="headerlink" href="#mermaid-diagrams" title="Permanent link">&para;</a></h3>
+<p>WeasyPrint runs no JavaScript, so a <code>```mermaid</code> block would reach the PDF
+as code. With <code>render_mermaid=True</code>, each block is drawn in headless Chromium
+before layout:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[slides,slides-mermaid]"</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>uv<span class="w"> </span>run<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># scripts/flow.py</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.slides</span><span class="w"> </span><span class="kn">import</span> <span class="n">MarkdownPdf</span><span class="p">,</span> <span class="n">MarkdownPdfRenderer</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">FENCE</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"`"</span> <span class="o">*</span> <span class="mi">3</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="n">TEXT</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"# Flow</span><span class="se">\n\n</span><span class="si">{</span><span class="n">FENCE</span><span class="si">}</span><span class="s2">mermaid</span><span class="se">\n</span><span class="s2">graph TD</span><span class="se">\n</span><span class="s2">  Order--&gt;Payment</span><span class="se">\n</span><span class="si">{</span><span class="n">FENCE</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">    </span><span class="sd">"""Render a document whose Mermaid block becomes a drawing."""</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>    <span class="n">renderer</span> <span class="o">=</span> <span class="n">MarkdownPdfRenderer</span><span class="p">(</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>        <span class="n">mermaid_timeout</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>        <span class="n">mermaid_error_message</span><span class="o">=</span><span class="s2">"This diagram could not be drawn."</span><span class="p">,</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>    <span class="p">)</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>    <span class="n">document</span><span class="p">:</span> <span class="n">MarkdownPdf</span> <span class="o">=</span> <span class="k">await</span> <span class="n">renderer</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">TEXT</span><span class="p">,</span> <span class="n">render_mermaid</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">content</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>  <span class="c1"># b'%PDF-'</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>
+<a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>Measured with Chromium installed: the valid diagram becomes inline SVG (its
+node labels show up in the PDF text), and an invalid block in the same
+document becomes a box with the message and the escaped source. One browser
+draws every block of the document.</p>
+<p>A failing diagram never takes the document down. Without Playwright, without
+Chromium (measured with Playwright installed and the browser missing), with
+invalid syntax or past the deadline (measured with <code>mermaid_timeout=0.001</code>),
+the block becomes the <code>.mermaid-error</code> box and the PDF still comes out. Both
+bundled stylesheets style that box and <code>.mermaid-diagram</code>; a sheet of
+your own that starts from either keeps diagrams inside the page.</p>
+<div class="admonition warning">
+<p class="admonition-title">The Mermaid script comes from the internet</p>
+<p>The Chromium page loads <code>mermaid@10.9.8</code> from jsDelivr on every render.
+That request is the browser's, <strong>outside</strong> the PDF's asset policy — the
+server needs egress to <code>cdn.jsdelivr.net</code>. Measured by pointing the
+script at an address that does not answer: the diagram becomes an error
+box. The version is pinned, so a new Mermaid release does not change your
+PDF without notice.</p>
+<p>It is the <strong>only</strong> request the page may make: a Playwright route
+handler aborts every other URL (only <code>data:</code> passes). Diagram text is the
+caller's and may carry <code>url(http://...)</code> in a <code>%%{init}%%</code> <code>themeCSS</code> or
+a <code>style</code>, so the handler does not rely on Mermaid's sanitizer. Measured
+in <code>tests/slides/test_mermaid_egress.py</code>: a stand-in Mermaid that injects
+<code>@font-face</code>, <code>background:url(...)</code>, <code>&lt;img&gt;</code> and <code>fetch</code> at a loopback
+listener gets all four without the handler and only the script with it.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Why it is a separate extra, and out of <code>[all]</code></p>
+<p>Playwright asks for a browser download (<code>playwright install chromium</code>)
+that a service rendering plain decks should not carry. That is why
+<code>[slides-mermaid]</code> is neither in <code>[slides]</code> nor in <code>[all]</code>.</p>
+</div>
+<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
+<p>No exception here knows a framework: the three are subclasses of
+<a href="../errors/"><code>TempestError</code></a>, built through <code>make_error</code>, with <code>code</code>,
+<code>status_code</code> and <code>details</code>. A web layer registers its own subclass with
+<code>register_error_class</code> and gets that one instead; an <code>except</code> written for the
+class here keeps working.</p>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Status</th>
+<th><code>code</code></th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SlideSourceEmptyError</code></td>
+<td>422</td>
+<td><code>SLIDES_SOURCE_EMPTY</code></td>
+<td>empty or whitespace text (parser, <code>render</code>, empty Markdown in a zip)</td>
+</tr>
+<tr>
+<td><code>SlideSourceTooLargeError</code></td>
+<td>413</td>
+<td><code>SLIDES_SOURCE_TOO_LARGE</code></td>
+<td>text longer than <code>max_chars</code> (default <code>DEFAULT_MAX_SOURCE_CHARS</code>, 200,000); <code>details={"limit": n}</code></td>
+</tr>
+<tr>
+<td><code>MarkdownArchiveError</code></td>
+<td>422</td>
+<td><code>MARKDOWN_ARCHIVE_INVALID</code></td>
+<td>archive refused; <code>details={"reason": ...}</code>, table above</td>
+</tr>
+<tr>
+<td><code>AssetRefused</code></td>
+<td>422</td>
+<td><code>PDF_ASSET_REFUSED</code></td>
+<td>the Markdown referenced something not allowed; <code>details={"refused_count": n}</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.slides</span><span class="w"> </span><span class="kn">import</span> <span class="n">SlideSourceTooLargeError</span><span class="p">,</span> <span class="n">parse_slides</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="n">parse_slides</span><span class="p">(</span><span class="s2">"Lesson 1: Logic gates"</span><span class="p">,</span> <span class="n">max_chars</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="k">except</span> <span class="n">SlideSourceTooLargeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">code</span><span class="p">)</span>  <span class="c1"># 413 SLIDES_SOURCE_TOO_LARGE</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>  <span class="c1"># The source text exceeds the maximum of 10 characters</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">details</span><span class="p">)</span>  <span class="c1"># {'limit': 10}</span>
+</code></pre></div>
+<p><code>max_chars=None</code> on <code>parse_slides</code>, <code>parse_answer_key</code> or the
+<code>MarkdownPdfRenderer</code> disables the limit. None of these errors echoes the
+refused text. Raised by <code>PdfRenderer</code>, <code>AssetRefused</code> lists the refused URLs
+under <code>details["refused"]</code>; raised from Markdown, it carries only
+<code>details={"refused_count": n}</code> — the URL is the user's own text echoed back
+and, inside a zip, would disclose the server's temporary directory path.
+WeasyPrint stops at the first refusal, so <code>n</code> is 1 in practice: measured with
+two refused references in one document, <code>{"refused_count": 1}</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Without the extra it is an <code>ImportError</code></p>
+<p>The parser and the schemas import with no dependency, but the first
+render without <code>[slides]</code> installed raises <code>ImportError</code>, not a
+<code>TempestError</code>. The message names the extra: <code>Rendering slides needs
+python-pptx. Install the extra: pip install "tempest-common[slides]"
+(tempest-fastapi-sdk[slides] brings it too).</code> — with <code>jinja2</code>,
+<code>weasyprint</code>, <code>python-docx</code> or <code>markdown</code> in place of the missing
+package. It is an installation defect, not an input one: install the
+extra rather than handling the error.</p>
+</div>
+<details class="info">
+<summary>Coming from Leviathan's <code>slide-generator</code></summary>
+<p>The module was ported from that service. What changed on the way:</p>
+<ul>
+<li><strong>Escaping in the HTML.</strong> The answer-key template marked question and
+  answer <code>| safe</code>, and a <code>&lt;script&gt;</code> in the text ran inside whatever page
+  embedded the preview. Here everything is escaped, and tags are stripped
+  first.</li>
+<li><strong>Asset policy.</strong> Markdown to PDF used WeasyPrint's default fetcher,
+  which read <code>file://</code> from the host and requested any <code>http://</code>. Now raw
+  text fetches nothing and an archive reads only what it carried.</li>
+<li><strong>Archive bounds.</strong> Entry count and uncompressed size are checked
+  before extracting.</li>
+<li><strong>ABNT margins.</strong> The original had <code>margin: 3cm 2cm</code> — 3 cm at the top
+  <em>and bottom</em>, 2 cm on the sides. NBR 14724 asks for 3 cm top and left,
+  2 cm bottom and right, which is what <code>ABNT_MARKDOWN_CSS</code> applies.</li>
+<li><strong>Pinned Mermaid.</strong> The original loaded <code>mermaid@10</code> (a floating
+  version) and opened one browser per diagram; here it is
+  <code>mermaid@10.9.8</code> and one browser per document.</li>
+<li><strong>Vocabulary.</strong> The markers were pt-BR only and hard-coded; now they are
+  <code>SlideVocabulary</code> / <code>AnswerKeyVocabulary</code>, with English defaults.</li>
+</ul>
+</details>
+<h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>parse_slides</code> reads the text into a <code>SlideDeck</code>; <code>SlideRenderer</code> writes
+  HTML and Markdown (sync) and PDF, PPTX and DOCX (<code>async</code>, in a worker
+  thread, with <code>max_concurrent</code>).</li>
+<li>Markers and labels live in <code>SlideVocabulary</code> — English by default.
+  Portuguese text asks for your own, passed to the parser <strong>and</strong> the
+  renderer.</li>
+<li>A large section becomes more than one slide: 6 bullets or 700 characters of
+  paragraph per slide, never cutting a paragraph.</li>
+<li><code>parse_answer_key</code> + <code>AnswerKeyRenderer</code> do the same for answer keys; HTML
+  tags in the text are stripped in every format.</li>
+<li><code>MarkdownPdfRenderer</code> lays Markdown out with the sheet you pass —
+  <code>DEFAULT_MARKDOWN_CSS</code>, <code>ABNT_MARKDOWN_CSS</code> or your own.</li>
+<li>Raw text fetches no URL; an archive reads only what it carried and is
+  checked before extraction.</li>
+<li>Mermaid needs <code>[slides-mermaid]</code> + <code>playwright install chromium</code>; a failing
+  diagram becomes an error box, and the PDF still comes out.</li>
+<li>Errors are <code>TempestError</code>s with <code>code</code>, <code>status_code</code> and <code>details</code>.</li>
+</ul>
+<p>Next: <a href="../pdf/">PDF</a> for typed documents (receipt, quote, report), or
+<a href="../spreadsheet/">Spreadsheets</a> when the recipient needs to work with the
+numbers.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../signed-ids/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Signed ids">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Signed ids
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../spreadsheet/" class="md-footer__link md-footer__link--next" aria-label="Next: Spreadsheets">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Spreadsheets
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mauricio Benjamin — MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

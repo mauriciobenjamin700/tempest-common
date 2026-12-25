@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="RedactionPolicy, RedactionFilter and make_sentry_before_send: hide passwords, tokens, e-mails and capability URLs before they reach the log or Sentry.">
+        <meta name="description" content="RedactionPolicy, RedactionFilter, init_sentry, redact_request_url, describe_exception and safe_exc_info: hide passwords, tokens, e-mails and the refused value before they reach the log or Sentry.">
       
       
       
         <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-common/en/redaction/">
       
       
-        <link rel="prev" href="../passwords/">
+        <link rel="prev" href="../product-metrics/">
       
       
-        <link rel="next" href="../schemas/">
+        <link rel="next" href="../runtime-types/">
       
       
         
@@ -418,6 +418,48 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -470,6 +512,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../throttle/" class="md-nav__link">
         
   
@@ -506,6 +576,34 @@
     
   
     Authorization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background tasks
   
 
     
@@ -610,6 +708,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../dates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates and time zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../masking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Display masks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E-mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../enums/" class="md-nav__link">
         
   
@@ -646,6 +828,34 @@
     
   
     Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop-lag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event loop lag
   
 
     
@@ -778,6 +988,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../host-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP anonymization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../images/" class="md-nav__link">
         
   
@@ -842,6 +1108,34 @@
     
   
     JWT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latency-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latency in Redis
   
 
     
@@ -974,6 +1268,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../lifecycle/" class="md-nav__link">
         
   
@@ -1058,6 +1380,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../oauth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OAuth and OIDC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../pdf/" class="md-nav__link">
         
   
@@ -1122,6 +1472,34 @@
     
   
     Passwords
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../product-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product metrics
   
 
     
@@ -1243,6 +1621,62 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Capability URLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-whole-url-of-a-request-redact_request_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The whole URL of a request: redact_request_url
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#turning-sentry-on-init_sentry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turning Sentry on: init_sentry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-exception-without-the-refused-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An exception without the refused value
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An exception without the refused value">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaring-other-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaring other types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1260,6 +1694,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1328,6 +1790,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../share/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharing and QR codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../signed-urls/" class="md-nav__link">
         
   
@@ -1336,6 +1826,62 @@
     
   
     Signed URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../signed-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slides and answer keys
   
 
     
@@ -1384,6 +1930,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status transitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/" class="md-nav__link">
         
   
@@ -1392,6 +1966,34 @@
     
   
     Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaks
   
 
     
@@ -1440,6 +2042,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time per layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../utils/" class="md-nav__link">
         
   
@@ -1448,6 +2078,62 @@
     
   
     Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webpush/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
   
 
     
@@ -1563,6 +2249,62 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Capability URLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-whole-url-of-a-request-redact_request_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The whole URL of a request: redact_request_url
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#turning-sentry-on-init_sentry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turning Sentry on: init_sentry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-exception-without-the-refused-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An exception without the refused value
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An exception without the refused value">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaring-other-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaring other types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1616,6 +2358,11 @@ record leaves the process: in the log, in Sentry, or in any text you pass.</p>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_value</span><span class="p">({</span><span class="s2">"user"</span><span class="p">:</span> <span class="s2">"ana"</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">:</span> <span class="s2">"x"</span><span class="p">,</span> <span class="s2">"cpf"</span><span class="p">:</span> <span class="s2">"123"</span><span class="p">}))</span>  <span class="c1"># {'user': 'ana', 'password': '[REDACTED]', 'cpf': '[REDACTED]'}</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">is_sensitive_key</span><span class="p">(</span><span class="s2">"X-Api-Key"</span><span class="p">))</span>  <span class="c1"># True</span>
 </code></pre></div>
+<p>CPF, CNPJ and phone numbers need check digits, which a text pattern cannot
+verify: for those use
+<a href="../br/#hide-documents-and-phones-in-free-text"><code>BrazilianRedactionPolicy</code></a>.</p>
+<p>To show a recognizable piece of a value instead of erasing it, use a
+<a href="../masking/">display mask</a>.</p>
 <p><code>redact_value</code> returns a copy and walks dicts, lists and tuples;
 <code>redact_in_place</code> rewrites the object itself.</p>
 <h2 id="in-the-log-redactionfilter">In the log: <code>RedactionFilter</code><a class="headerlink" href="#in-the-log-redactionfilter" title="Permanent link">&para;</a></h2>
@@ -1670,6 +2417,18 @@ two-item list or tuple whose first item is a sensitive name as a
 <code>session</code> fragment to the keys, so <code>tempest_session=...</code> quoted in text
 is hidden too.</p>
 </div>
+<p>The value a validation refused is hidden too. The callback reads the exception
+off Sentry's <code>hint</code> and writes the summary of
+<a href="#an-exception-without-the-refused-value"><code>describe_exception</code></a> in place of its text,
+in the whole chain and in the frames' variables. In a log with no exception
+(<code>logger.error(f"refused: {error}")</code>) it hides the <code>input_value</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">A local variable with a harmless name still goes</p>
+<p>Sentry sends each frame's variables. A value in <code>nickname</code> or in
+<code>payload["notes"]</code> has no sensitive name and no known shape, and goes
+through. If your service handles data like that, pass
+<code>include_local_variables=False</code> to <code>sentry_sdk.init</code>.</p>
+</div>
 <h2 id="capability-urls">Capability URLs<a class="headerlink" href="#capability-urls" title="Permanent link">&para;</a></h2>
 <p><code>redact_capability_url</code> hides the token of a route like <code>/activate/{token}</code>
 and the value of <code>signature=</code> / <code>*token=</code> in the query string.</p>
@@ -1678,11 +2437,190 @@ and the value of <code>signature=</code> / <code>*token=</code> in the query str
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">redact_capability_url</span><span class="p">(</span><span class="s2">"/auth/activate/abc123?next=/home"</span><span class="p">))</span>  <span class="c1"># /auth/activate/[REDACTED]?next=/home</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">redact_capability_url</span><span class="p">(</span><span class="s2">"/files/a.pdf?signature=f00&amp;expires=1"</span><span class="p">))</span>  <span class="c1"># /files/a.pdf?signature=[REDACTED]&amp;expires=1</span>
 </code></pre></div>
+<h3 id="the-whole-url-of-a-request-redact_request_url">The whole URL of a request: <code>redact_request_url</code><a class="headerlink" href="#the-whole-url-of-a-request-redact_request_url" title="Permanent link">&para;</a></h3>
+<p>Other credentials travel in the query: <code>code</code> and <code>state</code> in the OAuth
+callback, <code>ticket</code> in a stream, <code>token</code> in a WebSocket. <code>redact_request_url</code>
+hides those four <strong>and</strong> does what <code>redact_capability_url</code> does. Run it on
+every path or query before writing it to a log, a trace or an error report:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">redact_request_url</span><span class="p">,</span> <span class="n">register_credential_query_keys</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">redact_request_url</span><span class="p">(</span><span class="s2">"/auth/callback?code=4/0Ab&amp;state=xyz"</span><span class="p">))</span>  <span class="c1"># /auth/callback?code=[REDACTED]&amp;state=[REDACTED]</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">redact_request_url</span><span class="p">(</span><span class="s2">"ticket=eyJ&amp;page=2"</span><span class="p">))</span>  <span class="c1"># ticket=[REDACTED]&amp;page=2</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">redact_request_url</span><span class="p">(</span><span class="s2">"country_code=BR"</span><span class="p">))</span>  <span class="c1"># country_code=BR</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">redact_request_url</span><span class="p">(</span><span class="s2">"invite_key=abc"</span><span class="p">))</span>  <span class="c1"># invite_key=abc</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">register_credential_query_keys</span><span class="p">(</span><span class="s2">"invite_key"</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">redact_request_url</span><span class="p">(</span><span class="s2">"invite_key=abc"</span><span class="p">))</span>  <span class="c1"># invite_key=[REDACTED]</span>
+</code></pre></div>
+<p>The name is matched whole, which is why <code>country_code</code> stays. A parameter of
+yours that carries a credential is added once, with
+<code>register_credential_query_keys</code>, and holds for the whole process.</p>
+<h2 id="turning-sentry-on-init_sentry">Turning Sentry on: <code>init_sentry</code><a class="headerlink" href="#turning-sentry-on-init_sentry" title="Permanent link">&para;</a></h2>
+<p><code>init_sentry</code> calls <code>sentry_sdk.init</code> the same way in the API and in every
+worker, with the redaction above already installed. <code>sentry-sdk</code> comes in the
+<code>[sentry]</code> extra, and is imported only when there is a DSN.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_sentry</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">Settings</span><span class="p">:</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">SENTRY_DSN</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="n">SENTRY_ENVIRONMENT</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="n">SENTRY_TRACES_SAMPLE_RATE</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="n">SENTRY_PROFILES_SAMPLE_RATE</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    <span class="nd">@property</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">sentry_configured</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SENTRY_DSN</span><span class="p">)</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">init_sentry</span><span class="p">(</span><span class="n">Settings</span><span class="p">(),</span> <span class="n">component</span><span class="o">=</span><span class="s2">"worker"</span><span class="p">))</span>  <span class="c1"># False</span>
+</code></pre></div>
+<p>Without a DSN it does nothing and returns <code>False</code>. With one, it returns <code>True</code>
+and:</p>
+<ul>
+<li>installs <code>before_send</code> and the trace and log hooks, so the URL of a span
+  leaves without the credential too;</li>
+<li>turns an <code>ERROR</code> log record into an event. <code>sentry-sdk</code> 3.x does not do that
+  by itself, and it is how a worker's failure shows up;</li>
+<li>tags every event with <code>component</code> (<code>api</code> or <code>worker</code>);</li>
+<li>in a process that already has an active client, changes nothing and returns
+  <code>False</code>.</li>
+</ul>
+<p>The settings only need the five names of the example (<code>SentrySettingsLike</code>);
+<code>tempest-fastapi-sdk</code>'s <code>SentrySettings</code> has that shape. Anything else you pass
+(<code>release=</code>, <code>traces_sampler=</code>...) goes to <code>sentry_sdk.init</code>.</p>
+<div class="admonition note">
+<p class="admonition-title"><code>component=\"api\"</code> needs FastAPI</p>
+<p>It turns on the Starlette and FastAPI integrations. Without both installed,
+<code>sentry-sdk</code> raises <code>DidNotEnable</code>.</p>
+</div>
+<h2 id="an-exception-without-the-refused-value">An exception without the refused value<a class="headerlink" href="#an-exception-without-the-refused-value" title="Permanent link">&para;</a></h2>
+<p>The text of a <code>ValidationError</code> prints <code>input_value=...</code>. In an invalid
+sign-up that is the password in plain text, and it reaches the log <strong>twice</strong>:
+in the message and on the last line of the traceback.</p>
+<p><code>describe_exception</code> gives the text for the message, and <code>safe_exc_info</code> the
+exception for <code>exc_info=</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">traceback</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">ValidationError</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">describe_exception</span><span class="p">,</span> <span class="n">safe_exc_info</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSchema</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">SignupSchema</span><span class="p">(</span><span class="n">BaseSchema</span><span class="p">):</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">email</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="n">password</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"email"</span><span class="p">:</span> <span class="s2">"ana@example.com"</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">:</span> <span class="s2">"hunter2"</span><span class="p">}</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="n">SignupSchema</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"hunter2"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>  <span class="c1"># True</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">describe_exception</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>  <span class="c1"># pydantic_core._pydantic_core.ValidationError: SignupSchema: 1 validation error; password: String should have at least 8 characters [string_too_short]</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="n">safe</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">traceback</span><span class="o">.</span><span class="n">format_exception</span><span class="p">(</span><span class="n">safe_exc_info</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"hunter2"</span> <span class="ow">in</span> <span class="n">safe</span><span class="p">)</span>  <span class="c1"># False</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"model_validate"</span> <span class="ow">in</span> <span class="n">safe</span><span class="p">)</span>  <span class="c1"># True</span>
+</code></pre></div>
+<ul>
+<li>The summary has the model, the field, the message and the error type.
+  <code>input</code> and <code>ctx</code> are left out.</li>
+<li><code>safe_exc_info</code> keeps <strong>the frames</strong> and replaces only the text. It also
+  holds when the <code>ValidationError</code> is in <code>__cause__</code>, in <code>__context__</code> or in an
+  <code>ExceptionGroup</code>, and when the outer exception copied its text
+  (<code>f"failed: {exc}"</code>).</li>
+<li>An exception that carries no data comes back <strong>itself</strong>, with its full
+  message and traceback.</li>
+</ul>
+<p>In <a href="../logging/"><code>LogUtils</code></a>, the two go in like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">ValidationError</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogUtils</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">describe_exception</span><span class="p">,</span> <span class="n">safe_exc_info</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSchema</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="k">class</span><span class="w"> </span><span class="nc">SignupSchema</span><span class="p">(</span><span class="n">BaseSchema</span><span class="p">):</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    <span class="n">password</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"password"</span><span class="p">:</span> <span class="s2">"hunter2"</span><span class="p">}</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>    <span class="n">log</span> <span class="o">=</span> <span class="n">LogUtils</span><span class="p">(</span><span class="s2">"signup"</span><span class="p">,</span> <span class="n">log_dir</span><span class="o">=</span><span class="n">tmp</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="s2">"logger"</span><span class="p">)</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>        <span class="n">SignupSchema</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>    <span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>        <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>            <span class="s2">"sign-up refused: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>            <span class="n">describe_exception</span><span class="p">(</span><span class="n">error</span><span class="p">),</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>            <span class="n">exc_info</span><span class="o">=</span><span class="n">safe_exc_info</span><span class="p">(</span><span class="n">error</span><span class="p">),</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>        <span class="p">)</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>
+<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>    <span class="n">line</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"error.log"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"hunter2"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">[</span><span class="s2">"message"</span><span class="p">]</span> <span class="o">+</span> <span class="n">line</span><span class="p">[</span><span class="s2">"exception"</span><span class="p">])</span>  <span class="c1"># False</span>
+<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>
+<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>    <span class="k">for</span> <span class="n">handler</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">log</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">handlers</span><span class="p">):</span>
+<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>        <span class="n">log</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">removeHandler</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span>
+<a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a>        <span class="n">handler</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Your validator's message</p>
+<p><code>raise ValueError(f"{value} is weak")</code> returns the password inside the
+message. When a validator's message repeats a value of the input, it is
+written as <code>message withheld: it repeats the input</code>. A value with
+fewer than four letters or digits only counts when it stands alone: <code>1</code>
+is not found inside <code>10</code>. A field name (<code>start</code>) does not count as a
+value. A message that shows <strong>a piece</strong> of the value is not recognised:
+do not put the value in the message.</p>
+</div>
+<h3 id="declaring-other-types">Declaring other types<a class="headerlink" href="#declaring-other-types" title="Permanent link">&para;</a></h3>
+<p>Only Pydantic's <code>ValidationError</code> is registered. If another library of yours
+quotes the data it refused (a database driver, for example), register the type
+once, at import:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">describe_exception</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">register_exception_describer</span><span class="p">,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">safe_exc_info</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">)</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">DriverError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="sd">"""Quotes the row it refused."""</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">describe_driver_error</span><span class="p">(</span><span class="n">error</span><span class="p">:</span> <span class="n">DriverError</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="k">return</span> <span class="s2">"unique violation; row withheld"</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">describe_exception</span><span class="p">(</span><span class="n">DriverError</span><span class="p">(</span><span class="s2">"Key (cpf)=(123) already exists"</span><span class="p">)))</span>  <span class="c1"># DriverError: Key (cpf)=(123) already exists</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="n">register_exception_describer</span><span class="p">(</span><span class="n">DriverError</span><span class="p">,</span> <span class="n">describe_driver_error</span><span class="p">)</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="n">error</span><span class="p">:</span> <span class="n">DriverError</span> <span class="o">=</span> <span class="n">DriverError</span><span class="p">(</span><span class="s2">"Key (cpf)=(123) already exists"</span><span class="p">)</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">describe_exception</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>  <span class="c1"># DriverError: unique violation; row withheld</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">safe_exc_info</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>  <span class="c1"># DriverError: unique violation; row withheld</span>
+</code></pre></div>
+<p>The registration applies to the whole process and to subclasses. In the chain,
+what is <strong>below</strong> a registered type is dropped, because it repeats the same
+data.</p>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>RedactionPolicy</code>: sensitive key by name, sensitive value by shape.</li>
 <li><code>RedactionFilter</code> goes on the <strong>handler</strong>.</li>
 <li><code>make_sentry_before_send()</code> covers what <code>EventScrubber</code> cannot see.</li>
+<li><code>redact_request_url</code> on the path and query of a request;
+  <code>register_credential_query_keys</code> for a parameter of yours.</li>
+<li><code>init_sentry</code> turns Sentry on in the API and the workers, with the redaction
+  installed.</li>
+<li><code>describe_exception</code> and <code>safe_exc_info</code>: the exception in the log without
+  the refused value; <code>register_exception_describer</code> teaches other types.</li>
 <li><code>tempest-fastapi-sdk</code> re-exports these same objects from
   <code>tempest_fastapi_sdk.core</code>.</li>
 </ul>
@@ -1726,7 +2664,7 @@ and the value of <code>signature=</code> / <code>*token=</code> in the query str
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../passwords/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Passwords">
+          <a href="../product-metrics/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Product metrics">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1736,20 +2674,20 @@ and the value of <code>signature=</code> / <code>*token=</code> in the query str
                 Previous
               </span>
               <div class="md-ellipsis">
-                Passwords
+                Product metrics
               </div>
             </div>
           </a>
         
         
           
-          <a href="../schemas/" class="md-footer__link md-footer__link--next" aria-label="Next: Schemas">
+          <a href="../runtime-types/" class="md-footer__link md-footer__link--next" aria-label="Next: Runtime types">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Schemas
+                Runtime types
               </div>
             </div>
             <div class="md-footer__button md-icon">

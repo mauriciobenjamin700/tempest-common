@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Event sourcing sem banco: DomainEvent, EventRegistry, o protocolo EventStore, Aggregate e AggregateRepository, e o WrongExpectedVersionError (409).">
+        <meta name="description" content="Event sourcing sem framework: DomainEvent, EventRegistry, o protocolo EventStore, Aggregate, o WrongExpectedVersionError (409) e o KurrentDBEventStore (extra [kurrentdb]).">
       
       
       
@@ -416,6 +416,48 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -460,6 +502,90 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alertas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anonimização de IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop-lag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atraso do event loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -608,6 +734,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../share/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compartilhamento e QR Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../context/" class="md-nav__link">
         
   
@@ -636,6 +790,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../dates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datas e fusos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../money/" class="md-nav__link">
         
   
@@ -644,6 +826,34 @@
     
   
     Dinheiro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E-mail
   
 
     
@@ -802,6 +1012,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kurrentdb-kurrentdbeventstore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KurrentDB: KurrentDBEventStore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recapitulando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -864,6 +1085,34 @@
     
   
     HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../signed-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ids assinados
   
 
     
@@ -968,6 +1217,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../latency-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latência no Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../throttle/" class="md-nav__link">
         
   
@@ -1024,6 +1301,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../masking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mascaramento para exibição
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../i18n/" class="md-nav__link">
         
   
@@ -1032,6 +1337,118 @@
     
   
     Mensagens (i18n)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../product-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas de produto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas do host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../oauth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OAuth e OIDC
   
 
     
@@ -1304,6 +1721,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../streak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequência de dias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slides e gabaritos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/" class="md-nav__link">
         
   
@@ -1312,6 +1785,62 @@
     
   
     Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tarefas em segundo plano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tempo por camada
   
 
     
@@ -1360,6 +1889,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../runtime-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipagem em runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../media/" class="md-nav__link">
         
   
@@ -1368,6 +1925,34 @@
     
   
     Tipos de mídia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transições de status
   
 
     
@@ -1424,6 +2009,62 @@
     
   
     Utilitários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webpush/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
   
 
     
@@ -1520,6 +2161,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kurrentdb-kurrentdbeventstore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KurrentDB: KurrentDBEventStore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recapitulando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1564,11 +2216,13 @@ acrescentar eventos a um <em>stream</em>; carregar é reaplicar esses eventos.</
 <li><code>Aggregate</code> + <code>AggregateRepository</code>: carrega reaplicando o stream e salva
   com um único append;</li>
 <li><code>WrongExpectedVersionError</code> (<code>409</code>) e <code>wrong_expected_version_error</code>, o
-  conflito de concorrência.</li>
+  conflito de concorrência;</li>
+<li><code>KurrentDBEventStore</code>: o protocolo sobre o KurrentDB (extra
+  <code>[kurrentdb]</code>).</li>
 </ul>
-<p>Os backends (<code>SqlEventStore</code> sobre SQLAlchemy, <code>KurrentDBEventStore</code>), as
-tabelas e o <code>ProjectionRunner</code> ficam no <code>tempest-fastapi-sdk</code>, que
-implementa este protocolo e reexporta os mesmos objetos daqui.</p>
+<p>O <code>SqlEventStore</code> sobre SQLAlchemy, as tabelas dele e o <code>ProjectionRunner</code>
+ficam no <code>tempest-fastapi-sdk</code>, que implementa este protocolo e reexporta os
+mesmos objetos daqui.</p>
 <h2 id="exemplo-completo-evento-agregado-e-registro">Exemplo completo: evento, agregado e registro<a class="headerlink" href="#exemplo-completo-evento-agregado-e-registro" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -1647,6 +2301,71 @@ append às cegas descarta a decisão do outro processo.</p>
 subclasse, com o mesmo <code>code</code>, <code>message</code> e <code>details</code>, e o
 <code>except WrongExpectedVersionError</code> continua pegando.</p>
 </div>
+<h2 id="kurrentdb-kurrentdbeventstore">KurrentDB: <code>KurrentDBEventStore</code><a class="headerlink" href="#kurrentdb-kurrentdbeventstore" title="Permanent link">&para;</a></h2>
+<p>O protocolo sobre o KurrentDB (antigo EventStoreDB) vem no extra
+<code>[kurrentdb]</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"tempest-common[kurrentdb]"</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>kurrentdb<span class="w"> </span>-p<span class="w"> </span><span class="m">127</span>.0.0.1:2113:2113<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>-e<span class="w"> </span><span class="nv">KURRENTDB_INSECURE</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>kurrentplatform/kurrentdb:26.2.3
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.eventsourcing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">DomainEvent</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">EventRegistry</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">KurrentDBEventStore</span><span class="p">,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">StreamStateEnum</span><span class="p">,</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">WrongExpectedVersionError</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="p">)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="k">class</span><span class="w"> </span><span class="nc">OrderPlaced</span><span class="p">(</span><span class="n">DomainEvent</span><span class="p">):</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">event_type</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"order.placed"</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="n">total_cents</span><span class="p">:</span> <span class="nb">int</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="n">store</span> <span class="o">=</span> <span class="n">KurrentDBEventStore</span><span class="o">.</span><span class="n">from_uri</span><span class="p">(</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>        <span class="s2">"kurrentdb://127.0.0.1:2113?Tls=false"</span><span class="p">,</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>        <span class="n">registry</span><span class="o">=</span><span class="n">EventRegistry</span><span class="p">(</span><span class="n">OrderPlaced</span><span class="p">),</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="p">)</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="n">placed</span> <span class="o">=</span> <span class="n">OrderPlaced</span><span class="p">(</span><span class="n">order_id</span><span class="o">=</span><span class="s2">"42"</span><span class="p">,</span> <span class="n">total_cents</span><span class="o">=</span><span class="mi">990</span><span class="p">)</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>        <span class="n">first</span> <span class="o">=</span> <span class="k">await</span> <span class="n">store</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>            <span class="s2">"order-42"</span><span class="p">,</span> <span class="p">[</span><span class="n">placed</span><span class="p">],</span> <span class="n">expected_version</span><span class="o">=</span><span class="n">StreamStateEnum</span><span class="o">.</span><span class="n">NO_STREAM</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>        <span class="p">)</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>  <span class="c1"># 0</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>            <span class="k">await</span> <span class="n">store</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>                <span class="s2">"order-42"</span><span class="p">,</span> <span class="p">[</span><span class="n">placed</span><span class="p">],</span> <span class="n">expected_version</span><span class="o">=</span><span class="n">StreamStateEnum</span><span class="o">.</span><span class="n">NO_STREAM</span>
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>            <span class="p">)</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>        <span class="k">except</span> <span class="n">WrongExpectedVersionError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">expected_version</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">actual_version</span><span class="p">)</span>  <span class="c1"># no_stream 0</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>        <span class="k">await</span> <span class="n">store</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a>
+<a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>
+<a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>O que muda por baixo do protocolo:</p>
+<ul>
+<li><code>read_all</code> e <code>subscribe_all</code> só trazem tipos registrados, e
+  <code>after_position</code> é exclusivo nos dois. No cliente oficial, um inclui a
+  posição e o outro não.</li>
+<li>O metadata usa as chaves <code>$correlationId</code> e <code>$causationId</code> do KurrentDB.</li>
+<li>O snapshot mora no stream <code>snapshot-&lt;stream&gt;</code>, com <code>$maxCount: 1</code>.</li>
+<li>O cliente é importado no primeiro uso: <code>import tempest_common.eventsourcing</code>
+  funciona sem o extra, e <code>from_uri</code> levanta <code>ImportError</code> citando
+  <code>tempest-common[kurrentdb]</code>.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Medido em</p>
+<p>KurrentDB 26.2.3 com <code>kurrentdbclient</code> 1.3.0 (o piso do extra) e 1.3.6,
+por <code>make test-docker</code>. Outra versão do servidor não foi exercitada.</p>
+</div>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Evento é fato imutável; o estado é a soma dos eventos.</li>
@@ -1655,6 +2374,8 @@ subclasse, com o mesmo <code>code</code>, <code>message</code> e <code>details</
   salva sobre qualquer <code>EventStore</code>.</li>
 <li>Conflito é <code>WrongExpectedVersionError</code> (<code>409</code>), construído por
   <code>wrong_expected_version_error</code>.</li>
+<li><code>KurrentDBEventStore.from_uri(...)</code> é o backend que vem aqui, no extra
+  <code>[kurrentdb]</code>.</li>
 </ul>
 
 
