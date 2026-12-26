@@ -82,7 +82,7 @@ What happened:
     the set on every public listing.
 
 The default `page_size` ceiling is `DEFAULT_MAX_PAGE_SIZE` (`100`);
-`max_page_size = None` removes it.
+`max_page_size = None` removes it. An example above the ceiling leaves the JSON schema.
 
 ## Cursor, `size` and search
 

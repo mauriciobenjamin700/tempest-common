@@ -21,6 +21,7 @@ from collections.abc import (
     Sequence,
 )
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Any, cast, overload
 
 REDACTED: str = "[REDACTED]"
@@ -143,11 +144,63 @@ Covers the ``signature`` that ``sign_url`` (tempest-fastapi-sdk) appends
 and the ``?token=`` the default activation and reset link templates carry.
 """
 
+TEXT_CREDENTIAL_QUERY_KEYS: tuple[str, ...] = ("key", "ticket")
+"""Query keys hidden inside free text by default, after a ``?`` or ``&``.
+
+``ticket`` opens an SSE stream and ``key`` is how many APIs take their key in
+the URL. ``code`` and ``state``, which
+:func:`~tempest_common.redaction.redact_request_url` hides in a request URL,
+are left to the application: a log line often quotes a URL whose ``code`` is
+an error code.
+"""
+
+
+@lru_cache(maxsize=32)
+def _compile_text_query_pattern(keys: tuple[str, ...]) -> re.Pattern[str]:
+    """Compile the pattern of a query value quoted inside free text.
+
+    Args:
+        keys (tuple[str, ...]): The query keys, matched whole and ignoring
+            case.
+
+    Returns:
+        re.Pattern[str]: The pattern; only the value is part of the match.
+    """
+    alternatives = "|".join(f"(?<=[?&]{re.escape(key)}=)" for key in keys)
+    return re.compile(rf"(?:{alternatives})[^&#\s\"'<>]+", re.IGNORECASE)
+
+
+def _registered_query_keys() -> set[str]:
+    """Return the names given to ``register_credential_query_keys``.
+
+    Imported on the call because ``url_redaction`` imports this module.
+
+    Returns:
+        set[str]: The process-wide registry itself.
+    """
+    from tempest_common.redaction import url_redaction
+
+    return url_redaction._registered_keys
+
+
+CREDENTIAL_QUERY_TEXT_PATTERN: re.Pattern[str] = _compile_text_query_pattern(
+    TEXT_CREDENTIAL_QUERY_KEYS
+)
+"""The value of a :data:`TEXT_CREDENTIAL_QUERY_KEYS` parameter in free text.
+
+It matches only as a query parameter, so ``GET /geocode?key=abc`` reads
+``GET /geocode?key=[REDACTED]`` while ``cache miss, key=user:42``,
+``ticket_id=42`` and ``monkey=1`` are left alone. A policy that has this
+pattern also hides the names given to
+:func:`~tempest_common.redaction.register_credential_query_keys`.
+"""
+
 DEFAULT_REDACT_PATTERNS: tuple[re.Pattern[str], ...] = (
     JWT_PATTERN,
     BEARER_PATTERN,
     EMAIL_PATTERN,
     CAPABILITY_PATH_PATTERN,
+    CREDENTIAL_QUERY_TEXT_PATTERN,
 )
 """The patterns redacted from free text by default, in application order."""
 
@@ -326,7 +379,8 @@ class RedactionPolicy:
       values) has each of :attr:`patterns` / :attr:`extra_patterns`
       replaced. The defaults cover e-mail addresses, ``Bearer`` credentials
       and JWTs, plus the token segment of tempest-fastapi-sdk's capability routes
-      (:data:`CAPABILITY_PATH_PATTERN`).
+      (:data:`CAPABILITY_PATH_PATTERN`) and the ``?ticket=`` and ``?key=`` of
+      a URL (:data:`CREDENTIAL_QUERY_TEXT_PATTERN`).
 
     Use :attr:`extra_keys` / :attr:`extra_patterns` to add domain terms
     without restating the defaults; set :attr:`keys` / :attr:`patterns`
@@ -522,6 +576,13 @@ class RedactionPolicy:
         if (self._fragments or self._exact) and ("=" in text or ":" in text):
             text = self._key_value.sub(self._replace_pair, text)
         for pattern in self._compiled:
+            text = pattern.sub(self._replace_match, text)
+        if (
+            "=" in text
+            and CREDENTIAL_QUERY_TEXT_PATTERN in self._compiled
+            and (registered := _registered_query_keys())
+        ):
+            pattern = _compile_text_query_pattern(tuple(sorted(registered)))
             text = pattern.sub(self._replace_match, text)
         return text
 
@@ -839,12 +900,14 @@ __all__: list[str] = [
     "CAPABILITY_PATH_PATTERN",
     "CAPABILITY_PATH_SEGMENTS",
     "CAPABILITY_QUERY_PATTERN",
+    "CREDENTIAL_QUERY_TEXT_PATTERN",
     "DEFAULT_REDACT_KEYS",
     "DEFAULT_REDACT_PATTERNS",
     "EMAIL_PATTERN",
     "JWT_PATTERN",
     "REDACTED",
     "SECRET_KEY_PATTERN",
+    "TEXT_CREDENTIAL_QUERY_KEYS",
     "RedactedValue",
     "RedactionFilter",
     "RedactionPolicy",

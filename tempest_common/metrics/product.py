@@ -38,7 +38,7 @@ MAX_PRODUCT_RETENTION_DAYS: Final[int] = 3650
 """Longest retention accepted, which also bounds the keys one read touches."""
 
 _COUNT_LUA: Final[str] = """
-redis.call('INCR', KEYS[1])
+redis.call('INCRBY', KEYS[1], ARGV[2])
 redis.call('EXPIREAT', KEYS[1], ARGV[1])
 return 1
 """
@@ -197,18 +197,28 @@ class ProductMetrics:
         """
         return self._clock().astimezone(self.tz).date()
 
-    async def count(self, name: str, day: date | None = None) -> None:
-        """Add one to ``name`` on ``day``.
+    async def count(
+        self, name: str, day: date | None = None, *, amount: int = 1
+    ) -> None:
+        """Add ``amount`` to ``name`` on ``day``.
+
+        An amount above one is how an average is kept: add how many searches
+        a session made when it buys, count the purchase under another name,
+        and divide the two sums of the day.
 
         Args:
             name (str): What happened (``"checkout.paid"``). Low cardinality:
                 each name keeps one key per day.
             day (date | None): The day; ``None`` is :meth:`today`.
+            amount (int): How much to add; at least 1, so the count never
+                goes down.
 
         Raises:
-            ValueError: When ``name`` is empty.
+            ValueError: When ``name`` is empty or ``amount`` is below 1.
         """
-        await self._write(_COUNT_LUA, "count", name, day)
+        if amount < 1:
+            raise ValueError("amount must be at least 1")
+        await self._write(_COUNT_LUA, "count", name, day, str(amount))
 
     async def unique(self, name: str, member: str, day: date | None = None) -> None:
         """Record that ``member`` did ``name`` on ``day``; repeats count once.

@@ -176,6 +176,10 @@ Redis (or one cluster slot, with a `{hash tag}` in `prefix`).
 
 - `count` adds up, `unique` counts different people, `journey` marks a funnel
   step.
+- `count(name, amount=7)` adds 7 in a single call. It is how an average is
+  kept: when the session buys, add how many searches it made, count the purchase
+  under another name, and divide the two sums of the day. An `amount` below 1
+  raises `ValueError`.
 - `counts` and `uniques` return a `DailySeries`, with `days`, `total` and
   `points`; `funnel` returns one `FunnelStep` per step.
 - Each day expires on its own at the end of the retention.

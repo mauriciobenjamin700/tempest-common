@@ -6,6 +6,32 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-26
+
+### Adicionado
+
+- `validate_pix_key(..., ambiguous_phone="refuse")` recusa, com o código
+  `AMBIGUOUS_PIX_PHONE_KEY`, o telefone digitado sem `+55` que também é um CPF
+  válido. O padrão continua sendo o tipo declarado
+  (mauriciobenjamin700/tempest-fastapi-sdk#1286).
+- `ProductMetrics.count(..., amount=N)` soma N numa chamada só
+  (mauriciobenjamin700/tempest-fastapi-sdk#1291).
+- `StoredPathLayout.find_kind(path)` devolve `None` para o que não é do layout,
+  e `find_missing(paths, skip_unmatched=True)` ignora esse valor
+  (mauriciobenjamin700/tempest-fastapi-sdk#1293).
+- `CREDENTIAL_QUERY_TEXT_PATTERN` e `TEXT_CREDENTIAL_QUERY_KEYS`, em
+  `tempest_common.redaction`.
+
+### Corrigido
+
+- O `RedactionPolicy` padrão esconde o valor de `?ticket=`, de `?key=` e dos
+  nomes dados a `register_credential_query_keys` numa URL citada no texto do log
+  (mauriciobenjamin700/tempest-fastapi-sdk#1287).
+- `validate_pix_key` com o tipo `PHONE` recusa telefone fixo: chave PIX de
+  telefone é celular (mauriciobenjamin700/tempest-fastapi-sdk#1286).
+- O exemplo de `page_size` e de `limit` que passa do teto da subclasse sai do
+  JSON Schema (mauriciobenjamin700/tempest-fastapi-sdk#1285).
+
 ## [0.9.0] — 2026-12-25
 
 ### Adicionado

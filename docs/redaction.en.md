@@ -313,6 +313,26 @@ The registration applies to the whole process and to subclasses. In the chain,
 what is **below** a registered type is dropped, because it repeats the same
 data.
 
+## A credential in the URL of a log line
+
+The log of an HTTP client usually quotes the whole URL. The default policy hides
+the value of `?ticket=` (which opens an SSE stream) and of `?key=` (an API key
+in the query):
+
+```python
+from tempest_common.redaction import RedactionPolicy
+
+policy: RedactionPolicy = RedactionPolicy()
+print(policy.redact_text("GET /geocode?key=abc&q=rua"))  # GET /geocode?key=[REDACTED]&q=rua
+print(policy.redact_text("cache miss, key=user:42"))  # cache miss, key=user:42
+```
+
+It applies only to a URL parameter, after `?` or `&`: a loose `key=` in the
+text, `ticket_id=` and `monkey=` stay as they are. A name you give to
+`register_credential_query_keys` is included. `code` and `state` are left out,
+because a log also quotes URLs whose `code` is an error; to hide them, use
+`extra_patterns=[CREDENTIAL_QUERY_PATTERN]`.
+
 ## Recap
 
 - `RedactionPolicy`: sensitive key by name, sensitive value by shape.

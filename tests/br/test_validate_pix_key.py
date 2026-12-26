@@ -64,6 +64,9 @@ def test_valid(key: str, declared_type: PixKeyType | None, canonical: str) -> No
         ("+5511988887777", PixKeyType.CPF),
         ("+1 415 555 2671", PixKeyType.PHONE),
         ("12345", PixKeyType.PHONE),
+        ("(11) 3222-1234", PixKeyType.PHONE),
+        ("+551132221234", PixKeyType.PHONE),
+        ("551132221234", PixKeyType.PHONE),
         (EVP, PixKeyType.EMAIL),
         ("", PixKeyType.PHONE),
         ("9" * 100_000, PixKeyType.PHONE),
@@ -80,3 +83,39 @@ def test_refused(key: str, declared_type: PixKeyType | None) -> None:
 @pytest.mark.parametrize("key", [AMBIGUOUS, "ana@example.com", EVP, "12ABC34501DE35"])
 def test_without_a_type_it_is_normalize_pix_key(key: str) -> None:
     assert validate_pix_key(key) == normalize_pix_key(key)
+
+
+class TestAmbiguousPhone:
+    """tempest-fastapi-sdk#1286: the declared type may be the mistake."""
+
+    @pytest.mark.parametrize("key", [AMBIGUOUS, "(52) 99822-4725"])
+    def test_refused_with_a_code_of_its_own(self, key: str) -> None:
+        with pytest.raises(ValidationValueError) as raised:
+            validate_pix_key(key, PixKeyType.PHONE, ambiguous_phone="refuse")
+
+        assert raised.value.code == "AMBIGUOUS_PIX_PHONE_KEY"
+        assert AMBIGUOUS not in str(raised.value)
+
+    @pytest.mark.parametrize(
+        ("key", "canonical"),
+        [
+            (f"+55{AMBIGUOUS}", f"+55{AMBIGUOUS}"),
+            (f"55{AMBIGUOUS}", f"+55{AMBIGUOUS}"),
+            ("+55 (52) 99822-4725", f"+55{AMBIGUOUS}"),
+            ("(11) 98888-7777", "+5511988887777"),
+        ],
+    )
+    def test_the_country_code_settles_it(self, key: str, canonical: str) -> None:
+        assert (
+            validate_pix_key(key, PixKeyType.PHONE, ambiguous_phone="refuse")
+            == canonical
+        )
+
+    def test_the_other_types_ignore_it(self) -> None:
+        assert (
+            validate_pix_key(AMBIGUOUS, PixKeyType.CPF, ambiguous_phone="refuse")
+            == AMBIGUOUS
+        )
+
+    def test_a_landline_without_a_declared_type_still_passes(self) -> None:
+        assert validate_pix_key("+551132221234") == "+551132221234"

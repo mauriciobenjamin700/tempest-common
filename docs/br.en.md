@@ -201,6 +201,33 @@ not of that type raises `ValidationValueError` with the code
 `INVALID_PIX_KEY`. Without a type, `normalize_pix_key`'s rule holds: eleven
 ambiguous digits are a CPF.
 
+A PIX phone key is a mobile number: a landline with the `PHONE` type is refused
+with `INVALID_PIX_KEY` too, at registration rather than at the transfer.
+
+### When the type is the mistake
+
+A person picks "phone" and types their own CPF. If its third digit is `9`, the
+value also has the shape of a mobile number, which may be somebody else's. In a
+form, refuse the ambiguous value and ask for the `+55`:
+
+```python
+from tempest_common.br import PixKeyType, validate_pix_key
+from tempest_common.errors import ValidationValueError
+
+try:
+    validate_pix_key("52998224725", PixKeyType.PHONE, ambiguous_phone="refuse")
+except ValidationValueError as error:
+    print(error.code)  # AMBIGUOUS_PIX_PHONE_KEY
+
+key: str = validate_pix_key(
+    "+55 52 99822-4725", PixKeyType.PHONE, ambiguous_phone="refuse"
+)
+print(key)  # +5552998224725
+```
+
+A value with a phone mask is refused as well, because the mask usually comes
+from the form and not from the person.
+
 ## Vehicle plate
 
 ```python

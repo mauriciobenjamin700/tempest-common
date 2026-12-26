@@ -295,6 +295,9 @@ asyncio.run(main())
 - `save` sem `name` gera um nome aleatório com a extensão do content type.
 - `find_missing` lista cada bucket uma vez, não importa quantos caminhos
   recebe.
+- Coluna que também guarda valor de fora do layout, como a foto de um provedor
+  de login: `find_kind(path)` devolve `None` em vez de levantar, e
+  `find_missing(paths, skip_unmatched=True)` ignora esse valor.
 - Nome que não serve como chave (`../a`, `a//b`, barra invertida, caractere de
   controle) é recusado com `ValueError`, também quando vem codificado como URL
   (`%2e%2e%2fa`, `a%2fb`). `foto%20da%20mae.png` passa. A mesma regra está em

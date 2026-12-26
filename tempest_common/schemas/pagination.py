@@ -54,6 +54,10 @@ def _retarget_upper_bound(
     literal ``le=``) and in the JSON schema ``maximum`` (the OpenAPI
     ``maximum`` a web framework publishes for the query parameter).
 
+    An example above the new ceiling is dropped, because the field would
+    refuse the value it publishes. When none is left, the ceiling itself is
+    the example.
+
     Args:
         model (type[BaseModel]): The subclass being initialized.
         field_name (str): The field whose upper bound changes.
@@ -65,6 +69,12 @@ def _retarget_upper_bound(
     retargeted.metadata = [m for m in field.metadata if not isinstance(m, Le)]
     if ceiling is not None:
         retargeted.metadata.append(Le(ceiling))
+        if field.examples:
+            retargeted.examples = [
+                example
+                for example in field.examples
+                if not isinstance(example, int) or example <= ceiling
+            ] or [ceiling]
     model.__pydantic_fields__[field_name] = retargeted
     model.model_rebuild(force=True)
 

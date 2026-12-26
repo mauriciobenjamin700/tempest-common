@@ -262,6 +262,24 @@ class StoredPathLayout:
             raise ValueError(f"unknown kind {name!r}, declared: {sorted(self.kinds)}")
         return kind
 
+    def find_kind(self, path: str) -> StoredPathKind | None:
+        """Return the kind a stored path belongs to, or ``None``.
+
+        For a column that also holds values from outside the layout, such as
+        the photo URL of a login provider.
+
+        Args:
+            path (str): The stored value.
+
+        Returns:
+            StoredPathKind | None: The kind whose ``path_prefix`` starts it,
+            or ``None`` when it belongs to none.
+        """
+        for kind in self.kinds.values():
+            if path.startswith(kind.path_prefix):
+                return kind
+        return None
+
     def kind_of(self, path: str) -> StoredPathKind:
         """Return the kind a stored path belongs to.
 
@@ -272,12 +290,13 @@ class StoredPathLayout:
             StoredPathKind: The kind whose ``path_prefix`` starts it.
 
         Raises:
-            ValueError: When it belongs to none.
+            ValueError: When it belongs to none (:meth:`find_kind` returns
+                ``None`` instead).
         """
-        for kind in self.kinds.values():
-            if path.startswith(kind.path_prefix):
-                return kind
-        raise ValueError(f"stored path matches no declared kind: {path!r}")
+        kind = self.find_kind(path)
+        if kind is None:
+            raise ValueError(f"stored path matches no declared kind: {path!r}")
+        return kind
 
     def bucket_of(self, path: str) -> str:
         """Return the bucket a stored path lives in.
@@ -404,7 +423,9 @@ class StoredPathLayout:
         )
         return path
 
-    async def find_missing(self, paths: Iterable[str]) -> list[str]:
+    async def find_missing(
+        self, paths: Iterable[str], *, skip_unmatched: bool = False
+    ) -> list[str]:
         """Return the stored paths whose object is not in its bucket.
 
         Lists each bucket involved once, whatever the number of paths, and
@@ -412,17 +433,25 @@ class StoredPathLayout:
 
         Args:
             paths (Iterable[str]): The stored paths; duplicates collapse.
+            skip_unmatched (bool): Leave out a path that belongs to no kind,
+                instead of raising. A path of a declared kind whose key is
+                not safe still raises.
 
         Returns:
             list[str]: The paths with no object, in the order given.
 
         Raises:
-            ValueError: When a path belongs to no kind or is not valid.
+            ValueError: When a path belongs to no kind and
+                ``skip_unmatched`` is off, or is not valid.
             StorageError: When S3 refuses the listing, which includes a
                 bucket that does not exist. On disk, a bucket that does not
                 exist lists nothing, so all of its paths are missing.
         """
-        wanted = {path: (self.bucket_of(path), self.key_of(path)) for path in paths}
+        wanted = {
+            path: (self.bucket_of(path), self.key_of(path))
+            for path in paths
+            if not skip_unmatched or self.find_kind(path) is not None
+        }
         client = self.client
         present: set[tuple[str, str]] = set()
         for bucket in dict.fromkeys(bucket for bucket, _ in wanted.values()):

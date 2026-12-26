@@ -200,6 +200,33 @@ E.164, que é como o DICT guarda. Valor que não é daquele tipo levanta
 `ValidationValueError` com o código `INVALID_PIX_KEY`. Sem tipo, vale o que
 `normalize_pix_key` sempre fez: onze dígitos ambíguos são CPF.
 
+Chave PIX de telefone é celular: um fixo com o tipo `PHONE` também é recusado
+com `INVALID_PIX_KEY`, no cadastro, e não só na hora da transferência.
+
+### Quando o engano está no tipo
+
+A pessoa escolhe "telefone" e digita o próprio CPF. Se o terceiro dígito for
+`9`, o valor também tem o formato de um celular, que pode ser de outra pessoa.
+Num formulário, recuse o ambíguo e peça o `+55`:
+
+```python
+from tempest_common.br import PixKeyType, validate_pix_key
+from tempest_common.errors import ValidationValueError
+
+try:
+    validate_pix_key("52998224725", PixKeyType.PHONE, ambiguous_phone="refuse")
+except ValidationValueError as error:
+    print(error.code)  # AMBIGUOUS_PIX_PHONE_KEY
+
+key: str = validate_pix_key(
+    "+55 52 99822-4725", PixKeyType.PHONE, ambiguous_phone="refuse"
+)
+print(key)  # +5552998224725
+```
+
+O valor com máscara de telefone também é recusado, porque quem a põe costuma
+ser o formulário, e não a pessoa.
+
 ## Placa de veículo
 
 ```python
