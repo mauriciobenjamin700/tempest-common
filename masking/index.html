@@ -2268,6 +2268,15 @@ aquele dado vira <code>***</code> (<code>DISPLAY_MASK</code>):</p>
 <p>O CPF com dígito verificador errado também some: se o valor não é um
 documento, ninguém sabe o que são os seis caracteres que ficariam à mostra.
 Nome de uma palavra só vira a inicial, porque pode ser um apelido ou um login.</p>
+<p>Quando alguém confere o nome com um documento, como na portaria de um evento,
+a inicial não basta. <code>keep_single_name=True</code> mostra a palavra inteira:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">mask_person_name</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">mask_person_name</span><span class="p">(</span><span class="s2">"Maria"</span><span class="p">,</span> <span class="n">keep_single_name</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>  <span class="c1"># Maria</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">mask_person_name</span><span class="p">(</span><span class="s2">"Maria Benedita dos Santos"</span><span class="p">,</span> <span class="n">keep_single_name</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>  <span class="c1"># Maria B. S.</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">mask_person_name</span><span class="p">(</span><span class="s2">"52998224725"</span><span class="p">,</span> <span class="n">keep_single_name</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>  <span class="c1"># ***</span>
+</code></pre></div>
+<p>Não use no campo que pode guardar um login: ele sairia inteiro.</p>
 <h2 id="mascara-ou-redactionpolicy">Máscara ou <code>RedactionPolicy</code>?<a class="headerlink" href="#mascara-ou-redactionpolicy" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2302,13 +2311,13 @@ Nome de uma palavra só vira a inicial, porque pode ser um apelido ou um login.<
 </table>
 <p>As duas convivem. Mascare o campo que você quer ver na linha de log e deixe a
 política ligada para o que escapar; ela não mexe no que já está mascarado:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrazilianRedactionPolicy</span><span class="p">,</span> <span class="n">mask_cpf_cnpj</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">mask_email</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">policy</span> <span class="o">=</span> <span class="n">BrazilianRedactionPolicy</span><span class="p">()</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">line</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"saque de </span><span class="si">{</span><span class="n">mask_email</span><span class="p">(</span><span class="s1">'ana@example.com'</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">mask_cpf_cnpj</span><span class="p">(</span><span class="s1">'52998224725'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="n">line</span><span class="p">))</span>  <span class="c1"># saque de a***@example.com (***.***.247-25)</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"saque de ana@example.com"</span><span class="p">))</span>  <span class="c1"># saque de [REDACTED]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrazilianRedactionPolicy</span><span class="p">,</span> <span class="n">mask_cpf_cnpj</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">mask_email</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">policy</span> <span class="o">=</span> <span class="n">BrazilianRedactionPolicy</span><span class="p">()</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">line</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"saque de </span><span class="si">{</span><span class="n">mask_email</span><span class="p">(</span><span class="s1">'ana@example.com'</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">mask_cpf_cnpj</span><span class="p">(</span><span class="s1">'52998224725'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="n">line</span><span class="p">))</span>  <span class="c1"># saque de a***@example.com (***.***.247-25)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"saque de ana@example.com"</span><span class="p">))</span>  <span class="c1"># saque de [REDACTED]</span>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Máscara não é anonimização</p>
