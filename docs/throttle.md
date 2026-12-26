@@ -92,9 +92,50 @@ as chaves vencidas, sem varrer as vivas. Uma chave nova por requisição
 anônima (um e-mail inventado por tentativa) não deixa o `hit` de outra
 chave mais caro — o custo de uma escrita é `O(log n)`, não `O(n)`.
 
+## Ver quem está bloqueado
+
+`blocked()` lista as chaves sem orçamento, da espera mais longa para a mais
+curta. A chave listada é a que `reset` recebe:
+
+```python
+import asyncio
+
+from tempest_common.security import (
+    AttemptThrottle,
+    BlockedKey,
+    InMemoryThrottleBackend,
+)
+
+
+async def main() -> None:
+    throttle: AttemptThrottle = AttemptThrottle(
+        InMemoryThrottleBackend(), max_attempts=1, window_seconds=900
+    )
+    await throttle.hit("login-ip:203.0.113.7")
+
+    blocked: list[BlockedKey] = await throttle.blocked(prefix="login-ip:")
+    print(blocked[0].key, blocked[0].retry_after_seconds)
+    # login-ip:203.0.113.7 900
+
+    await throttle.reset(blocked[0].key)
+    print(await throttle.blocked())  # []
+
+
+asyncio.run(main())
+```
+
+- Percorre as chaves do namespace (`SCAN` no Redis): serve para a tela de um
+  operador, não para o caminho de uma requisição.
+- `prefix` separa dois throttles com o mesmo `namespace` no mesmo Redis.
+- Um erro do backend sobe mesmo com `fail_open=True`: lista vazia durante uma
+  queda diria que ninguém está bloqueado.
+- Backend sem `scan_iter` levanta `NotImplementedError`.
+- `process_local` diz se a contagem é só deste processo.
+
 ## Recapitulando
 
 - `AttemptThrottle(backend, max_attempts=, window_seconds=)`.
 - `reserve` antes de conferir; `reset` no sucesso.
 - `TooManyRequestsError` com `details["retry_after_seconds"]`.
+- `blocked()` lista quem está bloqueado; `reset` libera.
 - `login_throttle_key` normaliza e faz hash do e-mail.

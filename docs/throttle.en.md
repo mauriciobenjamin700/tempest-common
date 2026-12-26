@@ -93,6 +93,46 @@ only the expired keys, without walking the live ones. A fresh key per
 anonymous request (a made-up e-mail per attempt) does not make another
 key's `hit` more expensive — a write costs `O(log n)`, not `O(n)`.
 
+## See who is blocked
+
+`blocked()` lists the keys with no budget left, longest wait first. The key it
+lists is the one `reset` takes:
+
+```python
+import asyncio
+
+from tempest_common.security import (
+    AttemptThrottle,
+    BlockedKey,
+    InMemoryThrottleBackend,
+)
+
+
+async def main() -> None:
+    throttle: AttemptThrottle = AttemptThrottle(
+        InMemoryThrottleBackend(), max_attempts=1, window_seconds=900
+    )
+    await throttle.hit("login-ip:203.0.113.7")
+
+    blocked: list[BlockedKey] = await throttle.blocked(prefix="login-ip:")
+    print(blocked[0].key, blocked[0].retry_after_seconds)
+    # login-ip:203.0.113.7 900
+
+    await throttle.reset(blocked[0].key)
+    print(await throttle.blocked())  # []
+
+
+asyncio.run(main())
+```
+
+- It walks the keys of the namespace (`SCAN` on Redis): made for an operator's
+  screen, not for the path of a request.
+- `prefix` keeps apart two throttles with the same `namespace` on one Redis.
+- A backend error is raised even with `fail_open=True`: an empty list during an
+  outage would say nobody is blocked.
+- A backend without `scan_iter` raises `NotImplementedError`.
+- `process_local` tells whether the count is this process's only.
+
 ## Recap
 
 - `AttemptThrottle(backend, max_attempts=, window_seconds=)`.

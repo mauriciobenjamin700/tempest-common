@@ -44,8 +44,9 @@ from __future__ import annotations
 import hashlib
 import heapq
 import math
+import re
 import time
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import dataclass
 from typing import Protocol, cast
 
@@ -138,6 +139,39 @@ class ThrottleStatus:
     attempts: int
     blocked: bool
     retry_after_seconds: int
+
+
+@dataclass(frozen=True)
+class BlockedKey:
+    """A key whose budget is spent, as :meth:`AttemptThrottle.blocked` lists it.
+
+    Attributes:
+        key (str): The domain key, the one :meth:`AttemptThrottle.reset` takes.
+        attempts (int): Attempts counted in the current window.
+        limit (int): The budget it ran out of.
+        retry_after_seconds (int): Seconds until the window resets.
+    """
+
+    key: str
+    attempts: int
+    limit: int
+    retry_after_seconds: int
+
+
+_GLOB_SPECIAL: re.Pattern[str] = re.compile(r"([\\*?\[\]])")
+"""Characters a Redis ``MATCH`` pattern reads as more than themselves."""
+
+
+def glob_escape(text: str) -> str:
+    """Escape ``text`` so a Redis ``MATCH`` pattern matches it literally.
+
+    Args:
+        text (str): A key or a part of one.
+
+    Returns:
+        str: The escaped text.
+    """
+    return _GLOB_SPECIAL.sub(r"\\\1", text)
 
 
 class AttemptThrottle:
@@ -250,6 +284,75 @@ class AttemptThrottle:
         except Exception:
             if not self._fail_open:
                 raise
+
+    @property
+    def process_local(self) -> bool:
+        """Whether the counters live in this process only.
+
+        Returns:
+            bool: ``True`` over :class:`InMemoryThrottleBackend`, where
+            another worker keeps counters of its own.
+        """
+        return isinstance(self._backend, InMemoryThrottleBackend)
+
+    async def blocked(
+        self, *, prefix: str = "", max_keys: int = 500
+    ) -> list[BlockedKey]:
+        """List the keys whose budget is spent.
+
+        Walks the backend's keys with ``scan_iter`` (``redis.asyncio.Redis``
+        and :class:`InMemoryThrottleBackend` have it) and reads each one, so
+        the cost grows with the keys under the namespace: it is meant for an
+        operator's screen, not for the path of a request.
+
+        Unlike :meth:`status`, a backend error is raised even with
+        ``fail_open``: an empty list during an outage would read as "nobody
+        is blocked".
+
+        Args:
+            prefix (str): Only keys that start with it. Two throttles with
+                the same namespace on one Redis see each other's keys, and
+                this keeps them apart (``"login:"``, ``"mfa:"``).
+            max_keys (int): Stop after this many blocked keys.
+
+        Returns:
+            list[BlockedKey]: The blocked keys, the longest wait first.
+
+        Raises:
+            NotImplementedError: When the backend has no ``scan_iter``.
+        """
+        scan = getattr(self._backend, "scan_iter", None)
+        if scan is None:
+            raise NotImplementedError(
+                f"{type(self._backend).__name__} has no scan_iter(), so its "
+                "blocked keys cannot be listed"
+            )
+        start = self._key("")
+        names = cast("Callable[..., AsyncIterator[str | bytes]]", scan)(
+            match=f"{glob_escape(self._key(prefix))}*"
+        )
+        found: dict[str, BlockedKey] = {}
+        async for raw_name in names:
+            name = raw_name.decode() if isinstance(raw_name, bytes) else raw_name
+            try:
+                attempts = int(await self._backend.get(name) or 0)
+            except ValueError:
+                continue
+            if attempts < self.max_attempts:
+                continue
+            status = self._status(attempts, await self._backend.ttl(name))
+            key = name.removeprefix(start)
+            found[key] = BlockedKey(
+                key=key,
+                attempts=attempts,
+                limit=self.max_attempts,
+                retry_after_seconds=status.retry_after_seconds,
+            )
+            if len(found) >= max_keys:
+                break
+        return sorted(
+            found.values(), key=lambda item: (-item.retry_after_seconds, item.key)
+        )
 
     async def reserve(
         self,
@@ -596,11 +699,56 @@ class InMemoryThrottleBackend:
         """
         self._counters.pop(name, None)
 
+    async def scan_iter(self, match: str | None = None) -> AsyncIterator[str]:
+        """Yield the live keys, like ``redis.asyncio.Redis.scan_iter``.
+
+        Args:
+            match (str | None): Pattern the key must match, in Redis's
+                syntax: ``*``, ``?``, ``[...]`` and ``\\`` to escape.
+                ``None`` yields every key.
+
+        Yields:
+            str: A key. The list is taken when the iteration starts, so
+            deleting while iterating is safe.
+        """
+        pattern = None if match is None else _glob_pattern(match)
+        for name in list(self._counters):
+            if pattern is not None and pattern.fullmatch(name) is None:
+                continue
+            if self._live(name) is not None:
+                yield name
+
+
+def _glob_pattern(match: str) -> re.Pattern[str]:
+    """Translate a Redis ``MATCH`` pattern to a regular expression.
+
+    ``fnmatch`` does not serve: it has no backslash escape.
+
+    Args:
+        match (str): The Redis pattern.
+
+    Returns:
+        re.Pattern[str]: The equivalent expression.
+    """
+    parts: list[str] = []
+    for token in re.findall(r"\\.|\[[^\]]*\]|.", match, flags=re.DOTALL):
+        if token == "*":
+            parts.append(".*")
+        elif token == "?":
+            parts.append(".")
+        elif len(token) > 1 and token[0] == "[":
+            parts.append(token)
+        else:
+            parts.append(re.escape(token[-1]))
+    return re.compile("".join(parts), flags=re.DOTALL)
+
 
 __all__: list[str] = [
     "AttemptThrottle",
+    "BlockedKey",
     "InMemoryThrottleBackend",
     "ThrottleBackend",
     "ThrottleStatus",
+    "glob_escape",
     "login_throttle_key",
 ]
