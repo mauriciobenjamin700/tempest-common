@@ -644,6 +644,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#see-who-is-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See who is blocked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2196,6 +2207,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#see-who-is-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See who is blocked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recap" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2306,6 +2328,43 @@ instead of locking everyone out during a cache outage.</p>
 only the expired keys, without walking the live ones. A fresh key per
 anonymous request (a made-up e-mail per attempt) does not make another
 key's <code>hit</code> more expensive — a write costs <code>O(log n)</code>, not <code>O(n)</code>.</p>
+<h2 id="see-who-is-blocked">See who is blocked<a class="headerlink" href="#see-who-is-blocked" title="Permanent link">&para;</a></h2>
+<p><code>blocked()</code> lists the keys with no budget left, longest wait first. The key it
+lists is the one <code>reset</code> takes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.security</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">AttemptThrottle</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">BlockedKey</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">InMemoryThrottleBackend</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">throttle</span><span class="p">:</span> <span class="n">AttemptThrottle</span> <span class="o">=</span> <span class="n">AttemptThrottle</span><span class="p">(</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        <span class="n">InMemoryThrottleBackend</span><span class="p">(),</span> <span class="n">max_attempts</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">window_seconds</span><span class="o">=</span><span class="mi">900</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="p">)</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="k">await</span> <span class="n">throttle</span><span class="o">.</span><span class="n">hit</span><span class="p">(</span><span class="s2">"login-ip:203.0.113.7"</span><span class="p">)</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="n">blocked</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BlockedKey</span><span class="p">]</span> <span class="o">=</span> <span class="k">await</span> <span class="n">throttle</span><span class="o">.</span><span class="n">blocked</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"login-ip:"</span><span class="p">)</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">blocked</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">blocked</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">retry_after_seconds</span><span class="p">)</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="c1"># login-ip:203.0.113.7 900</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="k">await</span> <span class="n">throttle</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">blocked</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">key</span><span class="p">)</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">throttle</span><span class="o">.</span><span class="n">blocked</span><span class="p">())</span>  <span class="c1"># []</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<ul>
+<li>It walks the keys of the namespace (<code>SCAN</code> on Redis): made for an operator's
+  screen, not for the path of a request.</li>
+<li><code>prefix</code> keeps apart two throttles with the same <code>namespace</code> on one Redis.</li>
+<li>A backend error is raised even with <code>fail_open=True</code>: an empty list during an
+  outage would say nobody is blocked.</li>
+<li>A backend without <code>scan_iter</code> raises <code>NotImplementedError</code>.</li>
+<li><code>process_local</code> tells whether the count is this process's only.</li>
+</ul>
 <h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>AttemptThrottle(backend, max_attempts=, window_seconds=)</code>.</li>
