@@ -6,6 +6,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-25
+
 ### Adicionado
 
 - `mask_person_name(..., keep_single_name=True)` mostra inteiro o nome de uma
