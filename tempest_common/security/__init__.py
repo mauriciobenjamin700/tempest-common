@@ -90,11 +90,13 @@ from tempest_common.security.signed_url import (
 from tempest_common.security.signed_url import sign_path as sign_path
 from tempest_common.security.signed_url import verify_path as verify_path
 from tempest_common.security.throttle import AttemptThrottle as AttemptThrottle
+from tempest_common.security.throttle import BlockedKey as BlockedKey
 from tempest_common.security.throttle import (
     InMemoryThrottleBackend as InMemoryThrottleBackend,
 )
 from tempest_common.security.throttle import ThrottleBackend as ThrottleBackend
 from tempest_common.security.throttle import ThrottleStatus as ThrottleStatus
+from tempest_common.security.throttle import glob_escape as glob_escape
 from tempest_common.security.throttle import (
     login_throttle_key as login_throttle_key,
 )
@@ -178,6 +180,7 @@ __all__: list[str] = [
     "STREAM_TOKEN_TYPE",
     "VAPID_SUBJECT_PATTERN",
     "AttemptThrottle",
+    "BlockedKey",
     "DeferredJWTUtils",
     "ExpiredSignedURLError",
     "ExpiredTokenError",
@@ -204,6 +207,7 @@ __all__: list[str] = [
     "constant_time_equal",
     "generate_opaque_token",
     "generate_password",
+    "glob_escape",
     "hash_opaque_token",
     "is_valid_vapid_subject",
     "login_throttle_key",

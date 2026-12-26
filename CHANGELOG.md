@@ -6,6 +6,16 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.11.0] — 2026-12-26
+
+### Adicionado
+
+- `AttemptThrottle.blocked(prefix=, max_keys=)` lista as chaves sem orçamento
+  (`BlockedKey`), sobre Redis e sobre o `InMemoryThrottleBackend`, que ganhou
+  `scan_iter`; `AttemptThrottle.process_local` diz se a contagem é só deste
+  processo; `glob_escape` escapa texto para o `MATCH` do Redis
+  (mauriciobenjamin700/tempest-fastapi-sdk#1298).
+
 ## [0.10.0] — 2026-12-26
 
 ### Adicionado
