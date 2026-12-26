@@ -2717,6 +2717,9 @@ bucket each kind lives in and whether it is public:</p>
 <li><code>save</code> without <code>name</code> generates a random name with the content type's
   extension.</li>
 <li><code>find_missing</code> lists each bucket once, however many paths it gets.</li>
+<li>A column that also holds values from outside the layout, such as the photo of
+  a login provider: <code>find_kind(path)</code> returns <code>None</code> instead of raising, and
+  <code>find_missing(paths, skip_unmatched=True)</code> leaves that value out.</li>
 <li>A name that does not work as a key (<code>../a</code>, <code>a//b</code>, a backslash, a control
   character) is refused with <code>ValueError</code>, also when it comes URL-encoded
   (<code>%2e%2e%2fa</code>, <code>a%2fb</code>). <code>foto%20da%20mae.png</code> goes through. The same rule is

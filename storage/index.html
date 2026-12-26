@@ -2713,6 +2713,9 @@ que bucket cada tipo mora e se ele é público:</p>
 <li><code>save</code> sem <code>name</code> gera um nome aleatório com a extensão do content type.</li>
 <li><code>find_missing</code> lista cada bucket uma vez, não importa quantos caminhos
   recebe.</li>
+<li>Coluna que também guarda valor de fora do layout, como a foto de um provedor
+  de login: <code>find_kind(path)</code> devolve <code>None</code> em vez de levantar, e
+  <code>find_missing(paths, skip_unmatched=True)</code> ignora esse valor.</li>
 <li>Nome que não serve como chave (<code>../a</code>, <code>a//b</code>, barra invertida, caractere de
   controle) é recusado com <code>ValueError</code>, também quando vem codificado como URL
   (<code>%2e%2e%2fa</code>, <code>a%2fb</code>). <code>foto%20da%20mae.png</code> passa. A mesma regra está em

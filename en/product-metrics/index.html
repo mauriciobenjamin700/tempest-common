@@ -2428,6 +2428,10 @@ periods.</p>
 <ul>
 <li><code>count</code> adds up, <code>unique</code> counts different people, <code>journey</code> marks a funnel
   step.</li>
+<li><code>count(name, amount=7)</code> adds 7 in a single call. It is how an average is
+  kept: when the session buys, add how many searches it made, count the purchase
+  under another name, and divide the two sums of the day. An <code>amount</code> below 1
+  raises <code>ValueError</code>.</li>
 <li><code>counts</code> and <code>uniques</code> return a <code>DailySeries</code>, with <code>days</code>, <code>total</code> and
   <code>points</code>; <code>funnel</code> returns one <code>FunnelStep</code> per step.</li>
 <li>Each day expires on its own at the end of the retention.</li>

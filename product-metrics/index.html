@@ -2426,6 +2426,9 @@ períodos.</p>
 <ul>
 <li><code>count</code> soma, <code>unique</code> conta pessoas diferentes, <code>journey</code> marca a etapa de um
   funil.</li>
+<li><code>count(nome, amount=7)</code> soma 7 numa chamada só. Serve para média: quando a
+  sessão compra, some quantas buscas ela fez, conte a compra em outro nome e
+  divida os dois totais do dia. <code>amount</code> abaixo de 1 levanta <code>ValueError</code>.</li>
 <li><code>counts</code> e <code>uniques</code> devolvem uma <code>DailySeries</code>, com <code>days</code>, <code>total</code> e <code>points</code>;
   <code>funnel</code> devolve um <code>FunnelStep</code> por etapa.</li>
 <li>Cada dia expira sozinho no fim da retenção.</li>

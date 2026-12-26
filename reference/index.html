@@ -5946,6 +5946,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tempest_common.redaction.CREDENTIAL_QUERY_TEXT_PATTERN" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CREDENTIAL_QUERY_TEXT_PATTERN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tempest_common.redaction.DEFAULT_REDACT_KEYS" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6005,6 +6016,17 @@
     <span class="md-ellipsis">
       
         SECRET_KEY_PATTERN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_common.redaction.TEXT_CREDENTIAL_QUERY_KEYS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TEXT_CREDENTIAL_QUERY_KEYS
       
     </span>
   </a>
@@ -10273,6 +10295,17 @@
     <span class="md-ellipsis">
       
         ensure_buckets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_common.storage.StoredPathLayout.find_kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        find_kind
       
     </span>
   </a>
@@ -20706,6 +20739,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tempest_common.redaction.CREDENTIAL_QUERY_TEXT_PATTERN" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CREDENTIAL_QUERY_TEXT_PATTERN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tempest_common.redaction.DEFAULT_REDACT_KEYS" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -20765,6 +20809,17 @@
     <span class="md-ellipsis">
       
         SECRET_KEY_PATTERN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempest_common.redaction.TEXT_CREDENTIAL_QUERY_KEYS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TEXT_CREDENTIAL_QUERY_KEYS
       
     </span>
   </a>
@@ -25033,6 +25088,17 @@
     <span class="md-ellipsis">
       
         ensure_buckets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tempest_common.storage.StoredPathLayout.find_kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        find_kind
       
     </span>
   </a>
@@ -35847,8 +35913,11 @@ without the <code>+55</code> country code.</p>
 
 <a href="#tempest_common.br.validate_pix_key" class="headerlink" title="Permanent link">&para;</a></h2>
 <div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">validate_pix_key</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">declared_type</span><span class="p">:</span> <span class="n">PixKeyType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">declared_type</span><span class="p">:</span> <span class="n">PixKeyType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">ambiguous_phone</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"accept"</span><span class="p">,</span> <span class="s2">"refuse"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"accept"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -35858,6 +35927,15 @@ without the <code>+55</code> country code.</p>
 CPF whose third digit is <code>9</code> has the shape of a mobile number. The
 declared type settles it. Without one, such a value is a CPF, as in
 :func:<code>normalize_pix_key</code>.</p>
+<p>A declared phone has to be a mobile number. A PIX phone key is a mobile
+one, and a landline accepted here would only be refused by the bank, at
+the transfer.</p>
+<p>The declared type itself may be the mistake: a user who picks "phone" and
+types their CPF would register a number that may be somebody else's, and
+the money would go there. Pass <code>ambiguous_phone="refuse"</code> where a person
+types the key, and ask for the <code>+55</code> when the error comes. Keep the
+default where the type is known to be right, such as a key read back from
+a bank.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -35901,6 +35979,25 @@ declared type settles it. Without one, such a value is a CPF, as in
             </td>
             <td>
                   <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ambiguous_phone</code>
+            </td>
+            <td>
+                  <code><span title="typing.Literal">Literal</span>[&#39;accept&#39;, &#39;refuse&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What to do with a
+declared phone typed without the country code whose eleven digits
+are a valid CPF too, masked or not. <code>"accept"</code> reads the phone;
+<code>"refuse"</code> raises. Ignored for the other types.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;accept&#39;</code>
             </td>
           </tr>
       </tbody>
@@ -35956,7 +36053,8 @@ declared type settles it. Without one, such a value is a CPF, as in
             <td>
               <div class="doc-md-description">
                 <p>When <code>key</code> is not valid for the declared type or, with
-no type, for any type.</p>
+no type, for any type (<code>INVALID_PIX_KEY</code>), or is an ambiguous
+phone being refused (<code>AMBIGUOUS_PIX_PHONE_KEY</code>).</p>
               </div>
             </td>
           </tr>
@@ -57700,6 +57798,37 @@ and the <code>?token=</code> the default activation and reset link templates car
 
 
 
+<h2 id="tempest_common.redaction.CREDENTIAL_QUERY_TEXT_PATTERN" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">CREDENTIAL_QUERY_TEXT_PATTERN</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_common.redaction.CREDENTIAL_QUERY_TEXT_PATTERN" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">CREDENTIAL_QUERY_TEXT_PATTERN</span><span class="p">:</span> <span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">_compile_text_query_pattern</span><span class="p">(</span><span class="n">TEXT_CREDENTIAL_QUERY_KEYS</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The value of a :data:<code>TEXT_CREDENTIAL_QUERY_KEYS</code> parameter in free text.</p>
+<p>It matches only as a query parameter, so <code>GET /geocode?key=abc</code> reads
+<code>GET /geocode?key=[REDACTED]</code> while <code>cache miss, key=user:42</code>,
+<code>ticket_id=42</code> and <code>monkey=1</code> are left alone. A policy that has this
+pattern also hides the names given to
+:func:<code>~tempest_common.redaction.register_credential_query_keys</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
 <h2 id="tempest_common.redaction.DEFAULT_REDACT_KEYS" class="doc doc-heading">
             <span class="doc doc-object-name doc-attribute-name">DEFAULT_REDACT_KEYS</span>
 
@@ -57764,7 +57893,8 @@ compared by equality, instead.</p>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">BEARER_PATTERN</span><span class="p">,</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">EMAIL_PATTERN</span><span class="p">,</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">CAPABILITY_PATH_PATTERN</span><span class="p">,</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">CREDENTIAL_QUERY_TEXT_PATTERN</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -57885,6 +58015,38 @@ and the Stripe secret and restricted keys (<code>sk_live_</code>, <code>sk_test_
 <code>rk_live_</code>, <code>rk_test_</code>). Not part of :data:<code>DEFAULT_REDACT_PATTERNS</code>;
 :func:<code>~tempest_common.redaction.make_sentry_before_send</code> adds it to its default
 policy, and a log policy opts in with <code>extra_patterns</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="tempest_common.redaction.TEXT_CREDENTIAL_QUERY_KEYS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TEXT_CREDENTIAL_QUERY_KEYS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#tempest_common.redaction.TEXT_CREDENTIAL_QUERY_KEYS" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">TEXT_CREDENTIAL_QUERY_KEYS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"key"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">"ticket"</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Query keys hidden inside free text by default, after a <code>?</code> or <code>&amp;</code>.</p>
+<p><code>ticket</code> opens an SSE stream and <code>key</code> is how many APIs take their key in
+the URL. <code>code</code> and <code>state</code>, which
+:func:<code>~tempest_common.redaction.redact_request_url</code> hides in a request URL,
+are left to the application: a log line often quotes a URL whose <code>code</code> is
+an error code.</p>
 
     </div>
 
@@ -58383,7 +58545,8 @@ separately instead, so the error report does not leak them either.</p>
   values) has each of :attr:<code>patterns</code> / :attr:<code>extra_patterns</code>
   replaced. The defaults cover e-mail addresses, <code>Bearer</code> credentials
   and JWTs, plus the token segment of tempest-fastapi-sdk's capability routes
-  (:data:<code>CAPABILITY_PATH_PATTERN</code>).</li>
+  (:data:<code>CAPABILITY_PATH_PATTERN</code>) and the <code>?ticket=</code> and <code>?key=</code> of
+  a URL (:data:<code>CREDENTIAL_QUERY_TEXT_PATTERN</code>).</li>
 </ul>
 <p>Use :attr:<code>extra_keys</code> / :attr:<code>extra_patterns</code> to add domain terms
 without restating the defaults; set :attr:<code>keys</code> / :attr:<code>patterns</code>
@@ -61148,8 +61311,10 @@ needed) or a full URL.</p>
     <div class="doc doc-contents ">
 
         <p>Declare query parameters that carry a credential.</p>
-<p>From the call on, :func:<code>redact_request_url</code> hides their value, and so does
-the default policy of :func:<code>~tempest_common.redaction.init_sentry</code>. The
+<p>From the call on, :func:<code>redact_request_url</code> hides their value, and so do
+the default policy of :func:<code>~tempest_common.redaction.init_sentry</code> and,
+in a URL quoted inside a log line, the default
+:class:<code>~tempest_common.redaction.RedactionPolicy</code>. The
 registry is process-wide and only grows, and registering a name twice is
 harmless.</p>
 <p>Call it once for each route of yours that takes a credential in the query
@@ -87577,6 +87742,102 @@ be reached (:class:<code>StorageUnavailableError</code>).</p>
 <div class="doc doc-object doc-function">
 
 
+<h3 id="tempest_common.storage.StoredPathLayout.find_kind" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">find_kind</span>
+
+
+<a href="#tempest_common.storage.StoredPathLayout.find_kind" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">find_kind</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StoredPathKind</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return the kind a stored path belongs to, or <code>None</code>.</p>
+<p>For a column that also holds values from outside the layout, such as
+the photo URL of a login provider.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The stored value.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="StoredPathKind
+
+
+  
+      dataclass
+   (tempest_common.storage.path_layout.StoredPathKind)" href="#tempest_common.storage.StoredPathKind">StoredPathKind</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>StoredPathKind | None: The kind whose <code>path_prefix</code> starts it,</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="StoredPathKind
+
+
+  
+      dataclass
+   (tempest_common.storage.path_layout.StoredPathKind)" href="#tempest_common.storage.StoredPathKind">StoredPathKind</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>or <code>None</code> when it belongs to none.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h3 id="tempest_common.storage.StoredPathLayout.kind_of" class="doc doc-heading">
             <span class="doc doc-object-name doc-function-name">kind_of</span>
 
@@ -87664,7 +87925,8 @@ be reached (:class:<code>StorageUnavailableError</code>).</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>When it belongs to none.</p>
+                <p>When it belongs to none (:meth:<code>find_kind</code> returns
+<code>None</code> instead).</p>
               </div>
             </td>
           </tr>
@@ -88383,7 +88645,9 @@ that does not exist (:meth:<code>ensure_buckets</code>).</p>
   </span>
 
 <a href="#tempest_common.storage.StoredPathLayout.find_missing" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">find_missing</span><span class="p">(</span><span class="n">paths</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">find_missing</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">paths</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">skip_unmatched</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -88418,6 +88682,24 @@ compares in memory.</p>
             </td>
             <td>
                 <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>skip_unmatched</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Leave out a path that belongs to no kind,
+instead of raising. A path of a declared kind whose key is
+not safe still raises.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
             </td>
           </tr>
       </tbody>
@@ -88462,7 +88744,8 @@ compares in memory.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>When a path belongs to no kind or is not valid.</p>
+                <p>When a path belongs to no kind and
+<code>skip_unmatched</code> is off, or is not valid.</p>
               </div>
             </td>
           </tr>
@@ -126397,12 +126680,17 @@ standalone Redis (or one cluster slot, via a <code>{hash tag}</code> in <code>pr
   </span>
 
 <a href="#tempest_common.metrics.ProductMetrics.count" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">count</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">day</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">count</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">day</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Add one to <code>name</code> on <code>day</code>.</p>
+        <p>Add <code>amount</code> to <code>name</code> on <code>day</code>.</p>
+<p>An amount above one is how an average is kept: add how many searches
+a session made when it buys, count the purchase under another name,
+and divide the two sums of the day.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -126449,6 +126737,23 @@ each name keeps one key per day.</p>
                   <code>None</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>amount</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How much to add; at least 1, so the count never
+goes down.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -126468,7 +126773,7 @@ each name keeps one key per day.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>When <code>name</code> is empty.</p>
+                <p>When <code>name</code> is empty or <code>amount</code> is below 1.</p>
               </div>
             </td>
           </tr>

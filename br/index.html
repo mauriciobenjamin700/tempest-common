@@ -723,6 +723,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Chave PIX com o tipo declarado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quando-o-engano-esta-no-tipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando o engano está no tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2235,6 +2252,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Chave PIX com o tipo declarado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quando-o-engano-esta-no-tipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando o engano está no tipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2493,12 +2527,33 @@ não diz qual dos dois é, então pergunte o tipo ao usuário e passe adiante:</
 E.164, que é como o DICT guarda. Valor que não é daquele tipo levanta
 <code>ValidationValueError</code> com o código <code>INVALID_PIX_KEY</code>. Sem tipo, vale o que
 <code>normalize_pix_key</code> sempre fez: onze dígitos ambíguos são CPF.</p>
+<p>Chave PIX de telefone é celular: um fixo com o tipo <code>PHONE</code> também é recusado
+com <code>INVALID_PIX_KEY</code>, no cadastro, e não só na hora da transferência.</p>
+<h3 id="quando-o-engano-esta-no-tipo">Quando o engano está no tipo<a class="headerlink" href="#quando-o-engano-esta-no-tipo" title="Permanent link">&para;</a></h3>
+<p>A pessoa escolhe "telefone" e digita o próprio CPF. Se o terceiro dígito for
+<code>9</code>, o valor também tem o formato de um celular, que pode ser de outra pessoa.
+Num formulário, recuse o ambíguo e peça o <code>+55</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixKeyType</span><span class="p">,</span> <span class="n">validate_pix_key</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationValueError</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">validate_pix_key</span><span class="p">(</span><span class="s2">"52998224725"</span><span class="p">,</span> <span class="n">PixKeyType</span><span class="o">.</span><span class="n">PHONE</span><span class="p">,</span> <span class="n">ambiguous_phone</span><span class="o">=</span><span class="s2">"refuse"</span><span class="p">)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">except</span> <span class="n">ValidationValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">code</span><span class="p">)</span>  <span class="c1"># AMBIGUOUS_PIX_PHONE_KEY</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">validate_pix_key</span><span class="p">(</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="s2">"+55 52 99822-4725"</span><span class="p">,</span> <span class="n">PixKeyType</span><span class="o">.</span><span class="n">PHONE</span><span class="p">,</span> <span class="n">ambiguous_phone</span><span class="o">=</span><span class="s2">"refuse"</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>  <span class="c1"># +5552998224725</span>
+</code></pre></div>
+<p>O valor com máscara de telefone também é recusado, porque quem a põe costuma
+ser o formulário, e não a pessoa.</p>
 <h2 id="placa-de-veiculo">Placa de veículo<a class="headerlink" href="#placa-de-veiculo" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_valid_car_plate</span><span class="p">,</span> <span class="n">normalize_car_plate</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">normalize_car_plate</span><span class="p">(</span><span class="s2">"abc1234"</span><span class="p">))</span>  <span class="c1"># ABC-1234</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">normalize_car_plate</span><span class="p">(</span><span class="s2">"abc-1d23"</span><span class="p">))</span>  <span class="c1"># ABC1D23</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">is_valid_car_plate</span><span class="p">(</span><span class="s2">"ABC12345"</span><span class="p">))</span>  <span class="c1"># False</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_valid_car_plate</span><span class="p">,</span> <span class="n">normalize_car_plate</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">normalize_car_plate</span><span class="p">(</span><span class="s2">"abc1234"</span><span class="p">))</span>  <span class="c1"># ABC-1234</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">normalize_car_plate</span><span class="p">(</span><span class="s2">"abc-1d23"</span><span class="p">))</span>  <span class="c1"># ABC1D23</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">is_valid_car_plate</span><span class="p">(</span><span class="s2">"ABC12345"</span><span class="p">))</span>  <span class="c1"># False</span>
 </code></pre></div>
 <p>A grafia canônica é <code>ABC-1234</code> na placa antiga e <code>ABC1D23</code> na Mercosul.
 Guarde sempre a normalizada: a mesma placa digitada de dois jeitos vira o
@@ -2509,34 +2564,34 @@ conferido, porque placa não tem dígito verificador.</p>
 esconde CPF, CNPJ e telefone. Aceita os mesmos argumentos e serve em todo
 lugar que recebe uma política: <code>RedactionFilter</code>, <code>configure_logging</code>,
 <code>make_sentry_before_send</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrazilianRedactionPolicy</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">policy</span> <span class="o">=</span> <span class="n">BrazilianRedactionPolicy</span><span class="p">()</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"estorno de 529.982.247-25"</span><span class="p">))</span>  <span class="c1"># estorno de [REDACTED]</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"NF da 12ABC34501DE35"</span><span class="p">))</span>  <span class="c1"># NF da [REDACTED]</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"ligar para (86) 99999-8888"</span><span class="p">))</span>  <span class="c1"># ligar para [REDACTED]</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"pedido 12345678901"</span><span class="p">))</span>  <span class="c1"># pedido 12345678901</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrazilianRedactionPolicy</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">policy</span> <span class="o">=</span> <span class="n">BrazilianRedactionPolicy</span><span class="p">()</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"estorno de 529.982.247-25"</span><span class="p">))</span>  <span class="c1"># estorno de [REDACTED]</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"NF da 12ABC34501DE35"</span><span class="p">))</span>  <span class="c1"># NF da [REDACTED]</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"ligar para (86) 99999-8888"</span><span class="p">))</span>  <span class="c1"># ligar para [REDACTED]</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"pedido 12345678901"</span><span class="p">))</span>  <span class="c1"># pedido 12345678901</span>
 </code></pre></div>
 <p>Documento com pontuação some sempre; sem pontuação, só quando o dígito
 verificador confere, para o número de pedido de 11 dígitos continuar no log.
 Número com formato de DDD mais telefone some, seja o que for. Nome de pessoa
 não é reconhecido por nenhum padrão.</p>
 <h2 id="estados-regioes-e-municipios">Estados, regiões e municípios<a class="headerlink" href="#estados-regioes-e-municipios" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">RegionEnum</span><span class="p">,</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">city_choices</span><span class="p">,</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">get_state</span><span class="p">,</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">is_valid_city</span><span class="p">,</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">states_by_region</span><span class="p">,</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">uf_choices</span><span class="p">,</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">)</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">state</span> <span class="o">=</span> <span class="n">get_state</span><span class="p">(</span><span class="s2">"pi"</span><span class="p">)</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">cities</span><span class="p">))</span>  <span class="c1"># Piauí Nordeste 224</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="nb">print</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">uf</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states_by_region</span><span class="p">(</span><span class="n">RegionEnum</span><span class="o">.</span><span class="n">SOUTH</span><span class="p">)])</span>  <span class="c1"># ['PR', 'RS', 'SC']</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">is_valid_city</span><span class="p">(</span><span class="s2">"PI"</span><span class="p">,</span> <span class="s2">"teresina"</span><span class="p">))</span>  <span class="c1"># True</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">uf_choices</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>  <span class="c1"># {'value': 'AC', 'label': 'Acre'}</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">city_choices</span><span class="p">(</span><span class="s2">"AC"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>  <span class="c1"># {'value': 'Acrelândia', 'label': 'Acrelândia'}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.br</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">RegionEnum</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">city_choices</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">get_state</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">is_valid_city</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">states_by_region</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">uf_choices</span><span class="p">,</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">state</span> <span class="o">=</span> <span class="n">get_state</span><span class="p">(</span><span class="s2">"pi"</span><span class="p">)</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">cities</span><span class="p">))</span>  <span class="c1"># Piauí Nordeste 224</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="nb">print</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">uf</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states_by_region</span><span class="p">(</span><span class="n">RegionEnum</span><span class="o">.</span><span class="n">SOUTH</span><span class="p">)])</span>  <span class="c1"># ['PR', 'RS', 'SC']</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">is_valid_city</span><span class="p">(</span><span class="s2">"PI"</span><span class="p">,</span> <span class="s2">"teresina"</span><span class="p">))</span>  <span class="c1"># True</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">uf_choices</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>  <span class="c1"># {'value': 'AC', 'label': 'Acre'}</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">city_choices</span><span class="p">(</span><span class="s2">"AC"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">model_dump</span><span class="p">())</span>  <span class="c1"># {'value': 'Acrelândia', 'label': 'Acrelândia'}</span>
 </code></pre></div>
 <table>
 <thead>

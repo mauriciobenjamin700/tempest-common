@@ -1650,6 +1650,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#credencial-na-url-de-uma-linha-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credencial na URL de uma linha de log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recapitulando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2306,6 +2317,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#credencial-na-url-de-uma-linha-de-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credencial na URL de uma linha de log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recapitulando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2607,6 +2629,21 @@ no import:</p>
 </code></pre></div>
 <p>O registro vale para o processo inteiro e para as subclasses. Da cadeia, o que
 está <strong>abaixo</strong> de um tipo registrado é descartado, porque repete o mesmo dado.</p>
+<h2 id="credencial-na-url-de-uma-linha-de-log">Credencial na URL de uma linha de log<a class="headerlink" href="#credencial-na-url-de-uma-linha-de-log" title="Permanent link">&para;</a></h2>
+<p>O log de um cliente HTTP costuma citar a URL inteira. A política padrão esconde
+o valor de <code>?ticket=</code> (o que abre um stream SSE) e de <code>?key=</code> (chave de API na
+query):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_common.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">RedactionPolicy</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">policy</span><span class="p">:</span> <span class="n">RedactionPolicy</span> <span class="o">=</span> <span class="n">RedactionPolicy</span><span class="p">()</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"GET /geocode?key=abc&amp;q=rua"</span><span class="p">))</span>  <span class="c1"># GET /geocode?key=[REDACTED]&amp;q=rua</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">redact_text</span><span class="p">(</span><span class="s2">"cache miss, key=user:42"</span><span class="p">))</span>  <span class="c1"># cache miss, key=user:42</span>
+</code></pre></div>
+<p>Só vale como parâmetro de URL, depois de <code>?</code> ou <code>&amp;</code>: <code>key=</code> solto no texto,
+<code>ticket_id=</code> e <code>monkey=</code> ficam como estão. O nome que você passa a
+<code>register_credential_query_keys</code> entra junto. <code>code</code> e <code>state</code> ficam de fora,
+porque um log também cita URL com <code>code</code> de erro; para escondê-los, use
+<code>extra_patterns=[CREDENTIAL_QUERY_PATTERN]</code>.</p>
 <h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>RedactionPolicy</code>: chave sensível pelo nome, valor sensível pelo formato.</li>
