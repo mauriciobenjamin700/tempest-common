@@ -81,7 +81,7 @@ O que aconteceu:
     listagem pública.
 
 O teto padrão de `page_size` é `DEFAULT_MAX_PAGE_SIZE` (`100`);
-`max_page_size = None` tira o teto.
+`max_page_size = None` tira o teto. O exemplo que passa do teto sai do JSON Schema.
 
 ## Cursor, `size` e busca
 

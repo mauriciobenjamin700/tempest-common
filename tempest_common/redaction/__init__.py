@@ -58,6 +58,9 @@ from tempest_common.redaction.policy import (
 from tempest_common.redaction.policy import (
     CAPABILITY_QUERY_PATTERN as CAPABILITY_QUERY_PATTERN,
 )
+from tempest_common.redaction.policy import (
+    CREDENTIAL_QUERY_TEXT_PATTERN as CREDENTIAL_QUERY_TEXT_PATTERN,
+)
 from tempest_common.redaction.policy import DEFAULT_REDACT_KEYS as DEFAULT_REDACT_KEYS
 from tempest_common.redaction.policy import (
     DEFAULT_REDACT_PATTERNS as DEFAULT_REDACT_PATTERNS,
@@ -66,6 +69,9 @@ from tempest_common.redaction.policy import EMAIL_PATTERN as EMAIL_PATTERN
 from tempest_common.redaction.policy import JWT_PATTERN as JWT_PATTERN
 from tempest_common.redaction.policy import REDACTED as REDACTED
 from tempest_common.redaction.policy import SECRET_KEY_PATTERN as SECRET_KEY_PATTERN
+from tempest_common.redaction.policy import (
+    TEXT_CREDENTIAL_QUERY_KEYS as TEXT_CREDENTIAL_QUERY_KEYS,
+)
 from tempest_common.redaction.policy import RedactedValue as RedactedValue
 from tempest_common.redaction.policy import RedactionFilter as RedactionFilter
 from tempest_common.redaction.policy import RedactionPolicy as RedactionPolicy
@@ -118,6 +124,7 @@ __all__: list[str] = [
     "CLIENT_HASH_LENGTH",
     "CREDENTIAL_QUERY_KEYS",
     "CREDENTIAL_QUERY_PATTERN",
+    "CREDENTIAL_QUERY_TEXT_PATTERN",
     "DEFAULT_REDACT_KEYS",
     "DEFAULT_REDACT_PATTERNS",
     "DISPLAY_MASK",
@@ -132,6 +139,7 @@ __all__: list[str] = [
     "SENTRY_FILTERED",
     "SENTRY_INSTALL_HINT",
     "SENTRY_META_KEY",
+    "TEXT_CREDENTIAL_QUERY_KEYS",
     "WITHHELD_VALIDATION_MESSAGE",
     "ExceptionRedactor",
     "RedactedError",

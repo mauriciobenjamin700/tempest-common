@@ -59,6 +59,28 @@ class TestReading:
             with pytest.raises(ValueError, match="no declared kind"):
                 call(path)
 
+    def test_find_kind_returns_none_for_what_is_not_ours(
+        self, layout: StoredPathLayout
+    ) -> None:
+        assert layout.find_kind("/images/a.png") == KINDS["images"]
+        assert layout.find_kind("https://cdn.example.com/a.png") is None
+
+    async def test_find_missing_may_skip_what_is_not_ours(
+        self, layout: StoredPathLayout, client: ObjectStorageClient
+    ) -> None:
+        await layout.ensure_buckets()
+        kept = await layout.save("images", b"x", "image/png")
+        paths = [kept, "https://x/y.png", "/images/gone.png"]
+
+        assert await layout.find_missing(paths, skip_unmatched=True) == [
+            "/images/gone.png"
+        ]
+        assert await layout.find_missing(["https://x/y"], skip_unmatched=True) == []
+        with pytest.raises(ValueError, match="no declared kind"):
+            await layout.find_missing(paths)
+        with pytest.raises(ValueError, match="unsafe object key"):
+            await layout.find_missing(["/images/../a"], skip_unmatched=True)
+
     @pytest.mark.parametrize(
         "path",
         [

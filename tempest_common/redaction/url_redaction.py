@@ -77,8 +77,10 @@ entry. It is fixed at import and does not see registered names; use
 def register_credential_query_keys(*names: str) -> None:
     """Declare query parameters that carry a credential.
 
-    From the call on, :func:`redact_request_url` hides their value, and so does
-    the default policy of :func:`~tempest_common.redaction.init_sentry`. The
+    From the call on, :func:`redact_request_url` hides their value, and so do
+    the default policy of :func:`~tempest_common.redaction.init_sentry` and,
+    in a URL quoted inside a log line, the default
+    :class:`~tempest_common.redaction.RedactionPolicy`. The
     registry is process-wide and only grows, and registering a name twice is
     harmless.
 

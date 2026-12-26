@@ -63,6 +63,29 @@ class TestCounts:
         assert series.total == 3
         assert series.points == [(start, 1.0), (YESTERDAY, 0.0), (TODAY, 2.0)]
 
+    async def test_an_amount_is_added_in_one_call(
+        self, metrics: ProductMetrics, redis: FakeAsyncRedis
+    ) -> None:
+        day = metrics.today()
+        await metrics.count("searches", amount=5)
+        await metrics.count("searches", day, amount=2)
+        await metrics.count("searches")
+
+        series = await metrics.counts("searches", day, day)
+
+        assert series.total == 8
+        [key] = await redis.keys("*")
+        assert await redis.ttl(key) > 0
+
+    @pytest.mark.parametrize("amount", [0, -1])
+    async def test_an_amount_below_one_is_refused(
+        self, metrics: ProductMetrics, redis: FakeAsyncRedis, amount: int
+    ) -> None:
+        with pytest.raises(ValueError, match="amount"):
+            await metrics.count("searches", amount=amount)
+
+        assert await redis.keys("*") == []
+
     async def test_decoded_replies_are_read_too(self) -> None:
         """A client with ``decode_responses=True`` answers ``str``."""
         metrics = ProductMetrics(FakeAsyncRedis(decode_responses=True))

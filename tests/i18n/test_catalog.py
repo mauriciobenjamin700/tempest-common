@@ -124,6 +124,7 @@ class TestValueErrorCodes:
     def test_every_code_is_translated_in_both_locales(self, locale: str) -> None:
         catalog = default_message_catalog()
         codes = [
+            "AMBIGUOUS_PIX_PHONE_KEY",
             "INVALID_CAR_PLATE",
             "INVALID_CEP",
             "INVALID_CNPJ",

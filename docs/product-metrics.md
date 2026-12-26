@@ -176,6 +176,9 @@ A leitura toca uma chave por dia num script só, então o alvo é um Redis avuls
 
 - `count` soma, `unique` conta pessoas diferentes, `journey` marca a etapa de um
   funil.
+- `count(nome, amount=7)` soma 7 numa chamada só. Serve para média: quando a
+  sessão compra, some quantas buscas ela fez, conte a compra em outro nome e
+  divida os dois totais do dia. `amount` abaixo de 1 levanta `ValueError`.
 - `counts` e `uniques` devolvem uma `DailySeries`, com `days`, `total` e `points`;
   `funnel` devolve um `FunnelStep` por etapa.
 - Cada dia expira sozinho no fim da retenção.

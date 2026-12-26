@@ -312,6 +312,26 @@ print(safe_exc_info(error))  # DriverError: unique violation; row withheld
 O registro vale para o processo inteiro e para as subclasses. Da cadeia, o que
 está **abaixo** de um tipo registrado é descartado, porque repete o mesmo dado.
 
+## Credencial na URL de uma linha de log
+
+O log de um cliente HTTP costuma citar a URL inteira. A política padrão esconde
+o valor de `?ticket=` (o que abre um stream SSE) e de `?key=` (chave de API na
+query):
+
+```python
+from tempest_common.redaction import RedactionPolicy
+
+policy: RedactionPolicy = RedactionPolicy()
+print(policy.redact_text("GET /geocode?key=abc&q=rua"))  # GET /geocode?key=[REDACTED]&q=rua
+print(policy.redact_text("cache miss, key=user:42"))  # cache miss, key=user:42
+```
+
+Só vale como parâmetro de URL, depois de `?` ou `&`: `key=` solto no texto,
+`ticket_id=` e `monkey=` ficam como estão. O nome que você passa a
+`register_credential_query_keys` entra junto. `code` e `state` ficam de fora,
+porque um log também cita URL com `code` de erro; para escondê-los, use
+`extra_patterns=[CREDENTIAL_QUERY_PATTERN]`.
+
 ## Recapitulando
 
 - `RedactionPolicy`: chave sensível pelo nome, valor sensível pelo formato.

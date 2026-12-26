@@ -25,7 +25,7 @@ check-digit rule and its source.
 """
 
 import re
-from typing import Annotated, Final
+from typing import Annotated, Final, Literal
 
 from pydantic import AfterValidator, BaseModel, Field
 
@@ -547,7 +547,12 @@ def normalize_pix_key(value: str) -> str:
     return read[1]
 
 
-def validate_pix_key(key: str, declared_type: PixKeyType | None = None) -> str:
+def validate_pix_key(
+    key: str,
+    declared_type: PixKeyType | None = None,
+    *,
+    ambiguous_phone: Literal["accept", "refuse"] = "accept",
+) -> str:
     """Validate a PIX key against the type its owner declared.
 
     Eleven digits without ``+55`` can be a phone and a valid CPF at once: any
@@ -555,9 +560,24 @@ def validate_pix_key(key: str, declared_type: PixKeyType | None = None) -> str:
     declared type settles it. Without one, such a value is a CPF, as in
     :func:`normalize_pix_key`.
 
+    A declared phone has to be a mobile number. A PIX phone key is a mobile
+    one, and a landline accepted here would only be refused by the bank, at
+    the transfer.
+
+    The declared type itself may be the mistake: a user who picks "phone" and
+    types their CPF would register a number that may be somebody else's, and
+    the money would go there. Pass ``ambiguous_phone="refuse"`` where a person
+    types the key, and ask for the ``+55`` when the error comes. Keep the
+    default where the type is known to be right, such as a key read back from
+    a bank.
+
     Args:
         key (str): The raw PIX key.
         declared_type (PixKeyType | None): What the user said the key is.
+        ambiguous_phone (Literal["accept", "refuse"]): What to do with a
+            declared phone typed without the country code whose eleven digits
+            are a valid CPF too, masked or not. ``"accept"`` reads the phone;
+            ``"refuse"`` raises. Ignored for the other types.
 
     Returns:
         str: The canonical key. A declared phone comes back in E.164
@@ -565,17 +585,24 @@ def validate_pix_key(key: str, declared_type: PixKeyType | None = None) -> str:
 
     Raises:
         ValueError: When ``key`` is not valid for the declared type or, with
-            no type, for any type.
+            no type, for any type (``INVALID_PIX_KEY``), or is an ambiguous
+            phone being refused (``AMBIGUOUS_PIX_PHONE_KEY``).
     """
     if declared_type is None:
         return normalize_pix_key(key)
-    read = _read_pix_key(key)
-    if read is not None and read[0] == declared_type:
-        return read[1]
-    if declared_type == PixKeyType.PHONE and len(key) <= _PIX_KEY_MAX_LENGTH:
-        phone = parse_phone_br(key.strip())
-        if phone is not None:
+    if declared_type == PixKeyType.PHONE:
+        phone = parse_phone_br(key.strip()) if len(key) <= _PIX_KEY_MAX_LENGTH else None
+        if phone is not None and phone.is_mobile:
+            if ambiguous_phone == "refuse" and is_valid_cpf(only_digits(key)):
+                raise ValidationValueError(
+                    "AMBIGUOUS_PIX_PHONE_KEY",
+                    "PIX phone key is also a valid CPF: type it with +55",
+                )
             return phone.e164
+    else:
+        read = _read_pix_key(key)
+        if read is not None and read[0] == declared_type:
+            return read[1]
     raise ValidationValueError(
         "INVALID_PIX_KEY",
         f"invalid PIX key of type {declared_type}",

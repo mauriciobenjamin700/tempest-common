@@ -235,6 +235,9 @@ _VALUE_ERROR_MESSAGES: dict[str, dict[str, str]] = {
         "INVALID_MOBILE_PHONE_BR": "Número de celular brasileiro inválido",
         "INVALID_PHONE_BR": "Telefone brasileiro inválido",
         "INVALID_PIX_KEY": "Chave PIX inválida",
+        "AMBIGUOUS_PIX_PHONE_KEY": (
+            "Este número também é um CPF válido. Se for telefone, digite com +55"
+        ),
         "INVALID_TIMEZONE": "Fuso horário inválido: {value}",
         "INVALID_UF": "UF inválida: {value}",
         "INVALID_VALUE": "Valor inválido",
@@ -249,6 +252,9 @@ _VALUE_ERROR_MESSAGES: dict[str, dict[str, str]] = {
         "INVALID_MOBILE_PHONE_BR": "Invalid Brazilian mobile number",
         "INVALID_PHONE_BR": "Invalid Brazilian phone number",
         "INVALID_PIX_KEY": "Invalid PIX key",
+        "AMBIGUOUS_PIX_PHONE_KEY": (
+            "This number is also a valid CPF. If it is a phone, type it with +55"
+        ),
         "INVALID_TIMEZONE": "Invalid time zone: {value}",
         "INVALID_UF": "Invalid federative unit: {value}",
         "INVALID_VALUE": "Invalid value",
