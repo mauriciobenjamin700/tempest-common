@@ -77,20 +77,29 @@ def _is_name_word(word: str) -> bool:
     )
 
 
-def mask_person_name(name: str | None) -> str:
+def mask_person_name(
+    name: str | None,
+    *,
+    keep_single_name: bool = False,
+) -> str:
     """Reduce a full name to the first name plus initials.
 
-    Particles (:data:`NAME_PARTICLES`) are dropped. A single word is not
-    shown whole, because it may be a username or the only thing that
+    Particles (:data:`NAME_PARTICLES`) are dropped. By default a single word
+    is not shown whole, because it may be a username or the only thing that
     identifies the person.
 
     Args:
         name (str | None): The full name.
+        keep_single_name (bool): Show a single word whole. Use it when a
+            person compares the result with a document, as at a ticket gate,
+            and one initial would not be enough. Do not use it when the
+            field may hold a username.
 
     Returns:
         str: ``Maria B. S.`` for ``Maria Benedita dos Santos``; ``M***`` for
-        ``Maria``. :data:`DISPLAY_MASK` when there is no name to show, such
-        as a first word with digits or ``@``.
+        ``Maria``, or ``Maria`` with ``keep_single_name``.
+        :data:`DISPLAY_MASK` when there is no name to show, such as a first
+        word with digits or ``@``.
     """
     words = [
         word
@@ -105,6 +114,8 @@ def mask_person_name(name: str | None) -> str:
         if any(character.isalpha() for character in word)
     ]
     if not initials:
+        if keep_single_name:
+            return words[0]
         return f"{words[0][0].upper()}{DISPLAY_MASK}"
     return " ".join([words[0], *(f"{initial}." for initial in initials)])
 

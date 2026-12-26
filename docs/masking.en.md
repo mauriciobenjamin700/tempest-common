@@ -57,6 +57,19 @@ A CPF with wrong check digits is hidden too: if the value is not a document,
 nobody knows what the six visible characters would be. A one-word name becomes
 its initial, because it may be a nickname or a login.
 
+When someone checks the name against a document, as at an event gate, one
+initial is not enough. `keep_single_name=True` shows the word whole:
+
+```python
+from tempest_common.redaction import mask_person_name
+
+print(mask_person_name("Maria", keep_single_name=True))  # Maria
+print(mask_person_name("Maria Benedita dos Santos", keep_single_name=True))  # Maria B. S.
+print(mask_person_name("52998224725", keep_single_name=True))  # ***
+```
+
+Do not use it on a field that may hold a login: it would come out whole.
+
 ## Mask or `RedactionPolicy`?
 
 | | Mask | [`RedactionPolicy`](redaction.md) |
