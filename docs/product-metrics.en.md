@@ -164,6 +164,34 @@ today: date = metrics.today()
 * A **read** that fails raises: a dashboard must not show zero when Redis is
   down.
 
+When the caller must confirm the write landed — for example in a backfill that
+deletes a legacy key afterwards — pass `strict=True` on the constructor or on
+the call. To send several writes in one atomic round trip, use
+`async with metrics.batch()`:
+
+```python
+import asyncio
+from datetime import date
+
+from fakeredis import FakeAsyncRedis
+
+from tempest_common.metrics import ProductMetrics
+
+
+async def main() -> None:
+    metrics: ProductMetrics = ProductMetrics(FakeAsyncRedis(), strict=True)
+    today: date = metrics.today()
+
+    async with metrics.batch() as batch:
+        batch.count("visits", today, amount=10)
+        batch.unique("visit", "8c1f0e6b", today)
+
+    print((await metrics.counts("visits", today, today)).total)  # 10
+
+
+asyncio.run(main())
+```
+
 A read touches one key per day in a single script, so the target is a standalone
 Redis (or one cluster slot, with a `{hash tag}` in `prefix`).
 

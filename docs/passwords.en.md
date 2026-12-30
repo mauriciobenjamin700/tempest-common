@@ -52,6 +52,9 @@ generated: str = generate_password(min_length=10, require_complexity=True)
 print(len(generated))  # 24
 print(check_password_policy(generated, policy))  # None
 
+readable: str = generate_password(min_length=12, exclude_ambiguous=True)
+print(any(ch in readable for ch in "Il1O0"))  # False
+
 passwords: PasswordUtils = PasswordUtils(rounds=4)
 stored: str = passwords.hash("Senha-forte-123")
 print(stored[:7])  # $2b$04$

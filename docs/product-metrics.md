@@ -164,6 +164,34 @@ today: date = metrics.today()
 * **Leitura** que falha levanta a exceção: um painel não deve mostrar zero quando
   o Redis está fora.
 
+Quando o chamador precisa saber se a gravação foi aceita — por exemplo, num
+backfill que apaga a chave legada depois de copiar — passe `strict=True` no
+construtor ou na chamada. Para enviar várias escritas num único round trip
+atômico, use `async with metrics.batch()`:
+
+```python
+import asyncio
+from datetime import date
+
+from fakeredis import FakeAsyncRedis
+
+from tempest_common.metrics import ProductMetrics
+
+
+async def main() -> None:
+    metrics: ProductMetrics = ProductMetrics(FakeAsyncRedis(), strict=True)
+    today: date = metrics.today()
+
+    async with metrics.batch() as batch:
+        batch.count("visits", today, amount=10)
+        batch.unique("visit", "8c1f0e6b", today)
+
+    print((await metrics.counts("visits", today, today)).total)  # 10
+
+
+asyncio.run(main())
+```
+
 A leitura toca uma chave por dia num script só, então o alvo é um Redis avulso
 (ou um slot de cluster, com `{hash tag}` no `prefix`).
 

@@ -267,6 +267,17 @@ class TestGeneratedPasswordsSatisfyThePolicy:
         with pytest.raises(ValueError, match="unsatisfiable"):
             generate_password(min_length=32, max_bytes=16)
 
+    def test_exclude_ambiguous_omits_confusable_characters(self) -> None:
+        """``exclude_ambiguous=True`` omits ``I``, ``l``, ``1``, ``O`` and ``0``."""
+        policy = PasswordPolicy(min_length=12, require_complexity=True)
+        ambiguous = set("Il1O0")
+        for _ in range(SAMPLES):
+            password = generate_password(
+                min_length=12, require_complexity=True, exclude_ambiguous=True
+            )
+            assert not (set(password) & ambiguous)
+            assert check_password_policy(password, policy) is None
+
 
 class TestTheDefectThisGuardExistsFor:
     """A flat-alphabet generator fails the same policy, often."""

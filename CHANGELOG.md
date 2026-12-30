@@ -6,6 +6,16 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `ProductMetrics(..., strict=True)` (e `strict=` por chamada em `count`, `unique`,
+  `journey` e `batch`) propaga falhas de escrita do Redis em vez de apenas logar;
+  `ProductMetrics.batch()` (`ProductMetricsBatch`) envia várias escritas num único
+  `EVAL` atômico (mauriciobenjamin700/tempest-fastapi-sdk#1316).
+- `generate_password(..., exclude_ambiguous=True)` omite caracteres visualmente
+  ambíguos (`I`, `l`, `1`, `O`, `0`) mantendo a geração segura e compatível com
+  `check_password_policy` (mauriciobenjamin700/tempest-fastapi-sdk#1321).
+
 ## [0.11.0] — 2026-12-26
 
 ### Adicionado

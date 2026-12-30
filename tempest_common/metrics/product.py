@@ -22,7 +22,8 @@ import logging
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta, tzinfo
-from typing import TYPE_CHECKING, Final
+from types import TracebackType
+from typing import TYPE_CHECKING, Final, Self
 
 from tempest_common.metrics._redis_latency_scripts import as_list, text
 from tempest_common.metrics.sink import SINK_LOGGER_NAME
@@ -47,6 +48,23 @@ _UNIQUE_LUA: Final[str] = """
 redis.call('PFADD', KEYS[1], ARGV[2])
 redis.call('EXPIREAT', KEYS[1], ARGV[1])
 return 1
+"""
+
+_BATCH_LUA: Final[str] = """
+local ops = #KEYS
+for i = 1, ops do
+  local base = (i - 1) * 3
+  local kind = ARGV[base + 1]
+  local expire_at = ARGV[base + 2]
+  local value = ARGV[base + 3]
+  if kind == 'count' then
+    redis.call('INCRBY', KEYS[i], value)
+  else
+    redis.call('PFADD', KEYS[i], value)
+  end
+  redis.call('EXPIREAT', KEYS[i], expire_at)
+end
+return ops
 """
 
 _READ_COUNTS_LUA: Final[str] = """
@@ -128,12 +146,99 @@ class FunnelStep:
     conversion: float | None
 
 
+class ProductMetricsBatch:
+    """Buffer product-metric writes and send them in a single Redis ``EVAL``.
+
+    Returned by :meth:`ProductMetrics.batch`. Queued calls are validated
+    immediately and flushed atomically when the ``async with`` block exits
+    cleanly. If the block raises, the buffer is discarded and nothing is
+    written to Redis.
+    """
+
+    def __init__(self, metrics: ProductMetrics, *, strict: bool) -> None:
+        """Initialize an empty batch bound to ``metrics``.
+
+        Args:
+            metrics (ProductMetrics): The owning metrics store.
+            strict (bool): When ``True``, propagate Redis write errors
+                instead of logging and dropping them.
+        """
+        self._metrics: ProductMetrics = metrics
+        self._strict: bool = strict
+        self._ops: list[tuple[str, str, int, str]] = []
+
+    def count(self, name: str, day: date | None = None, *, amount: int = 1) -> None:
+        """Queue a counter increment.
+
+        Args:
+            name (str): What happened (``"checkout.paid"``).
+            day (date | None): The day; ``None`` is :meth:`ProductMetrics.today`.
+            amount (int): How much to add; at least 1.
+
+        Raises:
+            ValueError: When ``name`` is empty or ``amount`` is below 1.
+        """
+        if amount < 1:
+            raise ValueError("amount must be at least 1")
+        key, expires_at = self._metrics._prepare_write("count", name, day)
+        self._ops.append(("count", key, expires_at, str(amount)))
+
+    def unique(self, name: str, member: str, day: date | None = None) -> None:
+        """Queue a unique-member observation.
+
+        Args:
+            name (str): What is being counted (``"visit"``).
+            member (str): Anonymized member identifier.
+            day (date | None): The day; ``None`` is :meth:`ProductMetrics.today`.
+
+        Raises:
+            ValueError: When ``name`` or ``member`` is empty.
+        """
+        key, expires_at = self._metrics._prepare_write("unique", name, day)
+        self._ops.append(("unique", key, expires_at, _required(member, "member")))
+
+    def journey(self, step: str, session: str, day: date | None = None) -> None:
+        """Queue a funnel-step observation.
+
+        Args:
+            step (str): The funnel step (``"signup.started"``).
+            session (str): Anonymized session identifier.
+            day (date | None): The day; ``None`` is :meth:`ProductMetrics.today`.
+
+        Raises:
+            ValueError: When ``step`` or ``session`` is empty.
+        """
+        key, expires_at = self._metrics._prepare_write("step", step, day)
+        self._ops.append(("step", key, expires_at, _required(session, "session")))
+
+    async def __aenter__(self) -> Self:
+        """Enter the batch context and return ``self``."""
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
+        """Flush queued writes on clean exit; discard on exception."""
+        if exc_type is not None or not self._ops:
+            self._ops.clear()
+            return
+        ops = self._ops
+        self._ops = []
+        await self._metrics._write_batch(ops, strict=self._strict)
+
+
 class ProductMetrics:
     """Count what users do, per day, in Redis.
 
-    Writes are one atomic round trip each. A write that Redis refuses is
-    logged on ``tempest.metrics`` and dropped, so a metric never breaks the
-    request it measures; a read raises.
+    Writes are one atomic round trip each (or one round trip for a whole
+    :meth:`batch`). By default, a write that Redis refuses is logged on
+    ``tempest.metrics`` and dropped so a metric never breaks the request it
+    measures; pass ``strict=True`` (on the constructor or per call) when
+    the caller must know the write landed — for example in a backfill that
+    deletes legacy keys afterwards. Reads always raise.
 
     **Members must arrive anonymized.** ``member`` and ``session`` are sent to
     Redis as given, and a Redis with ``appendonly`` writes them to its log. Pass
@@ -149,6 +254,7 @@ class ProductMetrics:
         prefix (str): Prefix of every key.
         retention_days (int): Days a key stays readable after its day ends.
         tz (tzinfo): Timezone that decides which day "today" is.
+        strict (bool): Default failure mode for writes.
     """
 
     def __init__(
@@ -159,6 +265,7 @@ class ProductMetrics:
         retention_days: int = DEFAULT_PRODUCT_RETENTION_DAYS,
         tz: tzinfo = UTC,
         clock: Callable[[], datetime] = utcnow,
+        strict: bool = False,
     ) -> None:
         """Initialize the store.
 
@@ -172,6 +279,8 @@ class ProductMetrics:
                 calls without ``day``.
             clock (Callable[[], datetime]): Returns the current instant,
                 timezone-aware.
+            strict (bool): When ``True``, write failures propagate instead
+                of being logged and dropped. Defaults to ``False``.
 
         Raises:
             ValueError: When ``prefix`` is empty or ``retention_days`` is not
@@ -186,6 +295,7 @@ class ProductMetrics:
         self.prefix: str = prefix
         self.retention_days: int = retention_days
         self.tz: tzinfo = tz
+        self.strict: bool = strict
         self._client: LatencyRedisClient = client
         self._clock: Callable[[], datetime] = clock
 
@@ -197,8 +307,27 @@ class ProductMetrics:
         """
         return self._clock().astimezone(self.tz).date()
 
+    def batch(self, *, strict: bool | None = None) -> ProductMetricsBatch:
+        """Return an async context manager that sends queued writes in one ``EVAL``.
+
+        Args:
+            strict (bool | None): Override :attr:`strict` for this batch.
+                ``None`` inherits the store's default.
+
+        Returns:
+            ProductMetricsBatch: The batch context manager.
+        """
+        return ProductMetricsBatch(
+            self, strict=self.strict if strict is None else strict
+        )
+
     async def count(
-        self, name: str, day: date | None = None, *, amount: int = 1
+        self,
+        name: str,
+        day: date | None = None,
+        *,
+        amount: int = 1,
+        strict: bool | None = None,
     ) -> None:
         """Add ``amount`` to ``name`` on ``day``.
 
@@ -212,15 +341,30 @@ class ProductMetrics:
             day (date | None): The day; ``None`` is :meth:`today`.
             amount (int): How much to add; at least 1, so the count never
                 goes down.
+            strict (bool | None): Override :attr:`strict` for this write.
 
         Raises:
             ValueError: When ``name`` is empty or ``amount`` is below 1.
         """
         if amount < 1:
             raise ValueError("amount must be at least 1")
-        await self._write(_COUNT_LUA, "count", name, day, str(amount))
+        await self._write(
+            _COUNT_LUA,
+            "count",
+            name,
+            day,
+            str(amount),
+            strict=self.strict if strict is None else strict,
+        )
 
-    async def unique(self, name: str, member: str, day: date | None = None) -> None:
+    async def unique(
+        self,
+        name: str,
+        member: str,
+        day: date | None = None,
+        *,
+        strict: bool | None = None,
+    ) -> None:
         """Record that ``member`` did ``name`` on ``day``; repeats count once.
 
         Args:
@@ -228,13 +372,28 @@ class ProductMetrics:
             member (str): Who, **already anonymized**: a keyed hash, never the
                 IP or the user id.
             day (date | None): The day; ``None`` is :meth:`today`.
+            strict (bool | None): Override :attr:`strict` for this write.
 
         Raises:
             ValueError: When ``name`` or ``member`` is empty.
         """
-        await self._write(_UNIQUE_LUA, "unique", name, day, _required(member, "member"))
+        await self._write(
+            _UNIQUE_LUA,
+            "unique",
+            name,
+            day,
+            _required(member, "member"),
+            strict=self.strict if strict is None else strict,
+        )
 
-    async def journey(self, step: str, session: str, day: date | None = None) -> None:
+    async def journey(
+        self,
+        step: str,
+        session: str,
+        day: date | None = None,
+        *,
+        strict: bool | None = None,
+    ) -> None:
         """Record that ``session`` reached ``step``; repeats count once.
 
         Args:
@@ -242,11 +401,19 @@ class ProductMetrics:
             session (str): The session, **already anonymized**. The same value
                 in every step of the journey.
             day (date | None): The day; ``None`` is :meth:`today`.
+            strict (bool | None): Override :attr:`strict` for this write.
 
         Raises:
             ValueError: When ``step`` or ``session`` is empty.
         """
-        await self._write(_UNIQUE_LUA, "step", step, day, _required(session, "session"))
+        await self._write(
+            _UNIQUE_LUA,
+            "step",
+            step,
+            day,
+            _required(session, "session"),
+            strict=self.strict if strict is None else strict,
+        )
 
     async def counts(self, name: str, start: date, end: date) -> DailySeries:
         """Read what :meth:`count` recorded, day by day.
@@ -384,10 +551,34 @@ class ProductMetrics:
             )
         return [first + timedelta(days=offset) for offset in range(length)]
 
+    def _prepare_write(self, kind: str, name: str, day: date | None) -> tuple[str, int]:
+        """Resolve the Redis key and fixed expiry timestamp for a write.
+
+        Args:
+            kind (str): The key kind.
+            name (str): The metric or step name.
+            day (date | None): The day, or ``None`` for today.
+
+        Returns:
+            tuple[str, int]: ``(key, expires_at_unix_seconds)``.
+        """
+        filed = self.today() if day is None else self._day_of(day)
+        key = self._key(kind, name, filed)
+        expires = datetime.combine(
+            filed + timedelta(days=self.retention_days + 1), time.min, tzinfo=UTC
+        )
+        return key, int(expires.timestamp())
+
     async def _write(
-        self, script: str, kind: str, name: str, day: date | None, *args: str
+        self,
+        script: str,
+        kind: str,
+        name: str,
+        day: date | None,
+        *args: str,
+        strict: bool,
     ) -> None:
-        """Run a write script, logging a failure instead of raising it.
+        """Run a write script, raising under ``strict`` or logging otherwise.
 
         Args:
             script (str): The Lua source.
@@ -395,17 +586,44 @@ class ProductMetrics:
             name (str): The metric or step name.
             day (date | None): The day, or ``None`` for today.
             *args (str): Arguments after the expiry.
+            strict (bool): When ``True``, let Redis errors propagate.
         """
-        filed = self.today() if day is None else self._day_of(day)
-        key = self._key(kind, name, filed)
-        expires = datetime.combine(
-            filed + timedelta(days=self.retention_days + 1), time.min, tzinfo=UTC
-        )
+        key, expires_at = self._prepare_write(kind, name, day)
         try:
-            await self._client.eval(script, 1, key, int(expires.timestamp()), *args)
+            await self._client.eval(script, 1, key, expires_at, *args)
         except Exception:
+            if strict:
+                raise
             logging.getLogger(SINK_LOGGER_NAME).warning(
                 "product metric %s was not recorded", key, exc_info=True
+            )
+
+    async def _write_batch(
+        self,
+        ops: Sequence[tuple[str, str, int, str]],
+        *,
+        strict: bool,
+    ) -> None:
+        """Run queued writes atomically in a single ``EVAL``.
+
+        Args:
+            ops (Sequence[tuple[str, str, int, str]]):
+                ``(kind, key, expires_at, value)`` entries to record.
+            strict (bool): When ``True``, let Redis errors propagate.
+        """
+        keys = [key for _kind, key, _expires_at, _value in ops]
+        args: list[str | int] = []
+        for kind, _key, expires_at, value in ops:
+            args.extend((kind, expires_at, value))
+        try:
+            await self._client.eval(_BATCH_LUA, len(keys), *keys, *args)
+        except Exception:
+            if strict:
+                raise
+            logging.getLogger(SINK_LOGGER_NAME).warning(
+                "product metrics batch (%s) was not recorded",
+                ", ".join(keys),
+                exc_info=True,
             )
 
     async def _read(
@@ -470,4 +688,5 @@ __all__: list[str] = [
     "DailySeries",
     "FunnelStep",
     "ProductMetrics",
+    "ProductMetricsBatch",
 ]
