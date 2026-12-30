@@ -6,6 +6,8 @@ o [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-12-30
+
 ### Adicionado
 
 - `ProductMetrics(..., strict=True)` (e `strict=` por chamada em `count`, `unique`,
