@@ -276,3 +276,100 @@ class TestFailures:
             ProductMetrics(FakeAsyncRedis(), retention_days=days)
         with pytest.raises(ValueError, match="prefix"):
             ProductMetrics(FakeAsyncRedis(), prefix="")
+
+
+class _CountingRedis:
+    """Wrapper around ``FakeAsyncRedis`` that counts ``eval`` round trips."""
+
+    def __init__(self, inner: FakeAsyncRedis) -> None:
+        self.inner: FakeAsyncRedis = inner
+        self.eval_calls: int = 0
+
+    async def eval(
+        self, script: str, numkeys: int, /, *keys_and_args: object
+    ) -> object:
+        """Forward ``eval`` and increment the call counter."""
+        self.eval_calls += 1
+        return await self.inner.eval(script, numkeys, *keys_and_args)
+
+
+class TestStrictAndBatch:
+    """Strict failure propagation and single-EVAL batched writes."""
+
+    async def test_strict_constructor_propagates_write_errors(self) -> None:
+        """A backfill configured with ``strict=True`` sees Redis write failures."""
+        metrics = ProductMetrics(_BrokenRedis(), prefix="p", strict=True)
+        with pytest.raises(ConnectionError):
+            await metrics.count("visits", TODAY, amount=5)
+        with pytest.raises(ConnectionError):
+            await metrics.unique("visit", "hash-1", TODAY)
+        with pytest.raises(ConnectionError):
+            await metrics.journey("started", "sess-1", TODAY)
+
+    async def test_per_call_strict_overrides_store_default(
+        self, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        """Per-call ``strict`` works in both directions."""
+        lenient = ProductMetrics(_BrokenRedis(), prefix="p", strict=False)
+        with pytest.raises(ConnectionError):
+            await lenient.count("visits", TODAY, strict=True)
+
+        strict = ProductMetrics(_BrokenRedis(), prefix="p", strict=True)
+        with caplog.at_level("WARNING", logger="tempest.metrics"):
+            await strict.count("visits", TODAY, strict=False)
+        assert f"product metric p:count:visits:{TODAY} was not recorded" in caplog.text
+
+    async def test_batch_records_all_writes_in_one_eval(self) -> None:
+        """N writes inside ``async with metrics.batch()`` cost one round trip."""
+        inner = FakeAsyncRedis()
+        client = _CountingRedis(inner)
+        metrics = ProductMetrics(client, prefix="p", retention_days=30)
+
+        async with metrics.batch() as batch:
+            batch.count("visits", TODAY, amount=3)
+            batch.unique("visit", "ana", TODAY)
+            batch.journey("signup.started", "s1", TODAY)
+
+        assert client.eval_calls == 1
+        assert (await metrics.counts("visits", TODAY, TODAY)).total == 3
+        assert (await metrics.uniques("visit", TODAY, TODAY)).total == 1
+        [step] = await metrics.funnel(["signup.started"], TODAY, TODAY)
+        assert step.sessions == 1
+        for key in await inner.keys("*"):
+            assert await inner.ttl(key) > 0
+
+    async def test_empty_batch_makes_no_call(self) -> None:
+        """An empty batch does not hit Redis."""
+        client = _CountingRedis(FakeAsyncRedis())
+        metrics = ProductMetrics(client, prefix="p")
+        async with metrics.batch():
+            pass
+        assert client.eval_calls == 0
+
+    async def test_batch_is_discarded_when_body_raises(self) -> None:
+        """An exception inside the block aborts before flushing to Redis."""
+        client = _CountingRedis(FakeAsyncRedis())
+        metrics = ProductMetrics(client, prefix="p")
+        with pytest.raises(RuntimeError, match="boom"):
+            async with metrics.batch() as batch:
+                batch.count("visits", TODAY)
+                raise RuntimeError("boom")
+        assert client.eval_calls == 0
+
+    async def test_batch_respects_strict_and_lenient_modes(
+        self, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        """Strict batch raises; lenient batch logs keys without members."""
+        strict = ProductMetrics(_BrokenRedis(), prefix="p", strict=True)
+        with pytest.raises(ConnectionError):
+            async with strict.batch() as batch:
+                batch.count("a", TODAY)
+
+        lenient = ProductMetrics(_BrokenRedis(), prefix="p", strict=False)
+        with caplog.at_level("WARNING", logger="tempest.metrics"):
+            async with lenient.batch() as batch:
+                batch.count("a", TODAY)
+                batch.unique("b", "secret-member", TODAY)
+        assert f"p:count:a:{TODAY}" in caplog.text
+        assert f"p:unique:b:{TODAY}" in caplog.text
+        assert "secret-member" not in caplog.text

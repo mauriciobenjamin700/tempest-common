@@ -450,11 +450,16 @@ those has a story about the quoting. Every character here is
 """
 
 
+_AMBIGUOUS_CHARACTERS: Final[str] = "Il1O0"
+"""Visually ambiguous characters removed when ``exclude_ambiguous=True``."""
+
+
 def generate_password(
     *,
     min_length: int = 8,
     max_bytes: int = 72,
     require_complexity: bool = True,
+    exclude_ambiguous: bool = False,
 ) -> str:
     """Mint a random password that satisfies the configured policy.
 
@@ -494,6 +499,10 @@ def generate_password(
             length floor: all four classes are always represented when
             the target length has room for them, since a stronger
             password is never rejected by a laxer policy.
+        exclude_ambiguous (bool): When ``True``, omit visually ambiguous
+            characters (``I``, ``l``, ``1``, ``O``, ``0``) for legacy flows
+            where a human has to transcribe a temporary password or code.
+            Defaults to ``False``.
 
     Returns:
         str: A fresh random password of at least ``min_length``
@@ -512,10 +521,18 @@ def generate_password(
             f"below the effective minimum length of {floor}"
         )
     length = min(max(floor, DEFAULT_GENERATED_PASSWORD_LENGTH), max_bytes)
-    alphabet = "".join(_CHARACTER_CLASSES)
+    classes: tuple[str, ...] = (
+        tuple(
+            "".join(ch for ch in group if ch not in _AMBIGUOUS_CHARACTERS)
+            for group in _CHARACTER_CLASSES
+        )
+        if exclude_ambiguous
+        else _CHARACTER_CLASSES
+    )
+    alphabet = "".join(classes)
     chars: list[str] = []
-    if length >= len(_CHARACTER_CLASSES):
-        chars.extend(secrets.choice(group) for group in _CHARACTER_CLASSES)
+    if length >= len(classes):
+        chars.extend(secrets.choice(group) for group in classes)
     chars.extend(secrets.choice(alphabet) for _ in range(length - len(chars)))
     secrets.SystemRandom().shuffle(chars)
     return "".join(chars)

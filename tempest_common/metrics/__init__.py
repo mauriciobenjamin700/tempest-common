@@ -77,6 +77,9 @@ from tempest_common.metrics.product import DailyCount as DailyCount
 from tempest_common.metrics.product import DailySeries as DailySeries
 from tempest_common.metrics.product import FunnelStep as FunnelStep
 from tempest_common.metrics.product import ProductMetrics as ProductMetrics
+from tempest_common.metrics.product import (
+    ProductMetricsBatch as ProductMetricsBatch,
+)
 from tempest_common.metrics.prometheus import EXEMPLAR_MAX_CHARS as EXEMPLAR_MAX_CHARS
 from tempest_common.metrics.prometheus import OUTCOME_LABEL as OUTCOME_LABEL
 from tempest_common.metrics.prometheus import PrometheusSink as PrometheusSink
@@ -233,6 +236,7 @@ __all__: list[str] = [
     "ProcessMetricsDict",
     "ProcessResourceProbe",
     "ProductMetrics",
+    "ProductMetricsBatch",
     "PrometheusSink",
     "RecordingSink",
     "RedisInfoClient",
